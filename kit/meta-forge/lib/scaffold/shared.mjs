@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { basename, dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { CliError, runtimeError, usageError } from '../core/errors.mjs';
 import { localIso, readJson, readText, toPosix, writeJson, writeText } from '../core/util.mjs';
 
@@ -49,8 +49,8 @@ export function nowLocalIso() {
 }
 
 export function isInside(parent, child) {
-  const rel = relative(resolve(parent), resolve(child));
-  return rel === '' || (!rel.startsWith('..') && !rel.startsWith('..' + '\\'));
+  const rel = relative(resolve(parent), resolve(child)); // across drives: absolute; `..foo` is a real child
+  return rel === '' || (!isAbsolute(rel) && rel !== '..' && !rel.startsWith('..' + sep));
 }
 
 // 从 start 向上查找安装了 vendored kit 的项目根（.metaf/config.json）。
