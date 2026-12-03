@@ -1,8 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T17:23:53+08:00",
+  "generatedAt": "2026-12-03T22:49:55+08:00",
   "kitVersion": "0.1.0",
   "files": {
+    "lib/checks/kickoff.mjs": [
+      "KICKOFF_DOCS",
+      "checkKickoffEvidence"
+    ],
     "lib/checks/run-checks.mjs": [
       "help",
       "run",
@@ -267,5 +271,5 @@
       "spawnPrompt"
     ]
   },
-  "totalExports": 213
+  "totalExports": 215
 }

@@ -50,7 +50,8 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 
 1. `metaf init --kind app --name my-app --dir ../my-app`（kind：generic|game|app|lib|research|toolbox）。
 2. 读生成的 `AGENTS.md`、`project/config.json`、`project/state.json`，把真实目标写进 state。
-3. 建第一张任务卡，跑 `metaf status` / `metaf check`，全绿后开工。
+3. 内容型项目先过 **M0 立项**：填 `docs/GAME-BRIEF.md` + `docs/QUALITY-BAR.md` + `docs/PRODUCTION-PLAN.md`（模板随 init 生成），问用户 3 个待拍板问题并记录确认；**未立项不写玩法代码**（spec/11）。
+4. 建第一张任务卡，跑 `metaf status` / `metaf check`（kickoff-evidence 无 warning），全绿后开工。
 
 已有项目：
 
@@ -71,7 +72,7 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 
 ## 一轮迭代（最小闭环）
 
-定目标（state+任务卡）→ 契约冻结 → 并行执行（写域不重叠）→ 自测与证据 → Lead 验收 → `metaf retro` → `metaf handoff` → 告诉用户新会话第一句。
+定目标（state+任务卡）→ 契约冻结 → 并行执行（写域不重叠）→ 自测与证据 → Lead 验收 → `metaf retro` → `metaf handoff` → 告诉用户新会话第一句。内容型项目每轮先确认自己处于 M0-M4 哪一阶段、当前阶段门禁是否已过（spec/11），未过不得跳阶段。
 
 交接触发：用户说"生成 handoff"、上下文约 70%、一轮里程碑完成。步骤：retro → state 更新 → handoff → `handoff --check` exit 0 → 给用户开场白。详见 `references/iteration.md`。
 
@@ -87,6 +88,9 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 - [ ] 任务卡每条 acceptance 真实跑过，数字/截图路径进报告。
 - [ ] `npm test` 全绿（关键用例连续 3 次）。
 - [ ] UI/可视化：真实渲染截图并亲眼看过（中文/溢出/层级/状态）。
+- [ ] 阶段门禁：M0 立项（GAME-BRIEF/QUALITY-BAR/PRODUCTION-PLAN + 用户确认）与当前阶段 DoD 已过，未用后一阶段产出补前一阶段证据（spec/11）。
+- [ ] 双轨验收：工程轨（test/check/screenshot）与价值轨（playerScore/testers/verbatim/盲测/wiringCoverage）都有证据；体验证据格式见 spec/09。
+- [ ] 内容资产接线率 100%（叙事/教程/素材必须出现在玩家可见表面且触发时点明确）；占位素材不得进交付。
 - [ ] 数据/难度：口径、基线、样本量、结论齐全；不足写"方向参考"。
 - [ ] `metaf check` error=0；`metaf doctor` 无 error。
 - [ ] 兼容性：LAB_OS v1 / 旧 schema 只读解析通过；新增字段可选。
@@ -95,7 +99,7 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 
 ## 目录约定
 
-- `spec/00..08` 心法本体；`contracts/` 冻结契约；`lib/`+`bin/` 实现（零依赖）。
+- `spec/00..11` 心法本体（09 = 双轨验收/体验契约；10 = 材料与表征层/来源与保真；11 = 立项/制作阶段门禁与质量基准）；`contracts/` 冻结契约；`lib/`+`bin/` 实现（零依赖）。
 - `project/` 本项目记忆；`experience/` 跨项目经验与案例；`metrics/` 元指标快照。
 - `adapters/<name>/ADAPTER.md` 领域适配；`skill/meta-forge/` 本技能。
 
@@ -116,3 +120,5 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 - 同一摩擦复现 ≥2 次还再写一遍 → 必须开 RFC/改模板/加检查。
 - 指标全绿就以为方法变好 → 检查指标是否可测量、action 是否执行。
 - 用"代码看起来对"代替截图/数据 → 感知验收缺失，等于没做。
+- **内部全绿 ≠ 玩家满意**：test/check/截图全过只证明没崩；玩家分 <60 或 high 负反馈未闭环时验收阻塞（spec/09 双轨验收），别拿全绿当发布依据。
+- **先写代码后立项**：质量基准只写形容词、范围只增不减 → 零件齐、体验无；M0 四份文档 + 用户确认后再开工（spec/11）。

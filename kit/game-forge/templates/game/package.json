@@ -19,6 +19,13 @@
     "build": "node tools/build.mjs",
     "deploy": "node tools/deploy.mjs",
     "deploy:check": "node tools/deploy.mjs --check",
-    "serve:lan": "node tools/lan-server.mjs"
+    "serve:lan": "node tools/lan-server.mjs",
+    "art:generate": "node tools/art-generate.mjs",
+    "art:slice": "node tools/art-slice.mjs",
+    "media:ingest": "node tools/media-ingest.mjs",
+    "story:check": "node tools/story-check.mjs",
+    "content:check": "node tools/content-check.mjs",
+    "experience:check": "node ../game-forge/bin/forge.mjs experience scan . --gate",
+    "art:review": "node tools/art-review.mjs"
   }
 }

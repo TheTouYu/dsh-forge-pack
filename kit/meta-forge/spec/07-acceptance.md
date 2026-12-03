@@ -33,6 +33,14 @@
 - 证据引用：报告里给截图绝对路径；旧截图不能当新证据。
 - 感知类验收见 04 §6：解锁/成长/收益必须主动呈现，且有持久入口。
 
+## 3.5 双轨验收（工程轨 + 体验轨）
+
+- **工程轨**回答"能不能用/可复现"，**价值轨**回答"值不值得用/玩家是否感知"；两轨都过才算验收完成，任一轨失败不得以另一轨全绿冲抵。
+- 价值轨证据：`playerScore`、`testers`/`verbatim`、`blindRecognition`、`wiringCoverage`、每章新机制、成长维度、`playtestDate`、可读 `evidence` 路径；格式与诚实性见 [09-experience-validation.md](09-experience-validation.md) §5。
+- **内部全绿（test/check/screenshot）≠ 玩家满意**：玩家分 <60 或有 high 负反馈未关闭时，验收阻塞，不得发布（False Green，见 09 §6）。
+- 内容资产必须接线（资产 → 玩家可见表面 → 触发时点），`wiringCoverage` 目标 100%；未接线资产视为未交付。
+- 发布前由 Lead **亲自**做最终体验验收并写结论；体验负责人按玩家旅程模块切分，不按文件写域（09 §4）。
+
 ## 4. 数据验收（数据/平衡）
 
 - **先定口径再调参**：目标胜率带、样本量、筛选规则（如认真局 = 每手 ≥3s）、剔除规则。
@@ -63,6 +71,8 @@
 - [ ] `npm test` 全绿；关键用例连续 3 次通过。
 - [ ] 感知验收：截图/录屏已人工查看，路径可读。
 - [ ] 数据验收：基线、口径、样本量、结论齐全。
+- [ ] 双轨验收通过：价值轨证据（playerScore/testers/verbatim/blindRecognition/wiringCoverage）真实可读，样本/方法/局限已注明（见 [09](09-experience-validation.md)）。
+- [ ] 发布门禁：玩家分 ≥60 且无未闭环 high 负反馈；内容资产接线率 100%（无死代码）；占位素材未进交付。
 - [ ] `metaf check` error=0（warning 有解释）。
 - [ ] `metaf doctor` 无 error；兼容性（LAB_OS v1 只读）通过。
 - [ ] 工作区干净，无未提交改动/无 TBD/无占位符。
@@ -77,3 +87,4 @@
 - 验收口径事后补，与任务卡不一致。
 - health 永远 ok、检查永远绿——验收形式主义。
 - 只报通过项，失败/未做项藏起来。
+- 测试/截图全绿就发布，玩家分 <60 或 high 负反馈未处理（False Green，见 [09](09-experience-validation.md)）。

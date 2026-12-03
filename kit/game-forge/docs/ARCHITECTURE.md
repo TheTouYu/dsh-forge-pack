@@ -54,6 +54,10 @@
 | `engine/render/particles.js` | 定长粒子池 | 不决定何时爆发 |
 | `engine/render/float-text.js` | 飘字池 | 不排版 |
 | `engine/render/ui.js` | HUD 组件（面板/血条/按钮/图标） | 不处理输入 |
+| `engine/render/dialogue.js` | 对话框：打字机/CJK 换行/立绘/letterbox/选项热区，纯状态+绘制 | 不读输入、不切场景 |
+| `engine/story/script.js` | 剧本 schema 校验、资产引用收集、统计 | 不执行演出、不碰 DOM |
+| `engine/story/player.js` | CutscenePlayer：确定性演出解释器（update/advance/skip/draw，handlers 注入） | 不读输入、不决定场景切换 |
+| `engine/media/video.js` | 视频过场播放封装（浏览器 HTMLVideoElement；无 DOM no-op） | 不自动播放、不做资源管理 |
 | `engine/math/*` | 数值、碰撞、缓动、RNG、格式化 | 不碰 DOM |
 | `assetkit/sprites.js` | 用像素行/绘图函数定义每一帧，带锚点 | 不写文件 |
 | `assetkit/generate.mjs` | 跑全部定义 → 写 PNG/WAV/atlas.json | 不参与运行时 |
@@ -121,6 +125,7 @@ assets/dist/sfx/*.wav
 - `frames` 的 `w/h` 已包含 `pixelScale`；`ox/oy` 是帧内锚点（脚底/中心），由 assetkit 定义。
 - 改资产必须重跑 `npm run assets` 并提交 `assets/dist`；`npm run assets:check` 校验契约键。
 - 详见表：[asset-guide](../skill/game-forge/references/asset-guide.md)、[CONTENT_GUIDE](./CONTENT_GUIDE.md)。
+- 音乐/环境音/视频：走 `audiokit/` + `templates/game/tools/media-ingest.mjs` 入库（`project/audio/music.json`），引擎用 AudioBus 淡入淡出、`createVideoPlayer` 播过场；见 [AUDIO-VIDEO-PIPELINE.md](./AUDIO-VIDEO-PIPELINE.md)。
 
 ## 7. 双端渲染的边界
 
@@ -141,6 +146,8 @@ assets/dist/sfx/*.wav
 3. 新精灵帧：在 `assetkit/sprites.js` 加定义 → `npm run assets`。
 4. 新 HUD：`UI.*` 组合；新交互自己读 `game.input`。
 5. 新资产类别：先扩展 `atlas.json`（向后兼容字段），同步更新契约与 validate。
+6. 新剧情：按 [STORY-PIPELINE.md](./STORY-PIPELINE.md) 写剧本数据 → `story-check` 门禁 → 场景里用 `CutscenePlayer` 播放（handlers 注入镜头/音频/视频）。
+7. 新内容契约：英雄/章节/Boss/成长字段见 [CONTENT-SCHEMA.md](./CONTENT-SCHEMA.md)，`content-check` 作为门禁；美术生成与切图见 [ART-GENERATION.md](./ART-GENERATION.md)。
 
 ## 10. 所有权边界（并行开发时）
 

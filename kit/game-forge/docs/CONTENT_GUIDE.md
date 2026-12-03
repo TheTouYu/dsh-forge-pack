@@ -285,3 +285,18 @@ export const WAVES = [
 - **门禁**：AI/难度改动过校准与固定局面基线（口径见 docs/DIFFICULTY.md）；玩家数据按认真局口径分析（见 docs/TELEMETRY.md）。
 - **记录**：调参记 configVersion/TUNING 的改前→改后；结论进 state/journal/retro，不只留在聊天里。
 - 没有数据与截图的内容改动，不进入合并/发布流程。
+
+## 10. 内容/叙事/音频生产线（v0.4）
+
+新游戏/新章节开工前先读三份契约，并跑对应门禁：
+
+| 内容 | 契约 | 门禁命令 |
+| --- | --- | --- |
+| 英雄 / 章节 / Boss / 成长 | [CONTENT-SCHEMA.md](./CONTENT-SCHEMA.md) | `node tools/content-check.mjs`（发布前加 `--strict`） |
+| 剧情 / 演出 / 镜头 | [STORY-PIPELINE.md](./STORY-PIPELINE.md) | `node tools/story-check.mjs`（引用率 100%，无死代码） |
+| 音乐 / 环境音 / 视频 | [AUDIO-VIDEO-PIPELINE.md](./AUDIO-VIDEO-PIPELINE.md) | `node tools/media-ingest.mjs --dry-run` → 去 dry-run 落盘 + 试听 |
+| 美术 / 立绘 / 动画帧 | [ART-GENERATION.md](./ART-GENERATION.md) | `node tools/art-generate.mjs` → 生成 → `node tools/art-slice.mjs` → artkit review |
+
+- 内容示例：`templates/game/src/content/*.example.js`（英雄/章节/成长/剧本），复制后改名再填。
+- 角色机制必须互异（签名去重），每章必须有新机制；成长≥3 维且至少 2 维可见——这些由 content-check 判定。
+- 叙事资产必须被剧本/界面引用；程序占位与无来源素材不得进入交付（PROVENANCE 门禁）。

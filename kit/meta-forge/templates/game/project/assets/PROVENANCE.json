@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "game": "<game-name>",
+  "generatedAt": "<YYYY-MM-DDTHH:mm:ss+08:00>",
+  "assets": [
+    {
+      "id": "hero-hongmao-idle-0",
+      "kind": "sprite",
+      "sourceType": "original-work",
+      "sourcePath": "reference/original/hongmao.png",
+      "license": "authorized-adaptation",
+      "delivered": true,
+      "note": "参考原著造型，人工像素化"
+    },
+    {
+      "id": "hero-lantu-portrait",
+      "kind": "portrait",
+      "sourceType": "ai-generated",
+      "sourcePath": "reference/ai/lantu-portrait-v3.png",
+      "model": "gpt-image",
+      "prompt": "<角色设定 + 风格关键词>",
+      "seed": 12345,
+      "license": "project-owned",
+      "delivered": true,
+      "note": "人工筛选：保真/风格/可用性通过"
+    },
+    {
+      "id": "enemy-slime-temp",
+      "kind": "sprite",
+      "sourceType": "procedural-placeholder",
+      "sourcePath": "assetkit/sprites.js",
+      "license": "project-owned",
+      "delivered": false,
+      "note": "开发期占位，交付前必须替换为有来源素材"
+    }
+  ]
+}

@@ -67,6 +67,22 @@ npm run check               # 文档链接 / 技能结构 / 示例 import 自检
 
 新游戏仓库：复制 `templates/game` 后按上面模板接 Telemetry/Calibrate/Deploy；验收口径见 SKILL §12 与 [docs/ITERATION.md](docs/ITERATION.md)。
 
+## v0.4 · 高品质首版生产线（体验门禁 / 美术 / 音频 / 叙事 / 内容）
+
+七侠传 v0.1「内部 10/10、玩家 10/100」的复盘上浮：不是内容不够多，是**体验结构缺失**。v0.4 把「从零做一款高质量游戏」拆成可执行的阶段门禁与四条生产线：
+
+| 能力 | 位置 | 命令 / 入口 |
+| --- | --- | --- |
+| 立项 / 阶段门禁 | [docs/KICKOFF.md](docs/KICKOFF.md) + meta-forge spec/11 | 新项目先填 GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN，未立项不写玩法代码 |
+| 体验扫描门禁 | [lib/experience/](lib/experience/) | `npm run forge -- experience scan <game-dir> --gate` |
+| 美术生图（一图多素材） | [docs/ART-GENERATION.md](docs/ART-GENERATION.md) + [artkit/](artkit/) | `node tools/art-generate.mjs` → 模型生成 → `node tools/art-slice.mjs` → review |
+| 音频 / 视频 | [docs/AUDIO-VIDEO-PIPELINE.md](docs/AUDIO-VIDEO-PIPELINE.md) + [audiokit/](audiokit/) | `node tools/media-ingest.mjs`；引擎 AudioBus 淡入淡出 + `createVideoPlayer` |
+| 叙事演出 | [docs/STORY-PIPELINE.md](docs/STORY-PIPELINE.md) + [engine/story/](engine/story/) | `node tools/story-check.mjs`；场景里用 `CutscenePlayer`/`DialogueBox` |
+| 内容契约 | [docs/CONTENT-SCHEMA.md](docs/CONTENT-SCHEMA.md) | `node tools/content-check.mjs`（发布前 `--strict`） |
+| 新游戏脚手架 | [templates/game/](templates/game/) | 含 art-plan / media-sources / story / content 示例 + KICKOFF / GAME-BRIEF |
+
+原则：**先立项再写代码；先垂直切片达到品质，再量产扩展；内部全绿 ≠ 玩家满意。** 阶段门禁与质量基准见 [docs/KICKOFF.md](docs/KICKOFF.md)。
+
 ## 三层协同（L2 游戏 → L1 套件 → L0 元方法）
 
 本仓库是中间的 L1 层：**下游游戏仓库产生反馈/复盘，本仓库聚合成套件升级；本仓库的经验再喂给 L0 元仓库（meta-forge），升级"构建方法"本身。**
@@ -99,8 +115,10 @@ npm run check               # 文档链接 / 技能结构 / 示例 import 自检
 ## 目录
 
 ```
-engine/       # 运行时：Game 循环、Renderer、Camera、Input/TouchStick、Assets、Audio、Particles、UI
+engine/       # 运行时：Game 循环、Renderer、Camera、Input/TouchStick、Assets、Audio、Particles、UI、story/演出、media/视频
 assetkit/     # 构建期：像素画定义 -> PNG 图集 + WAV 音效 + atlas.json，零依赖 PNG/WAV 编码器
+artkit/       # 构建期：参考图/AI 生图 -> 色板/像素化/切图/来源清单（PROVENANCE）
+audiokit/     # 构建期：WAV 解析、music.json/manifest、音频/视频入库与来源登记
 assets/dist/  # 生成物（提交进 git，游戏直接消费）
 studio/       # 资产浏览器（所见即所得地看每个帧和音效）
 examples/     # 可玩示例；examples/mini 是最小完整游戏 + 无头截图样板
@@ -132,6 +150,13 @@ test/         # node --test 单元测试
 | [docs/LAB_OS.md](docs/LAB_OS.md) | Lab OS 冻结规格：CLI、JSON schema、HANDOFF、检查、经验回流 |
 | [docs/SESSION_LIFECYCLE.md](docs/SESSION_LIFECYCLE.md) | 会话开局 → 迭代 → retro+handoff → 新会话的清单 |
 | [docs/TEAM_LEAD.md](docs/TEAM_LEAD.md) | Lead 手册：切卡、worktree、Context Pack、验收、合并 |
+| [docs/KICKOFF.md](docs/KICKOFF.md) | **从零做高品质游戏的操作手册**：立项 → 垂直切片 → 量产 → 发布 + 生产线命令 |
+| [docs/EXPERIENCE-ACCEPTANCE.md](docs/EXPERIENCE-ACCEPTANCE.md) | 双轨验收、全绿假阳性判定、体验契约、体验负责人、材料来源门禁 |
+| [docs/ART-GENERATION.md](docs/ART-GENERATION.md) | 一图多素材 sheet 规范、生图 prompt/适配器、切图/审核/PROVENANCE |
+| [docs/AUDIO-VIDEO-PIPELINE.md](docs/AUDIO-VIDEO-PIPELINE.md) | 音乐/环境音/视频来源登记、music.json、AudioBus 淡入淡出与视频过场 |
+| [docs/STORY-PIPELINE.md](docs/STORY-PIPELINE.md) | 剧本写作规范、CutscenePlayer/DialogueBox、演出覆盖率验收 |
+| [docs/CONTENT-SCHEMA.md](docs/CONTENT-SCHEMA.md) | 英雄/章节/Boss/成长内容契约与 content-check 门禁 |
+| [docs/ART-PIPELINE.md](docs/ART-PIPELINE.md) | 参考图 → 色板/像素预览 → PROVENANCE 的旧管线（artkit v0.1） |
 | [skill/game-forge/SKILL.md](skill/game-forge/SKILL.md) | DSH Agent 技能：新 Agent 半小时上手 |
 | [examples/mini/README.md](examples/mini/README.md) | 迷你示例说明与无头截图用法 |
 

@@ -12,6 +12,17 @@ export { UI } from './render/ui.js';
 export { createRng } from './core/rng.js';
 export { EventBus } from './core/event-bus.js';
 export { SaveStore } from './core/save.js';
+export { DialogueBox, wrapText } from './render/dialogue.js';
+export { createVideoPlayer } from './media/video.js';
+export {
+  STORY_SCHEMA_VERSION,
+  BEAT_TYPES,
+  isBeatType,
+  validateStoryScript,
+  collectStoryAssetRefs,
+  summarizeStory,
+  CutscenePlayer,
+} from './story/index.js';
 export * as math from './math/index.js';
 export { circleOverlap, circlePoint, rectPoint, nearest } from './math/collision.js';
 export { EASE } from './math/ease.js';

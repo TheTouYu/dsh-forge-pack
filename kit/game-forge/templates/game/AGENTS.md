@@ -19,6 +19,8 @@
 - 快速迭代：每个提交可运行；先 WYSIWYG（无头截图/真机）再提交；小步合并。
 - 技能套件迭代：发现工具/API 摩擦必须写 retro friction；套件靠多游戏经验升级。
 - 上下文纪律：下次要用的信息必须进 project/ 或测试；队友只拿 task pack，不给整个仓库。
+- 立项门禁：未完成 docs/GAME-BRIEF.md + docs/QUALITY-BAR.md + docs/PRODUCTION-PLAN.md 并经用户确认前，不写玩法代码；范围锁定在垂直切片（1 侠 1 章 1 Boss），M1 验收通过前不扩量。
+- 材料/叙事/内容门禁：美术素材必须登记 project/assets/PROVENANCE.json（程序占位不得交付）；音乐/视频走 media-ingest 登记；叙事走 story-check（引用率 100%，无死代码）；内容走 content-check（机制差异/每章新机制/成长≥3 维）；体验验收：内部测试/截图全绿 ≠ 可合并；合并前必须跑体验扫描与真人试玩证据（docs/EXPERIENCE-CONTRACT.md），Lead 亲自做最终体验验收；玩家评分 <60 或 high 反馈未闭环即交付阻塞。
 - 交接：用户说"生成 handoff"或上下文接近上限时运行 npm run forge:handoff。
 <!-- forge:constraints:end -->
 
@@ -44,7 +46,8 @@
 
 ## 5. 仓库导航
 
-- src/：游戏源码（入口 src/main.js）
-- tests/：自动化测试
-- project/：状态、日志、债务、任务、复盘、健康
-- docs/：本游戏的设计与契约
+- src/：游戏源码（入口 src/main.js）；src/content/：英雄/章节/成长/剧本等内容数据（契约见 docs/CONTENT-SCHEMA.md）
+- tools/：美术生成/切图、媒体入库、叙事/内容校验、截图、构建、部署
+- project/：状态、日志、债务、任务、复盘、健康；project/assets/PROVENANCE.json 素材来源清单
+- docs/：GAME-BRIEF（需求/质量基准/范围）、QUALITY-BAR、PRODUCTION-PLAN、ART-BIBLE、EXPERIENCE-CONTRACT、CONTENT-SCHEMA、STORY-PIPELINE
+- 开工流程见 game-forge 的 docs/KICKOFF.md；设计文档未齐不写玩法代码

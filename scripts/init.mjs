@@ -7,7 +7,7 @@
 //
 // 目标目录必须在套件目录之外。现有文件默认不覆盖，--force 才覆盖模板/kit 同名文件。
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -24,6 +24,20 @@ const FORGE_SCRIPTS = {
   'forge:task': 'node forge-kit/bin/forge.mjs task',
   'forge:check': 'node forge-kit/bin/forge.mjs check',
   'forge:feedback': 'node forge-kit/bin/forge.mjs feedback',
+  'forge:experience': 'node forge-kit/bin/forge.mjs experience',
+  'experience:check': 'node forge-kit/bin/forge.mjs experience scan . --gate',
+}
+
+const GAME_TEMPLATE = join(GAME_FORGE, 'templates', 'game')
+
+// 游戏项目额外需要的生产线脚本（模板 package.json 里的工具入口）
+const TEMPLATE_SCRIPTS = {
+  'art:generate': 'node tools/art-generate.mjs',
+  'art:review': 'node tools/art-review.mjs',
+  'art:slice': 'node tools/art-slice.mjs',
+  'media:ingest': 'node tools/media-ingest.mjs',
+  'story:check': 'node tools/story-check.mjs',
+  'content:check': 'node tools/content-check.mjs',
 }
 
 function usage() {
@@ -105,14 +119,44 @@ function writeForgeScripts(target) {
   writeFileSync(pkgFile, JSON.stringify(pkg, null, 2) + '\n')
 }
 
+/** 把模板里的文件按「不存在才复制」合并进新项目，避免覆盖 metaf init 产物。 */
+function copyMissingDir(src, dst) {
+  if (!existsSync(src)) return 0
+  let copied = 0
+  for (const entry of readdirSync(src, { withFileTypes: true })) {
+    const from = join(src, entry.name)
+    const to = join(dst, entry.name)
+    if (entry.isDirectory()) copied += copyMissingDir(from, to)
+    else if (!existsSync(to)) {
+      mkdirSync(dirname(to), { recursive: true })
+      copyFileSync(from, to)
+      copied += 1
+    }
+  }
+  return copied
+}
+
+/** 给游戏项目补齐生产线工具、内容示例与脚本入口（美术/音频/叙事/内容门禁）。 */
+function mergeGameTemplate(target) {
+  let copied = 0
+  copied += copyMissingDir(join(GAME_TEMPLATE, 'tools'), join(target, 'tools'))
+  copied += copyMissingDir(join(GAME_TEMPLATE, 'src', 'content'), join(target, 'src', 'content'))
+  const pkgFile = join(target, 'package.json')
+  const pkg = JSON.parse(readFileSync(pkgFile, 'utf8'))
+  pkg.scripts = { ...(pkg.scripts || {}), ...TEMPLATE_SCRIPTS }
+  writeFileSync(pkgFile, JSON.stringify(pkg, null, 2) + '\n')
+  return copied
+}
+
 /** Lay out the bundled GameForge kit inside a freshly created Lab OS project. */
 function wireGameForge(target) {
   const kitDest = join(target, 'forge-kit')
   rmSync(kitDest, { recursive: true, force: true })
   cpSync(GAME_FORGE, kitDest, { recursive: true })
   writeForgeScripts(target)
+  const templateFiles = mergeGameTemplate(target)
   const hasMini = copyMiniExample(target)
-  return { kitDest, hasMini }
+  return { kitDest, hasMini, templateFiles }
 }
 
 function main() {
@@ -151,9 +195,11 @@ function main() {
   console.log('  · Lab OS 记忆层：project/ · metaf/（vendored）')
   console.log('  · 内置引擎套件：forge-kit/（engine / assets / CLI / docs）')
   if (wired.hasMini) console.log('  · 可玩起步示例：examples/mini/（npm run serve → http://127.0.0.1:5173/examples/mini/）')
-  console.log('  · 脚本：npm run forge:status / forge:handoff / forge:retro')
-  console.log('\n下一步：在新会话里说「读 AGENTS.md 和 HANDOFF.md，用它做第一轮迭代」，')
-  console.log('game-forge 技能会接手引擎、资产与验收。')
+  console.log('  · 生产线工具：tools/（美术生成/切图/审核、媒体入库、叙事/内容校验）+ src/content/*.example.js')
+  console.log('  · 脚本：npm run forge:status / experience:check / art:generate / media:ingest / story:check / content:check')
+  console.log('  · 开工手册：forge-kit/docs/KICKOFF.md（先立项：GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN，再写玩法代码）')
+  console.log('\n下一步：在新会话里说「读 AGENTS.md 和 HANDOFF.md，先按 KICKOFF 立项」，')
+  console.log('game-forge 技能会接手立项、引擎、美术/音频/叙事/内容生产线与验收。')
 }
 
 try {

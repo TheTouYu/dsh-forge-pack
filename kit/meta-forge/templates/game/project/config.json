@@ -43,6 +43,12 @@
       "id": "contract",
       "cmd": "npm test",
       "kind": "verify"
+    },
+    {
+      "id": "experience",
+      "cmd": "node project/experience/check.mjs",
+      "kind": "validation",
+      "artifact": "project/experience/ACCEPTANCE.json"
     }
   ]
 }

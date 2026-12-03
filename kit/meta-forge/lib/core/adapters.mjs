@@ -15,7 +15,7 @@ export const ADAPTERS = {
     label: '游戏',
     requiredProjectFiles: ['docs/CONTRACT.md'],
     checks: ['game-determinism', 'game-forge-scripts', 'game-no-deep-imports'],
-    acceptanceHints: ['test', 'verify', 'screenshot', 'data', 'perf'],
+    acceptanceHints: ['validation', 'material', 'test', 'verify', 'screenshot', 'data', 'perf'],
     templates: 'game',
     experience: true
   },
@@ -24,7 +24,7 @@ export const ADAPTERS = {
     label: '应用/服务',
     requiredProjectFiles: [],
     checks: ['app-acceptance'],
-    acceptanceHints: ['test', 'verify', 'screenshot'],
+    acceptanceHints: ['validation', 'material', 'test', 'verify', 'screenshot'],
     templates: 'app',
     experience: true
   },

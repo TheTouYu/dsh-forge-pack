@@ -157,6 +157,16 @@
 - 升级 vendored kit：node bin/metaf.mjs upgrade --check → --dry-run → 正式升级；回滚=保留上一版 kit + project/ 数据不动。
 - 然后回到 Step 1：玩家下一轮试玩。
 
+## 3.5 低分回流：L2 玩家低分 → L1 门禁 → L0 心法
+
+> 适用：内部工具全绿，但玩家/用户真实评分低（<60）或有 high 负反馈。这是七侠传 10/100 案例的固定回流路径；全程只读低分项目源码，不改它。
+
+- **Step A · L2 当轮落盘**：`forge feedback add --source player --severity high --tag perception --verbatim "原话" --evidence <可读路径>`；同时写体验证据 `project/experience/EXP-*.json`（playerScore/testers/verbatim/blindRecognition/wiringCoverage/newMechanicPerChapter/growthDimensions/playtestDate/evidence，字段口径见 [../spec/09-experience-validation.md](../spec/09-experience-validation.md) §5）。
+- **Step B · L1 扫描 + 门禁**：在套件仓库跑 L1 体验扫描（命令见 game-forge `docs/EXPERIENCE-ACCEPTANCE.md`），输出 `experience/evidence/<game>-scan.json`：叙事引用率、角色差异、成长维度、占位素材等可复核数字；扫描结果进 L1 双轨验收表。
+- **Step C · L0 上浮判定**：同一模式跨项目/跨轮复现 ≥2 → 新 spec/ADR/案例（本例：spec/09 阻塞判据、ADR-0004、案例 002）；单次结论只进案例或 RFC 候选，不直接改心法。
+- **Step D · 回流**：L0 心法 → L1 扫描器/模板 → L2 下一轮立项前先跑检测；若判定重写，诊断书作为下一轮需求输入，旧仓库只当反例基线。
+- **判定口径**：两轨都过才算完成；内部全绿 + 玩家分 <60 = 阻塞（不是"再观察一轮"）。
+
 ## 4. 数据在哪一层（找证据时看这里）
 
 | 数据 | L2 游戏仓库 | L1 套件仓库 | L0 元仓库 |
@@ -208,6 +218,6 @@
 ## 10. 相关文件
 
 - ../contracts/FORMATS.md：三层共用的 JSON 格式契约
-- ../spec/04-feedback.md、../spec/05-experience.md、../spec/08-metrics.md
+- ../spec/04-feedback.md、../spec/05-experience.md、../spec/08-metrics.md、../spec/09-experience-validation.md（双轨验收/体验证据/低分阻塞判据）
 - ../scripts/demo-three-repo-loop.sh：本页 Step 1-8 的可执行演练
 - ../experience/REPORT.md、../metrics/METHOD-REPORT.md：当前真实聚合结果

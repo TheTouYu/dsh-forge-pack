@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "note": "示例生成计划：每张图 → 多个素材。output 相对项目根目录；sheetSpec 用 artkit/generate.mjs 的预置名，也可写完整 spec。生成前先填 characterSpec/subject，并跑 node tools/art-generate.mjs --dry-run 检查 prompt。",
+  "model": "gpt-image-1",
+  "license": "AI 生成输出；交付前人工确认模型服务条款允许商用，并保留 model/prompt/seed 记录",
+  "style": "夜色江湖、清冷锋利、限量色板、统一墨色描边",
+  "negative": "文字, 水印, 多余角色, 跨格, 网格线, 3D 渲染, 写实厚涂",
+  "images": [
+    {
+      "id": "hero-turnaround",
+      "kind": "turnaround",
+      "sheetSpec": "turnaround",
+      "output": "reference/generated/hero-turnaround.png",
+      "seed": 20261203,
+      "characterSpec": {
+        "name": "虹猫",
+        "role": "长虹剑主",
+        "weapon": "长虹剑",
+        "mainColor": "赤红",
+        "outfit": "红白劲装 + 墨色披风",
+        "proportions": "头:身 = 1:2",
+        "features": "高马尾、护腕、剑穗飘动"
+      },
+      "note": "三视图用于立绘/选人界面与精灵重绘参考；三格必须同一角色比例。"
+    },
+    {
+      "id": "hero-portraits",
+      "kind": "expression",
+      "sheetSpec": "expression",
+      "output": "reference/generated/hero-portraits.png",
+      "seed": 20261204,
+      "characterSpec": {
+        "name": "虹猫",
+        "role": "长虹剑主",
+        "mainColor": "赤红",
+        "outfit": "红白劲装 + 墨色披风",
+        "features": "同一半身构图，仅表情变化：平静/微笑/受伤/愤怒"
+      },
+      "note": "对话立绘表情差分；表情与发型必须一致，进盲测前先筛。"
+    },
+    {
+      "id": "scene-qixia-hall",
+      "kind": "scene-layers",
+      "sheetSpec": "scene-layers",
+      "output": "reference/generated/scene-qixia-hall.png",
+      "seed": 20261205,
+      "subject": {
+        "scene": "七侠议事厅",
+        "time": "夜色",
+        "lighting": "烛火暖光 + 月光冷调",
+        "props": "长案、剑架、屏风、窗棂",
+        "palette": "墨蓝、暗红、烛黄、青灰"
+      },
+      "note": "四层视差背景：天空/远/中/近；每层水平可平铺，层间可叠加。"
+    },
+    {
+      "id": "ui-icons",
+      "kind": "ui-icons",
+      "sheetSpec": "ui-icons",
+      "output": "reference/generated/ui-icons.png",
+      "seed": 20261206,
+      "subject": {
+        "items": "长剑、药瓶、秘籍、铜钱、生命、护符、地图、设置",
+        "style": "1px 墨色描边、无文字、统一 3/4 顶视"
+      },
+      "note": "8 个 UI 图标一张图；同一套描边与视角，切图后按名字接 HUD。"
+    }
+  ]
+}

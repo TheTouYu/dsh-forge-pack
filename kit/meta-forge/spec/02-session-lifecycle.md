@@ -68,6 +68,7 @@
 | 阶段 | 目标 | 退出条件 |
 | --- | --- | --- |
 | bootstrap/init | 新项目骨架 + vendored kit + 记忆层 | `metaf check` 通过、status 可跑 |
+| kickoff/design | 立项：定体验/质量基准/范围（M0，见 [11](11-kickoff-production.md)） | GAME-BRIEF + QUALITY-BAR + PRODUCTION-PLAN 齐 + 用户确认；`metaf check` 的 kickoff-evidence 无 warning |
 | adopt | 已有项目只补记忆层，不动源码 | `metaf doctor` 无 error |
 | iteration | 一轮目标 → 验收 → retro | retro 落盘 + health 更新 |
 | handoff | 交接包可被新会话直接使用 | `handoff --check` exit 0 |
@@ -77,6 +78,7 @@
 
 - [ ] 开局是否先读 HANDOFF/state，再动手。
 - [ ] 本轮目标是否同时进了 state 和任务卡，验收口径是否先写。
+- [ ] 内容型项目是否先过 M0 立项门禁：GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN 齐 + 用户确认，未立项不写玩法代码（详见 [11](11-kickoff-production.md)）。
 - [ ] 队友是否只拿任务包，且写域无重叠。
 - [ ] 每个里程碑是否有 commit + 验证数字。
 - [ ] retro 是否在 handoff 之前完成。

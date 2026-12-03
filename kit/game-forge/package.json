@@ -10,7 +10,9 @@
     ".": "./engine/index.js",
     "./engine": "./engine/index.js",
     "./assetkit": "./assetkit/index.js",
-    "./manifest": "./assets/dist/atlas.json"
+    "./manifest": "./assets/dist/atlas.json",
+    "./artkit": "./artkit/index.mjs",
+    "./audiokit": "./audiokit/index.mjs"
   },
   "scripts": {
     "test": "node --test test/*.test.js",
@@ -21,6 +23,7 @@
     "forge:task": "node bin/forge.mjs task",
     "forge:check": "node bin/forge.mjs check",
     "forge:lab": "node bin/forge.mjs lab",
+    "forge:experience": "node bin/forge.mjs experience",
     "assets": "node assetkit/generate.mjs",
     "assets:check": "node assetkit/validate.mjs",
     "serve": "node scripts/serve.mjs",
@@ -29,7 +32,8 @@
     "snapshot:mini": "node examples/mini/snapshot.mjs",
     "skill:install": "bash scripts/install-skill.sh",
     "skill:link": "bash scripts/install-skill.sh --link --force",
-    "forge:feedback": "node bin/forge.mjs feedback"
+    "forge:feedback": "node bin/forge.mjs feedback",
+    "tools:art-review": "node templates/game/tools/art-review.mjs"
   },
   "keywords": [
     "game",

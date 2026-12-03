@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "note": "示例媒体清单：把真实文件放进 project/media/ 后把 path 改成相对本清单的路径。kind=music/ambience/sfx 进 assets/audio 与 project/audio/music.json；kind=video 进 assets/video。sourceType 与美术 PROVENANCE 共用：original-work（自有/用户提供原创）、ai-generated、commissioned、procedural-placeholder；用户提供的素材写 original-work，可附 note 说明来源。",
+  "scenes": [
+    "ch01_bamboo",
+    "ch02_river",
+    "ch03_peak"
+  ],
+  "sources": [
+    {
+      "id": "music_ch01_bamboo",
+      "path": "../media/music/ch01-bamboo.wav",
+      "kind": "music",
+      "scene": "ch01_bamboo",
+      "sourceType": "ai-generated",
+      "model": "musicgen-large",
+      "prompt": "竹林晨雾，古筝与箫，舒缓五声音阶，90 BPM，无鼓，可循环",
+      "license": "AI 生成输出；使用前人工确认模型服务条款允许商用，保留生成记录",
+      "volume": 0.45,
+      "loop": true,
+      "fadeIn": 800,
+      "fadeOut": 1200,
+      "note": "第一章主 BGM；首尾对齐后再确认循环点。"
+    },
+    {
+      "id": "music_ch02_river",
+      "path": "../media/music/ch02-river.wav",
+      "kind": "music",
+      "scene": "ch02_river",
+      "sourceType": "ai-generated",
+      "model": "musicgen-large",
+      "prompt": "江畔夜行，琵琶轮指与低音弦乐，紧张但克制，100 BPM，可循环",
+      "license": "AI 生成输出；使用前人工确认模型服务条款允许商用，保留生成记录",
+      "volume": 0.42,
+      "loop": true,
+      "fadeIn": 600,
+      "fadeOut": 1000
+    },
+    {
+      "id": "music_ch03_peak",
+      "path": "../media/music/ch03-peak.wav",
+      "kind": "music",
+      "scene": "ch03_peak",
+      "sourceType": "commissioned",
+      "license": "委托制作，买断游戏内及宣传使用权，保留委托合同",
+      "volume": 0.5,
+      "loop": true,
+      "fadeIn": 1000,
+      "fadeOut": 1500,
+      "note": "雪山决战；委托曲未交付前先用程序化占位，占位不得标记 delivered。"
+    },
+    {
+      "id": "amb_ch01_bamboo",
+      "path": "../media/ambience/ch01-bamboo-amb.wav",
+      "kind": "ambience",
+      "scene": "ch01_bamboo",
+      "sourceType": "original-work",
+      "license": "用户提供/自制环境音，随游戏分发",
+      "volume": 0.3,
+      "loop": true,
+      "note": "竹林风声 + 远处鸟鸣；循环点必须听不出接缝。"
+    },
+    {
+      "id": "amb_ch02_river",
+      "path": "../media/ambience/ch02-river-amb.wav",
+      "kind": "ambience",
+      "scene": "ch02_river",
+      "sourceType": "original-work",
+      "license": "用户提供/自制环境音，随游戏分发",
+      "volume": 0.32,
+      "loop": true
+    },
+    {
+      "id": "amb_ch03_peak",
+      "path": "../media/ambience/ch03-peak-amb.wav",
+      "kind": "ambience",
+      "scene": "ch03_peak",
+      "sourceType": "original-work",
+      "license": "用户提供/自制环境音，随游戏分发",
+      "volume": 0.28,
+      "loop": true
+    },
+    {
+      "id": "sfx_ui_click",
+      "path": "../media/sfx/ui-click.wav",
+      "kind": "sfx",
+      "sourceType": "procedural-placeholder",
+      "license": "assetkit 程序化生成占位，MIT，仅用于管线自检",
+      "volume": 0.4,
+      "loop": false
+    },
+    {
+      "id": "sfx_sword_hit",
+      "path": "../media/sfx/sword-hit.wav",
+      "kind": "sfx",
+      "sourceType": "ai-generated",
+      "model": "sfx-model-v1",
+      "prompt": "短促金属剑击，明亮，80ms，无混响尾巴",
+      "license": "AI 生成输出；使用前人工确认服务条款允许商用",
+      "volume": 0.7,
+      "loop": false
+    },
+    {
+      "id": "sfx_pickup",
+      "path": "../media/sfx/pickup.wav",
+      "kind": "sfx",
+      "sourceType": "original-work",
+      "license": "用户提供/自制音效，随游戏分发",
+      "volume": 0.6,
+      "loop": false
+    },
+    {
+      "id": "video_ch01_opening",
+      "path": "../media/video/ch01-opening.mp4",
+      "kind": "video",
+      "scene": "ch01_bamboo",
+      "sourceType": "commissioned",
+      "license": "委托制作，买断游戏内使用权；确认不包含未授权音乐/字体",
+      "note": "开场过场 8-12s，H.264 + AAC，muted 播放（第一段用文字/环境音铺情绪）。"
+    }
+  ]
+}

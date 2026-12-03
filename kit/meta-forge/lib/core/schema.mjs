@@ -12,7 +12,7 @@ export const FEEDBACK_SOURCES = ['player', 'user', 'test', 'telemetry', 'support
 export const FEEDBACK_CHANNELS = ['session', 'voice', 'chat', 'export', 'issue', 'review'];
 export const FEEDBACK_TAGS = ['ux', 'perception', 'balance', 'data', 'liveops', 'perf', 'content', 'ai', 'team', 'tooling', 'docs', 'api', 'context', 'other'];
 export const FRICTION_TAGS = ['context', 'api', 'perf', 'docs', 'tooling', 'content', 'team', 'product', 'ux', 'balance', 'data', 'liveops', 'perception', 'growth'];
-export const ACCEPTANCE_KINDS = ['test', 'verify', 'screenshot', 'data', 'perf', 'manual'];
+export const ACCEPTANCE_KINDS = ['test', 'verify', 'screenshot', 'data', 'perf', 'manual', 'validation'];
 export const HANDOFF_SECTIONS = [
   '## 0. 新会话开场白',
   '## 1. 状态一句话',

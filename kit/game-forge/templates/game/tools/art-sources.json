@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "note": "示例参考图清单：把真实参考图放进 project/art-reference/ 后改 path；AI 生图条目补 model/prompt/seed 才能复盘。procedural-placeholder 只做管线自检，不得 delivered。",
+  "sources": [
+    {
+      "id": "qixia-lin-original",
+      "path": "../art-reference/lin-original.png",
+      "sourceType": "original-work",
+      "license": "原著参考图，仅内部美术研究使用，不随游戏分发；引用范围以原著授权为准",
+      "note": "原著角色设定：青色主色、细长身形、剑客气质；只作参考不做描图。"
+    },
+    {
+      "id": "qixia-lin-ai-concept",
+      "path": "../art-reference/lin-concept-gpt-image-1.png",
+      "sourceType": "ai-generated",
+      "license": "AI 生成输出；使用前人工确认模型服务条款允许商用，并保留生成记录",
+      "model": "gpt-image-1",
+      "prompt": "16-bit 像素风武侠角色设定图，青色主色、墨色描边、细长剑客剪影、正面站姿、纯色背景、无文字",
+      "seed": 20261203,
+      "note": "第一轮候选：只取造型语言与配色，不直接使用生成图交付。"
+    },
+    {
+      "id": "qixia-lin-ai-emotes",
+      "path": "../art-reference/lin-emotes-sheet.png",
+      "sourceType": "ai-generated",
+      "license": "AI 生成输出；使用前人工确认模型服务条款允许商用，并保留生成记录",
+      "model": "gpt-image-1",
+      "prompt": "同一角色的表情差分：平静/微笑/受伤/愤怒四格，16-bit 像素风，青色主色，墨色描边，纯色背景，无文字",
+      "seed": 20261204,
+      "note": "表情差分候选；检查四格人物一致性（发型/服饰/比例）后再进盲测。"
+    },
+    {
+      "id": "repo-smoke-main-atlas",
+      "path": "../../../assets/dist/main.png",
+      "sourceType": "procedural-placeholder",
+      "license": "仓库自检样例：assetkit 程序化生成，MIT，仅用于验证管线可跑",
+      "note": "当前 L2 游戏正脸占位来源；出现在 PROVENANCE 里就是为了追踪『为什么交付的仍是拼色块』。"
+    },
+    {
+      "id": "repo-smoke-tiles-atlas",
+      "path": "../../../assets/dist/tiles.png",
+      "sourceType": "procedural-placeholder",
+      "license": "仓库自检样例：assetkit 程序化生成，MIT，仅用于验证管线可跑",
+      "note": "程序化地砖参考；可在上色阶段作为保底风格而不是交付。"
+    }
+  ]
+}

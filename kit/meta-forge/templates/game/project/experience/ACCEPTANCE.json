@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "",
+  "acceptedBy": "",
+  "playerScore": null,
+  "participants": 0,
+  "evidence": [],
+  "notes": "首次迭代后填写：至少 3 名真实玩家试玩、玩家评分 >= 60、证据路径可打开；玩家 high 反馈未闭环时不得宣称验收通过。"
+}

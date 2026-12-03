@@ -1,3 +1,5 @@
+import { existsSync, statSync } from 'node:fs';
+
 import { loadRepo } from './context.mjs';
 import { LabError, usageError } from './errors.mjs';
 import { checkHandoff, handoffPrompt, writeHandoff } from './handoff.mjs';
@@ -43,6 +45,7 @@ const GLOBAL_HELP = `forge — Forge Lab OS CLI（会话记忆 / 交接 / 任务
                                         运行契约检查（lib/checks runChecks）
   lab sync                              同步各游戏 retro 到 experience/records 并生成 REPORT.md
   lab report                            只重生成 experience/REPORT.md
+  experience scan <game-dir> [--gate]   体验门禁扫描（叙事接线/角色差异/成长/演出/验收证据）
 
 退出码：0 成功 · 1 校验失败 · 2 用法错误
 `;
@@ -98,6 +101,12 @@ pack 生成 project/tasks/<id>.context.md（≤120 行）并打印 spawn prompt�
 
 sync：读 lab.config.json，把各游戏 project/retro/*.json 去重同步到 experience/records，并生成 experience/REPORT.md。
 report：只重生成 experience/REPORT.md。`,
+  experience: `用法：forge experience scan <game-dir> [--json] [--gate]
+
+对游戏目录做只读体验门禁扫描（叙事接线/角色差异/成长/演出/验收证据）。
+  --json  只输出 JSON 报告
+  --gate  P0 > 0 时退出码 1（默认始终 0）；目录不存在退出码 2
+不写被测项目：只读源码、package.json、test/ 与 acceptance 配置，不执行项目代码。`,
 };
 
 function commandHelp(command) {
@@ -189,6 +198,48 @@ function emitWarnings(repo, writeErr, quiet) {
 
 function jsonLine(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
+}
+
+function formatExperienceScan(result) {
+  const lines = [];
+  lines.push(`experience scan · ${result.root}`);
+  lines.push(`P0 ${result.summary.p0} · P1 ${result.summary.p1} · P2 ${result.summary.p2}（${result.findings.length} findings）`);
+  for (const finding of result.findings) {
+    lines.push(`[${finding.severity}] ${finding.category}${finding.file ? ` · ${finding.file}` : ''}`);
+    lines.push(`  ${finding.message}`);
+    if (finding.evidence) {
+      const raw = JSON.stringify(finding.evidence);
+      lines.push(`  evidence: ${raw.length > 320 ? `${raw.slice(0, 320)}…` : raw}`);
+    }
+    lines.push(`  fix: ${finding.fixHint}`);
+  }
+  lines.push(result.summary.p0 > 0 ? '结果：体验门禁不通过（P0 > 0）' : '结果：体验门禁通过（P0 = 0）');
+  return lines.join('\n');
+}
+
+async function dispatchExperience({ parsed, json, out, jsonOut }) {
+  const subcommand = parsed.rest[0];
+  const subRest = parsed.rest.slice(1);
+  if (!subcommand) throw usageError('experience 需要子命令：scan（运行 forge experience --help 查看用法）');
+  if (subcommand === 'scan') {
+    const { values, positionals } = parseFlags(subRest, { gate: 'boolean' }, 'experience scan');
+    const target = positionals[0];
+    if (!target) throw usageError('experience scan 需要游戏目录：forge experience scan <game-dir> [--json] [--gate]');
+    if (positionals.length > 1) throw usageError(`experience scan 只接受一个目录参数：${positionals.join(' ')}`);
+    if (!existsSync(target) || !statSync(target).isDirectory()) throw new LabError(`目录不存在：${target}`, 2);
+    const { scanExperience } = await import('../experience/scan.mjs');
+    let result;
+    try {
+      result = scanExperience(target);
+    } catch (error) {
+      if (error?.exitCode === 2) throw new LabError(error.message, 2);
+      throw error;
+    }
+    if (json) jsonOut(result);
+    else out(formatExperienceScan(result));
+    return values.gate && result.summary.p0 > 0 ? 1 : 0;
+  }
+  throw usageError(`未知 experience 子命令：${subcommand}（支持 scan）`);
 }
 
 async function dispatch({ parsed, repo, json, quiet, out, jsonOut, writeErr }) {
@@ -566,6 +617,9 @@ export async function main(argv, options = {}) {
     if (!parsed.command) {
       writeErr(GLOBAL_HELP);
       return 2;
+    }
+    if (parsed.command === 'experience') {
+      return await dispatchExperience({ parsed, json, out, jsonOut });
     }
     const repo = loadRepo({ cwd, repo: parsed.repo });
     emitWarnings(repo, writeErr, parsed.quiet);

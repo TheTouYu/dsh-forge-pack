@@ -49,7 +49,7 @@ export function nowLocalIso() {
 }
 
 export function isInside(parent, child) {
-  const rel = relative(resolve(parent), resolve(child)); // across drives: absolute; `..foo` is a real child
+  const rel = relative(resolve(parent), resolve(child)); // 跨盘时是绝对路径；`..foo` 是真子目录
   return rel === '' || (!isAbsolute(rel) && rel !== '..' && !rel.startsWith('..' + sep));
 }
 

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "ref-original-hongmao",
+      "path": "reference/original/hongmao.png",
+      "sourceType": "original-work",
+      "license": "authorized-adaptation",
+      "note": "原著截图，角色主参考"
+    },
+    {
+      "id": "ai-lantu-portrait",
+      "path": "reference/ai/lantu-portrait-v3.png",
+      "sourceType": "ai-generated",
+      "model": "gpt-image",
+      "prompt": "<角色设定 + 风格关键词>",
+      "seed": 12345,
+      "note": "候选 3 选 1，人工筛选通过"
+    }
+  ]
+}

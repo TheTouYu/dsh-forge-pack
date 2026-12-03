@@ -290,3 +290,51 @@ engine 分支必须让 npm test 通过，且至少覆盖：RNG 确定性、Asset
 ### 验证
 
 - test/engine-save.test.js：13 个用例，覆盖 legacy 裸值 v1→v2、幂等、缺失/损坏/存储异常回退、migrate 抛错与返回 undefined、migrations 多级链、与 get/set/delete/clear 共存、namespace 隔离、Node 无 localStorage 内存兜底、localStorage 自动检测、真实旧存档样例迁移。
+
+## 15. v0.4 增量 API：叙事演出 / 视频过场 / 音乐淡入淡出（向后兼容，旧 API 与资产格式不变）
+
+> 目标：让「剧情/叙事」成为引擎一等能力——剧本是数据、播放器是解释器、对话框只画不读输入；音乐支持淡入淡出/交叉淡化；视频过场在无头环境可安全跳过。
+> 纯增量：既有导出、既有 AudioBus 方法、既有 atlas schema 均不改变。
+
+### 剧本 StoryScript（engine/story/script.js）
+
+- 结构：`{ schemaVersion: 1, id, title, chapter, scenes: [{ id, bgm?, beats: [...] }] }`。
+- beat 类型（13 种）：`dialogue | wait | camera | fade | letterbox | sfx | music | portrait | choice | qte | video | jump | end`。
+- `validateStoryScript(script, { assets?: { images, audio }, strictAssets? })` → `{ ok, errors, warnings, schemaVersion }`；error 带精确 `path`（如 `scenes[0].beats[2].text`）与 `code`。
+- `collectStoryAssetRefs(script)` / `summarizeStory(script)`：资产引用收集与统计（供 story-check/content-check 门禁使用）。
+- 确定性：不读真实时间/随机数；同一剧本同一输入结果一致。
+
+### CutscenePlayer（engine/story/player.js）
+
+- `new CutscenePlayer({ game?, script, sceneId?, onEnd?, handlers?, dialogue?, width?, height?, validate? })`；剧本校验失败时构造抛错。
+- 只读：`ended` / `progress` / `line` / `fadeAlpha`。
+- 动作：`update(dt)` / `advance()` / `choose(index)` / `endVideo()` / `resolveQte(success)` / `skip()` / `draw(r)` / `hitTest(x, y)`。
+- 事件：`scene | beat | line | choice | fade | video | qte | end`（`on/off/once`；有 `game.bus` 时同时透传 `story:<event>`）。
+- handlers（注入后与引擎解耦，便于无头测试）：`dialogue(beat, player)` / `camera(beat, progress, player)` / `audio(beat, player)` / `fade(beat, player)` / `video(beat, player)`；默认适配 `game.camera/game.audio`，`video` 默认 no-op，需场景在视频结束时调用 `endVideo()`。
+- `player.log`：事件日志（seq/t/payload），可用于测试与调试。
+
+### DialogueBox（engine/render/dialogue.js）
+
+- `new DialogueBox({ width=360, height=640, fontSize=14, cps=28, colors?, ... })`。
+- 方法：`show(beat)` / `hide()` / `skipTypewriter()` / `update(dt)` / `applyBeat(beat)` / `setLetterbox(on)` / `setPortrait(frame, {who, expression, side})` / `setCharacter(who, expression, side)` / `showChoice(options, {title})` / `hideChoice()` / `layout(r)` / `hitTest(x, y)` / `setHover(x, y)` / `draw(r)`。
+- 纯状态 + 绘制，不读输入；选项热区由场景层用 `hitTest` 转发；CJK 自动换行（`wrapText(text, maxWidth, measure, options)`）。
+
+### 视频过场（engine/media/video.js）
+
+- `createVideoPlayer({ src, muted=true, loop?, autoPlay?, document?, onEnded?, onError? })`。
+- 只读：`ended` / `duration` / `currentTime` / `hasVideo`；动作：`play()` / `stop()` / `skip()` / `update()` / `draw(r, x, y, w, h)` / `destroy()`。
+- 无 DOM（Node/无头）→ NullVideoPlayer：`ended=true`、`play()` 解析 false、`draw()` false、永不抛错（过场可直接跳过，截图/测试不受阻）。
+
+### AudioBus（additive，旧行为不变）
+
+- `music(name, { volume, loop, fadeMs })`：`fadeMs` 支持淡入；旧调用行为不变。
+- `fadeMusic(volume, ms)` / `setMusicVolume(volume)` / `getMusicName()`。
+- `crossfadeTo(name, { fadeMs = 500, volume, loop })`：旧曲淡出、新曲淡入。
+- `stopMusic()` 旧语义立即停；`stopMusic({ fadeMs })` 先淡出再停（会立即清空 `musicName/isMusicPlaying`，source 定时停）。
+- 无 AudioContext 时全部 no-op，不抛错。
+
+### 验证
+
+- test/story-script.test.js · test/story-player.test.js · test/dialogue.test.js · test/engine-audio-fade.test.js · test/engine-video.test.js · test/engine-story-integration.test.js。
+- 剧本/内容/音频/视频的资产与来源门禁：`templates/game/tools/story-check.mjs`、`content-check.mjs`、`media-ingest.mjs`（详见 docs/STORY-PIPELINE.md、CONTENT-SCHEMA.md、AUDIO-VIDEO-PIPELINE.md）。
+

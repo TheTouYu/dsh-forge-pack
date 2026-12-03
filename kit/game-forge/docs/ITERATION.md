@@ -149,3 +149,36 @@ writeFileSync('examples/tmp/shot.png', canvas.toBuffer('image/png'));
 - 数字必须带环境（设备 / Node 版本 / 是否并行）；抖动先复跑最相关的单个文件，再怀疑代码。
 - 偶发不稳定：先固定并写清时限口径单跑复现，再决定调阈值还是改实现；把摩擦写进 retro。
 
+## 13. Validation 门禁：内部全绿 ≠ 可合并
+
+> 来源：七侠传 v0.1 `npm test` 5/5 + 截图 10/10 + forge check 全绿，玩家评分 **10/100**。工程测试与截图只证明「没崩」，不证明「好玩」。
+> 完整方法：[EXPERIENCE-ACCEPTANCE.md](./EXPERIENCE-ACCEPTANCE.md)；Agent 速查：[experience-contract.md](../skill/game-forge/references/experience-contract.md)。
+
+**合并前按顺序跑（Verification → Validation）：**
+
+1. `npm test`、`npm run check`、`npm run forge -- check` 全绿；
+2. `npm run forge -- experience scan <game-dir> --gate` 无 p0（叙事死代码 / 角色机制同质 / 无成长 / 无镜头演出 / 无玩家证据）；
+3. Validation 证据落 `project/experience/ACCEPTANCE.json`：playerScore、testers、verbatim、blindRecognition、wiringCoverage、newMechanicPerChapter、growthDimensions、playtestDate、evidencePaths 全部有值；
+4. 真人试玩（Lead 亲自）与盲测完成，high 反馈已闭环。
+
+**红线：**
+
+- 玩家评分 <60 或存在未闭环 high 反馈 → **阻塞交付**，先 `npm run forge -- feedback add` 落原话 + retro，不允许宣称完成。
+- 只有截图、没有真人试玩 → 不算 Validation 证据；「没截图/没试玩」等于没验收。
+- 合并材料里必须写证据路径，Lead 签字后再合并。
+
+## 14. 制作阶段门禁与生产线（v0.4，从零做高品质首版）
+
+> 完整操作手册见 [KICKOFF.md](./KICKOFF.md)；方法论（M0–M4、quality bar、范围锁定）来自 meta-forge 的 spec/11-kickoff-production.md。
+
+- **M0 立项**：GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN 三份文档齐 + 用户确认；**未立项不写玩法代码**。
+- **M1 垂直切片**：1 侠 / 1 章 / 1 Boss / 15–20 分钟，六维度达到 quality bar；通过后再横向扩展。
+- **M2 系统扩展 → M3 内容量产 → M4 打磨发布**：每阶段 DoD 与范围锁定见 KICKOFF 与模板；跳阶段 = 返工。
+- 每个内容迭代合并前至少跑：
+  1. `npm test` + `npm run check` + `npm run forge -- check`
+  2. `node tools/content-check.mjs`（英雄/章节/成长/引用契约）
+  3. `node tools/story-check.mjs`（叙事接线与引用率）
+  4. `node tools/media-ingest.mjs --dry-run`（音频覆盖/来源；改音频时）
+  5. `npm run forge -- experience scan . --gate`（体验门禁，p0=0）
+  6. Validation 证据进 `project/experience/ACCEPTANCE.json`（§13）
+- 第一次真机试玩/盲测在垂直切片完成时做；之后每 1–2 章复验一次，不等到发布。

@@ -1,6 +1,6 @@
 {
   "name": "dsh-forge-pack",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "MetaForge (L0 meta-methodology) + GameForge (L1 zero-dependency canvas game engine & skill) packaged as one installable DSH plugin.",
   "type": "module",
   "main": "./lib/index.js",

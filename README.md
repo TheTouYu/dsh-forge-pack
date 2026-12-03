@@ -3,8 +3,8 @@
 把 MetaForge（L0 元方法）和 GameForge（L1 游戏套件）打包成一个可安装的 DSH 插件。
 装上之后，**任何新会话**都直接拥有这两套技能和工具链：
 
-- **L0 MetaForge**：记忆 / 交接 / 反馈 / 经验回流 / 元指标 / 适配器，能做任何项目的「构建心法」；
-- **L1 GameForge**：零依赖 Canvas 2D 引擎 + 像素资产套件 + Lab OS + 游戏技能，上手就能做游戏。
+- **L0 MetaForge**：记忆 / 交接 / 反馈 / 经验回流 / 元指标 / 适配器 / 立项与制作阶段门禁，能做任何项目的「构建心法」；
+- **L1 GameForge**：零依赖 Canvas 2D 引擎 + 像素资产套件 + Lab OS + 游戏技能 + **高品质首版生产线**（体验门禁 / 美术生图 / 音频视频 / 叙事演出 / 内容契约）。
 
 插件不包含两个成品游戏（xiangqi-master / stardust-survivors），只有方法、套件、模板和技能。
 
@@ -30,13 +30,14 @@ dsh plugin --profile web add dsh-forge-pack
 
 装好后新开一个会话，直接说：
 
-- 「做个游戏」→ 命中 `game-forge` 技能；
+- 「从零做个游戏 / 立项」→ 命中 `game-forge` 技能，先读 `forge-kit/docs/KICKOFF.md` 立项（GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN），再写玩法代码；
+- 「做个游戏 / 加内容 / 看看画面 / 美术素材 / 剧情演出」→ 同样命中 `game-forge`；
 - 「把 Lab OS 装进这个项目 / 生成交接 / 经验回流」→ 命中 `meta-forge` 技能。
 
 新建工程（命令行，也可以让 Agent 执行）：
 
 ```sh
-# 新游戏：Lab OS 记忆层 + metaf（vendored）+ forge-kit（内置引擎）+ 可玩示例
+# 新游戏：Lab OS 记忆层 + metaf（vendored）+ forge-kit（内置引擎/资产/生产线）+ 可玩示例 + 工具
 node <插件目录>/scripts/init.mjs --kind game --dir ../my-game --name my-game --git-init
 
 # 其他领域：generic | app | lib | research | toolkit
@@ -49,28 +50,51 @@ node <插件目录>/scripts/init.mjs --adopt ../existing-repo
 新游戏项目里：
 
 ```sh
-npm run serve          # http://127.0.0.1:5173/examples/mini/ 先看可玩起步示例
-npm run forge:status   # Lab OS 现状
-npm test               # 模板自带逻辑测试
+npm run forge:status       # Lab OS 现状
+npm run serve              # http://127.0.0.1:5173/examples/mini/ 先看可玩起步示例
+npm test                   # 模板自带逻辑测试
+node tools/art-generate.mjs --dry-run   # 美术生成计划（一图多素材）
+node tools/media-ingest.mjs --dry-run   # 音频/视频入库检查
+node tools/story-check.mjs              # 剧情接线校验
+node tools/content-check.mjs            # 英雄/章节/成长/引用契约
+npm run experience:check                # 体验门禁（无 p0 才可交付）
 ```
 
 ## 结构
 
 ```
 lib/index.js        插件入口：把两套技能注册进主机技能目录（路径在注册时注入）
+lib/skill-env-*.md  技能注入的环境说明（套件路径/新工程入口）
 skills/             两套技能原文（meta-forge / game-forge，含 references）
-kit/meta-forge/     MetaForge 0.1.0 零依赖工具链（bin/lib/templates/adapters/spec/contracts/docs）
-kit/game-forge/     GameForge 0.3.1 零依赖套件（engine/assetkit/assets/bin/lib/templates/docs/examples）
-scripts/init.mjs    新工程入口（metaf init / adopt + 游戏项目 forge-kit 铺设）
+kit/meta-forge/     MetaForge 零依赖工具链（bin/lib/templates/adapters/spec/contracts/docs）
+kit/game-forge/     GameForge 零依赖套件（engine/assetkit/artkit/audiokit/assets/bin/lib/templates/docs/examples）
+scripts/init.mjs    新工程入口（metaf init / adopt + 游戏项目 forge-kit 铺设 + 生产线工具/示例/脚本）
+scripts/sync-kit.mjs 开发用：把相邻 meta-forge/game-forge 仓库同步进 kit/ 与 skills/
 test/               node --test：技能注册 + init 端到端
 ```
+
+## 同步上游（开发）
+
+在相邻目录有 `meta-forge` / `game-forge` 仓库时：
+
+```sh
+node scripts/sync-kit.mjs --dry-run    # 看将同步哪些目录
+node scripts/sync-kit.mjs              # 真同步（先清空目标目录再复制，避免旧文件残留）
+npm test                               # 技能注册 + init e2e
+```
+
+同步范围：meta 的 bin/lib/templates/spec/contracts/adapters/docs/scripts、game 的 engine/assetkit/artkit/audiokit/assets/templates/docs/bin/lib/contracts/scripts/examples、两套 skills。**不要手改 `kit/` 或 `skills/`**，改上游仓库后重跑同步。
 
 ## 验证
 
 ```sh
 npm test
 node scripts/init.mjs --kind game --dir /tmp/forge-pack-demo
-cd /tmp/forge-pack-demo && npm test
+cd /tmp/forge-pack-demo
+npm test
+node tools/story-check.mjs
+node tools/content-check.mjs
+npm run experience:check
 ```
 
 ## 发布到市场

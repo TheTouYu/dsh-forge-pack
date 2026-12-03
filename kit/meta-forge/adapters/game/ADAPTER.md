@@ -8,7 +8,7 @@
 | label | 游戏 |
 | requiredProjectFiles | `["docs/CONTRACT.md"]`（建议存在，缺失 warning） |
 | checks | `["game-determinism", "game-forge-scripts", "game-no-deep-imports"]` |
-| acceptanceHints | `test, verify, screenshot, data, perf` |
+| acceptanceHints | `test, verify, screenshot, data, perf, validation, material` |
 | templates | `templates/game/` |
 | experience | `true` |
 
@@ -26,6 +26,7 @@
 4. 接入截图场景脚本（场景清单进任务卡），无头或真机渲染。
 5. 健康数据（测试数/bench/场景数/难度指标）写 `project/metrics/health.json`。
 6. 玩家/用户反馈当轮进 `project/feedback/`，关联任务与 retro。
+7. 材料层：`docs/ART-BIBLE.md`（风格圣经）+ `project/assets/PROVENANCE.json`（素材来源/授权/保真清单）+ `tools/art-sources.json`（原著参考/AI 生图清单）；story IP 必须有源材料输入，程序化占位标 `delivered:false`。见 spec/10 与 game-forge `docs/ART-PIPELINE.md`、`artkit/`。
 
 ## 3. 验收建议
 
@@ -35,6 +36,7 @@
 - data：难度校准/平衡数据，口径先定（认真局筛选、样本量、目标胜率带）。
 - perf：帧时间/加载时间，达标阈值写进 health。
 - 感知验收必做：解锁/成就/成长等要主动呈现（见 spec/04 §6、spec/07 §3）。
+- 材料验收：盲测识别（剧情 IP ≥6/7）、风格一致性、来源/授权登记、占位符不得 `delivered:true`（见 spec/10、spec/09）。
 
 ## 4. 模板与生成
 
@@ -49,12 +51,14 @@
 ## 6. 案例与参考
 
 - 案例：`experience/cases/001-xiangqi/`（中国象棋三轮真实玩家反馈 → 感知验收/数据甄别/难度校准等元结论）。
+- 案例：`experience/cases/002-qixia-10-100/`（七侠传内部全绿 × 玩家 10/100 → 双轨验收 + 材料与表征层）。
 - 参考：game-forge LAB_OS v1 的 retro/health 字段（MetaForge 只读兼容）。
 - templates/game/**：AGENTS + project/ + 截图/验证脚本占位。
 
 ## 7. 反模式
 
 - 只测逻辑不测画面；或截图不看就宣称验收通过。
+- 用程序拼色块/合成音效当美术与音乐交付；没有原著/AI 参考输入；素材无来源、无授权、不可盲测识别（七侠 10/100 案例）。
 - 难度调参没有基线/样本量口径，凭手感。
 - 把皮肤/成就做完不呈现给玩家（感知缺失）。
 - 为通过检查把 health 写成永远 ok。

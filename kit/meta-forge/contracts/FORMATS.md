@@ -57,7 +57,8 @@
 
 - 必填：schemaVersion、name、kind、keyFiles[]（可为空数组）、handoff（缺省对象可空）、health（对象可空）。
 - adapter 未填时按 kind 推断；toolkit 可为 null。
-- acceptance.kind：test | verify | screenshot | data | perf | manual。
+- acceptance.kind：test | verify | screenshot | data | perf | manual | validation（validation=玩家/用户体验验收，可选；旧项目无需迁移，见 §12 validation-evidence）。
+- 可选 assetProvenance：素材来源清单路径，缺省 project/assets/PROVENANCE.json；存在 assets/ / assetkit/ / artkit/ 玩家可见素材目录时 validation-evidence 要求登记。PROVENANCE.json 推荐字段：{ sourceType: original-work|ai-generated|commissioned|procedural-placeholder, license, model, prompt, delivered, updatedAt }。
 - 校验：name 非空；kind 合法；keyFiles 每项 path 非空且字符串；handoff.maxLines 数值 40-400；health 值为字符串。
 
 ## 5. project/state.json
@@ -180,7 +181,8 @@ debt：{schemaVersion, items:[{id:"D-001", title, severity:"P0|P1|P2|P3", area, 
       "warnings": [{ "path": "...", "message": "..." }],
       "checks":   [{ "id": "schema-state", "ok": true, "severity": "error|warning", "detail": "..." }] }
 
-- 检查 id 约定：schema-<file>、handoff-structure、handoff-freshness、keyfiles、agents-block、feedback-refs、health-drift、kit-drift、adapter-required、acceptance-cmds、experience-records、api-snapshot、budgets。
+- 检查 id 约定：schema-<file>、handoff-structure、handoff-freshness、keyfiles、agents-block、feedback-refs、health-drift、kit-drift、adapter-required、acceptance-cmds、validation-evidence、experience-records、api-snapshot、budgets。
+- validation-evidence（warning）：adapter/kind 为 game|app，或存在 source=player|user 反馈时 — 规则 A：acceptance 必须含 kind=validation；规则 B（honesty）：存在 source=player|user 且 severity=high 且 status=open|triaged|planned 的反馈、同时 health.ok=true（或 health 缺失且前序检查无 error）时告警「验收假阳性风险」，不得宣称 ok；规则 C：存在 assets/ / assetkit/ / artkit/ 但缺 PROVENANCE.json 时告警素材来源未登记。
 
 ## 13. metaf.config.json（经验聚合登记，兼容 lab.config.json）
 

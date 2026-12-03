@@ -9,10 +9,11 @@ import {
   validateFeedback, validateHealth, validateMetafConfig
 } from '../core/schema.mjs';
 import {
-  isoNow, issue, loadFeedback, loadJsonDir, loadRetros, loadTasks, parseJsonFile,
-  readHandoffJson, readHandoffMd, readHealth, readConstraints, shortStamp
+  FEEDBACK_OPEN_STATUSES, isoNow, issue, loadFeedback, loadJsonDir, loadRetros, loadTasks,
+  parseJsonFile, readHandoffJson, readHandoffMd, readHealth, readConstraints, shortStamp
 } from '../memory/data.mjs';
 import { handoffMaxLines, validateHandoffText } from '../memory/handoff.mjs';
+import { checkKickoffEvidence } from './kickoff.mjs';
 
 export const help = `metaf check · 契约/格式/交接/适配器检查
 
@@ -21,7 +22,7 @@ export const help = `metaf check · 契约/格式/交接/适配器检查
 
 检查 id（FORMATS §12）：schema-*、handoff-structure、handoff-freshness、keyfiles、
 agents-block、feedback-refs、health-drift、kit-drift、adapter-required、
-acceptance-cmds、experience-records、api-snapshot、budgets。
+acceptance-cmds、validation-evidence、kickoff-evidence、experience-records、api-snapshot、budgets。
 
 输出：human 每行「✓/⚠/✗ id：detail」+ 统计；--json 输出
 {ok, errors:[{path,message}], warnings:[{path,message}], checks:[{id,ok,severity,detail}]}。
@@ -30,8 +31,7 @@ acceptance-cmds、experience-records、api-snapshot、budgets。
 --update-api：写入 contracts/api.snapshot.json（toolkit 导出面基线）。
 --update-budgets：写入 contracts/budgets.json（文件行数基线/棘轮）。`;
 
-const FIX_HANDOFF = 'node bin/metaf.mjs handoff';
-const FIX_CHECK = 'node bin/metaf.mjs check';
+const FIX_HANDOFF = 'node bin/metaf.mjs handoff', FIX_CHECK = 'node bin/metaf.mjs check';
 
 function makeCheck(id, severity) {
   return { id, severity: severity || 'error', errors: [], warnings: [], detail: '' };
@@ -45,11 +45,7 @@ function addWarning(check, path, message) {
   check.warnings.push({ path, message });
 }
 
-function finish(check, detail) {
-  check.detail = detail || '';
-  check.ok = check.errors.length === 0;
-  return check;
-}
+function finish(check, detail) { check.detail = detail || ''; check.ok = check.errors.length === 0; return check; }
 
 function rel(ctx, file) {
   return toPosix(relative(ctx.root, file));
@@ -519,6 +515,76 @@ function checkBudgets(ctx) {
   return finish(check, Object.keys(baselineFiles).length + ' 文件预算 · ' + currentTotal + ' 行');
 }
 
+const PLAYER_SOURCES = ['player', 'user'];
+const VALIDATION_ADAPTERS = ['game', 'app'];
+const ASSET_DIRS = ['assets', 'assetkit', 'artkit'];
+const PROVENANCE_DEFAULT = 'project/assets/PROVENANCE.json';
+
+function visibleAssetDir(root) {
+  for (const dir of ASSET_DIRS) {
+    try {
+      if (statSync(join(root, dir)).isDirectory()) return dir + '/';
+    } catch (err) {
+      // 目录不存在：继续
+    }
+  }
+  return null;
+}
+
+// validation-evidence：防「工程全绿、玩家 10/100」的验收假阳性（双轨验收）。
+// 规则 A：适用项目 acceptance 必须含 kind=validation（warning，不破坏旧项目）。
+// 规则 B：玩家 high 反馈未闭环却宣称 health.ok → 告警假阳性风险。
+// 规则 C：有玩家可见素材但缺来源清单 → 告警素材来源未登记。
+function checkValidationEvidence(ctx, previousChecks) {
+  const check = makeCheck('validation-evidence', 'warning');
+  const config = ctx.config || {};
+  const adapterName = ctx.adapter ? ctx.adapter.name : 'generic';
+  const byAdapter = [config.kind, adapterName].some((kind) => VALIDATION_ADAPTERS.includes(kind));
+  const feedback = loadFeedback(ctx);
+  const playerFeedback = feedback.filter((item) => PLAYER_SOURCES.includes(item.source));
+  if (!byAdapter && playerFeedback.length === 0) {
+    return finish(check, '不适用（adapter=' + adapterName + ' · 无 player/user 反馈）');
+  }
+  const parts = [];
+  const acceptance = Array.isArray(config.acceptance) ? config.acceptance : [];
+  const validation = acceptance.filter((item) => item && item.kind === 'validation');
+  parts.push(validation.length ? 'validation 已登记' : 'validation 缺失');
+  if (!validation.length) {
+    addWarning(check, 'project/config.json', issue(
+      '缺少 validation（玩家/用户体验）验收：工程全绿 ≠ 玩家满意',
+      '在 acceptance 增加 {"id":"experience","cmd":"node tools/experience-check.mjs","kind":"validation","artifact":"project/experience/ACCEPTANCE.json"}；契约见 contracts/FORMATS.md §4'
+    ));
+  }
+  const highOpen = playerFeedback.filter((item) => item.severity === 'high' && FEEDBACK_OPEN_STATUSES.includes(item.status));
+  parts.push(playerFeedback.length + ' 条 player/user 反馈' + (highOpen.length ? '（' + highOpen.length + ' 条 high 未闭环）' : ''));
+  const health = readHealth(ctx);
+  const claimsOk = Boolean(health && health.ok === true);
+  const priorGreen = Array.isArray(previousChecks) && previousChecks.every((item) => !item.errors || item.errors.length === 0);
+  if (highOpen.length && (claimsOk || (!health && priorGreen))) {
+    addWarning(check, 'project/metrics/health.json', issue(
+      '验收假阳性风险：' + highOpen.length + ' 条玩家 high 反馈未闭环（' + highOpen.map((item) => item.id).join('、') + '），不得宣称 ok',
+      '先闭环玩家 high 反馈再更新 health.ok（或把 ok 置 false）；双轨验收见 contracts/FORMATS.md §4'
+    ));
+  }
+  if (byAdapter) {
+    const assetDir = visibleAssetDir(ctx.root);
+    if (assetDir) {
+      const declared = typeof config.assetProvenance === 'string' && config.assetProvenance ? config.assetProvenance : PROVENANCE_DEFAULT;
+      let provenanceExists = false;
+      try { provenanceExists = statSync(join(ctx.root, declared)).isFile(); } catch (err) { provenanceExists = false; }
+      if (provenanceExists) {
+        parts.push('素材来源已登记');
+      } else {
+        addWarning(check, declared, issue(
+          '素材来源未登记：' + assetDir + ' 含玩家可见素材，但缺少来源清单',
+          '登记 ' + declared + '（sourceType=original-work|ai-generated|commissioned|procedural-placeholder、license、model、prompt、delivered；格式见 contracts/FORMATS.md §4）'
+        ));
+      }
+    }
+  }
+  return finish(check, parts.join(' · '));
+}
+
 const CHECKS = [
   ['schema-config', checkSchema],
   ['schema-state', checkState],
@@ -539,7 +605,9 @@ const CHECKS = [
   ['acceptance-cmds', checkAcceptance],
   ['experience-records', checkExperienceRecords],
   ['api-snapshot', checkApiSnapshot],
-  ['budgets', checkBudgets]
+  ['budgets', checkBudgets],
+  ['validation-evidence', checkValidationEvidence],
+  ['kickoff-evidence', checkKickoffEvidence]
 ];
 
 export function runChecks(ctx) {
@@ -547,7 +615,7 @@ export function runChecks(ctx) {
   for (const [id, fn] of CHECKS) {
     let check;
     try {
-      check = fn(ctx);
+      check = fn(ctx, checks);
     } catch (err) {
       check = makeCheck(id);
       addError(check, ctx.root, issue('检查自身异常：' + (err && err.message ? err.message : String(err)), '用 METAF_DEBUG=1 重跑查看堆栈，并反馈给 Lead'));

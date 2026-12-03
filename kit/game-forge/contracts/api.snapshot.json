@@ -17,9 +17,16 @@
       "methods": [
         "_applyVolume",
         "_flushPendingMusic",
+        "_gainValue",
         "_load",
+        "_musicTargetVolume",
+        "_now",
         "_preload",
+        "_rampGain",
         "attachUnlock",
+        "crossfadeTo",
+        "fadeMusic",
+        "getMusicName",
         "getVolume",
         "isMusicPlaying",
         "music",
@@ -27,6 +34,7 @@
         "setAssets",
         "setEnabled",
         "setMasterVolume",
+        "setMusicVolume",
         "setMuted",
         "setVolume",
         "stopMusic",
@@ -34,6 +42,25 @@
         "unlock",
         "unlocked"
       ]
+    },
+    "BEAT_TYPES": {
+      "from": "./story/index.js",
+      "keys": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "kind": "object"
     },
     "Camera": {
       "from": "./render/camera.js",
@@ -50,6 +77,60 @@
         "update",
         "worldToScreen",
         "worldView"
+      ]
+    },
+    "CutscenePlayer": {
+      "from": "./story/index.js",
+      "kind": "class",
+      "methods": [
+        "_beginTimer",
+        "_emit",
+        "_enterScene",
+        "_execute",
+        "_finish",
+        "_process",
+        "_startFade",
+        "_updateFade",
+        "advance",
+        "choose",
+        "draw",
+        "endVideo",
+        "ended",
+        "fadeAlpha",
+        "hitTest",
+        "line",
+        "off",
+        "on",
+        "once",
+        "progress",
+        "resolveQte",
+        "skip",
+        "update"
+      ]
+    },
+    "DialogueBox": {
+      "from": "./render/dialogue.js",
+      "kind": "class",
+      "methods": [
+        "_drawPortrait",
+        "applyBeat",
+        "draw",
+        "hasChoice",
+        "hide",
+        "hideChoice",
+        "hitTest",
+        "isComplete",
+        "layout",
+        "revealedCount",
+        "setCharacter",
+        "setHover",
+        "setLetterbox",
+        "setPortrait",
+        "show",
+        "showChoice",
+        "skipTypewriter",
+        "update",
+        "visibleText"
       ]
     },
     "EASE": {
@@ -190,6 +271,11 @@
         "translate"
       ]
     },
+    "STORY_SCHEMA_VERSION": {
+      "from": "./story/index.js",
+      "kind": "value",
+      "type": "number"
+    },
     "SaveStore": {
       "from": "./core/save.js",
       "kind": "class",
@@ -253,9 +339,24 @@
       "from": "./math/collision.js",
       "kind": "function"
     },
+    "collectStoryAssetRefs": {
+      "arity": 1,
+      "from": "./story/index.js",
+      "kind": "function"
+    },
     "createRng": {
       "arity": 0,
       "from": "./core/rng.js",
+      "kind": "function"
+    },
+    "createVideoPlayer": {
+      "arity": 0,
+      "from": "./media/video.js",
+      "kind": "function"
+    },
+    "isBeatType": {
+      "arity": 1,
+      "from": "./story/index.js",
       "kind": "function"
     },
     "joinUrl": {
@@ -337,6 +438,21 @@
     "rectPoint": {
       "arity": 6,
       "from": "./math/collision.js",
+      "kind": "function"
+    },
+    "summarizeStory": {
+      "arity": 1,
+      "from": "./story/index.js",
+      "kind": "function"
+    },
+    "validateStoryScript": {
+      "arity": 1,
+      "from": "./story/index.js",
+      "kind": "function"
+    },
+    "wrapText": {
+      "arity": 3,
+      "from": "./render/dialogue.js",
       "kind": "function"
     }
   },

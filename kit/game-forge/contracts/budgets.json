@@ -13,25 +13,30 @@
     "assetkit/sheet.js": 37,
     "assetkit/sprites.js": 609,
     "assetkit/validate.mjs": 144,
-    "engine/audio/audio.js": 247,
+    "engine/audio/audio.js": 389,
     "engine/core/assets.js": 79,
     "engine/core/event-bus.js": 41,
     "engine/core/game.js": 301,
     "engine/core/rng.js": 49,
     "engine/core/save.js": 176,
     "engine/core/scene.js": 15,
-    "engine/index.js": 17,
+    "engine/index.js": 28,
     "engine/input/input.js": 261,
     "engine/input/touch-stick.js": 196,
     "engine/math/collision.js": 32,
     "engine/math/ease.js": 34,
     "engine/math/index.js": 82,
+    "engine/media/video.js": 229,
     "engine/render/camera.js": 193,
+    "engine/render/dialogue.js": 413,
     "engine/render/float-text.js": 55,
     "engine/render/particles.js": 374,
     "engine/render/renderer.js": 388,
     "engine/render/shapes.js": 14,
-    "engine/render/ui.js": 170
+    "engine/render/ui.js": 170,
+    "engine/story/index.js": 9,
+    "engine/story/player.js": 471,
+    "engine/story/script.js": 430
   },
   "globs": [
     "engine/**/*.js",
@@ -44,7 +49,7 @@
   "runtimeDeps": [],
   "schemaVersion": 1,
   "totals": {
-    "files": 30,
-    "lines": 4803
+    "files": 35,
+    "lines": 6508
   }
 }
