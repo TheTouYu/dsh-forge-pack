@@ -10,21 +10,26 @@
 
 ## 安装
 
-本地开发 / 自用（装上即生效）：
+DSH 有三种宿主，插件目录**互相隔离**，按你用的宿主安装：
+
+**Web / 本机引擎（`dsh web`）**
 
 ```sh
-dsh plugin --profile web add /绝对路径/dsh-forge-pack
+dsh plugin --profile web add dsh-forge-pack          # 从 npm 安装
+dsh plugin --profile web add /绝对路径/dsh-forge-pack  # 本地开发
 ```
 
-发布到 npm 后可以按包名安装：
+**DSH Desktop 桌面端**
 
-```sh
-dsh plugin --profile web add dsh-forge-pack
-```
+在应用内打开 **Settings › Plugins**（或侧栏 **Plugins**）→ **Add plugin** → 输入 `dsh-forge-pack` → **Install** → **Enable now**，重启应用生效。
 
-发布并进入 dshfind 索引后，DSH Go App 的 **设置 › 插件 › 插件市场**（「全部」分区）搜 `dsh-forge-pack` 即可一键安装。
+> 桌面端使用 Electron 独占的 `desktop` profile，和 Web 的 `profiles/web` 隔离：直接跑 `dsh plugin --profile web add ...` 即使成功也不会出现在桌面端。`--profile desktop` 由桌面端运行时管理，推荐用应用内 UI 安装。
 
-卸载：`dsh plugin --profile web remove dsh-forge-pack`（技能随之消失，用户项目里已复制的文件不受影响）。
+**DSH Go 手机端**
+
+设置 › 插件 › 插件市场 →「全部」分区搜 `dsh-forge-pack`（需 dshfind 收录后）安装。
+
+卸载：Web 用 `dsh plugin --profile web remove dsh-forge-pack`；桌面端在 Plugins 页卸载。技能随之消失，用户项目里已复制的文件不受影响。
 
 ## 用法
 
