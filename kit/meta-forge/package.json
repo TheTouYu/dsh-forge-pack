@@ -1,0 +1,38 @@
+{
+  "name": "meta-forge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MetaForge · 元锻造：把验证过的构建心法（会话记忆/交接/反馈/经验回流/度量）做成可装进任何仓库的零依赖 Lab OS 与工具链。",
+  "bin": {
+    "metaf": "./bin/metaf.mjs"
+  },
+  "scripts": {
+    "metaf": "node bin/metaf.mjs",
+    "metaf:status": "node bin/metaf.mjs status",
+    "metaf:handoff": "node bin/metaf.mjs handoff",
+    "metaf:retro": "node bin/metaf.mjs retro",
+    "metaf:task": "node bin/metaf.mjs task",
+    "metaf:feedback": "node bin/metaf.mjs feedback",
+    "metaf:check": "node bin/metaf.mjs check",
+    "metaf:lab": "node bin/metaf.mjs lab",
+    "metaf:metrics": "node bin/metaf.mjs metrics",
+    "metaf:doctor": "node bin/metaf.mjs doctor",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.mjs",
+    "skill:install": "bash scripts/install-skill.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "keywords": [
+    "lab-os",
+    "agent-team",
+    "handoff",
+    "memory",
+    "experience",
+    "meta",
+    "dsh-skill"
+  ]
+}

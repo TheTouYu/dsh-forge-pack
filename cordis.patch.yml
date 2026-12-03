@@ -1,0 +1,5 @@
+# dsh-forge-pack: one deployment-level plugin that registers the MetaForge (L0)
+# and GameForge (L1) skills into the host skill registry.
+- insert:
+    - id: dsh-forge-pack
+      name: dsh-forge-pack

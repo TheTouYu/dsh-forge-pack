@@ -1,0 +1,60 @@
+# 适配器 · 游戏（game）
+
+> 注册表：`lib/core/adapters.mjs` 的 `ADAPTERS.game`。适配器是**数据 + 约定**，不是代码插件；新增/修改领域先改注册表再改本文件。
+
+| 字段 | 值 |
+| --- | --- |
+| name | `game` |
+| label | 游戏 |
+| requiredProjectFiles | `["docs/CONTRACT.md"]`（建议存在，缺失 warning） |
+| checks | `["game-determinism", "game-forge-scripts", "game-no-deep-imports"]` |
+| acceptanceHints | `test, verify, screenshot, data, perf` |
+| templates | `templates/game/` |
+| experience | `true` |
+
+## 1. 适用场景
+
+- 游戏/可交互产品：需要确定性、无头截图、手感/性能、难度数据。
+- 典型项目：GameForge 体系的两个在线游戏（`xiangqi-master`、`stardust-survivors`）。
+- 领域特征：画面/交互是核心交付，玩家反馈与平衡数据必须进闭环。
+
+## 2. 接入清单
+
+1. `metaf adopt --dir <game-repo> --kind game`，确认 `adapter: "game"`。
+2. 补 `docs/CONTRACT.md`（引擎/渲染与资源契约；缺失只 warning，不阻塞）。
+3. 写 `config.acceptance`：test/verify/screenshot/data/perf 至少各一条或注明不适用。
+4. 接入截图场景脚本（场景清单进任务卡），无头或真机渲染。
+5. 健康数据（测试数/bench/场景数/难度指标）写 `project/metrics/health.json`。
+6. 玩家/用户反馈当轮进 `project/feedback/`，关联任务与 retro。
+
+## 3. 验收建议
+
+- test：规则/引擎确定性（固定 seed、perft/基准局面）。
+- verify：构建/导出面/资源清单可复现。
+- screenshot：真实渲染截图，**人工查看**中文/溢出/层级/状态；场景脚本入库。
+- data：难度校准/平衡数据，口径先定（认真局筛选、样本量、目标胜率带）。
+- perf：帧时间/加载时间，达标阈值写进 health。
+- 感知验收必做：解锁/成就/成长等要主动呈现（见 spec/04 §6、spec/07 §3）。
+
+## 4. 模板与生成
+
+- init/adopt 使用 `templates/game/**` 作为骨架；缺失时回退通用骨架。
+- `project/config.json` 的 `adapter` 字段写 `game`；缺省时由 kind 推断（game→game，toolkit/toolbox→toolkit，app/lib/research→同名，其余 generic）。
+- 验收条目写进 `acceptance[]`，每条含 `id/cmd/kind/artifact`；kind 用 `test/verify/screenshot/data/perf`。
+
+## 5. 检查项
+
+- 声明检查 id：["game-determinism", "game-forge-scripts", "game-no-deep-imports"]（`metaf check` 的 `adapter-required` 校验适配器一致性；领域检查的具体实现由套件/项目提供）。
+
+## 6. 案例与参考
+
+- 案例：`experience/cases/001-xiangqi/`（中国象棋三轮真实玩家反馈 → 感知验收/数据甄别/难度校准等元结论）。
+- 参考：game-forge LAB_OS v1 的 retro/health 字段（MetaForge 只读兼容）。
+- templates/game/**：AGENTS + project/ + 截图/验证脚本占位。
+
+## 7. 反模式
+
+- 只测逻辑不测画面；或截图不看就宣称验收通过。
+- 难度调参没有基线/样本量口径，凭手感。
+- 把皮肤/成就做完不呈现给玩家（感知缺失）。
+- 为通过检查把 health 写成永远 ok。

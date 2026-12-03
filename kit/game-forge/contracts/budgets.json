@@ -1,0 +1,50 @@
+{
+  "crossLayerImports": 0,
+  "description": "Forge Lab OS 预算棘轮基线：文件行数 / 运行时依赖 / 跨层 import 只能收紧；由 forge check --update-budgets 生成。",
+  "files": {
+    "assetkit/audio/sfx.js": 256,
+    "assetkit/contract.js": 31,
+    "assetkit/generate.mjs": 267,
+    "assetkit/index.js": 14,
+    "assetkit/palette.js": 26,
+    "assetkit/pixel.js": 291,
+    "assetkit/png.js": 56,
+    "assetkit/preview.mjs": 348,
+    "assetkit/sheet.js": 37,
+    "assetkit/sprites.js": 609,
+    "assetkit/validate.mjs": 144,
+    "engine/audio/audio.js": 247,
+    "engine/core/assets.js": 79,
+    "engine/core/event-bus.js": 41,
+    "engine/core/game.js": 301,
+    "engine/core/rng.js": 49,
+    "engine/core/save.js": 176,
+    "engine/core/scene.js": 15,
+    "engine/index.js": 17,
+    "engine/input/input.js": 261,
+    "engine/input/touch-stick.js": 196,
+    "engine/math/collision.js": 32,
+    "engine/math/ease.js": 34,
+    "engine/math/index.js": 82,
+    "engine/render/camera.js": 193,
+    "engine/render/float-text.js": 55,
+    "engine/render/particles.js": 374,
+    "engine/render/renderer.js": 388,
+    "engine/render/shapes.js": 14,
+    "engine/render/ui.js": 170
+  },
+  "globs": [
+    "engine/**/*.js",
+    "engine/**/*.mjs",
+    "assetkit/**/*.js",
+    "assetkit/**/*.mjs",
+    "studio/**/*.js",
+    "studio/**/*.mjs"
+  ],
+  "runtimeDeps": [],
+  "schemaVersion": 1,
+  "totals": {
+    "files": 30,
+    "lines": 4803
+  }
+}

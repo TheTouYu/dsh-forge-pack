@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "pixelScale": 2,
+  "images": {
+    "main": "main.png",
+    "tiles": "tiles.png",
+    "bg": "bg_nebula.png",
+    "bg_grid": "bg_grid.png"
+  },
+  "frames": {
+    "hero_idle_0": {
+      "image": "main",
+      "x": 2,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 16,
+      "oy": 32
+    },
+    "hero_idle_1": {
+      "image": "main",
+      "x": 36,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 16,
+      "oy": 32
+    },
+    "hero_run_0": {
+      "image": "main",
+      "x": 70,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 16,
+      "oy": 32
+    },
+    "hero_run_1": {
+      "image": "main",
+      "x": 104,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 16,
+      "oy": 32
+    },
+    "hero_run_2": {
+      "image": "main",
+      "x": 138,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 16,
+      "oy": 32
+    },
+    "hero_run_3": {
+      "image": "main",
+      "x": 172,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 16,
+      "oy": 32
+    },
+    "slime_0": {
+      "image": "main",
+      "x": 206,
+      "y": 2,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 24
+    },
+    "slime_1": {
+      "image": "main",
+      "x": 232,
+      "y": 2,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 24
+    },
+    "moth_0": {
+      "image": "main",
+      "x": 258,
+      "y": 2,
+      "w": 28,
+      "h": 24,
+      "ox": 14,
+      "oy": 24
+    },
+    "moth_1": {
+      "image": "main",
+      "x": 288,
+      "y": 2,
+      "w": 28,
+      "h": 24,
+      "ox": 14,
+      "oy": 24
+    },
+    "shell_0": {
+      "image": "main",
+      "x": 318,
+      "y": 2,
+      "w": 32,
+      "h": 28,
+      "ox": 16,
+      "oy": 14
+    },
+    "shell_1": {
+      "image": "main",
+      "x": 352,
+      "y": 2,
+      "w": 32,
+      "h": 28,
+      "ox": 16,
+      "oy": 14
+    },
+    "wisp_0": {
+      "image": "main",
+      "x": 386,
+      "y": 2,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "wisp_1": {
+      "image": "main",
+      "x": 412,
+      "y": 2,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "boss_eye_0": {
+      "image": "main",
+      "x": 438,
+      "y": 2,
+      "w": 48,
+      "h": 48,
+      "ox": 24,
+      "oy": 24
+    },
+    "boss_eye_1": {
+      "image": "main",
+      "x": 2,
+      "y": 52,
+      "w": 48,
+      "h": 48,
+      "ox": 24,
+      "oy": 24
+    },
+    "bullet_star": {
+      "image": "main",
+      "x": 52,
+      "y": 52,
+      "w": 16,
+      "h": 16,
+      "ox": 8,
+      "oy": 8
+    },
+    "bullet_orb": {
+      "image": "main",
+      "x": 70,
+      "y": 52,
+      "w": 20,
+      "h": 20,
+      "ox": 10,
+      "oy": 10
+    },
+    "bullet_bolt": {
+      "image": "main",
+      "x": 92,
+      "y": 52,
+      "w": 12,
+      "h": 24,
+      "ox": 6,
+      "oy": 12
+    },
+    "shockwave": {
+      "image": "main",
+      "x": 106,
+      "y": 52,
+      "w": 64,
+      "h": 64,
+      "ox": 32,
+      "oy": 32
+    },
+    "gem_s": {
+      "image": "main",
+      "x": 172,
+      "y": 52,
+      "w": 16,
+      "h": 16,
+      "ox": 8,
+      "oy": 8
+    },
+    "gem_m": {
+      "image": "main",
+      "x": 190,
+      "y": 52,
+      "w": 20,
+      "h": 20,
+      "ox": 10,
+      "oy": 10
+    },
+    "gem_l": {
+      "image": "main",
+      "x": 212,
+      "y": 52,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "heart": {
+      "image": "main",
+      "x": 238,
+      "y": 52,
+      "w": 20,
+      "h": 20,
+      "ox": 10,
+      "oy": 10
+    },
+    "magnet": {
+      "image": "main",
+      "x": 260,
+      "y": 52,
+      "w": 20,
+      "h": 20,
+      "ox": 10,
+      "oy": 10
+    },
+    "bomb": {
+      "image": "main",
+      "x": 282,
+      "y": 52,
+      "w": 20,
+      "h": 20,
+      "ox": 10,
+      "oy": 10
+    },
+    "spark_0": {
+      "image": "main",
+      "x": 304,
+      "y": 52,
+      "w": 10,
+      "h": 10,
+      "ox": 4,
+      "oy": 4
+    },
+    "spark_1": {
+      "image": "main",
+      "x": 316,
+      "y": 52,
+      "w": 12,
+      "h": 12,
+      "ox": 6,
+      "oy": 6
+    },
+    "ring": {
+      "image": "main",
+      "x": 330,
+      "y": 52,
+      "w": 32,
+      "h": 32,
+      "ox": 16,
+      "oy": 16
+    },
+    "star": {
+      "image": "main",
+      "x": 364,
+      "y": 52,
+      "w": 16,
+      "h": 16,
+      "ox": 8,
+      "oy": 8
+    },
+    "smoke_0": {
+      "image": "main",
+      "x": 382,
+      "y": 52,
+      "w": 16,
+      "h": 16,
+      "ox": 8,
+      "oy": 8
+    },
+    "smoke_1": {
+      "image": "main",
+      "x": 400,
+      "y": 52,
+      "w": 20,
+      "h": 20,
+      "ox": 10,
+      "oy": 10
+    },
+    "smoke_2": {
+      "image": "main",
+      "x": 422,
+      "y": 52,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "icon_time": {
+      "image": "main",
+      "x": 448,
+      "y": 52,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "icon_kill": {
+      "image": "main",
+      "x": 474,
+      "y": 52,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "icon_level": {
+      "image": "main",
+      "x": 2,
+      "y": 118,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "icon_pause": {
+      "image": "main",
+      "x": 28,
+      "y": 118,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "weapon_star": {
+      "image": "main",
+      "x": 54,
+      "y": 118,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "weapon_orb": {
+      "image": "main",
+      "x": 80,
+      "y": 118,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "weapon_bolt": {
+      "image": "main",
+      "x": 106,
+      "y": 118,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "weapon_frost": {
+      "image": "main",
+      "x": 132,
+      "y": 118,
+      "w": 24,
+      "h": 24,
+      "ox": 12,
+      "oy": 12
+    },
+    "prop_crystal_0": {
+      "image": "main",
+      "x": 158,
+      "y": 118,
+      "w": 24,
+      "h": 32,
+      "ox": 12,
+      "oy": 32
+    },
+    "prop_crystal_1": {
+      "image": "main",
+      "x": 184,
+      "y": 118,
+      "w": 20,
+      "h": 28,
+      "ox": 10,
+      "oy": 28
+    },
+    "prop_crystal_2": {
+      "image": "main",
+      "x": 206,
+      "y": 118,
+      "w": 24,
+      "h": 32,
+      "ox": 12,
+      "oy": 32
+    },
+    "tile_floor_0": {
+      "image": "tiles",
+      "x": 2,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 0,
+      "oy": 0
+    },
+    "tile_floor_1": {
+      "image": "tiles",
+      "x": 36,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 0,
+      "oy": 0
+    },
+    "tile_floor_2": {
+      "image": "tiles",
+      "x": 70,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 0,
+      "oy": 0
+    },
+    "tile_floor_3": {
+      "image": "tiles",
+      "x": 104,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 0,
+      "oy": 0
+    },
+    "tile_rock": {
+      "image": "tiles",
+      "x": 138,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 0,
+      "oy": 0
+    },
+    "tile_flower_0": {
+      "image": "tiles",
+      "x": 172,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 0,
+      "oy": 0
+    },
+    "tile_flower_1": {
+      "image": "tiles",
+      "x": 206,
+      "y": 2,
+      "w": 32,
+      "h": 32,
+      "ox": 0,
+      "oy": 0
+    }
+  },
+  "audio": {
+    "shoot": {
+      "file": "sfx/shoot.wav",
+      "volume": 0.28
+    },
+    "hit": {
+      "file": "sfx/hit.wav",
+      "volume": 0.36
+    },
+    "enemy_die": {
+      "file": "sfx/enemy_die.wav",
+      "volume": 0.4
+    },
+    "pickup": {
+      "file": "sfx/pickup.wav",
+      "volume": 0.32
+    },
+    "levelup": {
+      "file": "sfx/levelup.wav",
+      "volume": 0.42
+    },
+    "hurt": {
+      "file": "sfx/hurt.wav",
+      "volume": 0.44
+    },
+    "boss_roar": {
+      "file": "sfx/boss_roar.wav",
+      "volume": 0.5
+    },
+    "ui_click": {
+      "file": "sfx/ui_click.wav",
+      "volume": 0.22
+    },
+    "orb_cast": {
+      "file": "sfx/orb_cast.wav",
+      "volume": 0.3
+    },
+    "frost_burst": {
+      "file": "sfx/frost_burst.wav",
+      "volume": 0.3
+    },
+    "boss_die": {
+      "file": "sfx/boss_die.wav",
+      "volume": 0.55
+    },
+    "music_loop": {
+      "file": "sfx/music_loop.wav",
+      "volume": 0.3
+    }
+  }
+}

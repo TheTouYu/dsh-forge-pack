@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03T17:23:53+08:00",
+  "kitVersion": "0.1.0",
+  "files": {
+    "lib/checks/run-checks.mjs": [
+      "help",
+      "run",
+      "runChecks"
+    ],
+    "lib/core/adapters.mjs": [
+      "ADAPTERS",
+      "ADAPTER_NAMES",
+      "inferAdapterName",
+      "isKnownAdapterName",
+      "resolveAdapter"
+    ],
+    "lib/core/args.mjs": [
+      "hasHelp",
+      "parseArgs",
+      "parseGlobal"
+    ],
+    "lib/core/errors.mjs": [
+      "CliError",
+      "isCliError",
+      "runtimeError",
+      "usageError",
+      "validationError"
+    ],
+    "lib/core/git.mjs": [
+      "branch",
+      "commitCount",
+      "commitsSince",
+      "dirty",
+      "git",
+      "head",
+      "isGitRepo",
+      "lastCommitTime",
+      "lastCommits",
+      "remoteUrl",
+      "shortRef",
+      "statusPorcelain"
+    ],
+    "lib/core/help.mjs": [
+      "COMMANDS",
+      "formatCommandHelp",
+      "formatMainHelp"
+    ],
+    "lib/core/repo.mjs": [
+      "findExternalProject",
+      "findRepoRoot",
+      "listExternalProjects",
+      "loadRepo",
+      "normalizeAggregateConfig",
+      "projectPaths"
+    ],
+    "lib/core/schema.mjs": [
+      "ACCEPTANCE_KINDS",
+      "DEBT_SEVERITIES",
+      "FEEDBACK_CHANNELS",
+      "FEEDBACK_SOURCES",
+      "FEEDBACK_STATUSES",
+      "FEEDBACK_TAGS",
+      "FRICTION_TAGS",
+      "GOAL_STATUSES",
+      "HANDOFF_SECTIONS",
+      "KINDS",
+      "SEVERITIES",
+      "TASK_STATUSES",
+      "assertValid",
+      "makeResult",
+      "pushError",
+      "pushWarning",
+      "validateConfig",
+      "validateDebt",
+      "validateFeedback",
+      "validateHealth",
+      "validateMetafConfig",
+      "validateRetro",
+      "validateState",
+      "validateTask"
+    ],
+    "lib/core/util.mjs": [
+      "compactDateStamp",
+      "countLines",
+      "ensureDir",
+      "fingerprint",
+      "isDir",
+      "isFile",
+      "isIsoDate",
+      "isNonEmptyString",
+      "isObject",
+      "isString",
+      "joinAndTrim",
+      "listDirDirs",
+      "listDirFiles",
+      "localDateStamp",
+      "localIso",
+      "normalizeSpace",
+      "nowIso",
+      "pathExists",
+      "readJson",
+      "readText",
+      "relPosix",
+      "sha256",
+      "sha256File",
+      "slugify",
+      "sortByName",
+      "splitLines",
+      "toPosix",
+      "tokenEstimate",
+      "truncate",
+      "writeJson",
+      "writeText"
+    ],
+    "lib/feedback/index.mjs": [
+      "feedbackFileOf",
+      "feedbackStats",
+      "help",
+      "linkFeedbackTargets",
+      "loadFeedbackItems",
+      "run",
+      "sortFeedback"
+    ],
+    "lib/lab/experience.mjs": [
+      "generateReport",
+      "help",
+      "loadExperienceRecords",
+      "loadSourceProject",
+      "loadSourceProjects",
+      "recordsDirOf",
+      "run",
+      "syncExperience"
+    ],
+    "lib/lab/report.mjs": [
+      "buildReportMarkdown",
+      "buildReportModel"
+    ],
+    "lib/memory/data.mjs": [
+      "FEEDBACK_OPEN_STATUSES",
+      "SEVERITY_LABELS",
+      "STATUS_LABELS",
+      "clip",
+      "compactStamp",
+      "countLines",
+      "dateStamp",
+      "dateStampFromRetroId",
+      "debtStats",
+      "feedbackStats",
+      "findLastRetro",
+      "isoNow",
+      "issue",
+      "journalTail",
+      "loadFeedback",
+      "loadFeedbackById",
+      "loadJsonDir",
+      "loadRetros",
+      "loadTasks",
+      "nextSequentialId",
+      "openFeedback",
+      "parseHandoffMarkdown",
+      "parseJsonFile",
+      "readConstraints",
+      "readDecisions",
+      "readHandoffJson",
+      "readHandoffMd",
+      "readHealth",
+      "readJournalEntries",
+      "sectionBody",
+      "severityLabel",
+      "shortStamp",
+      "sortTasks",
+      "statusLabel",
+      "taskStats",
+      "tokenEstimate"
+    ],
+    "lib/memory/handoff.mjs": [
+      "handoffMaxLines",
+      "help",
+      "renderHandoff",
+      "run",
+      "validateHandoffText"
+    ],
+    "lib/memory/journal.mjs": [
+      "appendJournal",
+      "journalFileFor",
+      "renderJournal"
+    ],
+    "lib/memory/retro.mjs": [
+      "help",
+      "run"
+    ],
+    "lib/memory/status.mjs": [
+      "buildStatus",
+      "help",
+      "run"
+    ],
+    "lib/metrics/method.mjs": [
+      "computeMetrics",
+      "help",
+      "run"
+    ],
+    "lib/scaffold/adopt.mjs": [
+      "help",
+      "run"
+    ],
+    "lib/scaffold/doctor.mjs": [
+      "diagnose",
+      "help",
+      "run"
+    ],
+    "lib/scaffold/init.mjs": [
+      "help",
+      "run"
+    ],
+    "lib/scaffold/shared.mjs": [
+      "CONSTRAINTS_LINES",
+      "INIT_KINDS",
+      "KIND_LABELS",
+      "KIT_ENTRIES",
+      "METAF_SCRIPTS",
+      "appendConstraintsBlock",
+      "assert",
+      "assertKitSource",
+      "buildManifest",
+      "cliErrorFromUsage",
+      "compareVersions",
+      "constraintsBlock",
+      "copyKit",
+      "copyTemplateDir",
+      "copyTemplateLayer",
+      "ensureProjectDirs",
+      "findInstallRoot",
+      "hasConstraintsBlock",
+      "isInside",
+      "isValidName",
+      "joinLimited",
+      "kitVersionOf",
+      "makeVars",
+      "mergeMetafScripts",
+      "nowLocalIso",
+      "readManifest",
+      "readMetafConfig",
+      "readPackageJson",
+      "readTemplateText",
+      "renderRelativePath",
+      "renderTemplate",
+      "renderTemplateFile",
+      "sha256FileHex",
+      "slugifyName",
+      "templateKindFor",
+      "walkFiles",
+      "writeMetafMeta"
+    ],
+    "lib/scaffold/upgrade.mjs": [
+      "help",
+      "run"
+    ],
+    "lib/tasks/cards.mjs": [
+      "help",
+      "run"
+    ],
+    "lib/tasks/pack.mjs": [
+      "buildTaskPack",
+      "buildTaskPackContent",
+      "expandScopeFiles",
+      "spawnPrompt"
+    ]
+  },
+  "totalExports": 213
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "name": "my-game",
+  "versionFrom": "package.json",
+  "dist": "dist",
+  "releases": ".releases",
+  "keep": 2,
+  "entry": "src/main.js",
+  "files": [
+    "src"
+  ],
+  "required": [
+    "src/main.js"
+  ],
+  "rewrites": [],
+  "health": {
+    "enabled": true,
+    "path": "/__health",
+    "timeoutMs": 5000
+  }
+}

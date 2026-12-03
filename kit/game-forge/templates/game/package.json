@@ -1,0 +1,24 @@
+{
+  "name": "my-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "verify": "npm test",
+    "forge": "node ../game-forge/bin/forge.mjs",
+    "forge:status": "node ../game-forge/bin/forge.mjs status",
+    "forge:handoff": "node ../game-forge/bin/forge.mjs handoff",
+    "forge:retro": "node ../game-forge/bin/forge.mjs retro",
+    "forge:task": "node ../game-forge/bin/forge.mjs task",
+    "forge:check": "node ../game-forge/bin/forge.mjs check",
+    "forge:lab": "node ../game-forge/bin/forge.mjs lab",
+    "telemetry": "node tools/telemetry-analyze.mjs",
+    "calibrate": "node tools/calibrate.mjs",
+    "aibench": "node tools/aibench.mjs",
+    "build": "node tools/build.mjs",
+    "deploy": "node tools/deploy.mjs",
+    "deploy:check": "node tools/deploy.mjs --check",
+    "serve:lan": "node tools/lan-server.mjs"
+  }
+}

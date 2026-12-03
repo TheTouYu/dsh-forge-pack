@@ -1,0 +1,118 @@
+---
+name: meta-forge
+description: 元方法工具链 MetaForge（元锻造）：给任何项目接入 Lab OS（记忆/交接/反馈/经验回流/元指标），或把游戏等领域套件升级、bootstrap 新项目、adopt 已有仓库、生成 handoff 交接、聚合跨项目经验。用户说「元方法」「把 Lab OS 装进项目」「游戏套件升级」「基于最近反馈升级套件」「这轮升级先让元仓库看一下」「交接 handoff」「经验回流」「元指标」时使用。
+---
+
+# MetaForge · 元锻造
+
+> 会话会失忆，仓库不会；把每次迭代变成下一次迭代的资产。L0 元方法（本技能）→ L1 领域套件 → L2 真实产品。
+>
+> **人在环（HITL）**：用户只聊天，不敲命令。听到「基于最近几轮反馈升级套件」→ 先只读聚合 + REPORT/RFC，再动手；听到「先用元仓库看一下」→ `lab sync` + `metrics` 只读评估，不改 L1 代码。完整话术→动作映射见仓库内 `docs/THREE-REPO-LOOP.md` §2.5。
+
+## 何时用这个技能
+
+- 用户问「怎么让新会话不忘事 / 怎么交接 / 怎么生成 HANDOFF」。
+- 用户要给任何项目（游戏、应用、库、研究、工具套件）接入记忆层、契约检查、反馈闭环、经验回流。
+- 用户要做新项目 bootstrap，或给已有仓库 adopt 记忆层，或升级 vendored kit。
+- 用户要跨项目聚合 retro/feedback、算元指标、评估"方法有没有变快"。
+- 用户说：元方法、Lab OS、交接、handoff、经验回流、元指标、游戏套件升级。
+
+## 三层坐标系（先判断在哪一层）
+
+    L0 元方法   MetaForge       记忆/交接/反馈/经验/团队/验收/度量/适配器
+    L1 领域套件 GameForge 等    引擎/资产/技能/模板
+    L2 产品     游戏/应用/研究   用 L1 构建，产生真实反馈
+
+判定：**换一个领域还成立吗？** 成立 → L0；只在该领域成立 → L1；只属于该产品 → L2。
+
+## 命令速查
+
+    node bin/metaf.mjs status                 # 阶段/目标/下一步/任务/反馈/健康（≤40 行）
+    node bin/metaf.mjs handoff [--check]      # 生成/校验 HANDOFF.md+json（新会话入口）
+    node bin/metaf.mjs handoff --prompt       # 打印新会话开场白（≤12 行）
+    node bin/metaf.mjs retro --notes "..." --next "..." --friction "tag: detail"
+    node bin/metaf.mjs task new/list/claim/close/pack <id>
+    node bin/metaf.mjs feedback add/list/show/triage/close/link
+    node bin/metaf.mjs check [--strict]        # 契约/格式/交接/适配器检查
+    node bin/metaf.mjs lab sync|report         # 跨项目经验聚合
+    node bin/metaf.mjs metrics [--json] [--out <file>]
+    node bin/metaf.mjs doctor [--json]         # 接入健康诊断
+    node bin/metaf.mjs init --kind <kind> --name <n> --dir <dir>
+    node bin/metaf.mjs adopt --dir <existing>
+    node bin/metaf.mjs upgrade [--check|--dry-run|--force]
+
+全局参数：`--project/--repo <dir>`、`--json`（stdout 单个 JSON）、`--quiet`、`-h`、`-v`。
+退出码：0 成功 · 1 校验失败 · 2 用法错误 · 3 运行时错误。
+
+## 首次接入（bootstrap / adopt）
+
+新项目：
+
+1. `metaf init --kind app --name my-app --dir ../my-app`（kind：generic|game|app|lib|research|toolbox）。
+2. 读生成的 `AGENTS.md`、`project/config.json`、`project/state.json`，把真实目标写进 state。
+3. 建第一张任务卡，跑 `metaf status` / `metaf check`，全绿后开工。
+
+已有项目：
+
+1. `metaf adopt --dir ../existing`：只补缺失文件，不动源码；AGENTS 约束块追加式。
+2. 按 adapter 补验收：`project/config.json` 的 `acceptance[]`、`health`。
+3. `metaf doctor` 无 error 后，用 `metaf handoff` 建立交接包。
+4. 详见 `references/bootstrap.md`、`references/adopt.md`。
+
+## 开局协议（每个新会话必做）
+
+1. 读 `AGENTS.md`。
+2. 读 `HANDOFF.md` → `project/state.json`。
+3. 运行 `metaf status`。
+4. 向用户复述：当前阶段 + 本轮目标 + 下一步，确认后开工。
+5. 需要并行：先建任务卡/契约，再派队友；队友只拿 `metaf task pack <id>`（≤120 行）。
+
+禁止：通读整个仓库、凭聊天记忆继续、跳过 HANDOFF/state。
+
+## 一轮迭代（最小闭环）
+
+定目标（state+任务卡）→ 契约冻结 → 并行执行（写域不重叠）→ 自测与证据 → Lead 验收 → `metaf retro` → `metaf handoff` → 告诉用户新会话第一句。
+
+交接触发：用户说"生成 handoff"、上下文约 70%、一轮里程碑完成。步骤：retro → state 更新 → handoff → `handoff --check` exit 0 → 给用户开场白。详见 `references/iteration.md`。
+
+## 团队协议（Lead / 队友）
+
+- Lead：架构/契约/拆分/集成/验收/沟通/关键决策；必须亲自跑最终验收。
+- 队友：一个写域、一张任务卡、一个 worktree/分支；开工三行确认；卡住 >15-20 分钟报三行状态；完成后报告 branch+commits+文件+验证数字+兼容性+风险。
+- 写域隔离：只改自己 worktree 与 scope；禁止 merge/push/checkout main、改主工作区；跨域先 `send_message` Lead。
+- 任务分配：scope 是文件/目录前缀，acceptance 可执行，依赖明确；无写域并行 = 事故。
+
+## 验收清单（交付前必须逐条过）
+
+- [ ] 任务卡每条 acceptance 真实跑过，数字/截图路径进报告。
+- [ ] `npm test` 全绿（关键用例连续 3 次）。
+- [ ] UI/可视化：真实渲染截图并亲眼看过（中文/溢出/层级/状态）。
+- [ ] 数据/难度：口径、基线、样本量、结论齐全；不足写"方向参考"。
+- [ ] `metaf check` error=0；`metaf doctor` 无 error。
+- [ ] 兼容性：LAB_OS v1 / 旧 schema 只读解析通过；新增字段可选。
+- [ ] 生成物由命令生成（HANDOFF/REPORT/快照），未手改。
+- [ ] 工作区干净，无 TBD/占位符；health 与 HEAD 一致。
+
+## 目录约定
+
+- `spec/00..08` 心法本体；`contracts/` 冻结契约；`lib/`+`bin/` 实现（零依赖）。
+- `project/` 本项目记忆；`experience/` 跨项目经验与案例；`metrics/` 元指标快照。
+- `adapters/<name>/ADAPTER.md` 领域适配；`skill/meta-forge/` 本技能。
+
+## references
+
+- `references/bootstrap.md` — 新项目 init 到第一轮迭代。
+- `references/adopt.md` — 已有项目接入、体检、回滚。
+- `references/iteration.md` — 一轮迭代/任务卡/交接完整流程。
+- `references/experience.md` — retro → lab 聚合 → RFC → 案例。
+- `references/metrics.md` — 七个元指标、阈值、动作与诚实性。
+
+## 常见坑
+
+- 上下文快满了才开始交接 → 来不及验证；到 70% 就准备。
+- 手改 HANDOFF/REPORT 让它好看 → 下次生成被覆盖；改源头。
+- 反馈只记聊天 → 丢失原话；收到就 `metaf feedback add`。
+- 队友通读仓库 → 开局烧掉一半上下文；只给任务包。
+- 同一摩擦复现 ≥2 次还再写一遍 → 必须开 RFC/改模板/加检查。
+- 指标全绿就以为方法变好 → 检查指标是否可测量、action 是否执行。
+- 用"代码看起来对"代替截图/数据 → 感知验收缺失，等于没做。

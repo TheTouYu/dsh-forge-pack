@@ -1,0 +1,50 @@
+{
+  "name": "dsh-forge-pack",
+  "version": "0.1.0",
+  "description": "MetaForge (L0 meta-methodology) + GameForge (L1 zero-dependency canvas game engine & skill) packaged as one installable DSH plugin.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "kit",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "dsh-go",
+    "forge",
+    "game",
+    "canvas",
+    "meta",
+    "lab-os",
+    "skill"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheTouYu/dsh-forge-pack.git"
+  },
+  "homepage": "https://github.com/TheTouYu/dsh-forge-pack"
+}

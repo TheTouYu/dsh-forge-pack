@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "name": "{{name}}",
+  "kind": "app",
+  "adapter": "app",
+  "toolkit": "meta-forge",
+  "keyFiles": [
+    {
+      "path": "README.md",
+      "role": "项目说明与快速开始"
+    },
+    {
+      "path": "src/index.mjs",
+      "role": "HTTP 入口"
+    }
+  ],
+  "handoff": { "maxLines": 160, "journalTail": 2, "nextActions": 6, "includeRetro": true },
+  "health": {
+    "test": "npm test",
+    "verify": "node --test test/*.test.js",
+    "doctor": "node metaf/bin/metaf.mjs doctor"
+  },
+  "acceptance": [
+    {
+      "id": "unit",
+      "cmd": "npm test",
+      "kind": "test"
+    },
+    {
+      "id": "doctor",
+      "cmd": "node metaf/bin/metaf.mjs doctor",
+      "kind": "verify"
+    },
+    {
+      "id": "smoke",
+      "cmd": "node src/index.mjs --self-check",
+      "kind": "verify"
+    }
+  ]
+}

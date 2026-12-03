@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<title>GameForge · 星尘小品</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05070f; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: system-ui, -apple-system, sans-serif; color: #7f93b5; }
+  #frame { position: relative; }
+  canvas { display: block; background: #070b16; image-rendering: pixelated; touch-action: none;
+           border-radius: 14px; box-shadow: 0 0 70px rgba(94, 231, 255, .18), 0 0 2px rgba(94, 231, 255, .5); }
+  .hint { position: absolute; left: 0; right: 0; bottom: -28px; text-align: center;
+          font-size: 12px; letter-spacing: .06em; opacity: .7; white-space: nowrap; }
+  #error { display: none; max-width: 80vw; padding: 16px 20px; border: 1px solid #ff6b6b;
+           border-radius: 12px; color: #ffb3b3; background: rgba(40, 10, 16, .9); font-size: 13px; line-height: 1.6; }
+  @media (max-width: 520px) { .hint { display: none; } }
+</style>
+<!-- 浏览器用 import map 把引擎映射成短名字；见 main.js。 -->
+<script type="importmap">
+{ "imports": { "gameforge": "../../engine/index.js" } }
+</script>
+</head>
+<body>
+<div id="frame">
+  <canvas id="game" width="360" height="640" aria-label="GameForge 迷你示例"></canvas>
+  <p class="hint">WASD / 方向键移动 · 手机拖动摇杆 · 吃宝石 · 别碰史莱姆 · 撑过 45 秒</p>
+</div>
+<pre id="error"></pre>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

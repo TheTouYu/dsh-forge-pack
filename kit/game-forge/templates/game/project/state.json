@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-01-01T00:00:00+08:00",
+  "phase": "v0.1 脚手架就绪，待做首个可玩切片",
+  "goals": [
+    { "id": "G1", "title": "首个可玩切片（移动/战斗/失败重开）", "status": "active", "priority": 1 },
+    { "id": "G2", "title": "无头截图验收 + verify 全绿", "status": "active", "priority": 2 }
+  ],
+  "nextActions": [
+    "搭出 src/main.js 与 play scene",
+    "补 npm test 与首个无头截图",
+    "接入 forge:check 到 verify"
+  ],
+  "constraints": [
+    "零运行时依赖（复用 game-forge 引擎与资产）",
+    "src/game/** 不含 Math.random（确定性要求）"
+  ],
+  "knownRisks": [
+    "无头软件 Canvas 的性能数字偏保守，真机仍需实测"
+  ],
+  "owner": { "lead": "lead", "teammates": [] }
+}

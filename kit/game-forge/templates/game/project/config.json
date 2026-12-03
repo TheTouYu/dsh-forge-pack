@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "name": "my-game",
+  "kind": "game",
+  "toolkit": "game-forge",
+  "keyFiles": [
+    { "path": "src/main.js", "role": "浏览器入口" },
+    { "path": "src/game/play-scene.js", "role": "玩法主场景" },
+    { "path": "AGENTS.md", "role": "会话启动约束" }
+  ],
+  "handoff": { "maxLines": 160, "journalTail": 2, "nextActions": 6, "includeRetro": true },
+  "health": { "test": "npm test", "verify": "npm run verify", "check": "npm run forge:check" },
+  "lab": { "toolkitPath": "../game-forge", "shareRetro": true }
+}

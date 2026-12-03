@@ -1,0 +1,77 @@
+export const ADAPTER_NAMES = ['generic', 'game', 'app', 'lib', 'research', 'toolkit'];
+
+export const ADAPTERS = {
+  generic: {
+    name: 'generic',
+    label: '通用项目',
+    requiredProjectFiles: [],
+    checks: [],
+    acceptanceHints: ['test', 'verify'],
+    templates: 'generic',
+    experience: true
+  },
+  game: {
+    name: 'game',
+    label: '游戏',
+    requiredProjectFiles: ['docs/CONTRACT.md'],
+    checks: ['game-determinism', 'game-forge-scripts', 'game-no-deep-imports'],
+    acceptanceHints: ['test', 'verify', 'screenshot', 'data', 'perf'],
+    templates: 'game',
+    experience: true
+  },
+  app: {
+    name: 'app',
+    label: '应用/服务',
+    requiredProjectFiles: [],
+    checks: ['app-acceptance'],
+    acceptanceHints: ['test', 'verify', 'screenshot'],
+    templates: 'app',
+    experience: true
+  },
+  lib: {
+    name: 'lib',
+    label: '库/SDK',
+    requiredProjectFiles: [],
+    checks: ['lib-acceptance'],
+    acceptanceHints: ['test', 'verify', 'data'],
+    templates: 'lib',
+    experience: true
+  },
+  research: {
+    name: 'research',
+    label: '研究/实验',
+    requiredProjectFiles: [],
+    checks: ['research-acceptance'],
+    acceptanceHints: ['test', 'data', 'manual'],
+    templates: 'research',
+    experience: true
+  },
+  toolkit: {
+    name: 'toolkit',
+    label: '工具套件',
+    requiredProjectFiles: [],
+    checks: ['toolkit-self-host'],
+    acceptanceHints: ['test', 'verify', 'data'],
+    templates: 'toolkit',
+    experience: true
+  }
+};
+
+export function inferAdapterName(config) {
+  const explicit = config && config.adapter;
+  if (explicit && ADAPTER_NAMES.includes(explicit)) return explicit;
+  const kind = config && config.kind;
+  if (kind === 'game') return 'game';
+  if (kind === 'toolkit' || kind === 'toolbox') return 'toolkit';
+  if (kind === 'app' || kind === 'lib' || kind === 'research') return kind;
+  return 'generic';
+}
+
+export function resolveAdapter(config) {
+  const name = inferAdapterName(config || {});
+  return ADAPTERS[name] || ADAPTERS.generic;
+}
+
+export function isKnownAdapterName(name) {
+  return ADAPTER_NAMES.includes(name);
+}

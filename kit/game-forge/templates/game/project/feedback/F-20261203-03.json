@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "F-20261203-03",
+  "project": "xiangqi-master",
+  "createdAt": "2026-12-03T15:15:00+08:00",
+  "source": "player",
+  "channel": "voice",
+  "verbatim": "file:///storage/emulated/0/Android/data/mark.via/cache/blob/5bb549f8-6528-4783-9f17-b2f7734cc170 你重点看一下我下得比较好的几局……",
+  "summary": "玩家粘贴的 file:/// 缓存 URI 不可读，真实对局数据拿不到、样本口径靠人肉",
+  "tags": [
+    "data",
+    "tooling"
+  ],
+  "severity": "med",
+  "status": "planned",
+  "relatedTasks": [],
+  "relatedRetros": [],
+  "evidence": [
+    {
+      "path": "docs/PLAYER-DATA-2026-12-03.md",
+      "note": "人工整理后的玩家数据复盘（只读）"
+    }
+  ],
+  "fingerprint": "玩家粘贴的file///缓存uri不可读真实对局数据拿不到样本口径靠人肉#data"
+}

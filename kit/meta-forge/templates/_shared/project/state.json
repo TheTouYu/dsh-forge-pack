@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "{{generatedAt}}",
+  "phase": "初始化：{{name}} 脚手架已就位",
+  "goals": [
+    { "id": "G1", "title": "完成第一个最小可用版本并跑通 {{acceptanceSummary}}", "status": "active", "priority": 1 },
+    { "id": "G2", "title": "跑通任务卡 / retro / handoff 流程", "status": "active", "priority": 2 }
+  ],
+  "nextActions": [
+    "1. 运行 npm test 与 npm run metaf:doctor，确认脚手架可用",
+    "2. 在 README 写清验收命令与已知风险",
+    "3. 用 npm run metaf -- task new 建第一张任务卡，开始第一轮迭代"
+  ],
+  "constraints": [
+    "零运行时依赖（只用 node: 内置模块，Node >= 20）",
+    "小步提交；先证据后结论；新增字段一律可选"
+  ],
+  "knownRisks": [
+    "初始脚手架未包含业务代码时，验收命令需要随实现更新"
+  ],
+  "nextSessionPrompt": "读 HANDOFF.md 和 AGENTS.md，运行 npm run metaf:status；从 §2 继续。",
+  "owner": { "lead": "lead", "teammates": [] }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "F-20261203-01",
+  "project": "xiangqi-master",
+  "createdAt": "2026-12-03T15:10:00+08:00",
+  "source": "player",
+  "channel": "voice",
+  "verbatim": "我玩了一个小时……皮肤啊还有头像、成就确实是做了，但是玩家感知不到：触发的时候你没有弹出来。对局结束解锁了新皮肤，你弹出来，玩家直接点装备，立马就能感受到区别。",
+  "summary": "皮肤/头像/成就做了但解锁瞬间没有呈现，玩家感知不到",
+  "tags": [
+    "perception",
+    "ux"
+  ],
+  "severity": "high",
+  "status": "fixed",
+  "relatedTasks": [],
+  "relatedRetros": [],
+  "evidence": [
+    {
+      "path": "/sdcard/Download/xiangqi-v1.2-数据.json",
+      "note": "玩家导出数据（只读）"
+    }
+  ],
+  "resolution": {
+    "summary": "解锁/达成瞬间自动弹层（非模态、可关闭），可一键装备并立刻看到变化，收藏页可回查",
+    "commit": "0f3c2a1",
+    "verifiedBy": "shots/reward-unlock.png",
+    "at": "2026-12-03T16:20:00+08:00"
+  },
+  "fingerprint": "皮肤/头像/成就做了但解锁瞬间没有呈现玩家感知不到#perception"
+}

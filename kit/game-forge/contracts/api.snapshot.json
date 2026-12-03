@@ -1,0 +1,345 @@
+{
+  "entry": "engine/index.js",
+  "exports": {
+    "Assets": {
+      "from": "./core/assets.js",
+      "kind": "class",
+      "methods": [
+        "audio",
+        "frame",
+        "frameNames",
+        "hasFrame"
+      ]
+    },
+    "AudioBus": {
+      "from": "./audio/audio.js",
+      "kind": "class",
+      "methods": [
+        "_applyVolume",
+        "_flushPendingMusic",
+        "_load",
+        "_preload",
+        "attachUnlock",
+        "getVolume",
+        "isMusicPlaying",
+        "music",
+        "play",
+        "setAssets",
+        "setEnabled",
+        "setMasterVolume",
+        "setMuted",
+        "setVolume",
+        "stopMusic",
+        "toggleMute",
+        "unlock",
+        "unlocked"
+      ]
+    },
+    "Camera": {
+      "from": "./render/camera.js",
+      "kind": "class",
+      "methods": [
+        "apply",
+        "follow",
+        "screenToWorld",
+        "setBounds",
+        "setDeadzone",
+        "setZoom",
+        "shake",
+        "snap",
+        "update",
+        "worldToScreen",
+        "worldView"
+      ]
+    },
+    "EASE": {
+      "from": "./math/ease.js",
+      "keys": [
+        "inCubic",
+        "inOutQuad",
+        "inQuad",
+        "linear",
+        "outBack",
+        "outBounce",
+        "outCubic",
+        "outElastic",
+        "outExpo",
+        "outQuad"
+      ],
+      "kind": "object"
+    },
+    "EventBus": {
+      "from": "./core/event-bus.js",
+      "kind": "class",
+      "methods": [
+        "clear",
+        "emit",
+        "off",
+        "on",
+        "once"
+      ]
+    },
+    "FloatText": {
+      "from": "./render/float-text.js",
+      "kind": "class",
+      "methods": [
+        "add",
+        "draw",
+        "update"
+      ]
+    },
+    "Game": {
+      "from": "./core/game.js",
+      "kind": "class",
+      "methods": [
+        "_updateTransition",
+        "addScene",
+        "fadeAlpha",
+        "fadeTo",
+        "finishTransition",
+        "hitstop",
+        "hitstopped",
+        "pause",
+        "render",
+        "resize",
+        "resume",
+        "setScene",
+        "setTimeScale",
+        "start",
+        "startLoop",
+        "step",
+        "stop",
+        "stopLoop",
+        "transitioning"
+      ]
+    },
+    "Input": {
+      "from": "./input/input.js",
+      "kind": "class",
+      "methods": [
+        "addUIZone",
+        "attach",
+        "axis",
+        "clearTaps",
+        "clearUIZones",
+        "consumePress",
+        "consumeTap",
+        "detach",
+        "endFrame",
+        "isDown",
+        "isInUIZone",
+        "peekTap",
+        "press",
+        "release",
+        "removeUIZone",
+        "setPointer",
+        "wasPressed",
+        "wasReleased"
+      ]
+    },
+    "Particles": {
+      "from": "./render/particles.js",
+      "kind": "class",
+      "methods": [
+        "_alloc",
+        "_config",
+        "_random",
+        "_spawnFrom",
+        "_updateEmitters",
+        "addEmitter",
+        "burst",
+        "clear",
+        "clearEmitters",
+        "count",
+        "draw",
+        "emit",
+        "removeEmitter",
+        "ring",
+        "trail",
+        "update"
+      ]
+    },
+    "Renderer": {
+      "from": "./render/renderer.js",
+      "kind": "class",
+      "methods": [
+        "_applySize",
+        "begin",
+        "camera",
+        "circle",
+        "ellipse",
+        "end",
+        "gradientRect",
+        "image",
+        "line",
+        "linearGradient",
+        "measure",
+        "polygon",
+        "radialGradient",
+        "rect",
+        "resize",
+        "restore",
+        "rotate",
+        "roundRect",
+        "save",
+        "scale",
+        "sprite",
+        "spriteCentered",
+        "text",
+        "textStroke",
+        "translate"
+      ]
+    },
+    "SaveStore": {
+      "from": "./core/save.js",
+      "kind": "class",
+      "methods": [
+        "_key",
+        "_migrateValue",
+        "clear",
+        "delete",
+        "get",
+        "readVersioned",
+        "set",
+        "writeVersioned"
+      ]
+    },
+    "Scene": {
+      "from": "./core/scene.js",
+      "kind": "class",
+      "methods": [
+        "draw",
+        "enter",
+        "exit",
+        "resize",
+        "update"
+      ]
+    },
+    "TouchStick": {
+      "from": "./input/touch-stick.js",
+      "kind": "class",
+      "methods": [
+        "_blocked",
+        "_updateVector",
+        "attach",
+        "detach",
+        "reset",
+        "setDeadzone",
+        "setVector",
+        "setZone",
+        "setZones"
+      ]
+    },
+    "UI": {
+      "from": "./render/ui.js",
+      "keys": [
+        "bar",
+        "button",
+        "chip",
+        "icon",
+        "panel",
+        "pulse",
+        "text"
+      ],
+      "kind": "object"
+    },
+    "circleOverlap": {
+      "arity": 6,
+      "from": "./math/collision.js",
+      "kind": "function"
+    },
+    "circlePoint": {
+      "arity": 5,
+      "from": "./math/collision.js",
+      "kind": "function"
+    },
+    "createRng": {
+      "arity": 0,
+      "from": "./core/rng.js",
+      "kind": "function"
+    },
+    "joinUrl": {
+      "arity": 2,
+      "from": "./core/assets.js",
+      "kind": "function"
+    },
+    "math": {
+      "from": "./math/index.js",
+      "kind": "namespace",
+      "members": {
+        "TAU": {
+          "kind": "value",
+          "type": "number"
+        },
+        "angleTo": {
+          "arity": 4,
+          "kind": "function"
+        },
+        "approach": {
+          "arity": 3,
+          "kind": "function"
+        },
+        "clamp": {
+          "arity": 3,
+          "kind": "function"
+        },
+        "damp": {
+          "arity": 4,
+          "kind": "function"
+        },
+        "dist": {
+          "arity": 4,
+          "kind": "function"
+        },
+        "dist2": {
+          "arity": 4,
+          "kind": "function"
+        },
+        "formatTime": {
+          "arity": 1,
+          "kind": "function"
+        },
+        "fromAngle": {
+          "arity": 1,
+          "kind": "function"
+        },
+        "lerp": {
+          "arity": 3,
+          "kind": "function"
+        },
+        "normalize": {
+          "arity": 2,
+          "kind": "function"
+        },
+        "pickWeighted": {
+          "arity": 3,
+          "kind": "function"
+        },
+        "randRange": {
+          "arity": 3,
+          "kind": "function"
+        },
+        "remap": {
+          "arity": 5,
+          "kind": "function"
+        },
+        "sign": {
+          "arity": 1,
+          "kind": "function"
+        }
+      }
+    },
+    "nearest": {
+      "arity": 3,
+      "from": "./math/collision.js",
+      "kind": "function"
+    },
+    "rectPoint": {
+      "arity": 6,
+      "from": "./math/collision.js",
+      "kind": "function"
+    }
+  },
+  "project": "game-forge",
+  "schemaVersion": 1
+}

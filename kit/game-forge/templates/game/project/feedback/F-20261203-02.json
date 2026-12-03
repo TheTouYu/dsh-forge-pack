@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "F-20261203-02",
+  "project": "xiangqi-master",
+  "createdAt": "2026-12-03T15:12:00+08:00",
+  "source": "player",
+  "channel": "voice",
+  "verbatim": "我现在卡在第七级还是第八级打不过去，但前面几关又感觉偏简单，我觉得我的水平实际上没有这么高——说明这个 AI 是需要加强的。",
+  "summary": "中段 AI 偏简单、后段变卡点，强度曲线需要整体上移（L1-L3 保持新手友好）",
+  "tags": [
+    "balance",
+    "ai"
+  ],
+  "severity": "high",
+  "status": "fixed",
+  "relatedTasks": [],
+  "relatedRetros": [],
+  "evidence": [
+    {
+      "path": "docs/PLAYER-DATA-2026-12-03.md",
+      "note": "认真局/快速局数据复盘（只读）"
+    }
+  ],
+  "resolution": {
+    "summary": "v1.3 AI 再强化并重调 L6-L10；新旧自对弈 ≥20 局 + calibrate/aibench 验证，L1-L3 强度不变",
+    "commit": "8129d12",
+    "verifiedBy": "docs/TUNING.md",
+    "at": "2026-12-03T16:30:00+08:00"
+  },
+  "fingerprint": "中段ai偏简单后段变卡点强度曲线需要整体上移l1l3保持新手友好#balance"
+}
