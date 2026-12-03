@@ -177,8 +177,16 @@ function atomicSwitch(root, distPath, targetDir) {
   try { unlinkSync(tmpLink); } catch (error) { /* 不存在则忽略 */ }
   try { symlinkSync(linkValue, tmpLink); } catch (error) { fail('创建临时符号链接失败：' + ((error && error.message) || error)); }
   try { renameSync(tmpLink, distPath); } catch (error) {
-    try { unlinkSync(tmpLink); } catch (cleanupError) { /* 忽略 */ }
-    fail('原子切换 dist 失败：' + ((error && error.message) || error));
+    if (process.platform !== 'win32') {
+      try { unlinkSync(tmpLink); } catch (cleanupError) { /* 忽略 */ }
+      fail('原子切换 dist 失败：' + ((error && error.message) || error));
+    }
+    // Windows 的 MoveFileEx 不能把链接覆盖到已存在的目录链接上（EPERM）：
+    // 退化为“删旧链接 → 改名”，代价是毫秒级空窗。
+    try { unlinkSync(distPath); renameSync(tmpLink, distPath); } catch (retryError) {
+      try { unlinkSync(tmpLink); } catch (cleanupError) { /* 忽略 */ }
+      fail('原子切换 dist 失败：' + ((retryError && retryError.message) || retryError));
+    }
   }
   return { legacy: null };
 }
