@@ -93,14 +93,14 @@ cli-injector-asset-workflows、compiler-diagnostics、compiler-pipeline-runtime-
 ## 4. 执行顺序与实际状态（2026-12-06）
 
 1. **T-20261206-04 吸收** · 已完成：矩阵 154 条（38 技能 + 99 工具 + 3 目录 + 14 知识，status 100% 覆盖）；29 技能 absorbed 到 `skill/qianxing-forge/references/`；2 工具 vendor、1 adapted、66 host-only（逐条理由）、5 covered-by-L0、4 out；去绝对路径 + host-tools 解析器 + 15 个门禁用例（`test/qianxing-absorption.test.js` 7 + 账本/知识/导入 8）；npm test 617 级全绿。
-2. **T-20261206-05 接入** · 进行中：meta-forge `--kind qianxing`（adapter/templates/init/checks）+ dsh-forge-pack 插件（第三技能 qianxing-forge、kit 含 qianxing 剖面、init 端到端）；验收：空目录 init 0 error、新会话说「做个千星游戏」命中技能、只装套件走完设计→产物→宿主可运行。
+2. **T-20261206-05 接入** · 已完成：meta-forge `--kind qianxing`（adapter/templates/init/checks，107/105/0/2；项目内 check 0 error / doctor 0 error）+ dsh-forge-pack 0.3.0（第三技能 qianxing-forge、kit 含 qianxing 剖面、init 端到端；插件测试 3/3）；only-suite 验证走完 init→host detect→build→plan（fail-closed）→真机 L1（临时图 1073741873）。
 3. **T-20261206-06 第一个游戏** · 待 A6 全绿后启动（用户要求在 A 完成前不写游戏代码）：设计 → build → plan/apply → 真机 → 双轨验收（ADR-0007 感知证据）→ playerScore + 试玩原话。
 4. **回填**：游戏过程中缺什么 → 补进矩阵与套件技能 → 再跑一次验收。
 
 ## 5. 验收命令（吸收完成后必须同时绿）
 
 ```bash
-npm test                                   # 617 tests / 615 pass / 0 fail / 2 skip（吸收后；基线 606/604）
+npm test                                   # 627 tests / 625 pass / 0 fail / 2 skip（吸收+真实反馈后；基线 606/604）
 npm run check:boundaries                   # 0 违规（32 条跨层边：composition→core 23 + composition→qianxing 9）
 node scripts/check.mjs                     # 链接/技能结构/知识库门禁（274 links）
 node bin/forge.mjs check                   # Lab OS 契约（含 suite-boundaries 检查）

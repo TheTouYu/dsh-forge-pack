@@ -26,11 +26,14 @@ const GATES = [
 ];
 
 function parseTestTotals(text) {
+  const mark = String.fromCharCode(0x2139) + " ";
   const read = (key) => {
-    const match = new RegExp('^\u2139 ' + key + ' (\d+)$', 'm').exec(text);
-    return match ? Number(match[1]) : null;
+    const line = text.split("\n").map((item) => item.trim()).find((item) => item.startsWith(mark + key + " "));
+    if (!line) return null;
+    const value = line.split(" ").pop();
+    return value !== undefined && value !== "" && Number.isFinite(Number(value)) && String(Number(value)) === value ? Number(value) : null;
   };
-  const totals = { tests: read('tests'), pass: read('pass'), fail: read('fail'), skip: read('skipped') };
+  const totals = { tests: read("tests"), pass: read("pass"), fail: read("fail"), skip: read("skipped") };
   return Object.values(totals).every((value) => value != null) ? totals : null;
 }
 
