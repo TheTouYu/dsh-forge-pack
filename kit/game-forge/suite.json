@@ -16,6 +16,7 @@
         "lib/checks/project.mjs",
         "lib/checks/feedback.mjs",
         "lib/checks/handoff.mjs",
+        "lib/checks/qianxing.mjs",
         "lib/checks/suite.mjs",
         "lib/checks/util.mjs",
         "lib/suite/",

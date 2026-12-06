@@ -16,7 +16,7 @@ GameForge 是一个套件、一条版本线、三个层与两个剖面。本文�
 
 | 层 | 目录（当前） | 允许 import | 说明 |
 | --- | --- | --- | --- |
-| core | lib/lab（除 cli.mjs）、lib/experience、lib/checks/{project,feedback,handoff,suite,util}.mjs、lib/suite/、templates/game/tools/ | 仅 core | 平台无关：Lab OS 适配、体验/双轨验收、内容与生产线的通用部分、套件边界检查实现。platformFree=true。 |
+| core | lib/lab（除 cli.mjs）、lib/experience、lib/checks/{project,feedback,handoff,suite,qianxing,util}.mjs、lib/suite/、templates/game/tools/ | 仅 core | 平台无关：Lab OS 适配、体验/双轨验收、内容与生产线的通用部分、套件边界检查实现。platformFree=true。 |
 | canvas | engine/、assetkit/、artkit/、audiokit/、studio/ | core + canvas | 剖面 A：浏览器 Canvas 运行时与资产生成。 |
 | qianxing | qianxing/ | core + qianxing | 剖面 B：知识库、设计编译、装配、客户端 Lua、资源目录、图元拟合。 |
 | composition | bin/、scripts/、lib/lab/cli.mjs、lib/checks/{index,toolkit,api,budgets,game}.mjs | 任意层 | 组合入口（CLI/门禁/开发服务），唯一允许同时 import 两个剖面的层；不参与发布。 |
@@ -30,7 +30,7 @@ GameForge 是一个套件、一条版本线、三个层与两个剖面。本文�
 4. 解析失败的相对 import、非字面量 import()、未归属目标只记 warning 但全部列出；未在 suite.json dynamicImports.declared 声明的非字面量动态加载也会列出。
 5. core 内出现平台词标识符记违规；注释/字符串字面量/正则/属性访问不判（避免误杀说明文字）；allowlist 必须带理由写进 suite.json。
 
-当前实测（2026-12-06，feat/qianxing-suite 基线）：扫描 186 个强制层源码文件 / 519 条 import；0 违规；跨层边 33 条——composition → core 23 条、composition → qianxing 10 条；canvas/qianxing 对层外 import 均为 0；core 平台词命中 14 次全部在 allowlist（templates 工具的 engine 变量名），未豁免 0。
+当前实测（2026-12-07，feat/qianxing-suite 基线）：扫描 188 个强制层源码文件 / 526 条 import；0 违规；跨层边 34 条——composition → core 24 条、composition → qianxing 10 条；canvas/qianxing 对层外 import 均为 0；core 平台词命中 14 次全部在 allowlist（templates 工具的 engine 变量名），未豁免 0。
 
 门禁接线：`node scripts/check-boundaries.mjs`（独立门禁）与 `forge check` 的 `suite-boundaries` 检查共用同一实现（lib/suite/boundaries.mjs）；后者让边界违规进入 Lab OS 契约检查，前者保留 CI 单跑能力。没有 suite.json 的 L2 项目跳过该检查并说明原因。
 
@@ -60,6 +60,7 @@ GameForge 是一个套件、一条版本线、三个层与两个剖面。本文�
 | 图元拟合 | forge qianxing shapefit doctor/fit/gia/lua/validate |
 | 资源目录 | forge qianxing assets status/search/show/pick/emit/validate |
 | 真机试玩清单 | forge qianxing verify <game-dir> [--asset-refs <file>]（逐控件/素材/宿主前置 + 证据槽） |
+| L2 千星工程 | dsh-forge-pack init --kind qianxing → forge:status / forge:check（kind=qianxing，六项 qianxing 检查；ADR-0013） |
 | 验证栈 | node scripts/qianxing-l0.mjs（只读）、node scripts/qianxing-l1.mjs（临时图回归） |
 | 边界门禁 | node scripts/check-boundaries.mjs（npm run check:boundaries） |
 
