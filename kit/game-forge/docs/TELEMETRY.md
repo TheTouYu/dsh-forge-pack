@@ -130,3 +130,35 @@ node tools/telemetry-analyze.mjs <数据.json> [--serious-min-ms 3000] [--min-sa
 
 - `node tools/telemetry-analyze.mjs <导出> --json` 可解析、`--help` 可读、无网络请求。
 - 测试：主仓库 `test/tools-telemetry.test.js`（认真/快速混合、小样本、缺字段、坏 JSON、--json 结构）。
+
+## 8. 真实数据 → 缺陷复盘（六步，v0.7）
+
+> 来源：象棋 v1.7 玩家上传的对局（含 `moves`）直接定位 **L10 根着法排序 P0** 与 **L9 长将送负 P1**（F-20261205-01/02；R-20261205-02）。数据不是用来「看看胜率」的，是缺陷输入。
+
+前提：导出/上传若声称「可复盘」，**`moves` 必选**（逐手 `side/from/to/notation/captured/check`）。没有 `moves` 的快照只能做统计，不能定位缺陷；下一版先补字段再加功能。
+
+1. **重放**：用游戏自己的规则重放 `moves`，核对结果/`reason` 是否与对局记录一致；不一致先记为规则或记录问题，不急着改 AI。
+2. **最小复现**：截取缺陷着法前后的最小局面（局面 JSON/FEN + 一步坏着），写成固定回归用例；能一步复现就不要用整局。
+3. **回归用例**：先红（修复前必失败）→ 修复 → 绿；用例进 `npm test`，不是一次性脚本，防止同类回归。
+4. **基线**：aibench 固定局面确认「修 bug 未顺带改棋力」；同分并列局面单独记录（口径见 [DIFFICULTY.md](DIFFICULTY.md) §10）；修 bug 不 bump `configVersion`。
+5. **校准**：calibrate 相邻阶矩阵 + playoff 自对弈确认阶梯未反转；只修缺陷不调参时数字应基本不变，变了要解释。
+6. **发布记录**：`docs/TUNING.md` 记 根因 / 修复 / 验证命令与结果 / 发布版本 / 回滚目标；玩家可感知结论用一句话写清，**不贴原始 JSON**。
+
+真实案例（照抄结构，不抄业务）：
+
+- **L10 根着法排序 P0**：`noise=0 → exactRoot=false`，根着法 fail-low 返回上界 + 旧排序用 move 编码破并列 → 上界着法被顶到 PV 前并逐层污染，玩家 23 手被将死。修复：根着法仅按 `score` 降序稳定排序（并列保留上一深度顺序）。验证：同 nodeLimit 选「马2进3」与 `exactRoot=true` 最优一致。
+- **L9 长将送负 P1**：搜索重复检测一律按和棋 0，未按规则判长将方负。修复：路径记录逐手将军标记，重复命中按 `rules.detectDraw` 同语义（单方全将军 → 该方负）。实测该着修前 0（送和）→ 修后 -99/-200（不再主动循环）。
+- 修复后：`npm test` 199/199、aibench move 变化 0/32（2 个同分并列）、calibrate PASS 42s（L9→L10 未反转）、playoff PASS 72.5%；重放玩家 L10 两局不再复现旧坏着。
+- **禁止**：把玩家原始 JSON / 完整棋谱贴进 issue、群聊或公开报告；汇报只给聚合结论 + 可复现路径（脱敏见 §3）。
+
+## 9. 局域网匿名数据通道（opt-in，v0.7）
+
+> 来源：象棋 `POST /api/feedback` 匿名快照 + `feedback-report` 成为数据闭环入口（R-20261204-04/05），而旧 DEPLOY 文档写「无上传」——工具与文档冲突，v0.7 统一为「默认只读，opt-in 可回传」。
+
+- **两种模式**：只读静态（默认，无写接口）与 opt-in 匿名回传（部署方显式开启）。语义与安全边界见 [DEPLOY.md](DEPLOY.md) §6。
+- **通道**：`/api/feedback` POST 把匿名快照追加到本地 JSONL（`{receivedAt, payload}` 每行一条）；GET/静态资源仍只读；`/__health` 增加 `feedbackCount` 便于核对；默认关闭。
+- **限制**：单条 ≤512KB；校验 `app`/`schemaVersion`/`exportedAt`/`matches`；坏 JSON → 400、超大 → 413、未启用 → 405；只写本地，不转发公网。
+- **玩家侧**：游戏里必须有「上传对局数据」按钮/开关 + 一句披露（上传什么、给谁、仅局域网、可关闭）；**不得自动上传**，不得在后台扫描存档。
+- **部署侧**：JSONL 进 `.gitignore`；不记录设备标识/IP/账号；日志只留启动信息；回传开关写进发布记录。
+- **汇总**：`templates/game/tools/feedback-report.mjs` 读 JSONL → 分关胜率 / 难度票 / 认真局 / 样本告警 / `moves` 可用性；`--json` 可进 CI，`--out` 写 Markdown。
+- **闭环**：汇总结论进 `project/`（journal/retro/feedback），不要只贴终端输出；玩家可感知的问题回填 feedback 并关联任务（见 [LAB_OS.md](LAB_OS.md) §5.7）。

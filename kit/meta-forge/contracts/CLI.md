@@ -25,7 +25,7 @@
 输出约定：
 - 人读输出默认中文，简短、可复制；错误写 stderr，前缀「错误：」。
 - --json 时 stdout 只允许一个合法 JSON；人类提示写 stderr。
-- 所有命令不得联网；不得写项目文件（除明确会写的命令：handoff/retro/task/feedback/check --update-*/lab/metrics --out/init/adopt/upgrade）。
+- 所有命令不得联网；不得写项目文件（除明确会写的命令：handoff/retro/task/feedback/check --update-*/lab/metrics/init/adopt/upgrade）。metrics 写 method.json/METHOD-REPORT.md/history.jsonl（--no-history 关闭 history；--out 只改 JSON 路径；--readonly 完全不写文件）。doctor/status 严格只读。
 
 ## 2. 命令表与模块归属
 
@@ -38,11 +38,11 @@
 | feedback add/list/show/triage/close/link | 反馈一等公民 | lib/feedback/*.mjs（mf-loop） |
 | check [--update-api] [--update-budgets] | 契约/格式/交接/适配器检查 | lib/checks/run-checks.mjs（mf-core） |
 | lab sync/report | 跨项目经验聚合（retro/feedback/health → experience） | lib/lab/experience.mjs + report.mjs（mf-loop） |
-| metrics [--json] [--out <file>] | 元指标计算与快照 | lib/metrics/method.mjs（mf-loop） |
+| metrics [--json] [--out <file>] [--no-history] [--readonly] | 元指标计算与快照（含趋势） | lib/metrics/method.mjs（mf-loop） |
 | doctor [--json] | 接入健康诊断 | lib/scaffold/doctor.mjs（mf-scaffold） |
 | init | 新项目脚手架 + vendored kit | lib/scaffold/init.mjs（mf-scaffold） |
 | adopt | 已有项目补记忆层 + vendored kit | lib/scaffold/adopt.mjs（mf-scaffold） |
-| upgrade [--check] [--dry-run] [--source] [--force] | 升级 vendored kit | lib/scaffold/upgrade.mjs（mf-scaffold） |
+| upgrade [--check] [--dry-run] [--source] [--force] | 升级 vendored kit（含三方合并） | lib/scaffold/upgrade.mjs（mf-scaffold） |
 | version / help | 版本/帮助 | bin/metaf.mjs + lib/core/help.mjs（Lead） |
 
 模块接口（所有命令模块）：
@@ -112,6 +112,8 @@
 - 输出 human：每行「✓/⚠/✗ id：detail」+ 结果统计；error 数量 >0 或 --strict 下有 warning → exit 1。
 - --json：{ok, errors:[{path,message}], warnings:[{path,message}], checks:[{id,ok,detail,severity}]}。
 - --update-api/--update-budgets：v0.1 先支持 toolkit 的 API 快照/预算基线更新（最小实现：导出面 snapshot 文件写入；预算=文件行数基线）。
+- adapter-hints（v0.3）：按 ctx.adapter.acceptanceHints 检查 acceptance kind 覆盖；缺项 warning + 可执行建议。规则见 FORMATS §12。
+- 门禁覆盖（v0.3）：project/config.json 的 checks 映射在检查结束后生效——"error" 升级该检查 warning 为 error，"off" 跳过该检查（契约检查除外）。未配置行为与 v0.2 一致。
 
 ### 3.7 lab
 
@@ -125,24 +127,27 @@
 
 ### 3.8 metrics
 
-    metaf metrics [--json] [--out <file>]
+    metaf metrics [--json] [--out <file>] [--no-history] [--readonly]
 
-- 计算 ADR-0003 的 7 个元指标（见 FORMATS §12），输出 human 报告；--json 输出 {schemaVersion, generatedAt, project, metrics:{...}, actions:[]}；--out 默认 metrics/method.json（只重定向 JSON）；Markdown 报告始终写 metrics/METHOD-REPORT.md（v0.1 契约如此，需要零写入时用 --json 且不改 --out）。
-- 只读项目；写 metrics/ 快照（若指定 --out 或默认写）。
+- 计算 ADR-0003 的 8 个元指标（见 FORMATS §16），输出 human 报告；--json 输出 {schemaVersion, generatedAt, project, metrics:{...}, actions:[]}（actions 固定 8 条，每指标一条可执行动作）；--out 默认 metrics/method.json（只重定向 JSON）；Markdown 报告始终写 metrics/METHOD-REPORT.md（v0.1 契约如此）。
+- 趋势：默认把本次快照追加 metrics/history.jsonl（一行一个 JSON，保留最近 200 条）并在报告写「## 与上次对比」；--no-history 关闭历史读写（报告不做对比），用于只读验收/零写入场景（如 e2e 自举 --out /tmp）。
+- 只读项目；写 metrics/ 快照（默认 method.json + METHOD-REPORT.md + history.jsonl；--out 只改 JSON 路径）。
+- --readonly（v0.3）：零写入只读评估，不写 method.json / METHOD-REPORT.md / history.jsonl；--json 输出含 "readonly": true，human 报告照常打印。用于只读观察被接入项目（如 xiangqi/stardust 的 verifiedBy 回填），不修改目标仓库。
 
 ### 3.9 doctor / init / adopt / upgrade
 
 见 lib/scaffold/*.mjs 与 ADR-0002。要点：
-- doctor：只读，findings（error/warn/info）+ 建议动作 + exit 1 当有 error。
-- init：--kind <generic|game|app|lib|research> --name <name> --dir <dir> [--git-init] [--force] [--json]；复制 templates/<kind>/** 与公共骨架、vendor kit、写 project/config.json、生成 HANDOFF、打印下一步。
-- adopt：--dir <existing> [--kind] [--name] [--force] [--json]；只补缺失，不覆盖；AGENTS 追加约束块（已有标记块则跳过）；package.json 存在时补 metaf:* 脚本；vendor kit；打印变化清单。
-- upgrade：见 ADR-0002；--check 只报告版本/漂移 exit 0（有漂移 warning）；--dry-run 列文件；--force 覆盖本地修改；升级后写 .metaf/manifest.json。
+- doctor：只读，findings（error/warn/info）+ 建议动作 + exit 1 当有 error。v0.3 起对适配器 hints 输出建议：game/app 项目缺少可用 acceptance kind、缺 CONTRACT/ART-BIBLE/PROVENANCE 等材料与制作证据时给 info/warn 与修复命令（material/production hints 可发现）。
+- init：--kind <generic|game|app|lib|research> --name <name> --dir <dir> [--git-init] [--force] [--json]；复制 templates/<kind>/** 与公共骨架、vendor kit、写 project/config.json、生成 HANDOFF、打印下一步。v0.3 起同时写 .metaf/base/ 快照。
+- adopt：--dir <existing> [--kind] [--name] [--force] [--json]；只补缺失，不覆盖；AGENTS 追加约束块（已有标记块则跳过）；package.json 存在时补 metaf:* 脚本；vendor kit；打印变化清单。v0.3 起同时写 .metaf/base/ 快照（--force 以当前 kit 为基线重建）。
+- upgrade：见 ADR-0002；--check 只报告版本/漂移 exit 0（有漂移 warning）；--dry-run 列文件；--force 覆盖本地修改；升级后写 .metaf/manifest.json。v0.3 起对「本地修改 + 上游更新」做文本行级三方合并（base 来自 .metaf/base/）：非冲突自动合并（action=merge），冲突保留本地并把上游候选写到 .metaf/conflicts/<相对路径>（action=conflict）；无 base 的旧项目退回 v0.2 行为。--check/--dry-run 的 JSON 增加 merge/conflict 计数与明细。
 
 ## 4. vendored kit 模式
 
 - 目标仓库结构：metaf/bin/metaf.mjs + metaf/lib/**（完整 kit）+ metaf/templates/**（供 vendored 环境 adopt/init 使用）+ .metaf/config.json + .metaf/manifest.json。
 - .metaf/config.json：{schemaVersion:1, kitVersion, installedAt, sourcePath, template, manifestVersion:1}。
-- .metaf/manifest.json：{schemaVersion:1, files:{"相对路径":"sha256"}}，用于 upgrade 检测本地修改。
+- .metaf/manifest.json：{schemaVersion:1, files:{"相对路径":"sha256"}}，用于 upgrade 检测本地修改；v0.3 起三方合并成功的文件记合并后内容 sha256（最后写入基线），冲突保留仍记上游期望 sha256。
+- .metaf/base/<相对路径>：上游 kit 内容快照（三方合并 base，见 FORMATS §14）；.metaf/conflicts/<相对路径>：合并冲突时的上游候选（不覆盖本地）。
 - 目标仓库 package.json scripts（若存在）：metaf/metaf:status/metaf:handoff/metaf:retro/metaf:task/metaf:feedback/metaf:check/metaf:lab/metaf:metrics/metaf:doctor。
 - vendored 运行方式：node metaf/bin/metaf.mjs ...；lib 内部相对 import，不能依赖仓库根之外的文件。
 

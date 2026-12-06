@@ -58,6 +58,12 @@ npm run forge -- task claim <id> --owner <name>
 - 验收命令与报告格式（branch / commits / files / evidence / risks / next）；
 - 完成后 `task close <id> --result "..."` 并给 Lead 发报告。
 
+## 3.5 批次切分与顺延纪律（v0.7）
+
+- 批量反馈先分诊再开工：A = P0 止血 → B = 体验 → C = 系统，每批一次发布窗口；一批内的卡写域不重叠，不混装功能。
+- 决策点先给「建议默认值 + 影响」，用户一句话即可开工；不要停下来等用户逐条设计。
+- 顺延项（本期不做）写进 next 第一任务 + handoff 声明 + 契约草案，不进发布候选；案例见 [experience/cases/xiangqi-2026-12-04.md](../../../experience/cases/xiangqi-2026-12-04.md) 与 docs/TEAM_LEAD.md §3.5。
+
 ## 4. 验收（Lead 亲自跑，不转包）
 
 - [ ] `npm run forge -- check` 绿（契约/架构/预算/文档链接）
@@ -65,6 +71,13 @@ npm run forge -- task claim <id> --owner <name>
 - [ ] 无新增运行时依赖；无跨层 import；无 `Math.random()`（模拟逻辑）
 - [ ] 契约无破坏性改动（有则先更新 `docs/CONTRACT.md` 并广播）
 - [ ] 队友的 diff 只落在其写域；commit 信息可回溯
+- [ ] 玩家可感知状态有永久快照 + 验收句（覆盖矩阵无缺口）；装备五面联动、AI phase 断言通过
+- [ ] 快照确定性：单场景 = all、all 两遍 sha256 一致；终图为 dpr2
+- [ ] 发布前独立 verifier（fresh context，只读 diff）verdict 已看，P0/P1 修复复验
+
+**发布前独立审计（v0.7）**：verifier 不参与实现、不改代码，专查恒真断言 / 快照污染 / 不可达 UI / 证据不符 / 矩阵缺口；P0 必修，P1 修复+补回归后才发布（详见 docs/ITERATION.md §15）。
+
+**终验串行（v0.7）**：多写域并行时等所有队友停写，Lead 串行跑 `npm test` → `npm run check` → dpr2 终图 → bench/校准；像素/时限断言高负载偶发失败，先单文件复跑、冷却 60s 再怀疑代码。队友只跑定向测试。
 
 ## 5. 合并（Lead 独占）
 
@@ -105,4 +118,6 @@ npm run forge:handoff -- --check
 - 把整仓库 URL 丢给队友，让他们自己找 → 上下文爆炸、写域重叠。
 - Lead 自己长时间写实现 → 没人做集成与验收。
 - 合并后不跑 check / 不更新 state → 下一会话接手即错。
-- 把"验收"口头说说，没有命令与截图证据 → 回回归无法发现。
+- 把"验收"口头说说，没有命令与截图证据 → 回归无法发现。
+- 内部 verify 全绿就发布、跳过独立审计 → 恒真断言/快照污染漏到线上。
+- 多批攒一次发布 / 顺延项口头说说 → 出问题无法按批回滚，下会话丢任务。

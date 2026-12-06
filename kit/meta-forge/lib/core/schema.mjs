@@ -121,6 +121,17 @@ export function validateConfig(config) {
       });
     }
   }
+  // v0.3 可选门禁覆盖：{ "<checkId>": "error" | "off" }（FORMATS §4/§12；缺省 = 保持检查默认 severity）。
+  if (config.checks !== undefined) {
+    if (!isObject(config.checks)) {
+      pushError(result, 'checks', '必须是对象：{ "<checkId>": "error" | "off" }');
+    } else {
+      for (const [id, mode] of Object.entries(config.checks)) {
+        if (!id) pushError(result, 'checks', 'checkId 必须是非空字符串');
+        if (mode !== 'error' && mode !== 'off') pushError(result, 'checks.' + id, '必须为 error|off');
+      }
+    }
+  }
   return result;
 }
 

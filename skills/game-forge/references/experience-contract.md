@@ -76,3 +76,13 @@ npm run forge -- experience scan <game-dir> --json   # 证据落 experience/evid
 1. 我新增的每个内容资产，玩家在哪个界面、第几秒能看见？
 2. 遮住角色名，玩家能说出这七个角色玩法差异吗（≥6/7）？
 3. 除工程证据外，我有没有一条真人试玩证据（原话 + 评分 + 截图路径）？
+4. 新增的每个玩家可感知状态，有没有进永久快照矩阵并通过独立审计？
+
+## 8. 覆盖矩阵与独立审计（v0.7）
+
+- **覆盖缺口型假阳性**：玩家可感知状态没有永久快照/验收句/断言 → 即使 `npm test` 全绿也判阻塞（定义见 docs/EXPERIENCE-ACCEPTANCE.md §12）。
+- 每个可感知状态 = 1 个永久快照场景 + 1 句验收标准；矩阵模板 `templates/game/docs/EXPERIENCE-ACCEPTANCE.md`，场景名冻结。
+- **装备→五面联动**：对局 HUD → 结算 → 选关 → 收藏 → 主菜单，缺一即漏检（v1.4 对局 HUD 头像框反例）。
+- **AI 文案 phase 断言**：`phase=endgame` 全文不得出现「开局」；阶段词集中管理。
+- **发布前独立审计**：fresh-context verifier 只读 diff，专查恒真断言/快照污染/不可达 UI；P0/P1 修复复验后才发布。
+- 快照确定性三规则与 dpr2 证据见 docs/ITERATION.md §11；真实数据缺陷六步见 docs/TELEMETRY.md §8。

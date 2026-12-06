@@ -110,6 +110,7 @@ npm run experience:check
 
 ## 上游与许可
 
+- 内置版本：MetaForge **0.3.1** · GameForge **0.7.1**（2026-12-06 同步；本版含「迭代环路效率」专项：验收档位与证据复用、reentryCost 2.0 全量回接、测试临时目录卫生、snapshot-check 构建指纹增量缓存）
 - 上游：[TheTouYu/meta-forge](https://github.com/TheTouYu/meta-forge) · [TheTouYu/game-forge](https://github.com/TheTouYu/game-forge)（均 MIT）
 - 本仓库 MIT，版权 2026 TheTouYu。
 - npm 发布时 `package.json` 的 `files` 会把 `kit/` 一起带上（约 3 MB），无需构建。

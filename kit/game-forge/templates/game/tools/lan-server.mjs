@@ -1,31 +1,38 @@
 #!/usr/bin/env node
 // tools/lan-server.mjs — 局域网静态服务模板：把 dist/ 提供给同一 Wi-Fi 下的手机/平板/电脑。
 // 特性：路径穿越防护、MIME、ETag/304、HTML no-cache、CSP、/__health JSON、dist 缺失 503。
-// 只读静态文件，无上传、无网络外呼；零依赖（仅 node: 内置模块）。
+// 默认只读静态文件、无上传、无网络外呼；零依赖（仅 node: 内置模块）。
+// opt-in 数据通道：--feedback <file> 开启后，POST /api/feedback 把匿名玩家快照追加到本地 JSONL
+//   （默认关闭；只写本地文件、仅局域网、不联网；GET/HEAD 仍只读）。
 //
 // 用法:
-//   node tools/lan-server.mjs [--root dist] [--host 0.0.0.0] [--port 8080] [--json] [--help]
+//   node tools/lan-server.mjs [--root dist] [--host 0.0.0.0] [--port 8080] [--feedback data/feedback.jsonl] [--json] [--help]
 //
 // 退出码: 0 正常启动；1 参数/端口错误（中文说明）。
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { appendFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { networkInterfaces } from 'node:os';
 
 const HELP = [
-  'lan-server — 局域网静态服务模板（零依赖、只读、无上传）',
+  'lan-server — 局域网静态服务模板（零依赖；默认只读，--feedback 可选匿名回传）',
   '',
   '用法: node tools/lan-server.mjs [选项]',
   '',
   '选项:',
-  '  --root <dir>   静态根目录（默认 dist，通常是指向 .releases 的符号链接）',
-  '  --host <host>  监听地址（默认 0.0.0.0，局域网可见；仅本机可传 127.0.0.1）',
-  '  --port <n>     端口（默认 8080；0 = 随机端口，便于测试）',
-  '  --json         启动完成后输出一行 JSON（含实际端口，供 deploy/测试解析）',
-  '  --help         显示本帮助',
+  '  --root <dir>        静态根目录（默认 dist，通常是指向 .releases 的符号链接）',
+  '  --host <host>       监听地址（默认 0.0.0.0，局域网可见；仅本机可传 127.0.0.1）',
+  '  --port <n>          端口（默认 8080；0 = 随机端口，便于测试）',
+  '  --feedback <file>   开启 opt-in 匿名反馈通道：POST /api/feedback 追加 JSONL 到该文件',
+  '                      （默认关闭；只写本地文件、仅局域网、不联网；上限 512 KB）',
+  '  --json              启动完成后输出一行 JSON（含实际端口，供 deploy/测试解析）',
+  '  --help              显示本帮助',
   '',
-  '接口: /__health → { ok, name, version, head, releases, root, uptimeMs }；dist 缺失时 503。',
-  '安全: 拒绝路径穿越、只接受 GET/HEAD、HTML 加 CSP、静态资源 ETag 重验证。',
+  '接口: /__health → { ok, name, version, head, releases, root, uptimeMs, feedbackCount }；dist 缺失时 503。',
+  '      POST /api/feedback → 仅在 --feedback 开启时可用：校验 app/schemaVersion/exportedAt/matches，',
+  '      匿名追加一行 { receivedAt, payload } 到本地 JSONL；200 / 400（坏 JSON 或 schema 不符）/ 413（超大）。',
+  '安全: 拒绝路径穿越、只接受 GET/HEAD（+ opt-in 的 POST /api/feedback）、HTML 加 CSP、静态资源 ETag 重验证。',
+  '隐私: 默认无上传、无网络外呼；开启后数据也只落本机文件，不记录设备标识。',
 ].join('\n');
 
 class CliError extends Error {}
@@ -33,11 +40,20 @@ class CliError extends Error {}
 function fail(message) { throw new CliError(message); }
 
 function parseArgs(argv) {
-  const options = { root: 'dist', host: '0.0.0.0', port: 8080, json: false, help: false };
+  const options = { root: 'dist', host: '0.0.0.0', port: 8080, feedback: null, json: false, help: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') { options.help = true; continue; }
     if (arg === '--json') { options.json = true; continue; }
+    if (arg === '--feedback') {
+      const value = argv[i + 1];
+      if (value === undefined || value === '' || value.startsWith('--')) {
+        fail('--feedback 需要一个 JSONL 文件路径（如 data/feedback.jsonl；不传 = 关闭反馈通道）');
+      }
+      options.feedback = value;
+      i += 1;
+      continue;
+    }
     if (arg === '--root' || arg === '--host' || arg === '--port') {
       const value = argv[i + 1];
       if (value === undefined || value === '' || (value.startsWith('--') && arg !== '--host')) fail(arg + ' 需要一个值');
@@ -60,12 +76,34 @@ function parseArgs(argv) {
 const ROOT = resolve(parseRootPath(process.argv.slice(2)));
 const NAME = 'game-forge-lan-server';
 const STARTED = Date.now();
+// opt-in 匿名反馈通道：--feedback <file> 才开启；默认关闭 = 纯只读静态服务。
+const FEEDBACK_MAX_BYTES = 512 * 1024;
+const FEEDBACK_PATH = parseFeedbackPath(process.argv.slice(2));
+let feedbackCount = FEEDBACK_PATH ? countFeedbackLines(FEEDBACK_PATH) : 0;
 
 function parseRootPath(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--root' && argv[i + 1]) return resolve(argv[i + 1]);
   }
   return resolve('dist');
+}
+
+/** --feedback <file>：返回解析后的绝对路径；未开启返回 null（默认关闭）。 */
+function parseFeedbackPath(argv) {
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--feedback' && argv[i + 1] && !argv[i + 1].startsWith('--')) return resolve(argv[i + 1]);
+  }
+  return null;
+}
+
+/** 启动时数一遍已有 JSONL 行数（供 /__health 的 feedbackCount）。 */
+function countFeedbackLines(file) {
+  try {
+    if (!existsSync(file)) return 0;
+    return readFileSync(file, 'utf8').split('\n').filter((line) => line.trim()).length;
+  } catch (error) {
+    return 0;
+  }
 }
 
 const MIME = {
@@ -146,6 +184,7 @@ function healthPayload() {
     releases: countReleases(ROOT),
     root: ROOT,
     uptimeMs: Date.now() - STARTED,
+    feedbackCount,
     now: new Date().toISOString(),
     error: missing ? 'dist 缺失：' + ROOT + '（请先跑 node tools/build.mjs / node tools/deploy.mjs）' : undefined,
   };
@@ -190,16 +229,86 @@ function lanUrls(port) {
   return urls;
 }
 
+/** 校验匿名玩家快照（逐字段给出可定位的中文错误）；合法返回 null。 */
+function validateFeedback(payload) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return 'payload 必须是 JSON 对象';
+  if (typeof payload.app !== 'string' || !payload.app.trim()) return '缺少 app 字段（应用名，如 "my-game"）';
+  if (payload.schemaVersion !== 1) {
+    return 'schemaVersion 必须为 1（收到：' + JSON.stringify(payload.schemaVersion) + '；见 docs/TELEMETRY.md）';
+  }
+  if (typeof payload.exportedAt !== 'string' || !payload.exportedAt) return '缺少 exportedAt（ISO 8601 导出时间）';
+  if (!Array.isArray(payload.matches)) return '缺少 matches 数组（对局记录）';
+  return null;
+}
+
+/** 追加一行 { receivedAt, payload } 到本地 JSONL；只写本地文件，绝不外发。 */
+function storeFeedback(payload) {
+  mkdirSync(dirname(FEEDBACK_PATH), { recursive: true });
+  appendFileSync(FEEDBACK_PATH, JSON.stringify({ receivedAt: new Date().toISOString(), payload }) + '\n', 'utf8');
+  feedbackCount += 1;
+}
+
+/** POST /api/feedback：512KB 上限 → JSON 解析 → schema 校验 → 追加 JSONL。 */
+function handleFeedback(req, res) {
+  const chunks = [];
+  let size = 0;
+  let oversize = false;
+  req.on('data', (chunk) => {
+    if (oversize) return;
+    size += chunk.length;
+    if (size > FEEDBACK_MAX_BYTES) {
+      oversize = true;
+      sendJson(res, 413, {
+        ok: false,
+        error: '快照过大：上限 ' + (FEEDBACK_MAX_BYTES / 1024) + ' KB（已收到 ' + size + ' 字节）',
+      });
+      return;
+    }
+    chunks.push(chunk);
+  });
+  req.on('end', () => {
+    if (oversize) return;
+    let payload = null;
+    try {
+      payload = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    } catch (error) {
+      sendJson(res, 400, { ok: false, error: 'JSON 解析失败：请求体不是合法 JSON' });
+      return;
+    }
+    const invalid = validateFeedback(payload);
+    if (invalid) {
+      sendJson(res, 400, { ok: false, error: invalid });
+      return;
+    }
+    try {
+      storeFeedback(payload);
+    } catch (error) {
+      sendJson(res, 500, { ok: false, error: '落盘失败：' + ((error && error.message) || error) });
+      return;
+    }
+    sendJson(res, 200, { ok: true, stored: true, count: feedbackCount });
+  });
+  req.on('error', () => { try { res.destroy(); } catch (error) { /* 忽略 */ } });
+}
+
 function createHandler() {
   return (req, res) => {
     const pathname = (req.url || '/').split('?')[0];
-    if (pathname === '/__health') {
-      const payload = healthPayload();
-      sendJson(res, payload.ok ? 200 : 503, payload);
+    // opt-in 数据通道：只有显式 --feedback 开启时才接受 POST /api/feedback；GET/HEAD 仍走只读静态逻辑。
+    if (pathname === '/api/feedback' && req.method === 'POST' && FEEDBACK_PATH) {
+      handleFeedback(req, res);
       return;
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
-      sendText(res, 405, '405 Method Not Allowed：只支持 GET/HEAD（静态只读服务）');
+      const hint = pathname === '/api/feedback' && !FEEDBACK_PATH
+        ? '；POST /api/feedback 未启用（启动时加 --feedback <文件> 开启匿名反馈通道）'
+        : '';
+      sendText(res, 405, '405 Method Not Allowed：只支持 GET/HEAD（静态只读服务）' + hint);
+      return;
+    }
+    if (pathname === '/__health') {
+      const payload = healthPayload();
+      sendJson(res, payload.ok ? 200 : 503, payload);
       return;
     }
     if (!existsSync(ROOT)) {
@@ -271,7 +380,15 @@ function main(argv) {
       const port = address && typeof address === 'object' ? address.port : options.port;
       const url = 'http://127.0.0.1:' + port + '/';
       if (wantsJson) {
-        console.log(JSON.stringify({ ok: true, name: NAME, host: options.host, port, url, root }));
+        console.log(JSON.stringify({
+          ok: true,
+          name: NAME,
+          host: options.host,
+          port,
+          url,
+          root,
+          feedback: { enabled: !!FEEDBACK_PATH, file: FEEDBACK_PATH, count: feedbackCount },
+        }));
         return;
       }
       console.log('game-forge 局域网静态服务已启动');
@@ -279,8 +396,14 @@ function main(argv) {
       for (const entry of lanUrls(port)) console.log('  局域网: ' + entry.url + '  (' + entry.name + ')');
       console.log('  根目录: ' + root);
       console.log('  探活:   ' + url + '__health');
+      if (FEEDBACK_PATH) {
+        console.log('  反馈通道: POST /api/feedback → ' + FEEDBACK_PATH + '（匿名 JSONL、仅局域网、不联网）');
+        console.log('  已收到:   ' + feedbackCount + ' 份快照（/__health 的 feedbackCount 会随上传增长）');
+      }
       if (!existsSync(root)) console.log('  警告: 根目录不存在，访问将返回 503；先运行 node tools/build.mjs 或 node tools/deploy.mjs。');
-      console.log('  只读服务：只接受 GET/HEAD，不上传、不联网；Ctrl+C 停止。');
+      console.log(FEEDBACK_PATH
+        ? '  静态只读 + opt-in 匿名反馈（只写本地文件，不上传外网）；Ctrl+C 停止。'
+        : '  只读服务：只接受 GET/HEAD，不上传、不联网；Ctrl+C 停止。');
     });
     process.on('SIGTERM', () => { server.close(() => process.exit(0)); });
     process.on('SIGINT', () => { server.close(() => process.exit(0)); });

@@ -13,7 +13,7 @@
 | `npm run forge:handoff -- --check` | 校验标题/行数/占位符/HEAD 是否对得上；失败 exit 1 |
 | `npm run forge:handoff -- --prompt` | 只打印新会话开场白（≤12 行） |
 | `npm run forge:retro -- --notes s --next s` | 写 retro JSON + journal，更新 state.nextActions |
-| `npm run forge:retro -- --friction "tag: detail"` | 追加一条摩擦（tag: `context|api|perf|docs|tooling|content|team`） |
+| `npm run forge:retro -- --friction "tag: detail"` | 追加一条摩擦（tag: `context|api|perf|docs|tooling|content|team|product|ux|balance|data|liveops|perception|growth`，与 schema 同一来源） |
 | `npm run forge:retro -- --no-share` | 不参与跨仓库经验回流 |
 
 等价写法：`npm run forge -- <子命令>` 与 `node bin/forge.mjs <子命令>`（参数相同）。
@@ -81,3 +81,27 @@ npm run forge:retro -- --notes "..." --next "..."
 npm run forge:handoff
 npm run forge:handoff -- --check
 `@
+
+## 7. 批量反馈分诊（v0.7）
+
+一次试玩收到 5–10 条反馈时，不要一条一条零散开工——先落盘、再分诊、再按批交付。
+
+`@bash
+# 1. 原话逐条落盘（source=player；截图/数据用 --evidence；同义问题会自动 fingerprint 查重）
+npm run forge -- feedback add --verbatim "玩家原话" --summary "一句话问题" --source player --tag perception --severity high
+npm run forge -- feedback list --status open
+# 2. 建汇总文档 docs/PLAYER-FEEDBACK-YYYY-MM-DD.md（模板 templates/game/docs/PLAYER-FEEDBACK.md）
+#    逐条：原话/判定/根因/证据/方案/验收 + 批次 + 决策点（建议默认值）
+# 3. 批次建卡：A=P0 止血 / B=体验 / C=系统（每批一次发布窗口，写域不重叠）
+npm run forge -- task new --title "批次 A：<P0 项>" --feedback F-... --scope <写域> --acceptance "<命令+证据>"
+npm run forge -- task pack <id>
+npm run forge -- task claim <id> --owner <name>
+# 4. 每批收尾：终验串行 → 独立审计 → 发布；反馈闭环写证据
+npm run forge -- task close <id> --result "完成 + 证据"
+npm run forge:retro -- --notes "批次 A/B/C 进展" --next "下一批"
+npm run forge:handoff
+npm run forge -- check
+`@
+
+- 批次状态与决策点回填到汇总文档；未做项标 `⏳ 未做（批次 X）`，并写进 next 第一任务，不静默消失。
+- 前后端约定/契约变化先改 `docs/CONTRACT.md` 再改代码；真实数据缺陷复盘见 docs/TELEMETRY.md §8。

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "kind": "qianxing-host-resources",
+  "note": "宿主消费的资源清单：nodeGraphs=服务端逻辑（gsts TS），lua-scripts=客户端 Lua（assets:scripts 登记），client-ui=客户端控件树（assets:ui create）。",
+  "resources": [
+    {
+      "kind": "node-graph",
+      "id": "wave-spawn",
+      "source": "logic-plan.json#nodeGraphs",
+      "owner": "qianxing/generate/project.mjs",
+      "hostCommand": "gsts -c gsts.config.ts（批量编译）"
+    },
+    {
+      "kind": "lua-script",
+      "id": "hud",
+      "panel": "hud",
+      "source": "lua/hud.lua",
+      "owner": "qianxing/generate/lua.mjs",
+      "hostCommand": "gsts assets:scripts register --path <lua> && gsts assets:scripts mount --host <控件guid> --script <脚本guid>"
+    },
+    {
+      "kind": "lua-script",
+      "id": "result",
+      "panel": "result",
+      "source": "lua/result.lua",
+      "owner": "qianxing/generate/lua.mjs",
+      "hostCommand": "gsts assets:scripts register --path <lua> && gsts assets:scripts mount --host <控件guid> --script <脚本guid>"
+    },
+    {
+      "kind": "client-ui",
+      "id": "hud",
+      "source": "client-ui/controls.json",
+      "owner": "qianxing/generate/clientui.mjs",
+      "hostCommand": "gsts assets:ui create --type client-container --on layout:<ID> / create --type client-<kind> --on container:<容器节点ID>"
+    },
+    {
+      "kind": "client-ui",
+      "id": "result",
+      "source": "client-ui/controls.json",
+      "owner": "qianxing/generate/clientui.mjs",
+      "hostCommand": "gsts assets:ui create --type client-container --on layout:<ID> / create --type client-<kind> --on container:<容器节点ID>"
+    }
+  ]
+}

@@ -1,0 +1,971 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "qianxing/generate/clientui.mjs",
+  "generatorVersion": "0.1.0",
+  "game": {
+    "id": "pixel-tower-guard",
+    "name": "像素守塔人"
+  },
+  "editorVersion": "7.2（2026-11-04 更新）",
+  "docs": {
+    "clientApi": "mhtakr07vej4",
+    "tutorial": "mhbgxf0nynww",
+    "entry": "mh29wpicgvh0"
+  },
+  "officialControlCount": 11,
+  "officialControlClasses": [
+    "ClientUIContainerControl",
+    "ClientUITextBoxControl",
+    "ClientUITextWindowControl",
+    "ClientUIImageControl",
+    "ClientUIAnimationControl",
+    "ClientUIFullscreenAnimationControl",
+    "ClientUIPresetButtonControl",
+    "ClientUIKeyHintControl",
+    "ClientUICursorEventAreaControl",
+    "ClientUIGridScrollerControl",
+    "ClientUIReferenceControl"
+  ],
+  "surfaces": [
+    "floating-page",
+    "layout"
+  ],
+  "panels": [
+    {
+      "id": "hud",
+      "name": "战斗 HUD",
+      "surface": "layout",
+      "layoutId": "默认布局",
+      "template": "hud-panel",
+      "luaModule": "hud",
+      "luaPath": "lua/hud.lua",
+      "containerId": "hud-root",
+      "containerName": "HUD 容器",
+      "clientScript": {
+        "id": "hud",
+        "path": "lua/hud.lua",
+        "entry": "OnStart",
+        "hooks": [
+          "OnUpdate"
+        ],
+        "requires": [],
+        "paramKeys": [
+          "hud_cursor_layer",
+          "hud_fullscreen_flash",
+          "hud_hint_interact",
+          "hud_hud_root",
+          "hud_intro_animation",
+          "hud_inventory_grid",
+          "hud_score_text",
+          "hud_start_button",
+          "hud_title_image",
+          "hud_tutorial_ref",
+          "hud_wave_banner"
+        ]
+      },
+      "bridge": {
+        "scriptToServer": [
+          {
+            "signal": "start_game",
+            "params": [
+              {
+                "type": "string",
+                "value": "hud"
+              }
+            ],
+            "note": "开始按钮 → 服务器开始波次"
+          },
+          {
+            "signal": "interact",
+            "params": [
+              {
+                "type": "int",
+                "value": 1
+              }
+            ],
+            "note": "交互键 → 服务器事件"
+          }
+        ],
+        "serverToScript": [
+          {
+            "signal": "score_changed",
+            "handler": {
+              "action": "set-text",
+              "control": "score-text",
+              "paramIndex": 1,
+              "prefix": "得分："
+            },
+            "note": "服务器节点图发送客户端脚本信号"
+          }
+        ]
+      },
+      "indexIds": {
+        "hud-root": {
+          "key": "hud_hud_root",
+          "indexId": null,
+          "luaVar": "IDX.hud_hud_root",
+          "scriptParam": "hud_hud_root",
+          "parentId": null,
+          "depth": 0
+        },
+        "score-text": {
+          "key": "hud_score_text",
+          "indexId": 100001,
+          "luaVar": "IDX.hud_score_text",
+          "scriptParam": "hud_score_text",
+          "parentId": "hud-root",
+          "depth": 1
+        },
+        "title-image": {
+          "key": "hud_title_image",
+          "indexId": null,
+          "luaVar": "IDX.hud_title_image",
+          "scriptParam": "hud_title_image",
+          "parentId": "hud-root",
+          "depth": 1
+        },
+        "wave-banner": {
+          "key": "hud_wave_banner",
+          "indexId": null,
+          "luaVar": "IDX.hud_wave_banner",
+          "scriptParam": "hud_wave_banner",
+          "parentId": "hud-root",
+          "depth": 1
+        },
+        "inventory-grid": {
+          "key": "hud_inventory_grid",
+          "indexId": null,
+          "luaVar": "IDX.hud_inventory_grid",
+          "scriptParam": "hud_inventory_grid",
+          "parentId": "hud-root",
+          "depth": 1
+        },
+        "hint-interact": {
+          "key": "hud_hint_interact",
+          "indexId": null,
+          "luaVar": "IDX.hud_hint_interact",
+          "scriptParam": "hud_hint_interact",
+          "parentId": "hud-root",
+          "depth": 1
+        },
+        "start-button": {
+          "key": "hud_start_button",
+          "indexId": null,
+          "luaVar": "IDX.hud_start_button",
+          "scriptParam": "hud_start_button",
+          "parentId": "hud-root",
+          "depth": 1
+        },
+        "cursor-layer": {
+          "key": "hud_cursor_layer",
+          "indexId": null,
+          "luaVar": "IDX.hud_cursor_layer",
+          "scriptParam": "hud_cursor_layer",
+          "parentId": "hud-root",
+          "depth": 1
+        },
+        "intro-animation": {
+          "key": "hud_intro_animation",
+          "indexId": null,
+          "luaVar": "IDX.hud_intro_animation",
+          "scriptParam": "hud_intro_animation",
+          "parentId": "hud-root",
+          "depth": 1
+        },
+        "fullscreen-flash": {
+          "key": "hud_fullscreen_flash",
+          "indexId": null,
+          "luaVar": "IDX.hud_fullscreen_flash",
+          "scriptParam": "hud_fullscreen_flash",
+          "parentId": "hud-root",
+          "depth": 1
+        },
+        "tutorial-ref": {
+          "key": "hud_tutorial_ref",
+          "indexId": null,
+          "luaVar": "IDX.hud_tutorial_ref",
+          "scriptParam": "hud_tutorial_ref",
+          "parentId": "hud-root",
+          "depth": 1
+        }
+      },
+      "controls": [
+        {
+          "id": "hud-root",
+          "controlId": "hud-root",
+          "name": "HUD 容器",
+          "type": "ClientUIContainerControl",
+          "kind": "client-container-node",
+          "code": 91,
+          "officialQuery": "ContainerControl",
+          "doc": "mhtakr07vej4",
+          "usage": "组织父子关系；整体移动/缩放/隐藏；划分交互范围、控制事件穿透；父动子随",
+          "implicit": false,
+          "parentId": null,
+          "indexKey": "hud_hud_root",
+          "indexId": null,
+          "indexIdAssigned": false,
+          "lua": {
+            "var": "IDX.hud_hud_root",
+            "indexParam": "hud_hud_root",
+            "runtime": "game.GetClientUIControl(IDX.hud_hud_root)"
+          },
+          "surface": "layout",
+          "placement": {
+            "order": 0,
+            "parentId": null,
+            "siblingIndex": 0,
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 1280,
+              "y": 720
+            },
+            "anchor": null,
+            "pivot": null,
+            "engineDefaults": false
+          },
+          "props": {
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 1280,
+              "y": 720
+            },
+            "showCursor": false
+          },
+          "notes": [],
+          "children": [
+            {
+              "id": "score-text",
+              "controlId": "score-text",
+              "name": "分数",
+              "type": "ClientUITextBoxControl",
+              "kind": "client-textbox",
+              "code": 84,
+              "officialQuery": "TextBoxControl",
+              "doc": "mhtakr07vej4",
+              "usage": "标题/数值/提示；脚本改文字字号颜色背景对齐；计数/逐字出现效果",
+              "implicit": false,
+              "parentId": "hud-root",
+              "indexKey": "hud_score_text",
+              "indexId": 100001,
+              "indexIdAssigned": true,
+              "lua": {
+                "var": "IDX.hud_score_text",
+                "indexParam": "hud_score_text",
+                "runtime": "game.GetClientUIControl(IDX.hud_score_text)"
+              },
+              "surface": "layout",
+              "placement": {
+                "order": 1,
+                "parentId": "hud-root",
+                "siblingIndex": 0,
+                "position": {
+                  "x": -420,
+                  "y": 280
+                },
+                "size": {
+                  "x": 360,
+                  "y": 56
+                },
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": false
+              },
+              "props": {
+                "position": {
+                  "x": -420,
+                  "y": 280
+                },
+                "size": {
+                  "x": 360,
+                  "y": 56
+                },
+                "text": "得分：0",
+                "fontSize": 28,
+                "horizontalAlignment": "Left"
+              },
+              "notes": [],
+              "children": []
+            },
+            {
+              "id": "title-image",
+              "controlId": "title-image",
+              "name": "标题图",
+              "type": "ClientUIImageControl",
+              "kind": "client-image",
+              "code": 96,
+              "officialQuery": "ImageControl",
+              "doc": "mhtakr07vej4",
+              "usage": "显示图片资源；颜色透明度；填充/遮罩进度；静态引用图片资产",
+              "implicit": false,
+              "parentId": "hud-root",
+              "indexKey": "hud_title_image",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.hud_title_image",
+                "indexParam": "hud_title_image",
+                "runtime": "game.GetClientUIControl(IDX.hud_title_image)"
+              },
+              "surface": "layout",
+              "placement": {
+                "order": 2,
+                "parentId": "hud-root",
+                "siblingIndex": 1,
+                "position": {
+                  "x": 0,
+                  "y": 250
+                },
+                "size": {
+                  "x": 480,
+                  "y": 120
+                },
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": false
+              },
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": 250
+                },
+                "size": {
+                  "x": 480,
+                  "y": 120
+                },
+                "fillType": "Horizontal",
+                "fillAmount": 0
+              },
+              "notes": [],
+              "children": []
+            },
+            {
+              "id": "wave-banner",
+              "controlId": "wave-banner",
+              "name": "波次横幅",
+              "type": "ClientUITextWindowControl",
+              "kind": "client-textwindow",
+              "code": 94,
+              "officialQuery": "TextWindowControl",
+              "doc": "mhtakr07vej4",
+              "usage": "任务说明/日志/长故事内容；支持滚动",
+              "implicit": false,
+              "parentId": "hud-root",
+              "indexKey": "hud_wave_banner",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.hud_wave_banner",
+                "indexParam": "hud_wave_banner",
+                "runtime": "game.GetClientUIControl(IDX.hud_wave_banner)"
+              },
+              "surface": "layout",
+              "placement": {
+                "order": 3,
+                "parentId": "hud-root",
+                "siblingIndex": 2,
+                "position": {
+                  "x": 0,
+                  "y": 120
+                },
+                "size": {
+                  "x": 640,
+                  "y": 120
+                },
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": false
+              },
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": 120
+                },
+                "size": {
+                  "x": 640,
+                  "y": 120
+                },
+                "text": "第 1 波",
+                "fontSize": 24
+              },
+              "notes": [],
+              "children": []
+            },
+            {
+              "id": "inventory-grid",
+              "controlId": "inventory-grid",
+              "name": "道具列表",
+              "type": "ClientUIGridScrollerControl",
+              "kind": "client-grid",
+              "code": 92,
+              "officialQuery": "GridScrollerControl",
+              "doc": "mhtakr07vej4",
+              "usage": "规律列表/收藏；列表项按数据刷新；滚动/滚动条/跳转指定项/回列表开头",
+              "implicit": false,
+              "parentId": "hud-root",
+              "indexKey": "hud_inventory_grid",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.hud_inventory_grid",
+                "indexParam": "hud_inventory_grid",
+                "runtime": "game.GetClientUIControl(IDX.hud_inventory_grid)"
+              },
+              "surface": "layout",
+              "placement": {
+                "order": 4,
+                "parentId": "hud-root",
+                "siblingIndex": 3,
+                "position": {
+                  "x": 420,
+                  "y": -80
+                },
+                "size": {
+                  "x": 360,
+                  "y": 420
+                },
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": false
+              },
+              "props": {
+                "position": {
+                  "x": 420,
+                  "y": -80
+                },
+                "size": {
+                  "x": 360,
+                  "y": 420
+                },
+                "scrollDirection": "Vertical"
+              },
+              "notes": [],
+              "children": []
+            },
+            {
+              "id": "hint-interact",
+              "controlId": "hint-interact",
+              "name": "交互提示",
+              "type": "ClientUIKeyHintControl",
+              "kind": "client-keyhint",
+              "code": 95,
+              "officialQuery": "UIKeyHintControl",
+              "doc": "mhtakr07vej4",
+              "usage": "分别显示键鼠和手柄提示；交互菜单/技能说明",
+              "implicit": false,
+              "parentId": "hud-root",
+              "indexKey": "hud_hint_interact",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.hud_hint_interact",
+                "indexParam": "hud_hint_interact",
+                "runtime": "game.GetClientUIControl(IDX.hud_hint_interact)"
+              },
+              "surface": "layout",
+              "placement": {
+                "order": 5,
+                "parentId": "hud-root",
+                "siblingIndex": 4,
+                "position": {
+                  "x": -460,
+                  "y": -300
+                },
+                "size": null,
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": false
+              },
+              "props": {
+                "position": {
+                  "x": -460,
+                  "y": -300
+                }
+              },
+              "notes": [],
+              "children": []
+            },
+            {
+              "id": "start-button",
+              "controlId": "start-button",
+              "name": "开始按钮",
+              "type": "ClientUIPresetButtonControl",
+              "kind": "client-button",
+              "code": 93,
+              "officialQuery": "PresetButton",
+              "doc": "mhtakr07vej4",
+              "usage": "统一外观和交互状态；脚本控制可点击；默认空白需自行添加图片",
+              "implicit": false,
+              "parentId": "hud-root",
+              "indexKey": "hud_start_button",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.hud_start_button",
+                "indexParam": "hud_start_button",
+                "runtime": "game.GetClientUIControl(IDX.hud_start_button)"
+              },
+              "surface": "layout",
+              "placement": {
+                "order": 6,
+                "parentId": "hud-root",
+                "siblingIndex": 5,
+                "position": {
+                  "x": 0,
+                  "y": -180
+                },
+                "size": {
+                  "x": 280,
+                  "y": 64
+                },
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": false
+              },
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": -180
+                },
+                "size": {
+                  "x": 280,
+                  "y": 64
+                }
+              },
+              "notes": [],
+              "children": []
+            },
+            {
+              "id": "cursor-layer",
+              "controlId": "cursor-layer",
+              "name": "光标层",
+              "type": "ClientUICursorEventAreaControl",
+              "kind": "client-cursor-area",
+              "code": 85,
+              "officialQuery": "CursorEventArea",
+              "doc": "mhtakr07vej4",
+              "usage": "光标进入/离开/按下/抬起/点击/拖拽；读取触点信息；支持多点触控",
+              "implicit": false,
+              "parentId": "hud-root",
+              "indexKey": "hud_cursor_layer",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.hud_cursor_layer",
+                "indexParam": "hud_cursor_layer",
+                "runtime": "game.GetClientUIControl(IDX.hud_cursor_layer)"
+              },
+              "surface": "layout",
+              "placement": {
+                "order": 7,
+                "parentId": "hud-root",
+                "siblingIndex": 6,
+                "position": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 1280,
+                  "y": 720
+                },
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": false
+              },
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 1280,
+                  "y": 720
+                },
+                "raycastTarget": true
+              },
+              "notes": [],
+              "children": []
+            },
+            {
+              "id": "intro-animation",
+              "controlId": "intro-animation",
+              "name": "开场动效",
+              "type": "ClientUIAnimationControl",
+              "kind": "client-animation",
+              "code": 98,
+              "officialQuery": "UIAnimationControl",
+              "doc": "mhtakr07vej4",
+              "usage": "播放预配置动效资源；脚本设动效编号/播放停止/层级上下",
+              "implicit": false,
+              "parentId": "hud-root",
+              "indexKey": "hud_intro_animation",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.hud_intro_animation",
+                "indexParam": "hud_intro_animation",
+                "runtime": "game.GetClientUIControl(IDX.hud_intro_animation)"
+              },
+              "surface": "layout",
+              "placement": {
+                "order": 8,
+                "parentId": "hud-root",
+                "siblingIndex": 7,
+                "position": null,
+                "size": null,
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": true
+              },
+              "props": {},
+              "notes": [],
+              "children": []
+            },
+            {
+              "id": "fullscreen-flash",
+              "controlId": "fullscreen-flash",
+              "name": "受击闪屏",
+              "type": "ClientUIFullscreenAnimationControl",
+              "kind": "client-fullscreen-animation",
+              "code": 99,
+              "officialQuery": "FullscreenUIAnimationControl",
+              "doc": "mhtakr07vej4",
+              "usage": "章节开启/场景转场/挑战完成",
+              "implicit": false,
+              "parentId": "hud-root",
+              "indexKey": "hud_fullscreen_flash",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.hud_fullscreen_flash",
+                "indexParam": "hud_fullscreen_flash",
+                "runtime": "game.GetClientUIControl(IDX.hud_fullscreen_flash)"
+              },
+              "surface": "layout",
+              "placement": {
+                "order": 9,
+                "parentId": "hud-root",
+                "siblingIndex": 8,
+                "position": null,
+                "size": null,
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": true
+              },
+              "props": {
+                "layer": "AboveAllControls"
+              },
+              "notes": [],
+              "children": []
+            },
+            {
+              "id": "tutorial-ref",
+              "controlId": "tutorial-ref",
+              "name": "教程模板",
+              "type": "ClientUIReferenceControl",
+              "kind": "client-reference",
+              "code": 89,
+              "officialQuery": "ReferenceControl",
+              "doc": "mhtakr07vej4",
+              "usage": "复用设计好的界面模块；一次设计多处使用；可查询子节点",
+              "implicit": false,
+              "parentId": "hud-root",
+              "indexKey": "hud_tutorial_ref",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.hud_tutorial_ref",
+                "indexParam": "hud_tutorial_ref",
+                "runtime": "game.GetClientUIControl(IDX.hud_tutorial_ref)"
+              },
+              "surface": "layout",
+              "placement": {
+                "order": 10,
+                "parentId": "hud-root",
+                "siblingIndex": 9,
+                "position": null,
+                "size": null,
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": true
+              },
+              "props": {},
+              "notes": [],
+              "children": []
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "controls": 11,
+        "indexIds": 11,
+        "byKind": {
+          "client-animation": 1,
+          "client-button": 1,
+          "client-container-node": 1,
+          "client-cursor-area": 1,
+          "client-fullscreen-animation": 1,
+          "client-grid": 1,
+          "client-image": 1,
+          "client-keyhint": 1,
+          "client-reference": 1,
+          "client-textbox": 1,
+          "client-textwindow": 1
+        },
+        "maxDepth": 1
+      }
+    },
+    {
+      "id": "result",
+      "name": "结算面板",
+      "surface": "floating-page",
+      "layoutId": "默认布局",
+      "template": "result-panel",
+      "luaModule": "result",
+      "luaPath": "lua/result.lua",
+      "containerId": "result-root",
+      "containerName": "结算容器",
+      "clientScript": {
+        "id": "result",
+        "path": "lua/result.lua",
+        "entry": "OnStart",
+        "hooks": [],
+        "requires": [],
+        "paramKeys": [
+          "result_result_root",
+          "result_result_title",
+          "result_retry_button"
+        ]
+      },
+      "bridge": {
+        "scriptToServer": [
+          {
+            "signal": "retry",
+            "params": []
+          }
+        ],
+        "serverToScript": [
+          {
+            "signal": "result_changed",
+            "handler": {
+              "action": "set-text",
+              "control": "result-title",
+              "paramIndex": 1
+            }
+          }
+        ]
+      },
+      "indexIds": {
+        "result-root": {
+          "key": "result_result_root",
+          "indexId": null,
+          "luaVar": "IDX.result_result_root",
+          "scriptParam": "result_result_root",
+          "parentId": null,
+          "depth": 0
+        },
+        "result-title": {
+          "key": "result_result_title",
+          "indexId": null,
+          "luaVar": "IDX.result_result_title",
+          "scriptParam": "result_result_title",
+          "parentId": "result-root",
+          "depth": 1
+        },
+        "retry-button": {
+          "key": "result_retry_button",
+          "indexId": null,
+          "luaVar": "IDX.result_retry_button",
+          "scriptParam": "result_retry_button",
+          "parentId": "result-root",
+          "depth": 1
+        }
+      },
+      "controls": [
+        {
+          "id": "result-root",
+          "controlId": "result-root",
+          "name": "结算容器",
+          "type": "ClientUIContainerControl",
+          "kind": "client-container-node",
+          "code": 91,
+          "officialQuery": "ContainerControl",
+          "doc": "mhtakr07vej4",
+          "usage": "组织父子关系；整体移动/缩放/隐藏；划分交互范围、控制事件穿透；父动子随",
+          "implicit": false,
+          "parentId": null,
+          "indexKey": "result_result_root",
+          "indexId": null,
+          "indexIdAssigned": false,
+          "lua": {
+            "var": "IDX.result_result_root",
+            "indexParam": "result_result_root",
+            "runtime": "game.GetClientUIControl(IDX.result_result_root)"
+          },
+          "surface": "floating-page",
+          "placement": {
+            "order": 0,
+            "parentId": null,
+            "siblingIndex": 0,
+            "position": null,
+            "size": {
+              "x": 900,
+              "y": 600
+            },
+            "anchor": null,
+            "pivot": null,
+            "engineDefaults": false
+          },
+          "props": {
+            "size": {
+              "x": 900,
+              "y": 600
+            }
+          },
+          "notes": [],
+          "children": [
+            {
+              "id": "result-title",
+              "controlId": "result-title",
+              "name": "结算标题",
+              "type": "ClientUITextBoxControl",
+              "kind": "client-textbox",
+              "code": 84,
+              "officialQuery": "TextBoxControl",
+              "doc": "mhtakr07vej4",
+              "usage": "标题/数值/提示；脚本改文字字号颜色背景对齐；计数/逐字出现效果",
+              "implicit": false,
+              "parentId": "result-root",
+              "indexKey": "result_result_title",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.result_result_title",
+                "indexParam": "result_result_title",
+                "runtime": "game.GetClientUIControl(IDX.result_result_title)"
+              },
+              "surface": "floating-page",
+              "placement": {
+                "order": 1,
+                "parentId": "result-root",
+                "siblingIndex": 0,
+                "position": {
+                  "x": 0,
+                  "y": 160
+                },
+                "size": {
+                  "x": 600,
+                  "y": 72
+                },
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": false
+              },
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": 160
+                },
+                "size": {
+                  "x": 600,
+                  "y": 72
+                },
+                "text": "守住水晶！",
+                "fontSize": 36,
+                "horizontalAlignment": "Middle"
+              },
+              "notes": [],
+              "children": []
+            },
+            {
+              "id": "retry-button",
+              "controlId": "retry-button",
+              "name": "再来一次",
+              "type": "ClientUIPresetButtonControl",
+              "kind": "client-button",
+              "code": 93,
+              "officialQuery": "PresetButton",
+              "doc": "mhtakr07vej4",
+              "usage": "统一外观和交互状态；脚本控制可点击；默认空白需自行添加图片",
+              "implicit": false,
+              "parentId": "result-root",
+              "indexKey": "result_retry_button",
+              "indexId": null,
+              "indexIdAssigned": false,
+              "lua": {
+                "var": "IDX.result_retry_button",
+                "indexParam": "result_retry_button",
+                "runtime": "game.GetClientUIControl(IDX.result_retry_button)"
+              },
+              "surface": "floating-page",
+              "placement": {
+                "order": 2,
+                "parentId": "result-root",
+                "siblingIndex": 1,
+                "position": {
+                  "x": 0,
+                  "y": -120
+                },
+                "size": {
+                  "x": 300,
+                  "y": 64
+                },
+                "anchor": null,
+                "pivot": null,
+                "engineDefaults": false
+              },
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": -120
+                },
+                "size": {
+                  "x": 300,
+                  "y": 64
+                }
+              },
+              "notes": [],
+              "children": []
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "controls": 3,
+        "indexIds": 3,
+        "byKind": {
+          "client-button": 1,
+          "client-container-node": 1,
+          "client-textbox": 1
+        },
+        "maxDepth": 1
+      }
+    }
+  ],
+  "counts": {
+    "panels": 2,
+    "controls": 14,
+    "indexIds": 14,
+    "byKind": {
+      "client-animation": 1,
+      "client-button": 2,
+      "client-container-node": 2,
+      "client-cursor-area": 1,
+      "client-fullscreen-animation": 1,
+      "client-grid": 1,
+      "client-image": 1,
+      "client-keyhint": 1,
+      "client-reference": 1,
+      "client-textbox": 2,
+      "client-textwindow": 1
+    },
+    "explicitIndexIds": 1
+  },
+  "warnings": []
+}

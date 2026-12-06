@@ -1,0 +1,2 @@
+id,name,ownerType,cooldown,nodeGraphId,timelineSteps
+tower-overload,过载炮击,造物,12,wave-spawn,2

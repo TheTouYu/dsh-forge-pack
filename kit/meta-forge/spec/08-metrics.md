@@ -10,22 +10,47 @@
 4. 诚实：样本量、偏差、unknown 都要显式写出。
 5. 阈值来自契约/ADR（本项目为 ADR-0003），不临时拍脑袋。
 
-## 2. 七个指标（定义 / 数据源 / 阈值 / 动作）
+## 2. 八个指标（定义 / 数据源 / 阈值 / 动作）
 
 | # | 指标 | 定义（数据源） | 建议阈值 | 映射动作 |
 | --- | --- | --- | --- | --- |
 | 1 | iterationVelocity | 每轮 retro 的 commits、平均跨天数、距上次 retro 天数（retro + git） | avgCommits 8-20 且 daysSinceLastRetro ≤2 → ok；<5 或 >25、>3 天 → warn | 拆小/合并任务、缩短迭代、补 retro |
-| 2 | reentryCost | HANDOFF 行数/token 估算/head 漂移/年龄（HANDOFF + git） | ≤160 行、无漂移、age ≤24h → ok；漂移或 >48h → warn | 重生成 handoff、移内容到契约 |
+| 2 | reentryCost 2.0 | 全量回接成本 = HANDOFF + AGENTS.md + project/state.json 的 tokenEstimate 总和；保留 HANDOFF 行数/旧 token/head 漂移/年龄字段（HANDOFF + AGENTS.md + state.json + git） | reentryTokens ≤8000、HANDOFF ≤max 行、启动文件齐全 → ok；8000-14000、HANDOFF 超行或缺失启动文件 → warn；>14000 或 HANDOFF 超 max×1.2 → bad；无 HANDOFF → unknown | 压缩最大分项：AGENTS 迁 docs/、state 大字段迁 project/metrics/health.json、重生成 handoff；改完重跑 metaf metrics 复验 |
 | 3 | feedbackClosure | open/fixed/highOpen/中位关闭小时（feedback） | highOpen=0 且 median ≤48h → ok；high 久开 → warn/bad | high 升级优先级、本周排任务 |
 | 4 | frictionRecurrence | 归一化摩擦的复现次数与项目数（retro + experience） | 最大复现 <2 → ok；=2 → warn；≥3 → bad | 开 RFC、改模板/检查、加测试 |
 | 5 | acceptanceCoverage | acceptance 条目数、health 检查通过率、是否落后 HEAD（config/health） | ≥3 条、passing ≥80%、不 stale → ok；stale → warn | 补检查、重跑验收、更新 health |
 | 6 | methodDrift | 本项目与已接入项目 kit/schema 版本分布（.metaf + experience） | outdated=0 → ok；1-2 → warn；>2 → bad | `upgrade`/迁移、更新接入项目 |
 | 7 | teamThroughput | done/open/claimed/unowned、平均关闭小时（tasks） | unowned=0 且 avg ≤24h → ok；unowned>0 → warn | 立即分配/关闭无主任务 |
+| 8 | validationCoverage / falseGreenRate | 只看 `source ∈ {player, user}` 且已关闭的反馈：`withEvidence` = `resolution.verifiedBy` 非空；`coverage = withEvidence / closed`；`falseGreenRate = 1 - coverage`；`highUnverified` = severity=high 且无证据的已关闭数（feedback，本仓库 + 已接入项目聚合） | coverage ≥0.9 且 highUnverified=0 → ok；<0.9 或 highUnverified>0 → warn；<0.6 或 highUnverified≥2 → bad；无玩家反馈 → unknown | 回填可读证据 / 重开反馈 / 通知项目补 verifiedBy |
+
+### 2.1 reentryCost 2.0：全量回接成本（v0.3.1 / ADR-0009）
+
+- 背景：v0.3 及以前 `reentryCost` 只统计 HANDOFF（象棋 4 166 tok），而新会话实际必读 `HANDOFF + AGENTS.md + project/state.json` = 17 645 tok，**低估 4.2×**；象棋 AGENTS.md 21.8KB、state.json 24.6KB（其中 metrics 字段 7.2KB 与 health.json 重复）的膨胀在指标层完全不可见。这是「多次迭代后变慢」的元认知盲区（基线见 [docs/EFFICIENCY-PROFILE-2026-12-05.md](../docs/EFFICIENCY-PROFILE-2026-12-05.md) §2）。
+- 口径：`reentryTokens = tokenEstimate(HANDOFF) + tokenEstimate(AGENTS.md) + tokenEstimate(project/state.json)`；`tokenEstimate` 与 HANDOFF.json 同口径（CJK/全角字符 = 1、ASCII = 0.25，见 `lib/core/util.mjs`）。HANDOFF 分项沿用 `HANDOFF.json.stats.tokenEstimate`（与旧 `tokenEstimate` 字段同值）；AGENTS/state 读原始文件文本估算（与 Agent 实际读入一致）。
+- 缺失处理：AGENTS.md 或 project/state.json 不存在 → `breakdown` 对应分项 `null`（unknown），`reentryTokens` 只累加已知分项，status 至少 `warn`，action 要求用 `metaf adopt`/`metaf init` 补齐；**没有 HANDOFF → unknown**（无交接包不猜总量）。旧 4 字段 `handoffLines/tokenEstimate/headDrift/ageHours` 语义与取值不变。
+- 阈值与理由（2026-12-05 三项目实测，tokenEstimate 同口径）：
+
+| 项目 | HANDOFF | AGENTS.md | state.json | reentryTokens | status |
+| --- | --- | --- | --- | --- | --- |
+| meta-forge（L0） | 2 855 | 835 | 2 119 | **5 809** | ok |
+| game-forge（L1） | 4 079 | 899 | 1 885 | **6 863** | ok |
+| xiangqi-master（L2） | 4 166 | 6 491 | 6 988 | **17 645** | bad |
+
+> 口径（verifier P2 收口）：本表是**阈值标定证据**，取自 2026-12-05 交付提交时点；HANDOFF 分项随每次 `metaf handoff` 重生成会小幅漂移（±5%），**不要**为了让表格与当前值逐字相等而反复回填。实时值一律以 `metaf metrics --readonly --json` 复算为准，status 结论按阈值判定不受漂移影响。
+
+  - ok ≤ 8 000 tok：最大健康样本 game-forge 6 863 只占 86%，留 ~14% 增长余量（标定时 6 559/82%，结论一致）；8k 也是新会话能接受的启动上下文预算。
+  - warn ≤ 14 000 tok：≈ 2× 基线（允许健康增长），超过即应压缩；14k 是「一次新增必读内容」的容忍上限，不是目标。
+  - bad > 14 000 tok：象棋 17 645 实测落入 bad，正好暴露旧指标的 4.2× 低估；把阈值调高到「不再报红」等于再次掩盖膨胀，禁止。
+  - HANDOFF 行数超 `config.handoff.maxLines`（1-1.2×）→ warn、超 1.2× → bad（结构性信号，保留）；`headDrift`/`ageHours` 保留为 value 字段但**不再驱动 status**：漂移与新鲜度已由 `metaf check` 的 `handoff-freshness` 门禁负责，指标聚焦「上下文体积」，避免同一事实两处重复告警。
+- 动作必须可执行且指向最大分项：AGENTS 膨胀 → 把流程/历史细节迁到 `docs/`，AGENTS 只保留启动约束与导航；state 膨胀 → 把 `metrics`/历史明细迁到 `project/metrics/health.json` 与 `project/` 子文件，state 只留引用；HANDOFF 膨胀 → 重跑 `metaf handoff` 只留 L0；改完 `metaf metrics --readonly --json` 复验。
+- 兼容：新增字段为可选扩展（旧读取器忽略），`metrics/history.jsonl` 旧快照行可直接读（缺 `reentryTokens/breakdown` 时对比显示 `—`）；`--readonly` 仍零写入。阈值调整必须记 ADR/retro（本条即 ADR-0009）。
 
 ## 3. 运行与快照
 
 - `metaf metrics` → human 报告；`--json` → `{schemaVersion, generatedAt, project, metrics{}, actions[]}`。
 - `--out` 写 `metrics/method.json`，人读报告写 `metrics/METHOD-REPORT.md`。
+- `--readonly`（v0.3）：零写入只读评估，不写 method.json/METHOD-REPORT.md/history.jsonl；用于只读观察被接入项目（如 xiangqi/stardust 的 verifiedBy 回填），不改目标仓库。
+- **趋势存储**：每次 `metaf metrics` 追加一行到 `metrics/history.jsonl`（`generatedAt` + 各指标 status + 关键值；`--no-history` 可关），报告增“与上次对比”（变好/变坏/持平 + 原因）。历史文件是生成物不手改；关闭趋势只影响下一次写入，不删除已有行。
 - 趋势比绝对值重要：每次快照与上次对比；指标改善/恶化都要有解释。
 - 报告只列可动作项：warn/bad 的 action 必须有任务卡或命令。
 
@@ -35,6 +60,7 @@
 - 样本量注记：1 个项目/1 轮 retro 的结论标"方向参考"，不能当普遍规律。
 - 不做选择性报告：ok 和 bad 一起报；失败/未做项不隐藏。
 - 指标永远绿 = 门禁失效：应检查指标本身是否可测量。
+- **第 8 指标尤其防自欺**：`verifiedBy` 必须指向可读证据（截图路径/复玩记录/数据/复跑命令）；不许用“已修复”占位，也不许为了让 coverage 变绿删反馈或改分母口径（口径见 [contracts/FORMATS.md §16](../contracts/FORMATS.md) 与 ADR-0007）。
 - 阈值调整必须记 ADR/retro 理由，不能为变绿而调。
 - 不把指标写进产品验收，不制造虚荣数字。
 
@@ -43,18 +69,21 @@
 | 信号 | 动作 | 命令/卡 |
 | --- | --- | --- |
 | frictionRecurrence ≥2 | 开 RFC 或改模板/检查 | `metaf task new` + 05 §4 |
-| reentryCost head 漂移 | 重生成交接并查原因 | `metaf handoff` |
+| reentryCost reentryTokens 8k-14k / >14k | 压缩占比最大的启动文件：AGENTS→docs/、state 大字段→project/metrics/health.json | `metaf metrics --readonly --json` 复验 |
+| reentryCost head 漂移 | 重生成交接并查原因（check 的 handoff-freshness 同步告警） | `metaf handoff` |
 | feedbackClosure high 久开 | 本周排任务并 triage | `metaf feedback triage` |
 | teamThroughput unowned>0 | 当场分配/关闭 | `metaf task claim/close` |
+| validationCoverage < 0.9 或 highUnverified>0 | 回填 verifiedBy / 重开反馈 / 通知项目 | `metaf feedback close --verified-by <路径或命令>`；`feedback-evidence` 检查定位 |
 | acceptanceCoverage stale | 重跑验收、更新 health | `npm test` + health 写入 |
 | methodDrift outdated | 升级 vendored kit | `metaf upgrade --check` |
 
 ## 6. 检查清单
 
-- [ ] `metaf metrics --json` 可解析，7 个指标齐全（缺数据为 unknown）。
+- [ ] `metaf metrics --json` 可解析，8 个指标齐全（缺数据为 unknown）；第 8 指标口径见 [contracts/FORMATS.md §16](../contracts/FORMATS.md)。
+- [ ] reentryCost 含 `reentryTokens`=HANDOFF+AGENTS+state 与 `breakdown` 三分项；warn/bad 动作指向最大分项的迁移目标（口径见 FORMATS §16、ADR-0009）。
 - [ ] 每个 warn/bad 都有对应动作，已进 nextActions/任务卡。
 - [ ] 阈值与 ADR-0003/契约一致，没有临时口径。
-- [ ] 本次快照与上次对比有结论（变好/变坏/持平）。
+- [ ] 本次快照与上次对比有结论（变好/变坏/持平）；`metrics/history.jsonl` 已追加本次一行（或显式 `--no-history`）。
 - [ ] 报告中包含样本量与 unknown 说明。
 - [ ] 指标没有替代产品验收或感知验收。
 
@@ -66,3 +95,5 @@
 - 用指标替代验收："指标绿了所以做完了"。
 - 数据不足也硬算，把 unknown 写成 ok。
 - 把元指标当团队 KPI 排名，制造新的虚荣指标。
+- 只看 coverage 数字不看证据质量：`verifiedBy` 填“已修复”或旧截图，比没有更糟。
+- 为了让第 8 指标变绿，删反馈/改“已关闭”口径/把 fixed 改 wontfix。

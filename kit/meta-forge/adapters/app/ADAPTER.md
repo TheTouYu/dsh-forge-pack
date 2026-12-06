@@ -8,7 +8,9 @@
 | label | 应用/服务 |
 | requiredProjectFiles | `[]` |
 | checks | `["app-acceptance"]` |
-| acceptanceHints | `test, verify, screenshot` |
+| acceptanceHints | `validation, material, test, verify, screenshot`（建议维度；material 不是 acceptance.kind） |
+| acceptanceRequired | `validation, test`（v0.3 adapter-hints 必填；缺失 warning，可由项目 `checks` 升为 error） |
+| productionHints | PRODUCT-BRIEF / CONTRACT（v0.3 doctor 提示） |
 | templates | `templates/app/` |
 | experience | `true` |
 
@@ -38,9 +40,13 @@
 - `project/config.json` 的 `adapter` 字段写 `app`；缺省时由 kind 推断（game→game，toolkit/toolbox→toolkit，app/lib/research→同名，其余 generic）。
 - 验收条目写进 `acceptance[]`，每条含 `id/cmd/kind/artifact`；kind 用 `test/verify/screenshot`。
 
-## 5. 检查项
+## 5. 检查项与门禁
 
-- 声明检查 id：["app-acceptance"]（`metaf check` 的 `adapter-required` 校验适配器一致性；领域检查的具体实现由套件/项目提供）。
+- `adapter-hints`（v0.3）：必填 `validation`/`test` 缺失 → warning；非必填 `verify`/`screenshot` 缺失只进 check.detail（info）。`validation`（关键用户路径/体验验收）同样由 `validation-evidence` 规则 A 提示。
+- 门禁覆盖（v0.3）：`project/config.json` 的 `checks: {"<checkId>":"error"|"off"}` 可把 warning 升 error / 跳过非契约检查；未配置行为与 v0.2 一致。
+- 新 init app 在缺 `validation` acceptance 时 `metaf doctor` 会提示 1 条 `adapter-hints` warn（提示补 validation 验收；不阻塞 `metaf check`，属预期不是 bug）。
+- `metaf doctor` material/production hints（v0.3，只读）：缺 `docs/PRODUCT-BRIEF.md`/`docs/CONTRACT.md`、存在玩家可见素材却缺 PROVENANCE 时给 info/warn 与修复命令。
+- 领域检查 id（套件/项目提供）：["app-acceptance"]（`metaf check` 的 `adapter-required` 校验适配器一致性）。
 
 ## 6. 案例与参考
 

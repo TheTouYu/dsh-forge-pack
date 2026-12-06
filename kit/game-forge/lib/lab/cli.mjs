@@ -46,8 +46,9 @@ const GLOBAL_HELP = `forge — Forge Lab OS CLI（会话记忆 / 交接 / 任务
   lab sync                              同步各游戏 retro 到 experience/records 并生成 REPORT.md
   lab report                            只重生成 experience/REPORT.md
   experience scan <game-dir> [--gate]   体验门禁扫描（叙事接线/角色差异/成长/演出/验收证据）
+  qianxing <子命令>                     千星奇域适配：host detect | scaffold | build | validate
 
-退出码：0 成功 · 1 校验失败 · 2 用法错误
+退出码：0 成功 · 1 校验失败 · 2 用法错误 · 3 千星模块缺失
 `;
 
 const COMMAND_HELP = {
@@ -107,6 +108,16 @@ report：只重生成 experience/REPORT.md。`,
   --json  只输出 JSON 报告
   --gate  P0 > 0 时退出码 1（默认始终 0）；目录不存在退出码 2
 不写被测项目：只读源码、package.json、test/ 与 acceptance 配置，不执行项目代码。`,
+  qianxing: `用法：forge qianxing <子命令> [选项]
+
+  host detect [--host <dir>]              探测宿主 xgenshin-ts（位置/commit/构建状态/CLI 命令面）
+  scaffold <game-dir> [--write]           生成千星适配 spec（qianxing/spec.json）
+  build <game-dir> [--out <dir>] [--host <dir>] [--compile]
+                                          编译千星工程包（蓝图/手册/客户端控件/Lua/xgenshin-ts 工程）
+  validate <game-dir> [--blueprint <path>] [--out <dir>] [--gate]
+                                          校验蓝图；--gate 失败退出码 1
+
+模块缺失或宿主不可用返回结构化结果；退出码 0 成功 · 1 校验失败 · 2 用法错误 · 3 模块缺失。`,
 };
 
 function commandHelp(command) {
@@ -240,6 +251,11 @@ async function dispatchExperience({ parsed, json, out, jsonOut }) {
     return values.gate && result.summary.p0 > 0 ? 1 : 0;
   }
   throw usageError(`未知 experience 子命令：${subcommand}（支持 scan）`);
+}
+
+async function dispatchQianxing({ parsed, json, out, jsonOut, writeErr }) {
+  const { main: qianxingMain } = await import('../../qianxing/cli.mjs');
+  return await qianxingMain(parsed.rest, { json, out, jsonOut, writeErr });
 }
 
 async function dispatch({ parsed, repo, json, quiet, out, jsonOut, writeErr }) {
@@ -620,6 +636,9 @@ export async function main(argv, options = {}) {
     }
     if (parsed.command === 'experience') {
       return await dispatchExperience({ parsed, json, out, jsonOut });
+    }
+    if (parsed.command === 'qianxing') {
+      return await dispatchQianxing({ parsed, json, out, jsonOut, writeErr });
     }
     const repo = loadRepo({ cwd, repo: parsed.repo });
     emitWarnings(repo, writeErr, parsed.quiet);

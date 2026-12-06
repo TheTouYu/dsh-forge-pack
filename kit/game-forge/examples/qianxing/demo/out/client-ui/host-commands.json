@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "qianxing/generate/clientui.mjs",
+  "source": "host",
+  "sourceModule": "../host/xgenshin.mjs",
+  "cliPrefix": "gsts",
+  "write": {
+    "flag": "--write",
+    "confirm": "--yes",
+    "note": "写回前宿主自动备份；未加 --write 时只输出候选"
+  },
+  "commands": [
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-container",
+        "--on",
+        "layout:默认布局",
+        "--name",
+        "HUD 容器"
+      ],
+      "panelId": "hud",
+      "controlId": "hud-root",
+      "indexKey": "hud_hud_root",
+      "indexId": null,
+      "kind": "client-container-node",
+      "className": "ClientUIContainerControl",
+      "supported": true,
+      "note": "客户端控件容器（服务器控件）挂在界面布局上；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-textbox",
+        "--on",
+        "container:<hud:hud-root:容器节点ID>",
+        "--name",
+        "分数"
+      ],
+      "panelId": "hud",
+      "controlId": "score-text",
+      "indexKey": "hud_score_text",
+      "indexId": 100001,
+      "kind": "client-textbox",
+      "className": "ClientUITextBoxControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-image",
+        "--on",
+        "container:<hud:hud-root:容器节点ID>",
+        "--name",
+        "标题图"
+      ],
+      "panelId": "hud",
+      "controlId": "title-image",
+      "indexKey": "hud_title_image",
+      "indexId": null,
+      "kind": "client-image",
+      "className": "ClientUIImageControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-textwindow",
+        "--on",
+        "container:<hud:hud-root:容器节点ID>",
+        "--name",
+        "波次横幅"
+      ],
+      "panelId": "hud",
+      "controlId": "wave-banner",
+      "indexKey": "hud_wave_banner",
+      "indexId": null,
+      "kind": "client-textwindow",
+      "className": "ClientUITextWindowControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-grid",
+        "--on",
+        "container:<hud:hud-root:容器节点ID>",
+        "--name",
+        "道具列表"
+      ],
+      "panelId": "hud",
+      "controlId": "inventory-grid",
+      "indexKey": "hud_inventory_grid",
+      "indexId": null,
+      "kind": "client-grid",
+      "className": "ClientUIGridScrollerControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-keyhint",
+        "--on",
+        "container:<hud:hud-root:容器节点ID>",
+        "--name",
+        "交互提示"
+      ],
+      "panelId": "hud",
+      "controlId": "hint-interact",
+      "indexKey": "hud_hint_interact",
+      "indexId": null,
+      "kind": "client-keyhint",
+      "className": "ClientUIKeyHintControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-button",
+        "--on",
+        "container:<hud:hud-root:容器节点ID>",
+        "--name",
+        "开始按钮"
+      ],
+      "panelId": "hud",
+      "controlId": "start-button",
+      "indexKey": "hud_start_button",
+      "indexId": null,
+      "kind": "client-button",
+      "className": "ClientUIPresetButtonControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-cursor-area",
+        "--on",
+        "container:<hud:hud-root:容器节点ID>",
+        "--name",
+        "光标层"
+      ],
+      "panelId": "hud",
+      "controlId": "cursor-layer",
+      "indexKey": "hud_cursor_layer",
+      "indexId": null,
+      "kind": "client-cursor-area",
+      "className": "ClientUICursorEventAreaControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-animation",
+        "--on",
+        "container:<hud:hud-root:容器节点ID>",
+        "--name",
+        "开场动效"
+      ],
+      "panelId": "hud",
+      "controlId": "intro-animation",
+      "indexKey": "hud_intro_animation",
+      "indexId": null,
+      "kind": "client-animation",
+      "className": "ClientUIAnimationControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-fullscreen-animation",
+        "--on",
+        "container:<hud:hud-root:容器节点ID>",
+        "--name",
+        "受击闪屏"
+      ],
+      "panelId": "hud",
+      "controlId": "fullscreen-flash",
+      "indexKey": "hud_fullscreen_flash",
+      "indexId": null,
+      "kind": "client-fullscreen-animation",
+      "className": "ClientUIFullscreenAnimationControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-reference",
+        "--on",
+        "container:<hud:hud-root:容器节点ID>",
+        "--name",
+        "教程模板"
+      ],
+      "panelId": "hud",
+      "controlId": "tutorial-ref",
+      "indexKey": "hud_tutorial_ref",
+      "indexId": null,
+      "kind": "client-reference",
+      "className": "ClientUIReferenceControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-container",
+        "--on",
+        "layout:默认布局",
+        "--name",
+        "结算容器"
+      ],
+      "panelId": "result",
+      "controlId": "result-root",
+      "indexKey": "result_result_root",
+      "indexId": null,
+      "kind": "client-container-node",
+      "className": "ClientUIContainerControl",
+      "supported": true,
+      "note": "客户端控件容器（服务器控件）挂在界面布局上；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-textbox",
+        "--on",
+        "container:<result:result-root:容器节点ID>",
+        "--name",
+        "结算标题"
+      ],
+      "panelId": "result",
+      "controlId": "result-title",
+      "indexKey": "result_result_title",
+      "indexId": null,
+      "kind": "client-textbox",
+      "className": "ClientUITextBoxControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-button",
+        "--on",
+        "container:<result:result-root:容器节点ID>",
+        "--name",
+        "再来一次"
+      ],
+      "panelId": "result",
+      "controlId": "retry-button",
+      "indexKey": "result_retry_button",
+      "indexId": null,
+      "kind": "client-button",
+      "className": "ClientUIPresetButtonControl",
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    }
+  ],
+  "fallbackCommands": [
+    {
+      "panelId": "hud",
+      "controlId": "hud-root",
+      "indexKey": "hud_hud_root",
+      "indexId": null,
+      "kind": "client-container-node",
+      "className": "ClientUIContainerControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-container",
+        "--on",
+        "layout:默认布局",
+        "--name",
+        "HUD 容器"
+      ],
+      "supported": true,
+      "note": "客户端控件容器（服务器控件）挂在界面布局上；写回需 --write --yes"
+    },
+    {
+      "panelId": "hud",
+      "controlId": "score-text",
+      "indexKey": "hud_score_text",
+      "indexId": 100001,
+      "kind": "client-textbox",
+      "className": "ClientUITextBoxControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-textbox",
+        "--on",
+        "client-container:hud-root",
+        "--name",
+        "分数"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "hud",
+      "controlId": "title-image",
+      "indexKey": "hud_title_image",
+      "indexId": null,
+      "kind": "client-image",
+      "className": "ClientUIImageControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-image",
+        "--on",
+        "client-container:hud-root",
+        "--name",
+        "标题图"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "hud",
+      "controlId": "wave-banner",
+      "indexKey": "hud_wave_banner",
+      "indexId": null,
+      "kind": "client-textwindow",
+      "className": "ClientUITextWindowControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-textwindow",
+        "--on",
+        "client-container:hud-root",
+        "--name",
+        "波次横幅"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "hud",
+      "controlId": "inventory-grid",
+      "indexKey": "hud_inventory_grid",
+      "indexId": null,
+      "kind": "client-grid",
+      "className": "ClientUIGridScrollerControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-grid",
+        "--on",
+        "client-container:hud-root",
+        "--name",
+        "道具列表"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "hud",
+      "controlId": "hint-interact",
+      "indexKey": "hud_hint_interact",
+      "indexId": null,
+      "kind": "client-keyhint",
+      "className": "ClientUIKeyHintControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-keyhint",
+        "--on",
+        "client-container:hud-root",
+        "--name",
+        "交互提示"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "hud",
+      "controlId": "start-button",
+      "indexKey": "hud_start_button",
+      "indexId": null,
+      "kind": "client-button",
+      "className": "ClientUIPresetButtonControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-button",
+        "--on",
+        "client-container:hud-root",
+        "--name",
+        "开始按钮"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "hud",
+      "controlId": "cursor-layer",
+      "indexKey": "hud_cursor_layer",
+      "indexId": null,
+      "kind": "client-cursor-area",
+      "className": "ClientUICursorEventAreaControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-cursor-area",
+        "--on",
+        "client-container:hud-root",
+        "--name",
+        "光标层"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "hud",
+      "controlId": "intro-animation",
+      "indexKey": "hud_intro_animation",
+      "indexId": null,
+      "kind": "client-animation",
+      "className": "ClientUIAnimationControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-animation",
+        "--on",
+        "client-container:hud-root",
+        "--name",
+        "开场动效"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "hud",
+      "controlId": "fullscreen-flash",
+      "indexKey": "hud_fullscreen_flash",
+      "indexId": null,
+      "kind": "client-fullscreen-animation",
+      "className": "ClientUIFullscreenAnimationControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-fullscreen-animation",
+        "--on",
+        "client-container:hud-root",
+        "--name",
+        "受击闪屏"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "hud",
+      "controlId": "tutorial-ref",
+      "indexKey": "hud_tutorial_ref",
+      "indexId": null,
+      "kind": "client-reference",
+      "className": "ClientUIReferenceControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-reference",
+        "--on",
+        "client-container:hud-root",
+        "--name",
+        "教程模板"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "result",
+      "controlId": "result-root",
+      "indexKey": "result_result_root",
+      "indexId": null,
+      "kind": "client-container-node",
+      "className": "ClientUIContainerControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-container",
+        "--on",
+        "layout:默认布局",
+        "--name",
+        "结算容器"
+      ],
+      "supported": true,
+      "note": "客户端控件容器（服务器控件）挂在界面布局上；写回需 --write --yes"
+    },
+    {
+      "panelId": "result",
+      "controlId": "result-title",
+      "indexKey": "result_result_title",
+      "indexId": null,
+      "kind": "client-textbox",
+      "className": "ClientUITextBoxControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-textbox",
+        "--on",
+        "client-container:result-root",
+        "--name",
+        "结算标题"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    },
+    {
+      "panelId": "result",
+      "controlId": "retry-button",
+      "indexKey": "result_retry_button",
+      "indexId": null,
+      "kind": "client-button",
+      "className": "ClientUIPresetButtonControl",
+      "cmd": "assets:ui",
+      "args": [
+        "create",
+        "--type",
+        "client-button",
+        "--on",
+        "client-container:result-root",
+        "--name",
+        "再来一次"
+      ],
+      "supported": true,
+      "note": "父容器=客户端控件容器；写回需 --write --yes"
+    }
+  ],
+  "counts": {
+    "commands": 14,
+    "containers": 2,
+    "controls": 12,
+    "unsupported": 0
+  },
+  "notes": [
+    "默认 dry-run：先预览候选；确认后加 --write --yes 才写回 .gil（宿主会先备份）",
+    "客户端控件必须先放入「客户端控件容器」（服务器控件）并保持容器 active 且 visible，运行时才显示",
+    "嵌套容器节点当前 CLI 只支持顶层容器挂布局；嵌套请在容器画布中手工添加",
+    "宿主命令面以 xgenshin-ts 实际 CLI 为准（版本漂移时先核对 gsts assets:ui --help）",
+    "手工兜底：界面控件组管理 → 界面布局 → 添加客户端控件容器 → 画布设置 → 前往编辑"
+  ]
+}

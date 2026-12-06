@@ -134,6 +134,7 @@ writeFileSync('examples/tmp/shot.png', canvas.toBuffer('image/png'));
 - 场景规范与公平红线：[player-perception.md](../skill/game-forge/references/player-perception.md)。
 - 成长数据/视图分层：[opponent-growth.md](../skill/game-forge/references/opponent-growth.md)。
 - 截图路径写进汇报；"没截图"等于没验收。
+- **覆盖矩阵（v0.7）**：每个玩家可感知状态 = 1 个永久快照场景 + 1 句验收标准 + 1 条断言；覆盖缺口型假阳性定义、装备五面联动、AI 文案 phase 断言见 [EXPERIENCE-ACCEPTANCE.md](./EXPERIENCE-ACCEPTANCE.md) §12；矩阵模板 `templates/game/docs/EXPERIENCE-ACCEPTANCE.md`。
 
 ## 11. 截图基线：360×640 + CJK + 同 seed
 
@@ -142,12 +143,47 @@ writeFileSync('examples/tmp/shot.png', canvas.toBuffer('image/png'));
 - 截图同时打印数值（分数/评级/解锁 id/状态），避免"画面好看但状态错"。
 - 多场景一起汇报时拼 contact sheet；截图输出到 examples/tmp（已 gitignore），不要提交进 git。
 
+### 11.1 快照确定性三规则（v0.7，可机器校验）
+
+1. **固定外部输入**：`deviceId`/随机 seed/当前日期（`today`）/locale 全部固定或由注入产生，不允许 random 与真实时钟（v1.5-B 修复 random deviceId 与累积 `game.time` 两处非确定性）。
+2. **每场景重置**：对局/结算类场景开跑前统一重置存档、引导标记与全局计数器，防止前序场景污染（v1.5-A 的 `seedGrowth` 触发 `clean5` 即为反例）。
+3. **单跑 = all 逐字节一致**：每个场景单独跑与 `--scenario all` 的产物 sha256 必须一致；all 跑两遍也必须一致。
+- 工具：`templates/game/tools/snapshot-check.mjs` 读 `project/snapshots.json`（cmd/allCmd/outDir/scenarios/fileTemplate/ignore/inputs），失败时中文列出不一致场景；构建指纹缓存（无变更轮 0 渲染）与 `--force` 语义见 §11.3。
+- 校验不通过 = 证据不可信，先修确定性再谈验收，不允许按「偶发」放过。
+
+### 11.2 证据分辨率（v0.7）
+
+- **终图固定 dpr2**；dpr1 只作冒烟/快速回归，**不得覆盖 dpr2 终图证据**（R-20261204-03 friction：verify 的截图阶段用 dpr1 覆盖了 dpr2）。
+- 顺序固定：`npm test` → 逻辑/快速截图（dpr1）→ **dpr2 终图** → 看图/汇报；verify 的截图阶段必须排在 dpr2 终图之前。
+- 汇报里写清「dpr2 + 场景名 + sha256/一致性校验结果」，只贴文件名不算证据。
+
+### 11.3 快照门禁增量缓存（v0.7.1，无变更轮 0 渲染）
+
+> 背景：snapshot-check 固定 all×2 + 每场景单跑 = N+2 次全量渲染且无缓存；象棋快照场景 18→69 后门禁成本 ×4，而多数迭代轮次画面/场景并没有变。v0.7.1 加构建指纹缓存，**不降低确定性门禁强度**：输入变了仍全量跑，输入没变才复用上一轮证据。
+
+- **构建指纹**：由 `project/snapshots.json` 配置内容 + `inputs` 文件内容 sha256 + 工具自身版本 + Node/平台组成，缓存写 `outDir/.snapshot-check/cache.json`。任一组成变化 → 指纹失效 → 全量重跑。
+- **inputs**：`project/snapshots.json` 可选字段，默认 `["src/**","tools/**","public/**","assets/**","project/assets/**","package.json"]`（v0.7.1 verifier 收口：补美术/内容资产目录，避免「只改图不失效」），项目可覆盖（如加 `content/**`、`data/**`）。漏写目录会让缓存该失效时不失效，所以新增源码/资产目录时同步补 inputs；`outDir`（含 `.snapshot-check`）与 `.git`/`node_modules` 从不参与指纹。
+- **命中条件**：指纹一致 **且** 缓存里每场景 sha256 与 `outDir/.snapshot-check/{all-1,all-2,single-*}` 里的证据产物全部匹配 → 跳过全部命令，JSON 输出 `cached:true / commandCount:0 / durationMs`，exit 0；人类可读输出打印「缓存命中」与上次冷跑耗时。
+- **失效与兜底**：inputs/config 变更 → 全量（`cache.state:"stale"`）；缓存损坏、版本不符、证据产物被篡改/缺失 → 警告 + 全量（`state:"invalid"`，不得假绿）；`--force` 忽略缓存强制全量；**全量运行失败会清掉旧缓存**，避免下一轮用旧缓存报绿。
+- **证据语义不变**：缓存命中只代表「同一输入 + 同一工具版本下上一轮已通过 all×2+单跑 sha256」，不是放宽门禁；发布候选、改快照工具或改确定性相关代码后仍应 `--force` 全量一次，并把 JSON 证据写进汇报。
+- 排查：`node tools/snapshot-check.mjs --json` 看 `cache.state / cache.reason / fingerprint / inputFiles`；删掉 `outDir/.snapshot-check/cache.json` 等价于强制全量。
+- 证据落点：冷/热跑实测数字（8 场景 fixture 10 命令 1795ms → 0 命令 17ms）记录在 `project/metrics/health.json` 的 `snapshotDeterminism`；复跑 `node --test test/tools-snapshot-check.test.js`（14 例，含热跑 0 命令断言）。
+
 ## 12. 测试稳定性（perf/timeout 串行）
 
 - 性能/时限类测试（搜索 depth、帧预算、timeout）对并行负载敏感：**npm test 与 bench/snapshot/校准不并行跑**。
 - 推荐验收顺序：npm test → npm run check（+ forge check）→ 截图 → bench/校准（各自单跑）；计时用例需要时加 `--test-concurrency=1`。
 - 数字必须带环境（设备 / Node 版本 / 是否并行）；抖动先复跑最相关的单个文件，再怀疑代码。
 - 偶发不稳定：先固定并写清时限口径单跑复现，再决定调阈值还是改实现；把摩擦写进 retro。
+- **多写域并行时终验必须等收尾后串行**：所有队友停写、Lead 再按 `npm test` → `npm run check` → dpr2 终图 → bench/校准 的顺序一个个跑；并行跑出来的红/绿都不作数。
+- **像素/时限断言要冷却**：CPU 高负载下像素断言偶发 1 次失败（R-20261205-02），处置顺序 = 单文件复跑 → 停其他任务冷却 60s 再跑 → 才怀疑代码；冷却是重跑不是放宽阈值。
+- 偶发失败必须记录「第几次、是否冷却后通过、环境」；连续两次同因失败才改实现。
+- **同一 suite 单轮只跑一次（证据复用）**：同一轮验收里 `npm test` / 快照 / bench 各只跑一次，把 JSON/日志/哈希写进汇报复用；为「稳」重复跑同一 suite 不增加证据、只增加墙钟，还会污染计时。需要复跑时先说明「为什么上次证据不可信」。
+- **fast / full gate 分级**：
+  - fast gate（每步/每次改完）：受影响的测试子集 + `snapshot-check`（inputs 无变更时指纹命中，0 渲染；改过画面则自动全量）——日常小步迭代用。
+  - full gate（提交/合并/发布候选）：`npm test` 全量 + `npm run check` + `npm run forge -- check` + `snapshot-check --force`（或新 inputs 已自动全量）+ dpr2 终图 + bench/校准，全部串行。
+  - docs/反馈/记忆轮无代码变更可只跑 fast gate，full gate 留到下一个代码提交。
+- **snapshot-check 与计时测试串行**：全量快照是 CPU 密集渲染，不能和 `npm test`/bench/校准并行；缓存命中的热跑不渲染（只算指纹 + 校验哈希），可与文档类工作并行。
 
 ## 13. Validation 门禁：内部全绿 ≠ 可合并
 
@@ -182,3 +218,20 @@ writeFileSync('examples/tmp/shot.png', canvas.toBuffer('image/png'));
   5. `npm run forge -- experience scan . --gate`（体验门禁，p0=0）
   6. Validation 证据进 `project/experience/ACCEPTANCE.json`（§13）
 - 第一次真机试玩/盲测在垂直切片完成时做；之后每 1–2 章复验一次，不等到发布。
+
+## 15. 发布前独立审计（v0.7）
+
+> 来源：象棋 v1.5-A 内部 `npm run verify` 81 检查全绿，fresh-context verifier 仍抓出 2 个 P1——**恒真断言**（`checkChip=false`，永不失败）与**快照存档污染**（单跑 ≠ all）——修复后才发布（R-20261204-03）。
+
+- **何时**：每个发布候选（deploy 之前）必做；新验收场景/新断言/改快照工具之后必做。
+- **谁**：fresh-context verifier（不参与实现、拿干净上下文），只读 diff + 证据；**不改代码**，只出报告。
+- **查什么**：
+  1. 恒真/恒假断言：条件是否真的能失败？分支是否永远走不到？
+  2. 快照污染：单场景 vs all、两次 all 是否 sha256 一致；场景间是否共享全局状态；
+  3. 不可达 UI：被常驻文案/弹层/toast 挡住的控件或提示（v1.5 第 4 阶起被将页脚不可达）；
+  4. 证据与描述不符：文档/汇报声称的证据是否存在、数字是否来自修复后终验、截图分辨率是否 dpr2；
+  5. 覆盖缺口：瞬时状态矩阵里缺失的场景（[EXPERIENCE-ACCEPTANCE.md](./EXPERIENCE-ACCEPTANCE.md) §12）。
+- **输出**：`{verdict: pass|pass-with-risks|fail, p0[], p1[], p2[], evidence[]}`，写进发布记录与 retro。
+- **处置**：P0 必修；P1 修复 + 补回归 + 复验后才发布；P2 可记录顺延（写进 next 第一任务）。
+- **反模式**：让实现者自己「再看看」代替独立审计；把审计当形式，问「你觉得有没有问题」。
+- 相关：Lead 侧流程见 [TEAM_LEAD.md](./TEAM_LEAD.md) §4.5；发布纪律见 [DEPLOY.md](./DEPLOY.md) §9。

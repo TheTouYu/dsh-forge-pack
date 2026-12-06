@@ -1,0 +1,3 @@
+id,name,rarity,description,price,effects
+torch,火把,普通,照明用道具,10,"[{""type"":""light""}]"
+potion,药水,稀有,恢复水晶 10 点生命,25,"[{""type"":""heal"",""value"":10}]"

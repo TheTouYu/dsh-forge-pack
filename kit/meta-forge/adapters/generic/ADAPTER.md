@@ -9,6 +9,7 @@
 | requiredProjectFiles | `[]` |
 | checks | `[]` |
 | acceptanceHints | `test, verify` |
+| acceptanceRequired | `test`（v0.3 adapter-hints 必填；缺失 warning） |
 | templates | `templates/generic/` |
 | experience | `true`（参与跨项目经验聚合） |
 
@@ -40,7 +41,8 @@
 
 ## 5. 检查项
 
-- v0.1 无领域附加检查；由 `metaf check` 的通用检查（schema/handoff/keyfiles/agents-block 等）兜底。
+- 无领域附加检查；`adapter-hints` 必填 `test`（缺失 warning），`verify` 缺失只进 detail。
+- 其余由 `metaf check` 的通用检查（schema/handoff/keyfiles/agents-block 等）兜底；门禁覆盖见 contracts/FORMATS.md §12。
 
 ## 6. 案例与参考
 

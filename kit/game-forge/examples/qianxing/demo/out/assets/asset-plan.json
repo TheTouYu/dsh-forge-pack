@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "qianxing/generate/asset-plan.mjs",
+  "doc": {
+    "entry": "mh29wpicgvh0"
+  },
+  "game": {
+    "id": "pixel-tower-guard",
+    "name": "像素守塔人"
+  },
+  "whiteboxFirst": true,
+  "summary": {
+    "total": 6,
+    "byKind": {
+      "图标": 2,
+      "模型": 2,
+      "音效": 1,
+      "特效": 1
+    },
+    "byStatus": {
+      "ready": 2,
+      "todo": 3,
+      "manual": 1
+    },
+    "iconsReusable": 2,
+    "modelNeeds": 2,
+    "todo": 3,
+    "ready": 2,
+    "manual": 1,
+    "dropped": 0
+  },
+  "entries": [
+    {
+      "id": "icon-torch",
+      "kind": "图标",
+      "status": "ready",
+      "strategy": "reuse-icon",
+      "strategyLabel": "2D 图标沿用/重绘",
+      "source": "assets/dist/atlas.json",
+      "gfSource": "像素 32x32 火把图标",
+      "qianxingTarget": "道具图标",
+      "notes": "可沿用/重绘为千星道具图标尺寸",
+      "doc": "mh29wpicgvh0"
+    },
+    {
+      "id": "icon-core",
+      "kind": "图标",
+      "status": "todo",
+      "strategy": "reuse-icon",
+      "strategyLabel": "2D 图标沿用/重绘",
+      "source": "engine HUD",
+      "gfSource": "水晶血量图标",
+      "qianxingTarget": "HUD 图片控件",
+      "notes": "客户端控件图片需引用图片库自定义素材",
+      "doc": "mh29wpicgvh0"
+    },
+    {
+      "id": "model-crystal",
+      "kind": "模型",
+      "status": "manual",
+      "strategy": "whitebox-model",
+      "strategyLabel": "白盒优先 + 3D 模型需求",
+      "source": "2D 像素水晶",
+      "gfSource": "assets/pixel/crystal.png",
+      "qianxingTarget": "守护水晶元件",
+      "notes": "白盒球体先行，3D 模型排期后替换",
+      "doc": "mh29wpicgvh0"
+    },
+    {
+      "id": "model-grunt",
+      "kind": "模型",
+      "status": "todo",
+      "strategy": "whitebox-model",
+      "strategyLabel": "白盒优先 + 3D 模型需求",
+      "source": "2D 像素小兵",
+      "gfSource": "assets/pixel/enemy-grunt.png",
+      "qianxingTarget": "敌人造物",
+      "notes": "白盒胶囊先行",
+      "doc": "mh29wpicgvh0"
+    },
+    {
+      "id": "se-hit",
+      "kind": "音效",
+      "status": "ready",
+      "strategy": "audio-reuse",
+      "strategyLabel": "音效沿用（2D 音效接口）",
+      "source": "audiokit 内置音效",
+      "gfSource": "hit.wav",
+      "qianxingTarget": "2D 音效",
+      "notes": "编辑器配置音效 ID 后用 game.PlayAudio2D",
+      "doc": "mh29wpicgvh0"
+    },
+    {
+      "id": "vfx-hit",
+      "kind": "特效",
+      "status": "todo",
+      "strategy": "asset-todo",
+      "strategyLabel": "特效需编辑器内配置",
+      "source": "engine 粒子",
+      "gfSource": "hit-burst",
+      "qianxingTarget": "千星特效",
+      "notes": "编辑器内配置特效资源占位",
+      "doc": "mh29wpicgvh0"
+    }
+  ],
+  "editor": {
+    "icons": "道具/技能/单位状态图标：编辑器对应配置处引用图片资产；客户端控件图片可引用图片库自定义素材",
+    "models": "元件/造物/角色：先用白盒或官方基础元件验收玩法，再按需求单建模替换",
+    "audio": "音效/音乐：编辑器内配置音效 ID，客户端用 game.PlayAudio2D(audioId)"
+  },
+  "notes": [
+    "不承诺像素资产自动转 3D 模型：模型类产出需求单与白盒路径。",
+    "2D 像素图标可沿用/重绘，尺寸与风格对齐千星 UI 素材库规范后再导入。",
+    "客户端控件图片只能引用图片库自定义素材（素材库里拼的不可用）。",
+    "资产验收以真机试玩画面为准，模拟器/截图不能替代真机。"
+  ]
+}

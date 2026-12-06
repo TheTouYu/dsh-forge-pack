@@ -9,6 +9,7 @@
 | requiredProjectFiles | `[]` |
 | checks | `["toolkit-self-host"]` |
 | acceptanceHints | `test, verify, data` |
+| acceptanceRequired | `test`（v0.3 adapter-hints 必填；缺失 warning） |
 | templates | `templates/toolkit/` |
 | experience | `true` |
 
@@ -42,6 +43,7 @@
 ## 5. 检查项
 
 - 声明检查 id：["toolkit-self-host"]（`metaf check` 的 `adapter-required` 校验适配器一致性；领域检查的具体实现由套件/项目提供）。
+- `adapter-hints` 必填 `test`；`verify`/`data` 缺失只进 detail（info，不产生 warning）。门禁覆盖（`config.checks`）见 contracts/FORMATS.md §12：项目可把本仓库关键检查升 error，契约检查不允许 off。
 
 ## 6. 案例与参考
 
