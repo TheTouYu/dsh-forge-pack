@@ -87,10 +87,23 @@ if (!packRoot) {
     const hostDetect = run(process.execPath, [forge, 'qianxing', 'host', 'detect', '--json'], { cwd: project, env });
     let hostDetectJson = null;
     try { hostDetectJson = JSON.parse(hostDetect.stdout); } catch { hostDetectJson = null; }
-    const hostOk = hostDetect.ok && hostDetectJson && (hostDetectJson.found === true || (hostDetectJson.host && hostDetectJson.host.root));
-    if (!step('host-detect', hostDetect, { found: hostDetectJson ? hostDetectJson.found : null, host: hostDetectJson && hostDetectJson.host ? hostDetectJson.host.root : null })) {
-      if (hostRoot) throw new Error('宿主存在但 host detect 失败：' + hostDetect.stderr);
-      console.log('  ! 未提供 --host：host detect 未发现宿主（符合预期；产物链路仍继续）');
+    const hostFound = Boolean(hostDetectJson && hostDetectJson.found === true);
+    if (hostRoot) {
+      if (!step('host-detect', hostDetect, { found: hostFound, host: hostDetectJson ? hostDetectJson.root : null })) {
+        throw new Error('宿主已配置但 host detect 失败：' + (hostDetect.stderr || hostDetect.stdout));
+      }
+      if (!hostFound) throw new Error('宿主已配置但 host detect found=false');
+    } else {
+      // 未提供宿主时：found=false 是声明中的合法行为；也可能经 sources 记录值找到宿主。
+      // 只要 JSON 可解析就记 PASS，不把「未配置」当成失败，也不阻断产物链路。
+      steps.push({
+        id: 'host-detect',
+        ...hostDetect,
+        ok: hostDetectJson != null,
+        found: hostFound,
+        note: hostFound ? '未显式配置宿主，经记录值解析命中' : '未配置宿主：build 仍产出（--compile 跳过）',
+      });
+      console.log('PASS  host-detect            found=' + hostFound + '（未显式配置宿主）');
     }
 
     const demoDir = path.join(project, 'forge-kit', 'examples', 'qianxing', 'demo');

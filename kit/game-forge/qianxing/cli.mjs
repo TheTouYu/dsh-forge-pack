@@ -122,7 +122,19 @@ export async function main(argv, io = {}) {
         writeErr(`forge qianxing: 未知 host 子命令：${action}（支持 detect）\n`);
         return 2;
       }
-      const result = await detectHost({ host: parsed.host });
+      // 宿主根统一走解析器（--host → QIANXING_HOST_ROOT → QIANXING_HOST → qianxing.config.json → sources 记录值）；
+      // 解析不到时退回 detectHost 自己的候选扫描（node_modules / 已知路径），保持旧行为。
+      let hostOption = parsed.host;
+      if (!hostOption) {
+        try {
+          const { resolveHostRoot } = await import("./adapters/host-tools.mjs");
+          const resolved = resolveHostRoot({ projectRoot: process.cwd(), env: process.env });
+          hostOption = resolved.root;
+        } catch {
+          hostOption = undefined;
+        }
+      }
+      const result = await detectHost({ host: hostOption });
       if (json) jsonOut(result);
       else {
         const lines = [
