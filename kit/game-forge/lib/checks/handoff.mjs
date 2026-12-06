@@ -133,7 +133,7 @@ export function handoffJsonCheck(env) {
   }
   if (value.schemaVersion !== 1) errors.push(withFix('HANDOFF.json schemaVersion 必须为 1', HANDOFF_FIX));
   if (typeof value.project !== 'string' || value.project.trim() === '') errors.push(withFix('HANDOFF.json 缺少 project', HANDOFF_FIX));
-  if (value.kind !== 'game' && value.kind !== 'toolkit') errors.push(withFix('HANDOFF.json kind 必须是 game|toolkit', HANDOFF_FIX));
+  if (!['game', 'toolkit', 'qianxing'].includes(value.kind)) errors.push(withFix('HANDOFF.json kind 必须是 game|toolkit|qianxing', HANDOFF_FIX));
   if (typeof value.generatedAt !== 'string' || value.generatedAt.trim() === '') errors.push(withFix('HANDOFF.json 缺少 generatedAt', HANDOFF_FIX));
   if (!value.git || typeof value.git.head !== 'string') errors.push(withFix('HANDOFF.json 缺少 git.head', HANDOFF_FIX));
   if (!Array.isArray(value.goals)) errors.push(withFix('HANDOFF.json 缺少 goals 数组', HANDOFF_FIX));
@@ -142,9 +142,31 @@ export function handoffJsonCheck(env) {
   return checkResult(id, { errors, detail: 'git.head=' + (value.git && value.git.head ? value.git.head : '(缺)') });
 }
 
+export function handoffPromptCheck(env) {
+  const id = 'handoff-prompt';
+  const text = handoffText(env);
+  if (text === null) return skip(id, 'HANDOFF.md 缺失（由 handoff-format 报告）');
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex((line) => /^##\s*0\./.test(line.trim()));
+  if (start < 0) return checkResult(id, { errors: ['缺少 §0 新会话开场白'] });
+  let end = lines.findIndex((line, index) => index > start && /^##\s*1\./.test(line.trim()));
+  if (end < 0) end = lines.length;
+  const block = lines.slice(start + 1, end).map((line) => line.trim()).filter(Boolean);
+  const chars = block.join('').length;
+  const warnings = [];
+  if (chars > 240) {
+    warnings.push('§0 开场白 ' + chars + ' 字符，偏具体：操作规范应是「读 HANDOFF.md 和 AGENTS.md，从 §2 继续」，细节放 §2/任务卡');
+  }
+  if (block.length > 12) {
+    return checkResult(id, { errors: ['§0 开场白 ' + block.length + ' 行，超过 12 行上限'], detail: block.length + ' 行 / ' + chars + ' 字符' });
+  }
+  return checkResult(id, { warnings, detail: block.length + ' 行 / ' + chars + ' 字符' });
+}
+
 export function handoffChecks(env) {
   return [
     handoffFormatCheck(env),
+    handoffPromptCheck(env),
     handoffLinesCheck(env),
     handoffPlaceholdersCheck(env),
     handoffHeadCheck(env),

@@ -12,6 +12,7 @@ import { handoffChecks } from './handoff.mjs';
 import { gameChecks } from './game.mjs';
 import { toolkitChecks } from './toolkit.mjs';
 import { suiteBoundaryChecks } from './suite.mjs';
+import { qianxingChecks } from './qianxing.mjs';
 
 export { collectApiSurface, buildApiSnapshot, writeApiSnapshot, compareApiSurface, validateSnapshot, resolveApiEntry, describeValue, SNAPSHOT_PATH } from './api.mjs';
 export { collectBudgets, writeBudgets, compareBudgets, validateBudgets, globToRegExp, BUDGETS_PATH, DEFAULT_GLOBS } from './budgets.mjs';
@@ -64,8 +65,10 @@ export async function runChecks(ctx) {
     results.push(...gameChecks(env));
   } else if (kind === 'toolkit') {
     results.push(...await toolkitChecks(env));
+  } else if (kind === 'qianxing') {
+    results.push(...qianxingChecks(env));
   } else {
-    results.push(skip('repo-kind', '无法确定仓库类型（project/config.json 的 kind 必须为 game 或 toolkit）'));
+    results.push(skip('repo-kind', '无法确定仓库类型（project/config.json 的 kind 必须为 game、toolkit 或 qianxing）'));
   }
 
   const checks = [];

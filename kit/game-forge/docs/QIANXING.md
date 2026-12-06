@@ -4,7 +4,7 @@
 > [xgenshin-ts](https://github.com/TheTouYu/genshin-ts) 编译注入；7.1 新客户端控件（11 类）+ 客户端 Lua
 > 由本模块补齐（宿主当前缺口）；最终产出可导入资产、可粘贴脚本、控件索引映射、构建手册与校验报告。
 
-- 状态：v0.1（2026-12-04，分支 feat/qianxing）
+- 状态：v0.8.0（2026-12-06，单干线 feat/qianxing-suite）。本文是模块总览；§8 的 v0.1/318 等是 2026-12-04 初版记录，当前门禁与命令以 [QIANXING-SUITE.md](QIANXING-SUITE.md)、[HANDOFF](../HANDOFF.md) 为准。
 - 决策：[ADR-0003](../project/decisions/ADR-0003-qianxing-adapter.md)
 - 章程与写域：[`qianxing/README.md`](../qianxing/README.md)
 - 蓝图契约：[`contracts/qianxing-blueprint.schema.json`](../contracts/qianxing-blueprint.schema.json)
@@ -124,7 +124,7 @@ node bin/forge.mjs qianxing build <game-dir> --assets <selection.json>
 
 ## 8. 当前状态与验证证据（2026-12-04）
 
-- 状态：v0.1 已交付于分支 feat/qianxing（game-forge v0.6.0）。`npm test` 318/317 pass 0 fail 1 skip；`npm run check` 绿。
+- 状态（2026-12-04 初版记录）：v0.1 已交付于分支 feat/qianxing（game-forge v0.6.0）。当时 `npm test` 318/317 pass；当前 v0.8.0 读数见 HANDOFF。
 - 真实宿主：xgenshin-ts master@065966a4 已真实构建（gsts.js 88879B），`forge qianxing build --compile` 产出 `host-project/dist/src/{index.gs.ts,game.gs.ts}`，`validate --gate` 通过；injectProject 需 Windows/WSL+游戏安装（本机结构化降级）。
 - 示例：`examples/qianxing/demo`（像素守塔人，34 产物：2 面板/14 客户端控件/2 Lua/2 节点图/13 数据行/6 资产）。
 - 详细证据：[experience/evidence/qianxing-real-host-compile-20261204.json](../experience/evidence/qianxing-real-host-compile-20261204.json)；宿主缺口矩阵：`qianxing/knowledge/host-capabilities.json`（5 设计缺口 + 7 版本缺口）。

@@ -1,6 +1,8 @@
 # QIANXING-SUITE-RFC · 千星游戏开发套件正式化（v0.1）
 
-> 状态：用户 2026-12-06 拍板「单仓双剖面」；待新会话建团队执行 P0。
+> **历史文档（2026-12-06 已执行完毕）**：本 RFC 是当时的决策与路线记录，不再维护；当前契约见 [QIANXING-SUITE.md](./QIANXING-SUITE.md)，发展线见 [QIANXING-DEVELOPMENT-TIMELINE.md](./QIANXING-DEVELOPMENT-TIMELINE.md)。文中 v0.7.0-rc1、460/458 等是当时读数。
+>
+> 状态：用户 2026-12-06 拍板「单仓双剖面」；P0 已执行（见 ADR-0009/0010/0011）。
 > 定位：本 RFC 是本次交接的决策与路线正文；HANDOFF.md 是协议入口，两者一起读。
 > 决策固化：合流后写 ADR-0009（0007/0008 留给 lua 侧 ADR-0005/0006 重编号）。
 

@@ -1,5 +1,7 @@
 # QIANXING-ABSORB · 吸收 genshin-ts 能力与技能 → 接入 → 第一个游戏
 
+> **执行记录（2026-12-06 已完成）**：T-20261206-04/05 已交付并合入 v0.8.0；当前入口见 [QIANXING-SUITE.md](./QIANXING-SUITE.md)、[QIANXING-DEVELOPMENT-TIMELINE.md](./QIANXING-DEVELOPMENT-TIMELINE.md)、[QIANXING-FIELD-NOTES.md](./QIANXING-FIELD-NOTES.md)。文中旧计数为当时读数。
+>
 > **用户裁定（2026-12-06）**：
 > - 「这个 lua 部分占了一半，剩下的知识迁移原 genshin-ts 的能力和技能。」
 > - 「下一个会话完整全部实现。随后接入，开始用这套东西，开始做第一个游戏。」
@@ -102,7 +104,7 @@ cli-injector-asset-workflows、compiler-diagnostics、compiler-pipeline-runtime-
 ```bash
 npm test                                   # 627 tests / 625 pass / 0 fail / 2 skip（吸收+真实反馈后；基线 606/604）
 npm run check:boundaries                   # 0 违规（32 条跨层边：composition→core 23 + composition→qianxing 9）
-node scripts/check.mjs                     # 链接/技能结构/知识库门禁（274 links）
+node scripts/check.mjs                     # 链接/技能结构/知识库门禁（283 links）
 node bin/forge.mjs check                   # Lab OS 契约（含 suite-boundaries 检查）
 node --test test/qianxing-knowledge.test.js # 知识门禁（8 JSON + 戳/豁免）
 node --test test/qianxing-ledger.test.js    # 账本完整性（272 行 + 吸收汇总）
@@ -120,4 +122,4 @@ node scripts/verify-only-suite.mjs --pack <dsh-forge-pack> --host <xgenshin-ts> 
 2. 每条吸收必须有 evidence（用例或真机证据），矩阵不许静默 `out`，`out` 必须写理由。
 3. 宿主路径必须可配置；任何新代码不得出现 `E:/h/genshin-ts` 硬编码。
 4. 宿主升级（当前 93957ae5）后迁移矩阵要重验，不能假设一次迁移永远有效。
-5. 已有基线（v0.7.0-rc1：606/604/0/2、边界 0 违规、知识门禁 13/13）不得回归。
+5. 已有基线（v0.7.0-rc1：606/604/0/2、边界 0 违规、知识门禁 13/13）不得回归；v0.8.0 终值 627/625/0/2、边界 0、知识 17。

@@ -136,7 +136,7 @@ host-project/（gsts 工程）/ nodegraph/*.dsl.md / data/*.csv / assets/asset-p
 ## 6. 验证证据（2026-12-04 采集；2026-12-06 合流复跑）
 
 - 合流后复跑（feat/qianxing-suite-merge）：npm test 590 tests / 588 pass / 0 fail / 2 skip；node bin/forge.mjs check ok；scripts/check 237 条相对链接全部可解析
-- 分线基线（2026-12-04）：Lua 线 460/458/0/2、集成线 454/452/0/2（宿主真实 E2E 默认 skip，QIANXING_TEST_REAL_HOST=1 通过）
+- 当前基线（2026-12-06 v0.8.0）：npm test 627/625/0/2、边界 0 违规、知识门禁 17/17。（2026-12-04 分线 460/458 已过时，仅作历史。）
 - 分线能力证据：Lua 薄运行时（[QIANXING-LUA.md](../docs/QIANXING-LUA.md)，真机 qax smoke 通过）· 图元拟合（[SHAPEFIT.md](../docs/SHAPEFIT.md)，79 测试 + 编辑器导入差分 8/8）· 资源目录（[QIANXING-ASSETS.md](../docs/QIANXING-ASSETS.md)，5378 条目录 + 11 测试）
 - 千星知识库 7 个 JSON 校验通过（8 文件门禁含 sources 由 test/qianxing-knowledge.test.js 覆盖）
 - 真实宿主：构建成功（gsts.js 88879B）→ forge qianxing build --compile 产出 host-project/dist/src/{index.gs.ts,game.gs.ts}；validate --gate 通过

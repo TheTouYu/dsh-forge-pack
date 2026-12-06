@@ -95,6 +95,17 @@ npm run check               # 文档链接 / 技能结构 / 示例 import 自检
 产物：blueprint.json / build-manual.md / host-project/ / client-ui/ / lua/ / data/ / report.json。
 详见 [docs/QIANXING.md](docs/QIANXING.md) · 决策 [ADR-0003](project/decisions/ADR-0003-qianxing-adapter.md) · 技能 [qianxing-adapt.md](skill/game-forge/references/qianxing-adapt.md)。
 
+## v0.8 · 千星套件正式化（吸收 + 接入）
+
+v0.8 把千星从「子模块」升级为正式 L1 套件：单仓三层双剖面（core/canvas/qianxing），吸收宿主 38 技能/99 工具/14 知识主题（154 条迁移矩阵），并把套件接入新会话与新工程。
+
+    node <dsh-forge-pack>/scripts/init.mjs --kind qianxing --dir ../my-qx   # Lab OS + forge-kit + 首张任务卡
+    node bin/forge.mjs qianxing verify <game-dir>                           # 真机试玩清单（含证据槽）
+    node bin/forge.mjs qianxing host detect --json                          # 宿主可配置（QIANXING_HOST_ROOT）
+
+- 契约：[docs/QIANXING-SUITE.md](docs/QIANXING-SUITE.md) · 发展线：[docs/QIANXING-DEVELOPMENT-TIMELINE.md](docs/QIANXING-DEVELOPMENT-TIMELINE.md) · 真实事故库：[docs/QIANXING-FIELD-NOTES.md](docs/QIANXING-FIELD-NOTES.md)
+- 吸收：[docs/QIANXING-ABSORB.md](docs/QIANXING-ABSORB.md)（执行记录）· 决策：ADR-0009/0010/0011/0012
+
 ## 三层协同（L2 游戏 → L1 套件 → L0 元方法）
 
 本仓库是中间的 L1 层：**下游游戏仓库产生反馈/复盘，本仓库聚合成套件升级；本仓库的经验再喂给 L0 元仓库（meta-forge），升级"构建方法"本身。**
@@ -106,9 +117,9 @@ npm run check               # 文档链接 / 技能结构 / 示例 import 自检
 | L1 套件 | game-forge（本仓库） | `forge lab sync` 看 REPORT → RFC/任务 → 改模板/API/检查 → semver 发版 → 游戏跑 `forge -- check`/verify |
 | L0 元方法 | meta-forge | `metaf lab sync` + `metaf metrics` → RFC → 改 spec/kit → `metaf upgrade` 分发 |
 
-**完整操作手册（含每步命令、数据位置、升级回滚、演练）**：meta-forge 仓库的 `docs/THREE-REPO-LOOP.md`（本机路径 `/root/workspace/meta-forge/docs/THREE-REPO-LOOP.md`）；可执行演练 `bash /root/workspace/meta-forge/scripts/demo-three-repo-loop.sh --keep`。
+**完整操作手册（含每步命令、数据位置、升级回滚、演练）**：meta-forge 仓库的 `docs/THREE-REPO-LOOP.md`（本机在 `E:/h/plugins/meta-forge`，路径可配置）；可执行演练见该仓库 `scripts/demo-three-repo-loop.sh`。
 
-> 当前状态：game-forge v0.3.1 已具备全部命令；两个游戏的 `node_modules/game-forge` 是指向本仓库的符号链接，套件升级后游戏侧直接可用，但必须跑 `forge:status / check / verify` 兼容门禁。
+> 当前状态：**game-forge v0.8.0**（2026-12-06，单干线 feat/qianxing-suite）；套件准入见 `npm run audit` / `forge check` / `npm test`。L2 游戏通过 plugin `init --kind qianxing` 或 vendored kit 使用本仓库，升级后跑 `forge:status / check / verify` 兼容门禁。
 
 ## 命令
 
