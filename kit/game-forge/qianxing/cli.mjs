@@ -11,6 +11,8 @@ export const QIANXING_USAGE = `qianxing — 千星奇域特供适配（GameForge
 
 子命令：
   host detect [--host <xgenshin-ts 目录>]     探测宿主：位置/commit/构建状态/CLI 命令面
+  verify <game-dir|blueprint.json> [--out <dir>] [--asset-refs <file>]
+                                              生成真机试玩清单（控件/素材/音频/宿主前置 + 证据槽）
   scaffold <game-dir> [--write]               生成适配 spec（qianxing/spec.json），--write 落盘
   build <game-dir> [--out <dir>] [--host <dir>] [--compile]
                                               编译千星工程包（blueprint/手册/客户端控件/Lua/xgenshin-ts 工程）
@@ -43,6 +45,7 @@ const QIANXING_VALUE_OPTIONS = {
   "--gil": "gil",
   "--timeout": "timeout",
   "--assets": "assets",
+  "--asset-refs": "assetRefs",
 };
 
 function parseQianxingArgs(argv) {
@@ -148,6 +151,25 @@ export async function main(argv, io = {}) {
         out(lines.join("\n"));
       }
       return result.found ? 0 : 1;
+    }
+
+    if (subcommand === "verify") {
+      const source = rest[0] ?? ".";
+      const { runVerify } = await import("./verify/cli.mjs");
+      try {
+        const result = runVerify({ source, outDir: parsed.out, audioRefs: parsed.assetRefs });
+        if (json) jsonOut(result.checklist);
+        else {
+          const summary = result.checklist.summary;
+          out("真机试玩清单：" + summary.items + " 项（面板 " + summary.panels + " / 控件 " + summary.controls + " / 按钮 " + summary.buttons + " / 文本 " + summary.textboxes + " / 素材 " + summary.assets + " / 音频 " + summary.audio + "）");
+          if (result.checklist.textFitViolations.length > 0) out("阻断：文本框高度不足 " + result.checklist.textFitViolations.length + " 处（FN-001，先修蓝图）");
+          out("写入：" + result.written.jsonPath + " · " + result.written.mdPath);
+        }
+        return 0;
+      } catch (error) {
+        writeErr("forge qianxing verify: " + (error && error.message ? error.message : error) + "\n");
+        return 1;
+      }
     }
 
     if (subcommand === "plan") {

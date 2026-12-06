@@ -9,6 +9,7 @@ whenToUse: 任务涉及千星奇域（千星沙箱）游戏的设计、生成、
 > 一句话：**做千星游戏只需要打开这一个技能**。它把原宿主 genshin-ts 的 29 个生产/验证/文档技能（A/B/C 三组）吸收成 16 篇
 > 可独立执行的参考；宿主仍然提供 .gia/.gil 编解码、编译器、注入与地图写回（ADR-0010 分工红线）。
 > 入口：`skill/qianxing-forge/`；配套文档：`docs/QIANXING.md`、`docs/QIANXING-SUITE.md`、`docs/QIANXING-HOST-KNOWLEDGE.md`。
+> **真实前史与 37 条事故**：[QIANXING-DEVELOPMENT-TIMELINE.md](../../docs/QIANXING-DEVELOPMENT-TIMELINE.md) · [QIANXING-FIELD-NOTES.md](../../docs/QIANXING-FIELD-NOTES.md)。遇到症状先查事故库再改代码。
 
 ## 0. 唯一入口与三条路径
 
@@ -58,6 +59,7 @@ node scripts/check.mjs              # 文档链接/技能结构
 | 差分取证 CLI | [references/diff.md](references/diff.md) | 宿主 `diff-gil-files.ts`、`qax-diff.mjs` | 变更集合 = 预期改动，其余逐字节相同 |
 | GUI 采集/标注/状态机 | [references/gui.md](references/gui.md) | 宿主 `worldsvc.py` / `ys-capture` | `state` + `evidence` 可复算 |
 | 文档导航/维护/反向路由 | [references/docs.md](references/docs.md) | 知识索引 + 文档地图 | 引用路径真实存在（`check.mjs`） |
+| 真机症状（看不见/没声/点不动/尺寸不对） | [docs/QIANXING-FIELD-NOTES.md](../../docs/QIANXING-FIELD-NOTES.md) + 对应能力篇 | `forge qianxing verify <game-dir>` 生成试玩清单 | 逐项勾选 + 截图/日志证据 |
 
 ## 3. 本地可做 vs 必须宿主（缺宿主时的判据）
 
@@ -97,6 +99,8 @@ node bin/forge.mjs qianxing apply <game-dir>
 # 4) 素材
 node bin/forge.mjs qianxing shapefit doctor
 node bin/forge.mjs qianxing assets status
+# 5) 真机试玩清单（每个功能点都要勾；含证据槽）
+node bin/forge.mjs qianxing verify <game-dir> [--asset-refs <asset-refs.json>]
 ```
 
 ## 6. 参考清单（16 篇）

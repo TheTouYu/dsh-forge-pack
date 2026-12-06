@@ -30,7 +30,7 @@ GameForge 是一个套件、一条版本线、三个层与两个剖面。本文�
 4. 解析失败的相对 import、非字面量 import()、未归属目标只记 warning 但全部列出；未在 suite.json dynamicImports.declared 声明的非字面量动态加载也会列出。
 5. core 内出现平台词标识符记违规；注释/字符串字面量/正则/属性访问不判（避免误杀说明文字）；allowlist 必须带理由写进 suite.json。
 
-当前实测（2026-12-06，feat/qianxing-suite 基线）：扫描 176 个强制层源码文件 / 479 条 import；0 违规；跨层边 28 条——composition → core 23 条、composition → qianxing 5 条；canvas/qianxing 对层外 import 均为 0；core 平台词命中 14 次全部在 allowlist（templates 工具的 engine 变量名），未豁免 0。
+当前实测（2026-12-06，feat/qianxing-suite 基线）：扫描 186 个强制层源码文件 / 519 条 import；0 违规；跨层边 33 条——composition → core 23 条、composition → qianxing 10 条；canvas/qianxing 对层外 import 均为 0；core 平台词命中 14 次全部在 allowlist（templates 工具的 engine 变量名），未豁免 0。
 
 门禁接线：`node scripts/check-boundaries.mjs`（独立门禁）与 `forge check` 的 `suite-boundaries` 检查共用同一实现（lib/suite/boundaries.mjs）；后者让边界违规进入 Lab OS 契约检查，前者保留 CI 单跑能力。没有 suite.json 的 L2 项目跳过该检查并说明原因。
 
@@ -53,12 +53,13 @@ GameForge 是一个套件、一条版本线、三个层与两个剖面。本文�
 
 | 入口 | 命令 |
 | --- | --- |
-| 千星总入口 | forge qianxing host/scaffold/build/validate/plan/apply/shapefit/assets |
+| 千星总入口 | forge qianxing host/scaffold/build/validate/plan/apply/verify/shapefit/assets |
 | 宿主探测 | forge qianxing host detect --json |
 | 适配编译 | forge qianxing scaffold <game-dir> → forge qianxing build <game-dir> → forge qianxing validate <game-dir> |
 | 装配 | forge qianxing plan <game-dir> → forge qianxing apply <game-dir>（fail-closed，逐步回读） |
 | 图元拟合 | forge qianxing shapefit doctor/fit/gia/lua/validate |
 | 资源目录 | forge qianxing assets status/search/show/pick/emit/validate |
+| 真机试玩清单 | forge qianxing verify <game-dir> [--asset-refs <file>]（逐控件/素材/宿主前置 + 证据槽） |
 | 验证栈 | node scripts/qianxing-l0.mjs（只读）、node scripts/qianxing-l1.mjs（临时图回归） |
 | 边界门禁 | node scripts/check-boundaries.mjs（npm run check:boundaries） |
 

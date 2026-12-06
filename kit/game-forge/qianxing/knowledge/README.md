@@ -21,9 +21,10 @@
 | asset-selection.schema.json | 千星资源选型契约（assetId/kind/预览 URL）的 JSON Schema | lua 线 assets（T-20261204-27） |
 | sources.json | 官方 URL/镜像 commit/宿主版本快照（戳的源头）+ hostKnowledge[14] 引用索引 | Lead |
 | host-migration.json | 宿主 38 技能 / 99 工具文件 + 3 目录 / 14 知识主题的迁移矩阵（status/evidence/reason；吸收账本来源；带 hostCommit + hostRepoHead=93957ae5） | absorb-code（T-20261206-04） |
+| field-notes.json | 真实会话事故库 37 条（用户原话/真因/修复/套件防线/证据/门禁；P0-P4）；由 scripts/qianxing-field-notes.mjs 生成 docs/QIANXING-FIELD-NOTES.md | Lead（真实反馈回流） |
 | index.mjs | 容错加载器：loadKnowledge / findCapability / findNode / clientControls | Lead（Q1 不改） |
 
-当前共 **15 个 JSON**（6 个 host 派生 + host-migration + sources + 7 个非 host 派生/证据/schema，见 §4.1 豁免表）。
+当前共 **16 个 JSON**（6 个 host 派生 + host-migration + sources + 8 个非 host 派生/证据/schema/事故库，见 §4.1 豁免表）。
 
 ## 2. capabilities.json schema（schemaVersion=1）
 
@@ -79,6 +80,7 @@ section 内每个 item 的字段：`id, name, category, group, scope, summary, k
   其中 host-capabilities 还要求顶层 `hostCommit`、`host.commit` 与 `verification.hostCommit` 三处同值。
 - **只要求 hostCommit 的宿主派生**（不要求 hostRoot）：capability-ledger / command-catalog / graph-mounts / host-migration。
   host-migration 另带 `hostRepoHead=93957ae5`（实采 HEAD）与 `hostRootRef`（引用 sources.json#hostRoot，不复制绝对路径）。
+- **非宿主派生新 JSON 必须豁免**：field-notes（真实会话事故库，不是宿主快照）在知识门禁的 STAMP_EXEMPT 登记理由；其余证据/schema 同理。
 - **sources.json 是戳的源头**：自带 `hostCommit` / `hostRoot` / `hostToolchain.head`，其余文件对戳。
 - **豁免表**（不盖 hostCommit，理由写在这里；测试会拒绝「既无戳又不在豁免表」的新增 JSON）：
 

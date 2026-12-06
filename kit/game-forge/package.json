@@ -32,6 +32,8 @@
     "check": "node scripts/check.mjs",
     "check:boundaries": "node scripts/check-boundaries.mjs",
     "verify:stage-a": "node scripts/stage-a-gates.mjs",
+    "qianxing:notes": "node scripts/qianxing-field-notes.mjs",
+    "qianxing:checklist": "node scripts/qianxing-playtest-checklist.mjs",
     "snapshot:mini": "node examples/mini/snapshot.mjs",
     "skill:install": "bash scripts/install-skill.sh",
     "skill:link": "bash scripts/install-skill.sh --link --force",

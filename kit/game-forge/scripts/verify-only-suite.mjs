@@ -115,7 +115,13 @@ if (!packRoot) {
     if (!step('build-artifacts', build, { files: buildFiles.length, missing: missingArtifacts })) throw new Error('build failed');
 
     const plan = run(process.execPath, [forge, 'qianxing', 'plan', demoDir, '--out', outProject], { cwd: project, env });
-    if (!step('plan-deterministic', plan, { blocked: /被阻断|阻断/.test(plan.stdout) })) throw new Error('plan failed');
+    const planBlocked = /被阻断|阻断/.test(plan.stdout);
+    const planProduced = /装配计划\s+[0-9a-f]{8,}/.test(plan.stdout);
+    // plan 是 fail-closed：有阻断时退出码 1 是正确行为；只要产出了确定性计划（planHash + 阻断清单）就算通过。
+    const planOk = planProduced && (plan.exitCode === 0 || (plan.exitCode === 1 && planBlocked));
+    steps.push({ id: 'plan-deterministic', ...plan, ok: planOk, blocked: planBlocked, planProduced });
+    console.log((planOk ? 'PASS' : 'FAIL') + '  plan-deterministic    exit=' + plan.exitCode + ' blocked=' + planBlocked + '  (' + (plan.durationMs / 1000).toFixed(1) + 's)');
+    if (!planOk) throw new Error('plan failed: ' + (plan.stderr || plan.stdout).slice(0, 500));
 
     if (withHostL1) {
       const l1Evidence = path.join(outDir, 'only-suite-l1.json');

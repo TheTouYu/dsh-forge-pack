@@ -77,6 +77,13 @@ node scripts/check.mjs
 | 官方原文在哪 | 条目的 `doc` + `url` |
 | 有没有行为证据 | `capability-ledger.json` 的 tier/status |
 
+## 真实事故索引（宿主知识）
+
+- FN-013：新建地图后编辑器不会自动刷新注册表——要手动刷新，别退出重进。
+- FN-014：.gia 必须放进 Beyond_Local_Export，编辑器才看得到。
+- FN-015：GetParam 是 prefabIndex；control.id 是运行时 ID；模板/实例 ID 是第三种，别混。
+- FN-030：节点图注入后必须挂到目标（实体/关卡），否则不执行、无日志。
+
 ## 宿主 14 主题速览（正文见宿主）
 
 ```text

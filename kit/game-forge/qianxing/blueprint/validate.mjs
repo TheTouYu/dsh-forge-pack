@@ -732,6 +732,17 @@ export function validateDomain(blueprint, options = {}) {
         errors.push(label + "/controls/" + control.id + " 控件类型不合法：" + JSON.stringify(control.type) + "（合法：" + [...controlsAllowed].join("/") + "）");
       }
       if (isNonEmptyString(control?.type) && interactTypes.has(control.type)) hasInteractive = true;
+      // FN-001（真机事故）：文本框框高 < 1.45*字号+4 时整行静默不绘制。静态能算出来的先在 build 前拦住。
+      if (control?.type === "ClientUITextBoxControl") {
+        const fontSize = Number(control?.props?.fontSize);
+        const height = Number(control?.props?.size?.y);
+        if (Number.isFinite(fontSize) && fontSize > 0 && Number.isFinite(height) && height > 0) {
+          const minHeight = fontSize * 1.45 + 4;
+          if (height + 0.001 < minHeight) {
+            errors.push(label + "/controls/" + control.id + "：文本框框高 " + height + " < 字号 " + fontSize + " 的最小可见高 " + minHeight.toFixed(1) + "（真机整行不绘制；判据 FN-001，见 docs/QIANXING-LUA.md）");
+          }
+        }
+      }
     }
     if (controls.length > 0 && panel?.clientScript === undefined) {
       warnings.push(label + "：包含客户端控件但未声明 clientScript，运行时无脚本逻辑");

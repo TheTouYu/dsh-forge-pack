@@ -92,6 +92,18 @@ end
 生成物走 `qianxing/lua/audio.lua`（CONTRACT §10）：`a.play(audioId, {throttle_ms})` / `a.stop` / `a.is_alive` / `a.stop_all`，
 内部已 pcall；节流是模块级，不要在外面再写一套。
 
+## 真实事故索引（音频）
+
+| 事故 | 症状 | 判据/修复 |
+| --- | --- | --- |
+| FN-005 | PlayAudio2D 放 bgm 没声 | bgm 必须走服务端图 597；客户端只发信号 |
+| FN-006 | 597 收到信号仍没声 | 索引 = bgm 资产 id，不是 0..N 列表下标 |
+| FN-007 | 又想改图/差分切歌 | 运行时切换先想信号 + 服务端图；差分只取证 |
+| FN-008 | 不能自动下一首 | 597 → Start Timer(曲长) → 结束事件 → 下一首 |
+| FN-009 | 曲名对不上/缺字 | 曲名来自目录逐条核对；列表标记用 ASCII |
+
+完整事故库：[docs/QIANXING-FIELD-NOTES.md](../../../docs/QIANXING-FIELD-NOTES.md)。
+
 ## 验收断言
 
 - 模拟器唯一可靠通道是 runner 层 `audio.recent`（用例断言 `audioExpect` / `audioExclude`），
