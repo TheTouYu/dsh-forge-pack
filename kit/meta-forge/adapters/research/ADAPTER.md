@@ -9,6 +9,7 @@
 | requiredProjectFiles | `[]` |
 | checks | `["research-acceptance"]` |
 | acceptanceHints | `test, data, manual` |
+| acceptanceRequired | `test`（v0.3 adapter-hints 必填；缺失 warning） |
 | templates | `templates/research/` |
 | experience | `true` |
 
@@ -41,6 +42,7 @@
 ## 5. 检查项
 
 - 声明检查 id：["research-acceptance"]（`metaf check` 的 `adapter-required` 校验适配器一致性；领域检查的具体实现由套件/项目提供）。
+- `adapter-hints` 必填 `test`；`data`/`manual` 缺失只进 detail（info，不产生 warning）。
 
 ## 6. 案例与参考
 

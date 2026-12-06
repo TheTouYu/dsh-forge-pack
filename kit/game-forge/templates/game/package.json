@@ -20,6 +20,8 @@
     "deploy": "node tools/deploy.mjs",
     "deploy:check": "node tools/deploy.mjs --check",
     "serve:lan": "node tools/lan-server.mjs",
+    "snapshot:check": "node tools/snapshot-check.mjs",
+    "feedback-report": "node tools/feedback-report.mjs",
     "art:generate": "node tools/art-generate.mjs",
     "art:slice": "node tools/art-slice.mjs",
     "media:ingest": "node tools/media-ingest.mjs",

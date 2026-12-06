@@ -8,7 +8,9 @@
 | label | 游戏 |
 | requiredProjectFiles | `["docs/CONTRACT.md"]`（建议存在，缺失 warning） |
 | checks | `["game-determinism", "game-forge-scripts", "game-no-deep-imports"]` |
-| acceptanceHints | `test, verify, screenshot, data, perf, validation, material` |
+| acceptanceHints | `validation, material, test, verify, screenshot, data, perf`（建议维度；material 不是 acceptance.kind） |
+| acceptanceRequired | `validation, test`（v0.3 adapter-hints 必填；缺失 warning，可由项目 `checks` 升为 error） |
+| productionHints | GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN / ART-BIBLE / art-sources / PROVENANCE（v0.3 doctor 提示） |
 | templates | `templates/game/` |
 | experience | `true` |
 
@@ -22,7 +24,7 @@
 
 1. `metaf adopt --dir <game-repo> --kind game`，确认 `adapter: "game"`。
 2. 补 `docs/CONTRACT.md`（引擎/渲染与资源契约；缺失只 warning，不阻塞）。
-3. 写 `config.acceptance`：test/verify/screenshot/data/perf 至少各一条或注明不适用。
+3. 写 `config.acceptance`：必填 validation/test；建议 verify/screenshot/data/perf 至少各一条（缺失只进 check detail，不产生 warning；接入对应工具后可把 adapter-hints 升为 error）。
 4. 接入截图场景脚本（场景清单进任务卡），无头或真机渲染。
 5. 健康数据（测试数/bench/场景数/难度指标）写 `project/metrics/health.json`。
 6. 玩家/用户反馈当轮进 `project/feedback/`，关联任务与 retro。
@@ -44,9 +46,13 @@
 - `project/config.json` 的 `adapter` 字段写 `game`；缺省时由 kind 推断（game→game，toolkit/toolbox→toolkit，app/lib/research→同名，其余 generic）。
 - 验收条目写进 `acceptance[]`，每条含 `id/cmd/kind/artifact`；kind 用 `test/verify/screenshot/data/perf`。
 
-## 5. 检查项
+## 5. 检查项与门禁
 
-- 声明检查 id：["game-determinism", "game-forge-scripts", "game-no-deep-imports"]（`metaf check` 的 `adapter-required` 校验适配器一致性；领域检查的具体实现由套件/项目提供）。
+- `adapter-hints`（v0.3）：按 acceptanceHints 中属于 acceptance.kind 枚举的部分检查覆盖——必填 `validation`/`test` 缺失 → warning + 可执行建议；非必填 `verify`/`screenshot`/`data`/`perf` 缺失只进 check.detail（info，不产生 warning）。
+- `adapter-required`：docs/CONTRACT.md 必需（缺失 error）；`kickoff-evidence`：GAME-BRIEF/QUALITY-BAR 立项门禁（warning）。
+- 门禁覆盖（v0.3）：`project/config.json` 的 `checks: {"<checkId>":"error"|"off"}`。新 game 项目模板默认 `feedback-evidence`/`validation-evidence` = error；`adapter-hints` 保持 warning，项目有截图/数据工具后可自行升 error。契约检查（schema-*/handoff-structure/keyfiles/agents-block/api-snapshot/budgets）不允许 off。
+- `metaf doctor` 的 material/production hints（v0.3，只读 info/warn）：缺 GAME-BRIEF/QUALITY-BAR/PRODUCTION-PLAN/ART-BIBLE、存在玩家可见素材却缺 `project/assets/PROVENANCE.json`、缺 `tools/art-sources.json` 时给具体修复命令；不产生 error、不改变 exit 0。
+- 领域检查 id（套件/项目提供）：["game-determinism", "game-forge-scripts", "game-no-deep-imports"]（`metaf check` 的 `adapter-required` 校验适配器一致性）。
 
 ## 6. 案例与参考
 

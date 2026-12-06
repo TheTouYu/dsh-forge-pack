@@ -43,7 +43,7 @@ whenToUse: 用户要开发/修改/验收用 GameForge 引擎做的 Canvas 游戏
   - [add-content.md](references/add-content.md) —— 加敌人/武器/升级/关卡/波次
   - [asset-guide.md](references/asset-guide.md) —— 像素帧/音效/图集
   - [iterate.md](references/iterate.md) —— 无头截图与浏览器预览的迭代闭环（含感知/难度/数据验收）
-  - [player-perception.md](references/player-perception.md) —— 解锁/成就/成长“做了但玩家感知不到”：验收清单 + 截图场景 + 公平红线
+  - [player-perception.md](references/player-perception.md) —— 感知验收：截图场景 + 瞬时状态覆盖矩阵 + 装备五面联动 + AI 文案 phase 断言 + 教练耗时预算 + 外观可读性 + 公平红线
   - [experience-contract.md](references/experience-contract.md) —— 双轨验收/体验契约/体验扫描门禁/低分重写（判据见 docs/EXPERIENCE-ACCEPTANCE.md）
   - [art-generation.md](references/art-generation.md) —— 一图多素材 sheet 规范、生图适配器、切图/审核/PROVENANCE
   - [audio-video.md](references/audio-video.md) —— 音乐/环境音/视频入库、music.json、AudioBus 淡入淡出与视频过场
@@ -58,8 +58,7 @@ whenToUse: 用户要开发/修改/验收用 GameForge 引擎做的 Canvas 游戏
 
 ## 2. 环境
 
-- Node.js >= 20；**零运行时依赖**，浏览器直接跑原生 ES Module，无构建步骤。
-- 唯一 devDependency：`@napi-rs/canvas`（Node 无头渲染截图）。
+- Node.js >= 20；**零运行时依赖**，浏览器直接跑原生 ES Module，无构建步骤；唯一 devDependency `@napi-rs/canvas`（无头截图）。
 - 手机 Ubuntu：`npm install --no-audit --no-fund --registry=https://registry.npmmirror.com`。
 
 ## 3. 快速开始
@@ -144,15 +143,13 @@ npm run serve                                # 浏览器亲眼确认（自动刷
 ## 9. 浏览器预览与手机
 
 - 本仓库 `npm run serve` → 5174；游戏仓库 dev server 5173（本仓库挂 `/forge/`）；保存自动整页刷新（SSE，零依赖），`/__status` 可机器读。
-- 手机同机：`npm run serve -- --host 0.0.0.0`，手机开局域网 IP:5174。
-- 音频先解锁：`game.audio.attachUnlock(canvas)`；canvas CSS 加 `touch-action: none`。
+- 手机同机：`npm run serve -- --host 0.0.0.0` 开局域网 IP:5174；音频先解锁 `game.audio.attachUnlock(canvas)`，canvas CSS 加 `touch-action: none`。
 
 ## 10. 协作：Lead、队友与写域
 
 Lead 手册 → [team-lead.md](references/team-lead.md) / `docs/TEAM_LEAD.md`；贡献规则 → `docs/CONTRIBUTING.md`。
 
-- 一写域一 worktree 一分支；只改任务卡 `scope` 内文件；跨域先发消息（三行：改什么/为什么/影响谁）。
-- 每个提交可运行；提交信息 `feat(scope): ...`；不提交 `node_modules/examples/tmp`。
+- 一写域一 worktree 一分支；只改任务卡 `scope` 内文件；跨域先发消息（三行：改什么/为什么/影响谁）；每个提交可运行、`feat(scope): ...`、不提交 `node_modules/examples/tmp`。
 - `HANDOFF.md` 是生成物；`docs/CONTRACT.md` 冻结，破坏性改动先找 Lead。
 - 卡住 >20 分钟：立即发三行状态，不要闷头试。
 
@@ -171,6 +168,10 @@ Lead 手册 → [team-lead.md](references/team-lead.md) / `docs/TEAM_LEAD.md`；
 - [ ] `npm run forge -- check` 全绿（合并前/改契约/改 project 必跑）
 - [ ] `npm run assets:check` 通过（改资产必跑）
 - [ ] 无头截图新内容可见、HUD 正常、无接缝/方框字；感知验收截图齐（unlock/reward/equip/collection/growth-select，见 [player-perception.md](references/player-perception.md)）
+- [ ] 感知覆盖：每个可感知状态 = 永久快照 + 1 句验收标准；装备→五面联动；AI 文案 phase 断言（[player-perception.md](references/player-perception.md) §7–§9、[EXPERIENCE-ACCEPTANCE.md](../../docs/EXPERIENCE-ACCEPTANCE.md) §12）
+- [ ] 快照确定性：单场景 = all、all 两遍 sha256 一致；终图 dpr2、dpr1 只冒烟（[snapshot-check.mjs](../../templates/game/tools/snapshot-check.mjs) + [ITERATION.md](../../docs/ITERATION.md) §11）；同一 suite 单轮只跑一次，缓存命中 = 输入未变复用证据（发布候选/改确定性代码用 --force 全量，§11.3）
+- [ ] 提示/教练与外观准入：单次分析 ≤3s 有 loading/可取消/超时兜底；对比度字色 ≥4.0、外缘 ≥1.6（[player-perception.md](references/player-perception.md) §9–§10）
+- [ ] 发布前独立审计：fresh-context verifier 无 P0，P1 修复复验；多写域终验串行（[ITERATION.md](../../docs/ITERATION.md) §15、[TEAM_LEAD.md](../../docs/TEAM_LEAD.md) §4.5–§4.6）
 - [ ] 体验门禁：`node bin/forge.mjs experience scan <game-dir> --gate` 无 p0；叙事引用率 100%、盲测 ≥6/7、每章新机制、成长维度 ≥3、真人试玩证据落 `project/experience/ACCEPTANCE.json`（playerScore≥60；见 [experience-contract.md](references/experience-contract.md)）
 - [ ] 生产线门禁：`art-review.mjs` / `story-check.mjs` / `content-check.mjs` / `media-ingest.mjs --dry-run` 全过（见 `docs/KICKOFF.md`）；立项文档 GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN 已填且用户确认（新游戏/新阶段必查）
 - [ ] 难度校准：calibrate 相邻阶矩阵无反转、aibench 基线无意外变化（见 docs/DIFFICULTY.md）；玩家数据按认真局口径（≥3s/手）、样本 <30 只作方向、默认不上传（见 docs/TELEMETRY.md）
@@ -191,7 +192,6 @@ Lead 手册 → [team-lead.md](references/team-lead.md) / `docs/TEAM_LEAD.md`；
 | 帧名拼错 | 精灵不显示、无报错 | `assets.hasFrame()` / `assets:check` |
 | `formatTime` 顶层导入 | SyntaxError | 用 `math.formatTime` |
 | 中文变方框 | 无头截图文字是 □ | 无头 Game 传 CJK `font` |
-| 手机音频不响 | autoplay 警告 | `game.audio.attachUnlock(canvas)` |
 | 直接改别人的分支/写域 | 冲突/被回滚 | 只改自己 scope，跨域先沟通 |
 | 内部全绿≠玩家满意 | 测试/截图全绿，玩家却评低分（七侠 10/100） | 跑 experience scan + 真人试玩，验收看玩家价值（见 [experience-contract.md](references/experience-contract.md)） |
 | 编辑器看不到新地图 / 知识没落地 | 用户提过的坑复发 | `maps:resync --map-id <id>` 再刷新列表（sync 阶段已自动化）；新坑必须进代码/测试/AGENTS.md/坑表，只写 journal 不算 |

@@ -188,6 +188,37 @@
           "engine/index.js"
         ],
         "reason": "API 快照检查按 package.json exports 动态加载 canvas 公共入口；composition→canvas 合法。"
+      },
+      {
+        "files": [
+          "qianxing/adapt/spec.mjs",
+          "qianxing/generate/clientui.mjs",
+          "qianxing/generate/project.mjs",
+          "qianxing/lua/tests/api-sim.mjs",
+          "qianxing/pipeline.mjs",
+          "qianxing/shapefit/cli.mjs",
+          "qianxing/shapefit/import.mjs"
+        ],
+        "kind": "host-runtime",
+        "loads": [
+          "宿主适配模块",
+          "Lua 运行时",
+          "qax-diff 宿主工具"
+        ],
+        "reason": "千星宿主能力/工具按 QIANXING_HOST_ROOT 与套件目录在运行期解析（spec/客户端指令/工程构建/模拟器/qax-diff），静态 import 不可见；缺宿主时 fail-closed 或跳过。"
+      },
+      {
+        "files": [
+          "templates/game/tools/aibench.mjs",
+          "templates/game/tools/calibrate.mjs",
+          "templates/game/tools/content-check.mjs",
+          "templates/game/tools/story-check.mjs"
+        ],
+        "kind": "project-content",
+        "loads": [
+          "L2 项目游戏逻辑/内容模块"
+        ],
+        "reason": "模板工具按 --config/项目路径运行期加载 L2 游戏模块并做缓存击穿（?gf=/?v=），路径由项目决定，静态 import 不可见。"
       }
     ]
   },

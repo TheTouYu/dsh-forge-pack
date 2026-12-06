@@ -3,8 +3,9 @@ import { dirname, join, relative } from 'node:path';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { parseArgs } from '../core/args.mjs';
 import { CliError } from '../core/errors.mjs';
-import { countLines, fingerprint, listDirFiles, toPosix, truncate } from '../core/util.mjs';
+import { countLines, fingerprint, isNonEmptyString, isObject, listDirFiles, toPosix, truncate } from '../core/util.mjs';
 import {
+  ACCEPTANCE_KINDS,
   validateConfig, validateState, validateDebt, validateTask, validateRetro,
   validateFeedback, validateHealth, validateMetafConfig
 } from '../core/schema.mjs';
@@ -14,6 +15,7 @@ import {
 } from '../memory/data.mjs';
 import { handoffMaxLines, validateHandoffText } from '../memory/handoff.mjs';
 import { checkKickoffEvidence } from './kickoff.mjs';
+import { materialStatus } from './material.mjs';
 import { checkQianxingHost, checkQianxingKit, checkQianxingTask } from './qianxing.mjs';
 
 export const help = `metaf check · 契约/格式/交接/适配器检查
@@ -22,9 +24,13 @@ export const help = `metaf check · 契约/格式/交接/适配器检查
   metaf check [--json] [--strict] [--update-api] [--update-budgets]
 
 检查 id（FORMATS §12）：schema-*、handoff-structure、handoff-freshness、keyfiles、
-agents-block、feedback-refs、health-drift、kit-drift、adapter-required、
-acceptance-cmds、validation-evidence、kickoff-evidence、qianxing-host、qianxing-kit、
+agents-block、feedback-refs、feedback-evidence、health-drift、kit-drift、adapter-required、
+adapter-hints、acceptance-cmds、validation-evidence、kickoff-evidence、qianxing-host、qianxing-kit、
 qianxing-task、experience-records、api-snapshot、budgets。
+
+项目门禁：project/config.json 可选 checks {"<checkId>": "error" | "off"}——"error" 把该检查的
+warning 升为 error；"off" 跳过该检查（契约检查 schema-*/handoff-structure/keyfiles/agents-block/
+api-snapshot/budgets 不接受 off，忽略并 warning）。未配置时行为与 v0.2 一致。
 
 输出：human 每行「✓/⚠/✗ id：detail」+ 统计；--json 输出
 {ok, errors:[{path,message}], warnings:[{path,message}], checks:[{id,ok,severity,detail}]}。
@@ -519,20 +525,32 @@ function checkBudgets(ctx) {
 
 const PLAYER_SOURCES = ['player', 'user'];
 const VALIDATION_ADAPTERS = ['game', 'app'];
-const ASSET_DIRS = ['assets', 'assetkit', 'artkit'];
-const PROVENANCE_DEFAULT = 'project/assets/PROVENANCE.json';
 
-function visibleAssetDir(root) {
-  for (const dir of ASSET_DIRS) {
-    try {
-      if (statSync(join(root, dir)).isDirectory()) return dir + '/';
-    } catch (err) {
-      // 目录不存在：继续
-    }
+// feedback-evidence：玩家/用户反馈 fixed 必须带可读闭环证据（spec/04 §3；RFC-20261205-01 P6）。
+// resolution.summary 说明「修了什么」，resolution.verifiedBy 说明「怎么验证的」；二者缺一不算闭环。
+function checkFeedbackEvidence(ctx) {
+  const check = makeCheck('feedback-evidence', 'warning');
+  const feedback = loadFeedback(ctx);
+  let fixed = 0;
+  let missing = 0;
+  for (const item of feedback) {
+    if (!PLAYER_SOURCES.includes(item.source) || item.status !== 'fixed') continue;
+    fixed += 1;
+    const resolution = isObject(item.resolution) ? item.resolution : {};
+    const missingParts = [];
+    if (!isNonEmptyString(resolution.summary)) missingParts.push('resolution.summary');
+    if (!isNonEmptyString(resolution.verifiedBy)) missingParts.push('resolution.verifiedBy');
+    if (missingParts.length === 0) continue;
+    missing += 1;
+    const path = 'project/feedback/' + item.id + '.json';
+    addWarning(check, path, issue(
+      '玩家/用户反馈已 fixed 但缺 ' + missingParts.join(' 与 ') + '（未形成可读证据闭环）',
+      '回填 ' + path + ' 的 ' + missingParts.join('/') + '（测试/截图/真实数据/玩家复验路径），或把 status 退回 triaged 重开'
+    ));
   }
-  return null;
+  if (fixed === 0) return finish(check, '不适用（无 player/user fixed 反馈）');
+  return finish(check, fixed + ' 条 player/user fixed · 缺证据 ' + missing + ' 条');
 }
-
 // validation-evidence：防「工程全绿、玩家 10/100」的验收假阳性（双轨验收）。
 // 规则 A：适用项目 acceptance 必须含 kind=validation（warning，不破坏旧项目）。
 // 规则 B：玩家 high 反馈未闭环却宣称 health.ok → 告警假阳性风险。
@@ -569,20 +587,65 @@ function checkValidationEvidence(ctx, previousChecks) {
     ));
   }
   if (byAdapter) {
-    const assetDir = visibleAssetDir(ctx.root);
-    if (assetDir) {
-      const declared = typeof config.assetProvenance === 'string' && config.assetProvenance ? config.assetProvenance : PROVENANCE_DEFAULT;
-      let provenanceExists = false;
-      try { provenanceExists = statSync(join(ctx.root, declared)).isFile(); } catch (err) { provenanceExists = false; }
-      if (provenanceExists) {
+    const material = materialStatus(ctx.root, config);
+    if (material.assetDir) {
+      if (material.exists) {
         parts.push('素材来源已登记');
       } else {
-        addWarning(check, declared, issue(
-          '素材来源未登记：' + assetDir + ' 含玩家可见素材，但缺少来源清单',
-          '登记 ' + declared + '（sourceType=original-work|ai-generated|commissioned|procedural-placeholder、license、model、prompt、delivered；格式见 contracts/FORMATS.md §4）'
+        addWarning(check, material.declared, issue(
+          '素材来源未登记：' + material.assetDir + ' 含玩家可见素材，但缺少来源清单',
+          '登记 ' + material.declared + '（sourceType=original-work|ai-generated|commissioned|procedural-placeholder、license、model、prompt、delivered；格式见 contracts/FORMATS.md §4）'
         ));
       }
     }
+  }
+  return finish(check, parts.join(' · '));
+}
+
+const HINT_FIX_CMDS = {
+  test: 'npm test',
+  verify: 'npm run verify',
+  validation: 'node project/experience/check.mjs',
+  screenshot: 'node tools/snapshot.mjs --scenario all',
+  data: 'node tools/data-report.mjs',
+  perf: 'node tools/bench.mjs',
+  manual: 'node tools/manual-check.mjs'
+};
+
+// adapter-hints（v0.3）：按 adapter.acceptanceHints 中属于 acceptance.kind 枚举的部分检查 kind 覆盖（FORMATS §12）。
+// acceptanceRequired（缺省 ['test']）缺失 → warning + 可执行建议（项目可用 config.checks 升为硬门禁）；
+// 非必填 hints 缺失 → 只写进 detail（info 展示，不产生 warning，避免模板误伤）。
+// material 不是 acceptance.kind：材料证据由 validation-evidence 规则 C 与 doctor 提示负责，这里不重复告警。
+function checkAdapterHints(ctx) {
+  const check = makeCheck('adapter-hints', 'warning');
+  const adapter = ctx.adapter || { name: 'generic', label: '通用项目', acceptanceHints: [], acceptanceRequired: ['test'] };
+  const hints = (Array.isArray(adapter.acceptanceHints) ? adapter.acceptanceHints : []).filter((kind) => ACCEPTANCE_KINDS.includes(kind));
+  const required = (Array.isArray(adapter.acceptanceRequired) ? adapter.acceptanceRequired : ['test']).filter((kind) => ACCEPTANCE_KINDS.includes(kind));
+  const path = 'project/config.json';
+  const config = ctx.config || {};
+  const acceptance = Array.isArray(config.acceptance) ? config.acceptance : [];
+  if (!acceptance.length) {
+    // acceptance 为空时 acceptance-cmds 已告警，这里只记 detail，不重复告警。
+    return finish(check, 'adapter=' + adapter.name + ' · acceptance 为空（acceptance-cmds 已告警）');
+  }
+  const present = new Set();
+  for (const entry of acceptance) {
+    if (isObject(entry) && typeof entry.kind === 'string') present.add(entry.kind);
+  }
+  const missingRequired = required.filter((kind) => !present.has(kind));
+  const missingRecommended = hints.filter((kind) => !present.has(kind) && !required.includes(kind));
+  const parts = ['adapter=' + adapter.name];
+  if (required.length) parts.push(missingRequired.length ? 'required 缺 ' + missingRequired.join('/') : 'required 覆盖完整');
+  for (const kind of missingRequired) {
+    const cmd = HINT_FIX_CMDS[kind] || 'npm test';
+    addWarning(check, path, issue(
+      '缺少 kind=' + kind + ' 的验收（adapter=' + adapter.name + ' 要求的验收覆盖未登记）',
+      '在 acceptance 增加 {"id":"' + kind + '","cmd":"' + cmd + '","kind":"' + kind + '"}；若确实不适用，在该条目 note 注明「不适用」+ 依据（spec/07 §2、contracts/FORMATS.md §12）'
+    ));
+  }
+  if (missingRecommended.length) parts.push('建议补 ' + missingRecommended.join('/') + '（info，不产生 warning）');
+  if (Array.isArray(adapter.acceptanceHints) && adapter.acceptanceHints.includes('material')) {
+    parts.push('material 为领域维度（材料证据由 validation-evidence/doctor 提示，不是 acceptance.kind）');
   }
   return finish(check, parts.join(' · '));
 }
@@ -601,9 +664,11 @@ const CHECKS = [
   ['keyfiles', checkKeyFiles],
   ['agents-block', checkAgentsBlock],
   ['feedback-refs', checkFeedbackRefs],
+  ['feedback-evidence', checkFeedbackEvidence],
   ['health-drift', checkHealthDrift],
   ['kit-drift', checkKitDrift],
   ['adapter-required', checkAdapterRequired],
+  ['adapter-hints', checkAdapterHints],
   ['acceptance-cmds', checkAcceptance],
   ['experience-records', checkExperienceRecords],
   ['api-snapshot', checkApiSnapshot],
@@ -614,6 +679,40 @@ const CHECKS = [
   ['qianxing-kit', checkQianxingKit],
   ['qianxing-task', checkQianxingTask]
 ];
+
+// 契约检查不允许 off（FORMATS §4/§12）：schema-*、handoff-structure、keyfiles、agents-block、api-snapshot、budgets。
+const CONTRACT_CHECK_IDS = ['handoff-structure', 'keyfiles', 'agents-block', 'api-snapshot', 'budgets'];
+
+function isContractCheck(id) {
+  return id.startsWith('schema-') || CONTRACT_CHECK_IDS.includes(id);
+}
+
+// 门禁覆盖（v0.3，FORMATS §12）：全部检查执行后生效。
+// "error"：该检查 warnings 升级为 errors（detail/path 保留）；"off"：跳过且不出现在 checks[]。
+function applyGateOverrides(ctx, checks) {
+  const gates = ctx.config && isObject(ctx.config.checks) ? ctx.config.checks : {};
+  const kept = [];
+  for (const check of checks) {
+    const mode = gates[check.id];
+    if (mode === 'off' && !isContractCheck(check.id)) continue;
+    if (mode === 'off') {
+      addWarning(check, 'project/config.json', issue(
+        '契约检查不接受 off：' + check.id + '（配置已忽略，检查照常执行）',
+        '移除 checks["' + check.id + '"]；schema-*/handoff-structure/keyfiles/agents-block/api-snapshot/budgets 必须有（contracts/FORMATS.md §4）'
+      ));
+      kept.push(check);
+      continue;
+    }
+    if (mode === 'error' && check.warnings.length) {
+      for (const warning of check.warnings) check.errors.push(warning);
+      check.warnings = [];
+      check.ok = false;
+      check.severity = 'error';
+    }
+    kept.push(check);
+  }
+  return kept;
+}
 
 export function runChecks(ctx) {
   const checks = [];
@@ -635,13 +734,14 @@ export function runChecks(ctx) {
       warnings: check.warnings
     });
   }
+  const finalChecks = applyGateOverrides(ctx, checks);
   const errors = [];
   const warnings = [];
-  for (const check of checks) {
+  for (const check of finalChecks) {
     for (const item of check.errors) errors.push({ path: item.path, message: '[' + check.id + '] ' + item.message });
     for (const item of check.warnings) warnings.push({ path: item.path, message: '[' + check.id + '] ' + item.message });
   }
-  return { ok: errors.length === 0, errors, warnings, checks };
+  return { ok: errors.length === 0, errors, warnings, checks: finalChecks };
 }
 
 function updateApiSnapshot(ctx) {

@@ -1,4 +1,5 @@
 // Forge Lab OS 契约检查 — project/ 结构化文件（LAB_OS.md §2 / §6）。
+import { FRICTION_TAGS } from '../lab/schema.mjs';
 import { readJson, walkFiles, countLines, exists, checkResult, skip, withFix, headsMatch } from './util.mjs';
 
 const CONFIG_FIX = '按 docs/LAB_OS.md §2 修正 project/config.json';
@@ -9,7 +10,7 @@ const HANDOFF_FIX = 'npm run forge:handoff';
 const GOAL_STATUS = new Set(['active', 'done', 'paused']);
 const TASK_STATUS = new Set(['open', 'claimed', 'done', 'blocked']);
 const SEVERITIES = new Set(['P0', 'P1', 'P2', 'P3']);
-const FRICTION_TAGS = new Set(['context', 'api', 'perf', 'docs', 'tooling', 'content', 'team']);
+// 与 lib/lab/schema.mjs 的唯一来源保持一致：schema 接受哪些 tag，check 就必须接受同一集合（否则真实 retro 会被误判）。
 const FRICTION_SEVERITY = new Set(['low', 'med', 'high']);
 
 function isObject(value) {
@@ -273,8 +274,8 @@ export function retroCheck(env) {
             errors.push(withFix(rel + ' frictions[' + index + '] 必须是对象', '修正复盘 JSON'));
             return;
           }
-          if (!FRICTION_TAGS.has(friction.tag)) {
-            errors.push(withFix(rel + ' frictions[' + index + '].tag 必须是 context|api|perf|docs|tooling|content|team', '修正复盘 JSON'));
+          if (!FRICTION_TAGS.includes(friction.tag)) {
+            errors.push(withFix(rel + ' frictions[' + index + '].tag 必须是 ' + FRICTION_TAGS.join('|'), '修正复盘 JSON'));
           }
           if (!FRICTION_SEVERITY.has(friction.severity)) {
             errors.push(withFix(rel + ' frictions[' + index + '].severity 必须是 low|med|high', '修正复盘 JSON'));

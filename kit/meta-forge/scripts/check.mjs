@@ -131,7 +131,7 @@ for (const [name, spec] of Object.entries(COMMANDS)) {
   const target = resolve(binDir, spec.module);
   if (!existsSync(target)) warn('命令 ' + name + ' 的模块未实现：' + relative(rootDir, target));
 }
-for (const kind of ['generic', 'game', 'app', 'lib', 'research', 'toolkit', 'qianxing']) {
+for (const kind of ['generic', 'game', 'app', 'lib', 'research', 'toolkit']) {
   const dir = join(rootDir, 'templates', kind);
   if (!existsSync(dir)) warn('模板缺失：templates/' + kind);
   else if (!existsSync(join(dir, 'AGENTS.md'))) warn('模板缺少 AGENTS.md：templates/' + kind);

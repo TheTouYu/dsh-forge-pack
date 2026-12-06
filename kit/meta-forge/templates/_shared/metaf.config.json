@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "name": "{{name}}",
+      "path": ".",
+      "adapter": "{{adapter}}"
+    }
+  ],
+  "experience": {
+    "dir": "experience"
+  }
+}

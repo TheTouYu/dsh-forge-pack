@@ -1,6 +1,6 @@
 {
   "name": "dsh-forge-pack",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "MetaForge (L0) + GameForge (L1 canvas engine & skill) + GameForge qianxing profile (Miliastra Wonderland UGC) packaged as one installable DSH plugin.",
   "type": "module",
   "main": "./lib/index.js",

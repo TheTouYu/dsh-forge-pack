@@ -26,11 +26,14 @@
 
 ## 4. 自测与证据（队友）
 
-    npm test                      # 全量或自己写域的测试
+    # 先按 spec/07 §2.5 选档：docs/反馈轮 fast gate；引擎/UI/发布 full gate
+    npm test                      # 全量 1 次（不要重复跑）
     node bin/metaf.mjs check      # 契约/格式
-    npm run <verify/screenshot>   # 领域验收（adapter acceptanceHints）
+    npm run <verify/screenshot>   # 领域验收（adapter acceptanceHints）；verify 只校验证据，不重跑 test/快照
 
-- 报告给 Lead：branch + commits + 文件清单 + 验证命令与数字 + 兼容性 + 风险/未完成。
+- full gate 追加：计时/历史 flake 子集**串行 3 次**、dpr2 终图、发布前独立审计（spec/07 §2.5）。
+- 同一 suite 一轮只执行一次：test JSON / 快照 meta+hash / bench JSON 一次产出，后续门禁只校验证据与哈希（spec/07 §6.5）；跳过项写「跳过什么/为什么/风险」进报告/retro。
+- 报告给 Lead：branch + commits + 文件清单 + 验证命令与数字 + 兼容性 + 风险/未完成；另加一行「本轮档位 + suite×次数 + 复用了哪些证据」。
 - 卡住 >15-20 分钟发三行状态；不要静默硬扛。
 
 ## 5. Lead 集成与验收

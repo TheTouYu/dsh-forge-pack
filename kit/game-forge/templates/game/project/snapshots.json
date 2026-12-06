@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "cmd": "node tools/snapshot.mjs --scenario {scenario} --out {outDir} --dpr 2",
+  "allCmd": "node tools/snapshot.mjs --scenario all --out {outDir} --dpr 2",
+  "outDir": "shots",
+  "inputs": ["src/**", "tools/**", "public/**", "assets/**", "project/assets/**", "package.json"],
+  "scenarios": [
+    "menu",
+    "levels",
+    "game-start",
+    "game-check",
+    "game-capture",
+    "game-checkmate",
+    "result-win",
+    "result-loss"
+  ],
+  "fileTemplate": "{scenario}.png",
+  "ignore": ["meta.json", "contact.png"]
+}

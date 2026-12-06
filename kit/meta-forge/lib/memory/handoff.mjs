@@ -122,7 +122,6 @@ function buildSections(model, level) {
   const s2 = heading(HANDOFF_SECTIONS[2]);
   const goalLimit = level > 0 ? 5 : 8;
   if (!model.goals.length) push(s2, ['（state.goals 为空）']);
-  // model.goals 已按 sortGoals 排好（active 优先、priority 升序）：截断不会把当前主线挤掉。
   model.goals.slice(0, goalLimit).forEach((goal, index) => {
     push(s2, [(index + 1) + '. [' + statusLabel(goal.status) + '] ' + goal.id + ' ' + goal.title + (goal.priority ? '（P' + goal.priority + '）' : '')]);
   });

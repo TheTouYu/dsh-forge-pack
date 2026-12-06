@@ -42,6 +42,8 @@
 
 ## 3. 下一会话的第一步（按序）
 
+> 仓库已创建：C:/Users/Administrator/Desktop/qianxing-xiangqi @ 8d2652f（init --kind qianxing；forge:status/check ok；metaf check 0 error）。
+
 1. 读 HANDOFF.md / 本文件 / docs/QIANXING-DEVELOPMENT-TIMELINE.md / FIELD-NOTES / SUITE.md。
 2. 用户补真机截图（临时图 1073741873），A6 才全量收口。
 3. 创建独立仓库（示例名 qianxing-xiangqi）：

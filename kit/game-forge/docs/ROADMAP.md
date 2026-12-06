@@ -41,6 +41,20 @@
 
 验收口径：`npm test` 全绿（旧测试不回归）、`npm run check` / `node bin/forge.mjs check` 全绿、旧游戏仓库 status/handoff/task/lab report 不报错；工具零依赖、`--help`/`--json` 可用、无网络。
 
+## v0.7 · 体验覆盖率与数据闭环（已完成）
+
+把《弈境·中国象棋》两天 5 次发布的真实流程固化为套件能力（案例 `experience/cases/xiangqi-2026-12-04.md`）：
+
+- **感知状态覆盖矩阵**：覆盖缺口型假阳性定义、瞬时状态矩阵、装备五面联动、AI 文案 phase 断言（`docs/EXPERIENCE-ACCEPTANCE.md` §12；模板 `templates/game/docs/EXPERIENCE-ACCEPTANCE.md`）。
+- **快照确定性门禁**：`snapshot-check.mjs` + `project/snapshots.json`，单场景 = all、两次 all sha256 一致，终图固定 dpr2（`docs/ITERATION.md` §11）；v0.7.1 构建指纹缓存（输入未变 0 渲染，`--force` 全量，§11.3）。
+- **真实数据 → 缺陷复盘**：重放/最小局面/回归矩阵/基线/校准/发布记录六步，`moves` 必选；根搜索稳定性（`docs/TELEMETRY.md` §8、`docs/DIFFICULTY.md` §10）。
+- **局域网匿名回传（opt-in）**：只读 vs opt-in 两种模式、默认关闭、本地 JSONL；`feedback-report.mjs` 汇总（`docs/DEPLOY.md` §6、`docs/TELEMETRY.md` §9）。
+- **多环境发布纪律**：预览→生产同产物 promote、`--keep` 回滚预算、跳过版本声明、tar.gz 归档（`docs/DEPLOY.md` §9）。
+- **批量反馈分诊与顺延**：A/B/C 批次、决策点先给默认值、每批一次发布窗口、顺延 item 写进 next 第一任务（`docs/LAB_OS.md` §5.7、`docs/TEAM_LEAD.md` §3.5）。
+- **发布前独立审计**：fresh-context verifier（恒真断言/快照污染/不可达 UI/证据不符）+ 终验串行/冷却（`docs/ITERATION.md` §15、`docs/TEAM_LEAD.md` §4.5–§4.6）。
+
+验收口径：`npm test` / `npm run check` / `npm run forge -- check` 全绿；模板工具零依赖、中文 `--help`；技能 SKILL.md ≤200 行、team-lead/lab-os refs ≤150 行。
+
 ## v0.4 · 候选（未排期）
 
 按"对迭代速度的收益"排序，不是按技术炫技：
@@ -76,3 +90,4 @@
 | v0.2 | 2026-12 | 技能/文档/CLI、资产工作室、游戏手感与内容扩展 |
 | v0.3 | 2026-12 | 反馈闭环 / 玩家数据标准 / 难度校准 / 感知与成长规范 / 发布与存档模板 / 交接证据 |
 | v0.3.1 | 2026-12 | friction tag 枚举与 Phase 2 对齐（product/ux/balance/data/liveops/perception/growth），retro 可直接记录难度/感知类摩擦 |
+| v0.7 | 2026-12 | 感知覆盖矩阵 / 快照确定性 / 真实数据缺陷复盘 / 批量反馈分诊 / 多环境发布纪律 / 发布前独立审计 |

@@ -1,11 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T22:45:47+08:00",
-  "kitVersion": "0.1.0",
+  "generatedAt": "2026-12-07T01:16:53+08:00",
+  "kitVersion": "0.3.1",
   "files": {
     "lib/checks/kickoff.mjs": [
       "KICKOFF_DOCS",
       "checkKickoffEvidence"
+    ],
+    "lib/checks/material.mjs": [
+      "ASSET_DIRS",
+      "PROVENANCE_DEFAULT",
+      "materialStatus",
+      "provenanceExists",
+      "provenancePath",
+      "visibleAssetDir"
     ],
     "lib/checks/qianxing.mjs": [
       "FIX_HOST",
@@ -249,9 +257,14 @@
       "appendConstraintsBlock",
       "assert",
       "assertKitSource",
+      "baseDirOf",
+      "baseFileOf",
       "buildManifest",
+      "clearConflictCandidates",
       "cliErrorFromUsage",
       "compareVersions",
+      "conflictFileOf",
+      "conflictsDirOf",
       "constraintsBlock",
       "copyKit",
       "copyTemplateDir",
@@ -259,24 +272,33 @@
       "ensureProjectDirs",
       "findInstallRoot",
       "hasConstraintsBlock",
+      "isBinaryBuffer",
       "isInside",
       "isValidName",
       "joinLimited",
       "kitVersionOf",
+      "lineHunks",
       "makeVars",
       "mergeMetafScripts",
+      "mergeThreeWay",
       "nowLocalIso",
+      "readBaseBuffer",
+      "readBuffer",
       "readManifest",
       "readMetafConfig",
       "readPackageJson",
       "readTemplateText",
+      "rebuildBaseSnapshot",
       "renderRelativePath",
       "renderTemplate",
       "renderTemplateFile",
       "sha256FileHex",
+      "sha256Text",
       "slugifyName",
       "templateKindFor",
       "walkFiles",
+      "writeBaseSnapshot",
+      "writeConflictCandidate",
       "writeMetafMeta"
     ],
     "lib/scaffold/upgrade.mjs": [
@@ -294,5 +316,5 @@
       "spawnPrompt"
     ]
   },
-  "totalExports": 236
+  "totalExports": 256
 }

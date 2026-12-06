@@ -7,12 +7,14 @@ import { validateFeedback, validateRetro, validateTask } from '../core/schema.mj
 import {
   countLines,
   ensureDir,
+  isNonEmptyString,
   isObject,
   listDirFiles,
   localIso,
   normalizeSpace,
   pathExists,
   readJson,
+  readText,
   relPosix,
   tokenEstimate,
   truncate,
@@ -21,39 +23,50 @@ import {
 } from '../core/util.mjs';
 import { loadExperienceRecords } from '../lab/experience.mjs';
 
-export const help = `元指标计算与快照（7 个指标，格式见 contracts/FORMATS.md §16、ADR-0003）
+export const help = `元指标计算与快照（8 个指标，格式见 contracts/FORMATS.md §16、ADR-0003）
 
 用法：
-  metaf metrics [--json] [--out <file>]
-    --json        stdout 输出稳定 JSON（schemaVersion/generatedAt/project/metrics/actions）
-    --out <file>  指标 JSON 输出路径（默认 metrics/method.json；相对路径基于项目根目录）
-                  人读报告固定写 metrics/METHOD-REPORT.md
+  metaf metrics [--json] [--out <file>] [--no-history] [--readonly]
+    --json         stdout 输出稳定 JSON（schemaVersion/generatedAt/project/metrics/actions）
+    --out <file>   指标 JSON 输出路径（默认 metrics/method.json；相对路径基于项目根目录）
+                   人读报告固定写 metrics/METHOD-REPORT.md
+    --no-history   不写 metrics/history.jsonl，也不做「与上次对比」（需要零写入历史时用）
+    --readonly     零写入只读评估：不写 method.json / METHOD-REPORT.md / history.jsonl；
+                   --json 输出含 "readonly": true，human 报告照常打印（用于只读观察被接入项目）
 
 指标：iterationVelocity / reentryCost / feedbackClosure / frictionRecurrence /
-      acceptanceCoverage / methodDrift / teamThroughput
+      acceptanceCoverage / methodDrift / teamThroughput / validationCoverage
+回接：reentryCost 统计 HANDOFF+AGENTS.md+project/state.json 全量 token（v0.3.1；旧字段保留）。
 规则：每个指标输出 value + status(ok|warn|bad|unknown) + 一句动作；数据不足 = unknown；
-      只读项目与已接入项目，不写项目状态；每个指标必须映射一个可执行动作。`;
+      只读项目与已接入项目，不写项目状态；每个指标必须映射一个可执行动作。
+趋势：默认每次运行把快照追加 metrics/history.jsonl（保留最近 200 条），报告含「与上次对比」。`;
 
 const VELOCITY_AVG_MIN = 8;
 const VELOCITY_AVG_MAX = 20;
 const VELOCITY_DAYS_OK = 2;
-const TOKEN_WARN = 2500;
-const TOKEN_BAD = 4000;
+const REENTRY_OK_TOKENS = 8000;
+const REENTRY_WARN_TOKENS = 14000;
 const AGE_OK_HOURS = 24;
 const MEDIAN_CLOSE_OK = 48;
 const OPEN_WARN = 10;
 const HIGH_BAD = 3;
 const ACCEPTANCE_MIN = 3;
 const PASS_RATIO_OK = 0.8;
+const VALIDATION_SOURCES = ['player', 'user'];
+const VALIDATION_OK = 0.9;
+const VALIDATION_BAD = 0.6;
+const VALIDATION_HIGH_BAD = 2;
+const HISTORY_MAX_LINES = 200;
 
 const THRESHOLDS = {
   iterationVelocity: 'avgCommits ' + VELOCITY_AVG_MIN + '-' + VELOCITY_AVG_MAX + ' 且 daysSinceLastRetro ≤' + VELOCITY_DAYS_OK + ' → ok；<5 或 >25、>3 天 → warn（spec/08 §2；数据不足 = unknown）',
-  reentryCost: 'HANDOFF 行数 ≤max、无 head 漂移、age ≤' + AGE_OK_HOURS + 'h → ok；超行数预算/token > ' + TOKEN_WARN + '/漂移/age >' + AGE_OK_HOURS + 'h → warn；行数超预算 20% 或 token > ' + TOKEN_BAD + ' → bad；无 HANDOFF → unknown',
+  reentryCost: 'HANDOFF+AGENTS.md+project/state.json 的 tokenEstimate 总和 ≤' + REENTRY_OK_TOKENS + '、HANDOFF ≤max 行、启动文件齐全 → ok；>' + REENTRY_OK_TOKENS + '、HANDOFF 超行或缺失启动文件 → warn；>' + REENTRY_WARN_TOKENS + ' 或 HANDOFF 超 max×1.2 → bad；无 HANDOFF → unknown（headDrift/ageHours 保留为值，漂移/新鲜度由 check 的 handoff-freshness 判定；v0.3.1/ADR-0009）',
   feedbackClosure: 'highOpen=0 且中位关闭 ≤' + MEDIAN_CLOSE_OK + 'h → ok；highOpen ≥ ' + HIGH_BAD + ' → bad；highOpen>0/未闭环 >' + OPEN_WARN + '/中位 >' + MEDIAN_CLOSE_OK + 'h → warn；无反馈记录 → unknown',
   frictionRecurrence: '最大复现 <2 → ok；=2 → warn；≥3 → bad；无摩擦 → unknown',
   acceptanceCoverage: 'acceptance ≥' + ACCEPTANCE_MIN + ' 条、health 通过率 ≥' + Math.round(PASS_RATIO_OK * 100) + '%、不 stale → ok；health.ok=false → bad；缺失/落后/覆盖不足 → warn；acceptance 与 health 都为空 → unknown',
   methodDrift: 'outdated=0 → ok；1-2 → warn；>2 → bad；无登记项目 → unknown',
-  teamThroughput: 'unowned=0 且平均关闭 ≤24h → ok；unowned>0 或平均 >24h → warn；无任务卡 → unknown'
+  teamThroughput: 'unowned=0 且平均关闭 ≤24h → ok；unowned>0 或平均 >24h → warn；无任务卡 → unknown',
+  validationCoverage: 'coverage ≥' + Math.round(VALIDATION_OK * 100) + '% 且 highUnverified=0 → ok；coverage <' + Math.round(VALIDATION_OK * 100) + '% 或 highUnverified>0 → warn；coverage <' + Math.round(VALIDATION_BAD * 100) + '% 或 highUnverified ≥' + VALIDATION_HIGH_BAD + ' → bad；无 player/user 已关闭反馈 → unknown'
 };
 
 const STATUS_SYMBOL = { ok: '✓', warn: '⚠', bad: '✗', unknown: '?' };
@@ -117,6 +130,10 @@ function round1(value) {
   return Math.round(value * 10) / 10;
 }
 
+function round3(value) {
+  return Math.round(value * 1000) / 1000;
+}
+
 function daysBetween(fromIso, toIso) {
   const from = Date.parse(fromIso);
   const to = Date.parse(toIso);
@@ -168,12 +185,19 @@ function metricIterationVelocity(ctx, now) {
 function metricReentryCost(ctx) {
   const mdFile = ctx.paths.handoffMd;
   const jsonFile = ctx.paths.handoffJson;
-  const value = { handoffLines: null, tokenEstimate: null, headDrift: null, ageHours: null };
+  const value = {
+    handoffLines: null,
+    tokenEstimate: null,
+    headDrift: null,
+    ageHours: null,
+    reentryTokens: null,
+    breakdown: { handoff: null, agents: null, state: null }
+  };
   if (!pathExists(mdFile)) {
     return {
       value,
       status: 'unknown',
-      action: '没有 HANDOFF：先运行 metaf handoff 生成交接包，新会话回接成本才可测量。'
+      action: '没有 HANDOFF：先运行 metaf handoff 生成交接包，新会话回接成本（HANDOFF+AGENTS.md+project/state.json）才可测量。'
     };
   }
   const text = ctx.readText(mdFile, '');
@@ -193,15 +217,53 @@ function metricReentryCost(ctx) {
     const age = daysBetween(json.generatedAt, new Date().toISOString());
     value.ageHours = age == null ? null : round1(age * 24);
   }
+  // reentryCost 2.0（v0.3.1 / ADR-0009）：新会话必读 = HANDOFF + AGENTS.md + project/state.json。
+  // 旧字段（handoffLines/tokenEstimate/headDrift/ageHours）语义不变；headDrift/ageHours 保留为值，
+  // 漂移/新鲜度由 metaf check 的 handoff-freshness 判定（同一事实不在指标里重复告警）。
+  const agentsText = ctx.readText(ctx.paths.agentsFile, null);
+  const stateText = ctx.readText(ctx.paths.stateFile, null);
+  const missing = [];
+  if (agentsText == null) missing.push('AGENTS.md');
+  if (stateText == null) missing.push('project/state.json');
+  value.breakdown.handoff = value.tokenEstimate;
+  value.breakdown.agents = agentsText == null ? null : tokenEstimate(agentsText);
+  value.breakdown.state = stateText == null ? null : tokenEstimate(stateText);
+  value.reentryTokens = (value.breakdown.handoff || 0) + (value.breakdown.agents || 0) + (value.breakdown.state || 0);
   const maxLines = (ctx.config && ctx.config.handoff && ctx.config.handoff.maxLines) || 160;
-  let status = 'ok';
-  let action = '交接包健康：HANDOFF ≤' + maxLines + ' 行、与 HEAD 同步，新会话可直接恢复。';
-  if (value.handoffLines > maxLines * 1.2 || (value.tokenEstimate != null && value.tokenEstimate > TOKEN_BAD)) {
-    status = 'bad';
-    action = '交接包严重超预算：把细节移进契约/文档，HANDOFF 只保留 L0（目标/下一步/风险/验证）。';
-  } else if (value.handoffLines > maxLines || (value.tokenEstimate != null && value.tokenEstimate > TOKEN_WARN) || value.headDrift === true || (value.ageHours != null && value.ageHours > AGE_OK_HOURS)) {
-    status = 'warn';
-    action = '交接包需要刷新/精简：重跑 metaf handoff，控制 ≤' + maxLines + ' 行、与 HEAD 同步，age 尽量 ≤' + AGE_OK_HOURS + 'h。';
+  const handoffIssue = value.handoffLines > maxLines * 1.2
+    ? { status: 'bad', text: 'HANDOFF ' + value.handoffLines + ' 行超行预算 ' + maxLines + ' 的 1.2 倍' }
+    : value.handoffLines > maxLines
+      ? { status: 'warn', text: 'HANDOFF ' + value.handoffLines + ' 行超行预算 ' + maxLines }
+      : null;
+  const totalIssue = value.reentryTokens > REENTRY_WARN_TOKENS
+    ? { status: 'bad', text: '全量回接 ' + value.reentryTokens + ' tok 超 bad 线 ' + REENTRY_WARN_TOKENS }
+    : value.reentryTokens > REENTRY_OK_TOKENS
+      ? { status: 'warn', text: '全量回接 ' + value.reentryTokens + ' tok 超 ok 线 ' + REENTRY_OK_TOKENS }
+      : null;
+  const missingIssue = missing.length ? { status: 'warn', text: '缺 ' + missing.join(' / ') + '（回接成本被低估）' } : null;
+  const issues = [totalIssue, handoffIssue, missingIssue].filter(Boolean);
+  const status = issues.some((issue) => issue.status === 'bad') ? 'bad' : (issues.length ? 'warn' : 'ok');
+  const components = [
+    { name: 'AGENTS.md', tokens: value.breakdown.agents, bytes: agentsText == null ? null : Buffer.byteLength(agentsText, 'utf8'), fix: '把流程/历史细节迁到 docs/，AGENTS.md 只保留启动约束与导航' },
+    { name: 'project/state.json', tokens: value.breakdown.state, bytes: stateText == null ? null : Buffer.byteLength(stateText, 'utf8'), fix: '把 state 的大字段（metrics、历史明细）迁到 project/metrics/health.json 与 project/ 子文件，state 只留引用' },
+    { name: 'HANDOFF.md', tokens: value.breakdown.handoff, bytes: Buffer.byteLength(text, 'utf8'), fix: '重跑 metaf handoff，细节移进契约/文档，HANDOFF 只保留 L0' }
+  ].filter((item) => item.tokens != null).sort((a, b) => b.tokens - a.tokens);
+  const biggest = components[0] || { name: 'HANDOFF+AGENTS+state', tokens: value.reentryTokens, bytes: null, fix: '按 L0/L1/L2 分层：下次会话必读只留 L0，其余进契约/文档' };
+  const size = biggest.bytes == null ? '' : ' / ' + Math.round(biggest.bytes / 1024) + 'KB';
+  const missingSuffix = missing.length && (totalIssue || handoffIssue) ? '；另缺 ' + missing.join(' / ') : '';
+  let action;
+  if (totalIssue && totalIssue.status === 'bad') {
+    action = '全量回接成本 ' + value.reentryTokens + ' tok 超 ' + REENTRY_WARN_TOKENS + '：优先压缩占比最大的 ' + biggest.name + '（' + biggest.tokens + ' tok' + size + '）——' + biggest.fix + '；改完重跑 metaf metrics 复验。' + missingSuffix;
+  } else if (handoffIssue && handoffIssue.status === 'bad') {
+    action = 'HANDOFF ' + value.handoffLines + ' 行超行预算 ' + maxLines + ' 的 1.2 倍：' + '把细节移进契约/文档/project/，重跑 metaf handoff 控制 ≤' + maxLines + ' 行；改完重跑 metaf metrics 复验。' + missingSuffix;
+  } else if (totalIssue) {
+    action = '全量回接 ' + value.reentryTokens + ' tok 已超目标 ' + REENTRY_OK_TOKENS + '（bad 线 ' + REENTRY_WARN_TOKENS + '）：优先压缩占比最大的 ' + biggest.name + '（' + biggest.tokens + ' tok' + size + '）——' + biggest.fix + '；下次新增必读内容前先问「新会话真的必须读吗」，改完重跑 metaf metrics 复验。' + missingSuffix;
+  } else if (handoffIssue) {
+    action = 'HANDOFF ' + value.handoffLines + ' 行超预算 ' + maxLines + '：把细节移进契约/文档后重跑 metaf handoff，控制 ≤' + maxLines + ' 行。' + missingSuffix;
+  } else if (missingIssue) {
+    action = '缺 ' + missing.join(' / ') + '：新会话启动必读不完整，全量回接成本被低估；用 metaf adopt（已有项目）或 metaf init 补齐启动文件，或确认本项目不需要并记录理由。';
+  } else {
+    action = '回接成本健康：HANDOFF+AGENTS+state = ' + value.reentryTokens + ' tok（HANDOFF ' + value.breakdown.handoff + ' / AGENTS ' + value.breakdown.agents + ' / state ' + value.breakdown.state + '）；保持 ≤' + REENTRY_OK_TOKENS + ' tok，新增必读内容前先问「下次会话真的必须读吗」。';
   }
   return { value, status, action };
 }
@@ -254,6 +316,63 @@ function metricFeedbackClosure(ctx, now) {
     value,
     status: 'warn',
     action: '存在未闭环反馈（high ' + value.highOpen + ' · 总 ' + value.open + ' · 中位关闭 ' + (value.medianCloseHours == null ? '未知' : value.medianCloseHours + 'h') + '）：执行 metaf feedback list --severity high 并 triage/close。'
+  };
+}
+
+// validationCoverage（第 8 指标，falseGreen 侧）：玩家/用户已关闭反馈是否带可读闭环证据。
+// 定义按 RFC-20261205-01 P5：withEvidence = resolution.verifiedBy 非空。
+// 注意：feedback.evidence[] 是「问题证据」（截图/导出路径），不等于「验证证据」，故不计入。
+function hasClosedLoopEvidence(feedback) {
+  const resolution = isObject(feedback.resolution) ? feedback.resolution : {};
+  return isNonEmptyString(resolution.verifiedBy);
+}
+
+function metricValidationCoverage(ctx) {
+  const value = { playerClosed: 0, withEvidence: 0, coverage: null, highUnverified: 0, falseGreenRate: null };
+  if (!pathExists(ctx.paths.feedback)) {
+    return {
+      value,
+      status: 'unknown',
+      action: '还没有 feedback 目录：用 metaf feedback add 记录玩家/用户反馈，并在关闭时回填 resolution.verifiedBy，闭环证据覆盖才可测量。'
+    };
+  }
+  const playerClosed = [];
+  const unverified = [];
+  for (const feedback of loadFeedbacks(ctx, [])) {
+    if (!VALIDATION_SOURCES.includes(feedback.source)) continue;
+    if (['open', 'triaged', 'planned'].includes(feedback.status)) continue;
+    playerClosed.push(feedback);
+    if (!hasClosedLoopEvidence(feedback)) unverified.push(feedback);
+  }
+  value.playerClosed = playerClosed.length;
+  value.withEvidence = playerClosed.length - unverified.length;
+  value.highUnverified = unverified.filter((feedback) => feedback.severity === 'high').length;
+  if (playerClosed.length === 0) {
+    return {
+      value,
+      status: 'unknown',
+      action: '无 player/user 已关闭反馈：先记录玩家反馈并在 fixed 时回填 resolution.verifiedBy（测试/截图/玩家复验路径），否则无法判断是否「工程全绿、玩家未验」。'
+    };
+  }
+  value.coverage = round3(value.withEvidence / value.playerClosed);
+  value.falseGreenRate = round3(1 - value.coverage);
+  const ids = unverified.map((feedback) => feedback.id).slice(0, 5);
+  const pending = ids.length ? '待补：' + ids.join('、') + (unverified.length > ids.length ? ' 等 ' + unverified.length + ' 条' : '') + '。' : '';
+  const summary = 'coverage ' + Math.round(value.coverage * 100) + '%（' + value.withEvidence + '/' + value.playerClosed + '）· high 无证据 ' + value.highUnverified + ' 条';
+  if (value.coverage < VALIDATION_BAD || value.highUnverified >= VALIDATION_HIGH_BAD) {
+    return {
+      value,
+      status: 'bad',
+      action: '玩家闭环证据严重不足（' + summary + '）：逐条回填 project/feedback/<id>.json 的 resolution.verifiedBy（测试/截图/真实数据/玩家复验路径），或把 status 退回 triaged 重开；并通知对应项目在交付前补验证，未验证不得宣称 fixed。' + pending
+    };
+  }
+  if (value.coverage >= VALIDATION_OK && value.highUnverified === 0) {
+    return { value, status: 'ok', action: '闭环证据覆盖健康（' + summary + '）：保持 fixed 必带可读 verifiedBy（玩家复验/截图/测试/真实数据），不拿工程全绿冒充玩家已验。' };
+  }
+  return {
+    value,
+    status: 'warn',
+    action: '闭环证据不足（' + summary + '）：回填 resolution.verifiedBy（测试/截图/真实数据/玩家复验路径），或在下一轮迭代复验后关闭。' + pending
   };
 }
 
@@ -468,7 +587,8 @@ export function computeMetrics(ctx) {
     frictionRecurrence: metricFrictionRecurrence(ctx),
     acceptanceCoverage: metricAcceptanceCoverage(ctx),
     methodDrift: metricMethodDrift(ctx),
-    teamThroughput: metricTeamThroughput(ctx)
+    teamThroughput: metricTeamThroughput(ctx),
+    validationCoverage: metricValidationCoverage(ctx)
   };
   const actions = Object.entries(metrics).map(([name, metric], index) => (index + 1) + '. ' + name + '：' + metric.action);
   return { schemaVersion: 1, generatedAt: localIso(now), project: (ctx.config && ctx.config.name) || '', metrics, actions };
@@ -481,17 +601,128 @@ function fmt(value) {
 function compactValue(name, value) {
   switch (name) {
     case 'iterationVelocity': return 'retros ' + fmt(value.retros) + ' · avgCommits ' + fmt(value.avgCommits) + ' · avgSpanDays ' + fmt(value.avgSpanDays) + ' · daysSinceLastRetro ' + fmt(value.daysSinceLastRetro);
-    case 'reentryCost': return 'handoff ' + fmt(value.handoffLines) + ' 行 · tokens ' + fmt(value.tokenEstimate) + ' · headDrift ' + fmt(value.headDrift) + ' · age ' + fmt(value.ageHours) + 'h';
+    case 'reentryCost': {
+      const breakdown = isObject(value.breakdown) ? value.breakdown : {};
+      return '回接 tokens ' + fmt(value.reentryTokens) + '（handoff ' + fmt(breakdown.handoff) + ' / agents ' + fmt(breakdown.agents) + ' / state ' + fmt(breakdown.state) + '） · handoff ' + fmt(value.handoffLines) + ' 行 · headDrift ' + fmt(value.headDrift) + ' · age ' + fmt(value.ageHours) + 'h';
+    }
     case 'feedbackClosure': return 'open ' + fmt(value.open) + ' · fixed ' + fmt(value.fixed) + ' · highOpen ' + fmt(value.highOpen) + ' · medianClose ' + fmt(value.medianCloseHours) + 'h';
-    case 'frictionRecurrence': return 'top ' + value.top.length + (value.top[0] ? ' · 首位 ×' + value.top[0].count + ' ' + truncate(value.top[0].fingerprint, 40) : '');
+    case 'frictionRecurrence': {
+      const top = Array.isArray(value.top) ? value.top : [];
+      return 'top ' + top.length + (top[0] ? ' · 首位 ×' + top[0].count + ' ' + truncate(top[0].fingerprint, 40) : '');
+    }
     case 'acceptanceCoverage': return 'acceptance ' + fmt(value.acceptanceEntries) + ' · health ' + fmt(value.passing) + '/' + fmt(value.healthChecks) + ' · stale ' + fmt(value.stale);
-    case 'methodDrift': return 'thisKit ' + fmt(value.thisKit) + ' · projects ' + value.projects.length + ' · outdated ' + fmt(value.outdated);
+    case 'methodDrift': return 'thisKit ' + fmt(value.thisKit) + ' · projects ' + (Array.isArray(value.projects) ? value.projects.length : 0) + ' · outdated ' + fmt(value.outdated);
     case 'teamThroughput': return 'done ' + fmt(value.done) + ' · open ' + fmt(value.open) + ' · claimed ' + fmt(value.claimed) + ' · unowned ' + fmt(value.unowned) + ' · avgClose ' + fmt(value.avgCloseHours) + 'h';
+    case 'validationCoverage': return 'playerClosed ' + fmt(value.playerClosed) + ' · withEvidence ' + fmt(value.withEvidence) + ' · coverage ' + (value.coverage == null ? '—' : Math.round(value.coverage * 100) + '%') + ' · highUnverified ' + fmt(value.highUnverified) + ' · falseGreenRate ' + (value.falseGreenRate == null ? '—' : Math.round(value.falseGreenRate * 100) + '%');
     default: return JSON.stringify(value);
   }
 }
 
-function buildMarkdown(result, sample) {
+// 趋势：每次运行追加 metrics/history.jsonl（一行一个快照，保留最近 200 条）；报告用「与上次对比」。
+function historyPath(ctx) {
+  return join(ctx.paths.metricsTop, 'history.jsonl');
+}
+
+function parseHistoryLine(line, index) {
+  let payload;
+  try {
+    payload = JSON.parse(line);
+  } catch (err) {
+    return null;
+  }
+  if (!isObject(payload) || !isObject(payload.statuses) || !isObject(payload.metrics)) return null;
+  return {
+    index,
+    project: typeof payload.project === 'string' ? payload.project : '',
+    generatedAt: typeof payload.generatedAt === 'string' ? payload.generatedAt : '未知时间',
+    statuses: payload.statuses,
+    metrics: payload.metrics
+  };
+}
+
+function loadHistory(ctx) {
+  const file = historyPath(ctx);
+  const lines = readText(file, '').split('\n').map((line) => line.trim()).filter(Boolean);
+  const items = [];
+  for (const line of lines) {
+    const parsed = parseHistoryLine(line, items.length + 1);
+    if (parsed) items.push(parsed);
+  }
+  return { file, lines, items };
+}
+
+function historySnapshot(result) {
+  return {
+    schemaVersion: 1,
+    generatedAt: result.generatedAt,
+    project: result.project,
+    statuses: Object.fromEntries(Object.entries(result.metrics).map(([name, metric]) => [name, metric.status])),
+    metrics: Object.fromEntries(Object.entries(result.metrics).map(([name, metric]) => [name, metric.value]))
+  };
+}
+
+function appendHistory(ctx, result, history) {
+  const lines = [...history.lines, JSON.stringify(historySnapshot(result))].slice(-HISTORY_MAX_LINES);
+  writeText(history.file, lines.join('\n') + '\n');
+  return lines.length;
+}
+
+function buildTrend(result, history) {
+  if (!history) return { mode: 'disabled' };
+  const previous = history.items.length ? history.items[history.items.length - 1] : null;
+  if (!previous) return { mode: 'first', metricCount: Object.keys(result.metrics).length };
+  const statusChanges = [];
+  const valueChanges = [];
+  const unchanged = [];
+  for (const [name, metric] of Object.entries(result.metrics)) {
+    const prevStatus = typeof previous.statuses[name] === 'string' ? previous.statuses[name] : 'unknown';
+    if (prevStatus !== metric.status) statusChanges.push({ name, from: prevStatus, to: metric.status });
+    const prevValue = isObject(previous.metrics[name]) ? previous.metrics[name] : {};
+    const prevCompact = compactValue(name, prevValue);
+    const currentCompact = compactValue(name, metric.value);
+    if (prevCompact !== currentCompact) valueChanges.push({ name, from: prevCompact, to: currentCompact });
+    else unchanged.push(name);
+  }
+  return {
+    mode: 'compare',
+    previous,
+    count: history.items.length,
+    metricCount: Object.keys(result.metrics).length,
+    statusChanges,
+    valueChanges,
+    unchanged
+  };
+}
+
+function pushTrendSection(lines, trend) {
+  lines.push('## 与上次对比', '');
+  if (trend.mode === 'disabled') {
+    lines.push('- 已禁用历史（--no-history）：本次不写 metrics/history.jsonl，也不做趋势对比。');
+    lines.push('');
+    return;
+  }
+  if (trend.mode === 'first') {
+    lines.push('- 首次快照：metrics/history.jsonl 暂无历史，本次作为基线追加；下次运行可对比。');
+    lines.push('');
+    return;
+  }
+  lines.push('- 上次快照：' + trend.previous.generatedAt + '（history 第 ' + trend.count + ' 条）');
+  if (trend.statusChanges.length) {
+    lines.push('- status 变化：' + trend.statusChanges.map((item) => item.name + ' ' + item.from + ' → ' + item.to).join('；'));
+  } else {
+    lines.push('- status 变化：无（' + trend.metricCount + ' 项 status 与上次一致）');
+  }
+  if (trend.valueChanges.length) {
+    lines.push('- 关键值变化：');
+    for (const item of trend.valueChanges) lines.push('  - ' + item.name + '：上次 ' + item.from + ' → 本次 ' + item.to);
+  } else {
+    lines.push('- 关键值变化：无');
+  }
+  if (trend.unchanged.length) lines.push('- 完全未变化：' + trend.unchanged.join('、'));
+  lines.push('');
+}
+
+function buildMarkdown(result, sample, trend) {
   const lines = [];
   const counts = { ok: 0, warn: 0, bad: 0, unknown: 0 };
   for (const metric of Object.values(result.metrics)) counts[metric.status] += 1;
@@ -507,6 +738,7 @@ function buildMarkdown(result, sample) {
   lines.push('- 诚实性：unknown 表示数据不足，不做猜测（spec/08 §4）；ok 与 bad 一起报，不选择性报告。');
   lines.push('- 说明：每个指标必须映射一个动作（ADR-0003），warn/bad 的动作需进 state.nextActions 或任务卡。');
   lines.push('');
+  pushTrendSection(lines, trend || { mode: 'disabled' });
   lines.push('## 指标表', '');
   lines.push('| 指标 | status | 关键值 | 建议动作 |');
   lines.push('| --- | --- | --- | --- |');
@@ -534,15 +766,25 @@ function resolveOutPath(ctx, out) {
 }
 
 export async function run(ctx, argv, globals) {
-  const { options } = parseArgs(argv, {});
+  const { options } = parseArgs(argv, { booleans: ['no-history', 'readonly'] });
   if (!ctx.paths) throw usageError('当前目录不是 MetaForge 项目（缺少 project/config.json）');
+  // --readonly（v0.3，契约 contracts/CLI.md §3.8 / contracts/FORMATS.md §16）：
+  // 零写入只读评估；与 --out/--no-history 同时出现时 --readonly 优先，忽略写参数（也不读写 history）。
+  const readonly = Boolean(options.readonly);
+  const noHistory = readonly || Boolean(options['no-history']);
+  const history = noHistory ? null : loadHistory(ctx);
   const result = computeMetrics(ctx);
+  if (readonly) result.readonly = true;
+  const trend = buildTrend(result, history);
   const jsonPath = resolveOutPath(ctx, options.out) || join(ctx.paths.metricsTop, 'method.json');
   const markdownPath = join(ctx.paths.metricsTop, 'METHOD-REPORT.md');
-  ensureDir(dirname(jsonPath));
-  ensureDir(dirname(markdownPath));
-  writeJson(jsonPath, result);
-  writeText(markdownPath, buildMarkdown(result, { retros: loadRetros(ctx, []).length, feedback: loadFeedbacks(ctx, []).length, tasks: loadTasks(ctx, []).length }));
+  if (!readonly) {
+    ensureDir(dirname(jsonPath));
+    ensureDir(dirname(markdownPath));
+    writeJson(jsonPath, result);
+    writeText(markdownPath, buildMarkdown(result, { retros: loadRetros(ctx, []).length, feedback: loadFeedbacks(ctx, []).length, tasks: loadTasks(ctx, []).length }, trend));
+  }
+  const historyCount = noHistory ? null : appendHistory(ctx, result, history);
   if (globals && globals.json) {
     process.stdout.write(JSON.stringify(result, null, 2) + '\n');
     return 0;
@@ -559,7 +801,18 @@ export async function run(ctx, argv, globals) {
   lines.push('建议动作：');
   for (const action of result.actions) lines.push('  ' + action);
   lines.push('');
-  lines.push('快照：' + relPosix(ctx.root, jsonPath) + ' · 报告：' + relPosix(ctx.root, markdownPath));
+  if (readonly) {
+    lines.push('只读：--readonly 零写入（未写 metrics/method.json、metrics/METHOD-REPORT.md、metrics/history.jsonl；human 报告即本输出）');
+  } else {
+    lines.push('快照：' + relPosix(ctx.root, jsonPath) + ' · 报告：' + relPosix(ctx.root, markdownPath));
+    if (noHistory) {
+      lines.push('历史：--no-history 未写 metrics/history.jsonl（不做趋势对比）');
+    } else {
+      lines.push('历史：' + relPosix(ctx.root, history.file) + '（追加后 ' + historyCount + ' 条）');
+      if (trend.mode === 'first') lines.push('趋势：首次快照（下次运行生成「与上次对比」）');
+      else lines.push('趋势：status 变化 ' + trend.statusChanges.length + ' 项 · 关键值变化 ' + trend.valueChanges.length + ' 项');
+    }
+  }
   process.stdout.write(lines.join('\n') + '\n');
   return 0;
 }

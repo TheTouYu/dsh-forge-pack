@@ -13,8 +13,9 @@ import {
   validateState,
   validateTask
 } from '../core/schema.mjs';
-import { countLines, readText, toPosix } from '../core/util.mjs';
+import { countLines, isObject, readText, toPosix } from '../core/util.mjs';
 import * as gitmod from '../core/git.mjs';
+import { materialStatus } from '../checks/material.mjs';
 import * as shared from './shared.mjs';
 
 export const help = [
@@ -25,7 +26,8 @@ export const help = [
   '  --quiet   只输出 error；无 error 时安静退出',
   '',
   '检查项：project 文件与 schema、HANDOFF 结构与新鲜度、AGENTS 约束块、',
-  'adapter 要求、vendored kit 版本与 sha256 漂移、package.json 脚本、',
+  'adapter 要求与 hints（必填验收 kind、material/production 证据）、',
+  'vendored kit 版本与 sha256 漂移、package.json 脚本、',
   'acceptance 命令可执行性、健康快照、git 状态。',
   '',
   '退出码：0 无 error；1 有 error（按建议修复后重跑）',
@@ -34,6 +36,17 @@ export const help = [
 
 const SEVERITY_ORDER = { error: 0, warn: 1, info: 2 };
 const ICONS = { error: '✗', warn: '⚠', info: 'ℹ' };
+
+// adapter-hints：必填验收 kind 缺省时的可执行命令建议（与 metaf check 的 adapter-hints 同口径）。
+const ACCEPTANCE_FIX_CMDS = {
+  test: 'npm test',
+  verify: 'npm run verify',
+  validation: 'node project/experience/check.mjs',
+  screenshot: 'node tools/snapshot.mjs --scenario all',
+  data: 'node tools/data-report.mjs',
+  perf: 'node tools/bench.mjs',
+  manual: 'node tools/manual-check.mjs'
+};
 
 function relOf(target, file) {
   return toPosix(relative(resolve(target), resolve(file))) || '.';
@@ -188,6 +201,30 @@ export function diagnose(target, options = {}) {
       if (!existsSync(join(target, rel))) {
         push('warn', 'adapter-required', rel, 'adapter=' + adapter.name + ' 建议存在该文件', '创建 ' + rel + '（或修改 project/config.json 的 adapter/要求）');
       }
+    }
+    // v0.3 adapter hints（只读，info/warn 不改变 exit 语义）：
+    // 必填验收 kind 缺失、material/production 证据缺失都可发现，并给具体修复命令（spec/07 §2、spec/10、spec/11）。
+    const acceptance = config && Array.isArray(config.acceptance) ? config.acceptance : [];
+    const presentKinds = new Set(acceptance.filter((item) => isObject(item) && typeof item.kind === 'string').map((item) => item.kind));
+    const requiredKinds = Array.isArray(adapter.acceptanceRequired) ? adapter.acceptanceRequired : ['test'];
+    for (const kind of requiredKinds) {
+      if (presentKinds.has(kind)) continue;
+      const cmd = ACCEPTANCE_FIX_CMDS[kind] || 'npm test';
+      push('warn', 'adapter-hints', 'project/config.json', 'adapter=' + adapter.name + ' 缺少必填验收 kind=' + kind + '（验收矩阵不完整）',
+        '在 acceptance 增加 {"id":"' + kind + '","cmd":"' + cmd + '","kind":"' + kind + '"}；或用该条目 note 注明不适用（spec/07 §2）');
+    }
+    const material = materialStatus(target, config || {});
+    for (const hint of adapter.productionHints || []) {
+      if (hint.when === 'assets' && !material.assetDir) continue;
+      if (existsSync(join(target, hint.path))) continue;
+      push(hint.severity || 'info', 'adapter-hints', hint.path,
+        'adapter=' + adapter.name + ' 缺少 material/production 证据：' + hint.path + '（' + hint.label + '）',
+        hint.action || ('按 adapters/' + adapter.name + '/ADAPTER.md 补齐 ' + hint.path));
+    }
+    if (material.assetDir && !material.exists) {
+      push('warn', 'adapter-hints', material.declared,
+        '玩家可见素材目录 ' + material.assetDir + ' 存在，但缺少来源清单（material 证据）',
+        '登记 ' + material.declared + '（sourceType=original-work|ai-generated|commissioned|procedural-placeholder、license、model、prompt、delivered；spec/10、contracts/FORMATS.md §4）');
     }
   }
 

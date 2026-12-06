@@ -40,9 +40,12 @@
 
 1. 本轮目标 → project/state.json（goals/nextActions）与任务卡；
 2. git worktree 每写域一分支；队友只改自己的 scope；
-3. 小步提交；verify 后更新 project/metrics/health.json；
-4. 玩家反馈：先 npm run forge -- feedback add 记录（verbatim/tags/severity/source=player），修完 feedback close --resolution；用 task new --feedback 或 feedback link 关联任务/复盘（schema 见 game-forge 的 docs/LAB_OS.md §5.6）；
-5. 合并后：retro → handoff → 告诉用户下一步。
+3. 小步提交；verify 后更新 project/metrics/health.json（含 snapshotCheck）；
+4. 玩家反馈：先 npm run forge -- feedback add 记录（verbatim/tags/severity/source=player）；一次试玩会收到多条时先写 docs/PLAYER-FEEDBACK.md 分诊（逐条 → 批次 A/B/C → 决策点），再开批次任务卡；修完 feedback close --resolution；用 task new --feedback 或 feedback link 关联任务/复盘（schema 见 game-forge 的 docs/LAB_OS.md §5.6）；
+5. 体验门禁：docs/EXPERIENCE-ACCEPTANCE.md 的感知状态矩阵必须回填——每个玩家可感知功能 = 1 张永久快照 + 1 句验收标准；汇报贴 shots/<场景>.png，缺图 = 未验收；
+6. 快照确定性：先按 examples/mini/snapshot.mjs 建本游戏快照脚本并在 project/snapshots.json 填 cmd/allCmd；新增可感知状态先进场景表再改代码；跑 npm run snapshot:check（all 两遍 + 每场景单跑 sha256 必须一致，含单跑=all）；
+7. 真实数据：每次提交前跑 npm run feedback-report 汇总局域网匿名 JSONL（--json 可接 CI），汇报引用快照数与关键结论，不贴原始 JSON；
+8. 合并后：retro → handoff → 告诉用户下一步。
 
 ## 5. 仓库导航
 

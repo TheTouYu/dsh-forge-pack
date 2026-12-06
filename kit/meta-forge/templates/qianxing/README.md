@@ -36,4 +36,4 @@
 
 - 工程轨：`npm test`、`npm run design`、套件 build 可复现、`metaf check`/`metaf doctor` 0 error。
 - 体验轨：宿主内跑通核心循环、真机证据落 `project/evidence/`、玩家/试玩反馈进 `project/feedback/`。
-- `project/config.json` 的 `acceptance[]` 已按 design/build/plan/apply/真机 登记；其中 build/plan/apply/真机依赖套件与宿主，未就绪时预期失败（`note` 写了原因与前置）。
+- `project/config.json` 的 `acceptance[]` 已按 unit/design/suite/build/plan/apply/device 登记；命令只使用套件真实子命令（`build .` / `plan .` / `verify .` / `apply .`，以 `forge qianxing --help` 为准），不写 `--check`、`--dry-run` 之类不存在的组合。suite/build/plan/apply/device 依赖套件与宿主，未就绪时预期失败（`note` 写了原因与前置）。

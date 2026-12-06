@@ -8,7 +8,8 @@
     "test": "node --test test/*.test.js",
     "verify": "node --test test/*.test.js",
     "design": "node tools/design-check.mjs",
-    "forge:qianxing": "node forge-kit/bin/forge.mjs qianxing"
+    "forge:qianxing": "node forge-kit/bin/forge.mjs qianxing",
+    "forge:check": "node forge-kit/bin/forge.mjs check"
   },
   "engines": {
     "node": ">=20"

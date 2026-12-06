@@ -3,7 +3,7 @@ import { existsSync, statSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { parseArgs } from '../core/args.mjs';
 import { usageError, runtimeError } from '../core/errors.mjs';
-import { readJson, readText, writeJson, writeText } from '../core/util.mjs';
+import { readJson, readText, toPosix, writeJson, writeText } from '../core/util.mjs';
 import { KINDS } from '../core/schema.mjs';
 import * as shared from './shared.mjs';
 import { diagnose } from './doctor.mjs';
@@ -16,11 +16,11 @@ export const help = [
   '  --dir <目录>   已有项目目录（必填；不需要是 git 仓库）',
   '  --kind <kind>  缺省沿用 project/config.json 的 kind，再缺省 generic',
   '  --name <名称>  缺省沿用 project/config.json / package.json 的 name，再缺省目录名',
-  '  --force        重建 .metaf/manifest.json（把当前 kit 文件作为升级基线）',
+  '  --force        重建 .metaf/manifest.json 与 .metaf/base/（把当前 kit 作为升级基线）',
   '',
   '只做增量：不改源码、不覆盖已有文件；AGENTS.md 约束块为追加式（已有标记块跳过）；',
   'package.json 存在时只补缺失的 metaf:* 脚本。产物：project/ 缺失文件、AGENTS 约束块、',
-  'HANDOFF.md、metaf/（vendored kit）、.metaf/（版本+sha256 清单）。',
+  'HANDOFF.md、metaf/（vendored kit）、.metaf/（版本+sha256 清单+base 三方合并基线）。',
   '',
   '示例：metaf adopt --dir ../xiangqi-master',
   '退出码：0 成功；1 校验失败；2 用法错误；3 运行时错误'
@@ -168,6 +168,28 @@ export async function run(ctx, argv, globals) {
     manifestRebuilt = true;
   }
 
+  // 5b) v0.3 基线快照：首次写入；--force 以当前 kit 重建（upgrade 三方合并 base）。
+  const hasBaseDir = existsSync(join(target, '.metaf', 'base'));
+  let baseSnapshot = null;
+  if (force || !hasBaseDir) {
+    const baseManifest = shared.readManifest(target);
+    let baseRels = baseManifest && baseManifest.files
+      ? Object.keys(baseManifest.files)
+      : shared.walkFiles(join(target, 'metaf')).map((abs) => toPosix(relative(join(target, 'metaf'), abs)));
+    // 旧项目非 --force 接入：manifest 存的是上游期望 hash，本地改过的文件不写基线，
+    // 让它们继续走 v0.2 保护路径（否则本地修改会被当成基线而在升级时被静默覆盖）。
+    if (!force && existingManifest && baseManifest && baseManifest.files) {
+      baseRels = baseRels.filter((rel) => {
+        const installed = join(target, 'metaf', rel.split('/').join('/'));
+        return existsSync(installed) && shared.sha256FileHex(installed) === baseManifest.files[rel];
+      });
+    }
+    baseSnapshot = shared.rebuildBaseSnapshot(target, baseRels.map((rel) => ({
+      rel,
+      sourceFile: join(target, 'metaf', rel.split('/').join('/'))
+    })));
+  }
+
   // 6) package.json：存在时只补缺失 metaf:* 脚本。
   if (pkgLoaded.exists) {
     if (pkgLoaded.invalid) {
@@ -218,7 +240,11 @@ export async function run(ctx, argv, globals) {
         packageScriptsAdded: changes.packageScriptsAdded,
         warnings,
         kit: { created: kitCopy.copied.length, skipped: kitCopy.skipped.length, version: kitVersion, template: templateKind },
-        metaf: { created: metaCreated, manifestRebuilt }
+        metaf: {
+          created: metaCreated,
+          manifestRebuilt,
+          baseFiles: baseSnapshot ? baseSnapshot.written.length : 0
+        }
       },
       handoffSource,
       doctor: { ok: diag.ok, summary: diag.summary, findings: diag.findings },
@@ -236,6 +262,7 @@ export async function run(ctx, argv, globals) {
   if (changes.appended.length) console.log('  追加：' + changes.appended.join('；'));
   console.log('  vendored kit：新增 ' + kitCopy.copied.length + ' 个文件 · 跳过 ' + kitCopy.skipped.length + ' 个已存在（metaf ' + kitVersion + '）');
   console.log('  .metaf：' + (metaCreated ? '已写入 config.json + manifest.json' : (manifestRebuilt ? '清单已重建，config.json 保留' : '已存在，保留')));
+  console.log('  .metaf/base：' + (baseSnapshot ? '已写入 ' + baseSnapshot.written.length + ' 个文本文件（三方合并基线）' : '已存在，保留'));
   if (pkgLoaded.exists) {
     console.log('  package.json：' + (changes.packageScriptsAdded.length ? '补 scripts ' + changes.packageScriptsAdded.join('、') : '无需变更（metaf:* 已齐全）'));
   } else {

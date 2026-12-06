@@ -27,8 +27,8 @@
 
 ## 3. 枚举
 
-- kinds：game | app | lib | research | toolbox | toolkit | generic | qianxing（兼容旧值；本仓库 kind=toolkit）
-- adapters：generic | game | app | lib | research | toolkit | qianxing（缺省由 kind 推断：game→game，qianxing→qianxing，toolkit→toolkit，其余→generic）
+- kinds：game | app | lib | research | toolbox | toolkit | generic（兼容旧值；本仓库 kind=toolkit）
+- adapters：generic | game | app | lib | research | toolkit（缺省由 kind 推断：game→game，toolkit→toolkit，其余→generic）
 - goals.status：active | done | paused
 - tasks.status：open | claimed | done | blocked
 - feedback.status：open | triaged | planned | fixed | wontfix | duplicate
@@ -52,12 +52,14 @@
       "handoff": { "maxLines": 160, "journalTail": 2, "nextActions": 6, "includeRetro": true },
       "health": { "test": "npm test", "verify": "npm run verify" },
       "lab": { "toolkitPath": "../game-forge", "experienceDir": "experience", "shareRetro": true },
-      "acceptance": [{ "id": "snapshot", "cmd": "npm run snapshot", "kind": "screenshot", "artifact": "shots/contact.png" }]
+      "acceptance": [{ "id": "snapshot", "cmd": "npm run snapshot", "kind": "screenshot", "artifact": "shots/contact.png" }],
+      "checks": { "feedback-evidence": "error", "adapter-hints": "error" }
     }
 
 - 必填：schemaVersion、name、kind、keyFiles[]（可为空数组）、handoff（缺省对象可空）、health（对象可空）。
 - adapter 未填时按 kind 推断；toolkit 可为 null。
 - acceptance.kind：test | verify | screenshot | data | perf | manual | validation（validation=玩家/用户体验验收，可选；旧项目无需迁移，见 §12 validation-evidence）。
+- 可选 checks：检查门禁覆盖 `{ "<checkId>": "error" | "off" }`（缺省空 = 保持检查默认 severity，旧项目无需迁移）。"error" 把该检查的 warning 升级为 error（项目自选硬门禁，如 feedback-evidence / adapter-hints / validation-evidence / kickoff-evidence）；"off" 跳过该检查（契约检查 schema-*、handoff-structure、keyfiles、agents-block、api-snapshot、budgets 不接受 off：配置被忽略并 warning，检查照常执行）。语义见 §12。
 - 可选 assetProvenance：素材来源清单路径，缺省 project/assets/PROVENANCE.json；存在 assets/ / assetkit/ / artkit/ 玩家可见素材目录时 validation-evidence 要求登记。PROVENANCE.json 推荐字段：{ sourceType: original-work|ai-generated|commissioned|procedural-placeholder, license, model, prompt, delivered, updatedAt }。
 - 校验：name 非空；kind 合法；keyFiles 每项 path 非空且字符串；handoff.maxLines 数值 40-400；health 值为字符串。
 
@@ -126,6 +128,7 @@ debt：{schemaVersion, items:[{id:"D-001", title, severity:"P0|P1|P2|P3", area, 
 - 必填：schemaVersion/id/project/createdAt/source/summary/tags[]（≥1）/severity/status/fingerprint。
 - verbatim：字符串，默认取 summary；evidence[]≤8。
 - status=fixed|wontfix 时 resolution 必须是 {summary 非空, commit?, verifiedBy?, at?}。
+- resolution.verifiedBy（可选，但 source=player|user 且 status=fixed 时必填）：闭环证据，说明「怎么验证的」——测试命令/截图/真实数据/玩家复验路径；缺它不算闭环（metaf check 的 feedback-evidence 报 warning，见 §12）。evidence[] 是「问题证据」（玩家原话/截图/导出/真实数据来源），不等于验证证据，不能替代 verifiedBy。字段一律可选，旧文件仍合法。
 - tags 必须在 §3 feedback tags（ux|perception|balance|data|liveops|perf|content|ai|team|tooling|docs|api|context|other）内。
 - fingerprint = 归一化 summary（去空白/标点/小写）+ "#" + 首个 tag。
 
@@ -181,9 +184,11 @@ debt：{schemaVersion, items:[{id:"D-001", title, severity:"P0|P1|P2|P3", area, 
       "warnings": [{ "path": "...", "message": "..." }],
       "checks":   [{ "id": "schema-state", "ok": true, "severity": "error|warning", "detail": "..." }] }
 
-- 检查 id 约定：schema-<file>、handoff-structure、handoff-freshness、keyfiles、agents-block、feedback-refs、health-drift、kit-drift、adapter-required、acceptance-cmds、validation-evidence、kickoff-evidence、qianxing-host、qianxing-kit、qianxing-task、experience-records、api-snapshot、budgets。
-- qianxing-host / qianxing-kit / qianxing-task（warning）：仅 adapter=qianxing 生效，其余项目 detail 标注「不适用」。规则见 §19 与 adapters/qianxing/ADAPTER.md §5：宿主未配置/不存在只 warning，hostRoot 指错目录（目录在但无宿主 CLI）才 error。
+- 检查 id 约定：schema-<file>、handoff-structure、handoff-freshness、keyfiles、agents-block、feedback-refs、feedback-evidence、health-drift、kit-drift、adapter-required、adapter-hints、acceptance-cmds、validation-evidence、kickoff-evidence、experience-records、api-snapshot、budgets。
+- adapter-hints（warning，v0.3）：按 `ctx.adapter.acceptanceHints` 中属于 `acceptance.kind` 枚举（test|verify|screenshot|data|perf|manual|validation）的部分检查 `config.acceptance` 的 kind 覆盖；adapter 数据可声明最小必填子集 `acceptanceRequired`（缺省 ['test']，game/app 为 ['validation','test']），必填子集缺失 → warning + 可执行建议（增加 acceptance 条目，或该条目 `note` 注明不适用）；非必填 hints 缺失只记入 check.detail（info 展示，不产生 warning）。`material` 不是 acceptance.kind，保留为领域维度提示：材料证据由 validation-evidence 规则 C（玩家可见素材 → 需 project/assets/PROVENANCE.json）与 doctor 的 ART-BIBLE/PRODUCTION-PLAN/GAME-BRIEF/QUALITY-BAR 提示负责，避免重复告警。
+- 门禁覆盖（v0.3）：project/config.json 的 checks 映射在全部检查执行后生效——"error" 把该检查 warnings 升级为 errors（detail 保留、path 不改）；"off" 跳过该检查且不出现在 checks[]（契约检查除外，见 §4）。未配置时行为与 v0.2 完全一致；--strict 语义不变（仍有 warning 即 exit 1）。
 - validation-evidence（warning）：adapter/kind 为 game|app，或存在 source=player|user 反馈时 — 规则 A：acceptance 必须含 kind=validation；规则 B（honesty）：存在 source=player|user 且 severity=high 且 status=open|triaged|planned 的反馈、同时 health.ok=true（或 health 缺失且前序检查无 error）时告警「验收假阳性风险」，不得宣称 ok；规则 C：存在 assets/ / assetkit/ / artkit/ 但缺 PROVENANCE.json 时告警素材来源未登记。
+- feedback-evidence（warning）：存在 source=player|user 且 status=fixed 的反馈时，resolution.summary 与 resolution.verifiedBy 必须都非空；缺任一项则 warning 指向 project/feedback/<id>.json，建议回填（测试/截图/真实数据/玩家复验路径）或把 status 退回 triaged 重开。与 validation-evidence 互补：前者查「关闭时有没有可读验证」，后者查「验收矩阵是否覆盖玩家体验」。旧项目无需迁移。
 
 ## 13. metaf.config.json（经验聚合登记，兼容 lab.config.json）
 
@@ -201,30 +206,41 @@ debt：{schemaVersion, items:[{id:"D-001", title, severity:"P0|P1|P2|P3", area, 
 ## 14. .metaf/（vendored kit 元数据）
 
 .metaf/config.json：{schemaVersion:1, kitVersion:"0.1.0", installedAt, sourcePath, template, manifestVersion:1}。
-.metaf/manifest.json：{schemaVersion:1, files:{"metaf/bin/metaf.mjs":"sha256hex", ...}}。
+.metaf/manifest.json：{schemaVersion:1, files:{"metaf/bin/metaf.mjs":"sha256hex", ...}}；sha256 是「最后写入基线」：普通更新/新增记上游内容，三方合并成功记合并后内容（下次据此识别合并后的本地改动），冲突保留记上游期望内容（下次继续提示本地修改）。
+.metaf/base/<相对路径>：上游 kit 文件内容快照（与 metaf/ 同相对路径、去掉 metaf/ 前缀，如 .metaf/base/lib/core/util.mjs；仅受管文本文件）。init/adopt 首次写入，upgrade 每次成功后刷新；作为 upgrade 三方合并的 base（D-001）。
+.metaf/conflicts/<相对路径>：三方合并冲突时写入的上游候选内容（本地文件不被覆盖），供人工合并；下次升级成功后清理/覆盖。旧项目无 .metaf/base/ 时 upgrade 退回整文件保留本地修改行为（v0.2 语义），跑 adopt --force 可把当前 kit 重建为基线。
 
 ## 15. experience/ 与 metrics/ 生成物
 
-- experience/records/<project>/<retro-id>.json：retro 原样副本（不修改）。
-- experience/records/<project>/feedback/<fb-id>.json：feedback 原样副本。
+- experience/records/<project>/<retro-id>.json：retro 原样副本（不修改）。**允许附加同步来源字段** `sharedAt`/`toolkit`（L1 游戏套件 shareRetro 写入，见 game-forge lib/lab/retro.mjs）：它们只标同步时点与套件版本，不属于 retro 内容；比对内容时忽略这两个字段，原文永远以来源仓库 `project/retro/` 为准。
+- experience/records/<project>/feedback/<fb-id>.json：feedback 原样副本（同上传来源字段规则）。
 - experience/REPORT.md：生成物，含：项目矩阵（阶段/健康/工具版本/retro 数）、摩擦聚合（tag×severity、跨项目复现）、反馈闭环（open/fixed、tag 矩阵、未闭环 high）、RFC 候选（复现 ≥2 的摩擦/反馈 tag）、方法结论与下一步。
-- metrics/method.json：见 §16；metrics/METHOD-REPORT.md：人读报告（指标表 + 状态 + 建议动作）。
+- metrics/method.json：见 §16；metrics/METHOD-REPORT.md：人读报告（指标表 + 状态 + 建议动作 + 与上次对比）；metrics/history.jsonl：趋势快照（默认追加，--no-history 关闭，格式见 §16）。
 
 ## 16. 元指标 JSON（metrics --json）
 
     { "schemaVersion": 1, "generatedAt": "...", "project": "meta-forge",
       "metrics": {
         "iterationVelocity": { "value": {"retros": 3, "avgCommits": 12.5, "avgSpanDays": 1.2, "daysSinceLastRetro": 0.3}, "status": "ok", "action": "..." },
-        "reentryCost": { "value": {"handoffLines": 120, "tokenEstimate": 1500, "headDrift": false, "ageHours": 2}, "status": "ok", "action": "..." },
+        "reentryCost": { "value": {"handoffLines": 120, "tokenEstimate": 1500, "headDrift": false, "ageHours": 2, "reentryTokens": 5527, "breakdown": {"handoff": 1500, "agents": 835, "state": 1861}}, "status": "ok", "action": "..." },
         "feedbackClosure": { "value": {"open": 2, "fixed": 5, "highOpen": 1, "medianCloseHours": 20}, "status": "warn", "action": "..." },
         "frictionRecurrence": { "value": {"top": [{"fingerprint":"tooling:测试抖动","count":3,"projects":["xiangqi-master"]}]}, "status": "warn", "action": "..." },
         "acceptanceCoverage": { "value": {"acceptanceEntries": 4, "healthChecks": 6, "passing": 5, "stale": false}, "status": "ok", "action": "..." },
         "methodDrift": { "value": {"thisKit":"0.1.0","projects":[{"name":"xiangqi-master","toolkit":"game-forge 0.2.0"}], "outdated": 0}, "status": "ok", "action": "..." },
-        "teamThroughput": { "value": {"done": 3, "open": 1, "claimed": 2, "unowned": 0, "avgCloseHours": 6}, "status": "ok", "action": "..." }
+        "teamThroughput": { "value": {"done": 3, "open": 1, "claimed": 2, "unowned": 0, "avgCloseHours": 6}, "status": "ok", "action": "..." },
+        "validationCoverage": { "value": {"playerClosed": 10, "withEvidence": 8, "coverage": 0.8, "highUnverified": 1, "falseGreenRate": 0.2}, "status": "warn", "action": "..." }
       },
-      "actions": ["1. ..."] }
+      "actions": ["1. ...", "... 8 条（每指标一条）"] }
 
-- 每指标 status ∈ ok|warn|bad|unknown；value 必须可 JSON 序列化；action 一句话。
+- 每指标 status ∈ ok|warn|bad|unknown；value 必须可 JSON 序列化；action 一句话。schemaVersion 保持 1：第 8 指标、history.jsonl 与 reentryCost 2.0 新字段都是约定扩展，旧指标快照/旧读取器不受影响（缺 validationCoverage 按 unknown 处理；旧 reentryCost 读取器忽略 reentryTokens/breakdown）。**v0.3.1 语义迁移注记**：reentryCost 的 status 判定由「HANDOFF token + headDrift/ageHours」改为「全量 token + HANDOFF 行数」；`headDrift`/`ageHours` 仍输出值但不再驱动 status（漂移/新鲜度由 check 的 handoff-freshness 负责），旧阈值 2500/4000 已替换为 8000/14000。字段结构兼容（新增可选），读数者若依赖旧 status 触发条件需按 [spec/08 §2.1](../spec/08-metrics.md) 更新。
+- validationCoverage（第 8 指标，falseGreen 侧，RFC-20261205-01 P5）：只统计 source ∈ {player,user} 且 status ∉ {open,triaged,planned}（已关闭）的反馈；withEvidence = resolution.verifiedBy 非空（evidence[] 只是问题证据，不计入）；coverage = withEvidence / playerClosed；highUnverified = severity=high 且无 verifiedBy 的已关闭数；falseGreenRate = 1 - coverage（保留 3 位）。status：playerClosed=0 → unknown；coverage ≥0.9 且 highUnverified=0 → ok；coverage <0.9 或 highUnverified>0 → warn；coverage <0.6 或 highUnverified ≥2 → bad。动作必须可执行（回填 verifiedBy/重开反馈/通知项目）。
+- reentryCost 2.0（v0.3.1 / ADR-0009，向后兼容扩展）：value 保留旧 4 字段 `handoffLines/tokenEstimate/headDrift/ageHours` 且语义不变；新增 `reentryTokens` = tokenEstimate(HANDOFF) + tokenEstimate(AGENTS.md) + tokenEstimate(project/state.json)，`breakdown` = `{handoff, agents, state}` 三分项（HANDOFF 分项取 HANDOFF.json.stats.tokenEstimate，与旧 tokenEstimate 同值；缺失/不可读文件对应分项为 `null`，按 unknown 处理，reentryTokens 只累加已知分项，status 至少 warn 并给补齐动作）。status：reentryTokens ≤8000 → ok；8000-14000 → warn；>14000 → bad；HANDOFF 行数超 config.handoff.maxLines → warn、超 1.2× → bad；无 HANDOFF → unknown。headDrift/ageHours 保留为值但不再驱动 status（漂移/新鲜度由 check 的 handoff-freshness 负责）。动作必须可执行并指向最大分项（AGENTS→docs/、state 大字段→project/metrics/health.json、重生成 HANDOFF），并给复验命令。阈值依据三项目实测见 [spec/08](../spec/08-metrics.md) §2.1。
+- 趋势存储（RFC P5 / ADR-0003 D-002）：metrics 默认把本次快照追加到 metrics/history.jsonl（一行一个 JSON，保留最近 200 条滚动）：
+      { "schemaVersion": 1, "generatedAt": "...", "project": "meta-forge",
+        "statuses": { "<metric>": "ok|warn|bad|unknown", ... },
+        "metrics": { "<metric>": { ...该指标 value... }, ... } }
+  报告 metrics/METHOD-REPORT.md 增「## 与上次对比」（status 变化 + 关键值变化；无历史时显示「首次快照」）。--no-history 关闭历史读写（报告不做对比）。history 为生成物，允许被 .gitignore；读取时跳过无法解析的行；旧版快照行（reentryCost 无 reentryTokens/breakdown）仍可读，对比时缺失分项显示 `—`。
+- --readonly（v0.3）：零写入只读评估（不写 method.json / METHOD-REPORT.md / history.jsonl），--json 输出含 "readonly": true；用于只读观察被接入项目（如 xiangqi/stardust 的 verifiedBy 回填），可与 --out/--no-history 同时出现（--readonly 优先，忽略写参数）；旧参数行为不变。
 
 ## 17. AGENTS.md 约束块
 
@@ -244,28 +260,3 @@ debt：{schemaVersion, items:[{id:"D-001", title, severity:"P0|P1|P2|P3", area, 
     export function validateMetafConfig(cfg) -> Result
     // Result = { ok:boolean, errors:[{path,message}], warnings:[{path,message}] }
     export function assertValid(label, result)  // 有 error 时抛 CliError（最多列 8 条）
-    export function validateQianxingConfig(cfg, filePath?) -> Result   // 见 §19
-
-## 19. qianxing.config.json（kind=qianxing 的宿主/套件配置）
-
-    { "schemaVersion": 1,
-      "name": "demo-qx",
-      "hostRoot": "",
-      "hostRootSource": "unset",
-      "suiteKit": "forge-kit",
-      "knowledgeSnapshot": {
-        "hostCommit": "4b2e262d",
-        "hostRepoHead": "93957ae5",
-        "counts": { "capabilities": 272, "limits": 162, "nodes": 558, "uiControlClasses": 12,
-                    "clientControls": 11, "luaRecipes": 18, "hostCommands": 40 }
-      },
-      "notes": "宿主路径二选一：hostRoot 或 QIANXING_HOST_ROOT/QIANXING_HOST" }
-
-- 必填：schemaVersion、name、hostRoot（字符串，可为空）、hostRootSource、suiteKit。
-- hostRoot：宿主仓库根目录；**空字符串 = 未配置（合法）**，此时 qianxing-host 给 warning 而不是 error。
-- hostRootSource：unset | env | config — 谁提供了宿主路径（env 指 QIANXING_HOST_ROOT / QIANXING_HOST）。
-- suiteKit：套件 kit 目录名（缺省 forge-kit，入口 forge-kit/bin/forge.mjs）。
-- knowledgeSnapshot：init 时的知识索引快照（hostCommit/hostRepoHead + 各知识文件条数），**不是全量数据**；完整 JSON 随套件 kit 分发，条数以套件 JSON 为准。
-- notes：可选字符串（人读说明）。
-- 校验器：validateQianxingConfig（lib/core/schema.mjs）；宿主判据：<hostRoot>/bin/gsts.mjs 或 <hostRoot>/dist/src/cli/gsts.js 至少一个存在。
-- 该文件是 adapter=qianxing 的 requiredProjectFiles（缺文件 → check error / doctor warning）。

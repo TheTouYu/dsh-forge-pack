@@ -75,3 +75,13 @@ Agent/脚本做无头验收不需要 dev server：直接 `node examples/mini/sna
 - 引擎公开 API 以 `docs/CONTRACT.md` 为真相源；破坏性变更必须 Lead 批准 + 通知所有写作者。
 - 发布 tag 建议 `v0.x.0`，附：变更摘要、截图、验证命令、已知问题。
 - 发布后跑 `npm run forge:retro` → `npm run forge:handoff`，把结论落盘。
+
+## 8. 多环境与回传模式（v0.7）
+
+- **环境链**：dev（本地）→ preview（如 8000，给玩家实玩）→ production（8080）；不直接从 dev 发生产，promote 用 preview 的同一构建产物（同 version/builtAt/commit）。
+- **回滚预算**：`--keep` 至少保留上一发布版（推荐 5–8）；发布前 `--check` 确认回滚目标，发布后演练 `--rollback --prev`；发布记录写 `version/builtAt/commit/env/rollbackTo`。
+- **跳过版本声明**：版本跳号/合并发布（如 v1.4.0 并入 v1.5.0）必须在 README/发布记录写一句「未单独发布，原因」，避免版本混淆。
+- **归档兼容**：产物目录打 `tar.gz`（含 build.json）用于分发/比对，附 sha256；`.releases/` 仍是唯一运行时真相源。
+- **每批一次发布窗口**：P0 止血批先发 → 体验批 → 系统批；多批不攒一次发布，出问题才能按批回滚归因。
+- **数据回传两种模式**：只读静态（默认，无写接口）与 opt-in 匿名回传（`--feedback data/feedback.jsonl` 显式开启，POST 追加本地 JSONL、512KB 限制、GET 仍只读）；默认关闭，玩家侧必须显式上传按钮 + 披露。
+- 发布前独立审计与串行终验：见 docs/ITERATION.md §15、docs/TEAM_LEAD.md §4.6。

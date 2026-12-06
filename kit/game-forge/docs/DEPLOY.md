@@ -69,7 +69,7 @@ node tools/deploy.mjs --rollback v-20261203-090612123-abc1234
 
 回滚 = 原子切换 + 健康检查；`--prev` 取当前版本在版本列表里的前一个，`--rollback <name>` 支持完整名/前缀/相对路径。
 
-## 5. lan-server：局域网只读生产
+## 5. lan-server：局域网静态服务（默认只读）
 
 ```bash
 node tools/lan-server.mjs                          # 0.0.0.0:8080 → dist/
@@ -81,14 +81,22 @@ node tools/lan-server.mjs --json                   # 启动后输出一行 JSON�
 - `/__health` 返回 `{ ok, name, version, head, releases, root, uptimeMs }`；`dist` 缺失时 `/__health` 与页面都返回 **503**（服务不崩，提示先构建）。
 - 静态资源带 `ETag`（`If-None-Match` → 304）；HTML 与代码 `Cache-Control: no-cache`，图片/字体可长缓存。
 - HTML 响应带 CSP：`default-src 'self'; script-src 'self' 'unsafe-inline'; …`，并统一 `X-Content-Type-Options: nosniff`。
-- 只接受 GET/HEAD（其它方法 405）；路径穿越（解码后的 `..`）返回 403；目录自动找 `index.html`。
+- 默认只接受 GET/HEAD（其它方法 405）；路径穿越（解码后的 `..`）返回 403；目录自动找 `index.html`。opt-in 匿名回传模式额外接受 `POST /api/feedback`（默认关闭，见 §6），其它方法仍 405。
 
-## 6. 安全边界（重要）
+## 6. 数据回传：只读 vs opt-in 匿名（v0.7）
 
-- **只读生产**：lan-server 没有写接口、没有上传、没有外呼；玩家数据不要通过局域网服务回传。
-- 需要玩家数据时：让玩家在游戏里主动导出 JSON（见 [TELEMETRY.md](TELEMETRY.md)），本地只读、匿名、不上传。
+两种模式**二选一，不能混用**：
+
+| 模式 | 行为 | 何时用 | 隐私 |
+| --- | --- | --- | --- |
+| A 只读静态（默认） | lan-server 无写接口、无上传、无外呼；玩家数据靠主动导出 JSON（[TELEMETRY.md](TELEMETRY.md) §2） | 生产 / 公网反代 / 演示 | 最安全，默认 |
+| B opt-in 匿名回传 | `--feedback data/feedback.jsonl`（或 `deploy.config.json` 的 `feedback.enabled`）显式开启；`POST /api/feedback` 追加本地 JSONL；默认关闭 | 局域网试玩 / 预览收集真实数据 | 匿名、只写本地、玩家主动上传 |
+
+- **B 模式约束**：单条 ≤512KB；校验 `schemaVersion/app/exportedAt/matches`；坏 JSON → 400、超大 → 413、未启用 → 405；GET/静态资源仍只读；`/__health` 增 `feedbackCount`；不记录设备/IP/账号；JSONL 进 `.gitignore`，不转发公网。
+- **玩家侧**：必须有「上传对局数据」按钮/开关 + 一句披露（上传什么、给谁、仅局域网、可关闭）；不得自动上传、不得后台扫描存档。
+- **汇总**：`templates/game/tools/feedback-report.mjs` 读 JSONL（分关胜率/难度票/认真局/样本告警/moves 可用性）；报告只贴聚合结论，不贴原始 JSON。
+- 只读生产语义不变：模板默认仍是 A；切 B 必须部署方主动开启并写进发布记录。数据口径与六步复盘见 [TELEMETRY.md](TELEMETRY.md) §8–§9。
 - 仅限同一局域网使用，不要把端口暴露到公网；确需公网时用反向代理 + HTTPS + 只暴露只读静态文件。
-- 不记录设备标识、IP、账号；日志只保留启动信息。
 - 服务进程不写业务文件；发布产物、版本目录都由 deploy 管理。
 
 ## 7. 发布 / 回滚检查清单
@@ -109,3 +117,36 @@ node tools/lan-server.mjs --json                   # 启动后输出一行 JSON�
 
 Skill 的部署入口：`skill/game-forge/references/deploy.md`（安装技能后指向本模板与本文）；
 开发期本仓库预览仍用 `npm run serve`，生产发布用本模板三件套。
+
+## 9. 多环境发布纪律（v0.7）
+
+> 来源：象棋两天 5 次发布——8000 预览候选 → 用户实玩复核 → 8080 生产 promote；期间踩过 `--keep` 清掉回滚版、v1.4.0 未单独发布造成版本混淆、手机无 zip 归档（R-20261204-04/05、R-20261205-01/02）。
+
+### 9.1 环境链：dev → preview → production
+
+- `dev`（本地 5175 / 本仓库 5174）只给自己看；`preview`（如 8000 端口独立构建）给玩家实玩；`production`（8080）只接收用户确认过的候选。
+- **不直接从 dev 发生产**；preview 与 production 必须是**同一构建产物**（同 `version`/`builtAt`/commit），不允许「预览一套、生产重新构建」。
+- promote 后立即在生产跑一次浏览器 E2E + 旧档迁移实测；`/__health` 的 version/head/releases 与预期一致。
+
+### 9.2 回滚预算与发布记录
+
+- `--keep` 至少保留**上一发布版**（推荐 5–8）；发布前 `deploy --check` 确认回滚目标存在，发布后演练一次 `--rollback --prev`。
+- 发布记录字段：`version / builtAt / commit / env / rollbackTo / 验证命令与结果 / 已知问题`；写进游戏仓库 `docs/TUNING.md` 或 journal。
+- 回滚目标必须是「不丢玩家存档」的版本（存档格式兼容在发布前实测，不假设）。
+
+### 9.3 跳过版本声明
+
+- 版本号跳号或合并发布（如 v1.4.0 构建未单独上线、并入 v1.5.0）必须在 README/发布记录写一句：`vX.Y.Z 未单独发布，原因：…`，避免「玩家以为发过」的版本混淆。
+- 只改文档/工具的版本可以不发布，但要在 handoff 里声明，不要静默跳号。
+
+### 9.4 归档兼容（tar.gz）
+
+- 每次发布把产物目录打一个 `tar.gz`（含 `build.json`），与 `.releases/` 并存；手机/下载场景没有 zip 工具时用 tar.gz 归档。
+- `.releases/` 仍是唯一运行时真相源，归档只用于分发/事后比对（附 sha256）。
+- 归档放下载目录并告知路径，不塞进 git。
+
+### 9.5 批次与发布窗口
+
+- 每批一次发布窗口：P0 止血批 → 体验批 → 系统批；不把多批塞进一次发布（出问题无法按批回滚归因）。
+- 顺延项写进 next 第一任务 + HOLD 说明，**不进发布候选**；发布候选只含已验收内容。
+- 发布前独立审计见 [ITERATION.md](ITERATION.md) §15；批次分诊见 [LAB_OS.md](LAB_OS.md) §5.7。

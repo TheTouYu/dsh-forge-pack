@@ -70,6 +70,10 @@ const required = [
   "examples/mini/main.js",
   "examples/mini/scene.js",
   "examples/mini/snapshot.mjs",
+  "templates/game/docs/EXPERIENCE-ACCEPTANCE.md",
+  "templates/game/docs/PLAYER-FEEDBACK.md",
+  "templates/game/tools/snapshot-check.mjs",
+  "templates/game/tools/feedback-report.mjs",
   "assets/dist/atlas.json",
 ];
 for (const file of required) requireFile(file);

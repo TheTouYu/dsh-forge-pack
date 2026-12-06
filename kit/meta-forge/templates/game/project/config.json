@@ -50,5 +50,9 @@
       "kind": "validation",
       "artifact": "project/experience/ACCEPTANCE.json"
     }
-  ]
+  ],
+  "checks": {
+    "feedback-evidence": "error",
+    "validation-evidence": "error"
+  }
 }

@@ -60,12 +60,16 @@
 | --- | --- | --- | --- |
 | 游戏仓库：新功能/修 bug | 「继续加/改 X；这是我这轮试玩反馈：…」 | 开局读 AGENTS+HANDOFF+status → 复杂先 task pack → worktree 实现 → 验收截图/数字 → commit | task 卡、commit、health |
 | 游戏仓库：给试玩反馈 | 「我玩了几个小时，反馈：…（原话）」 | 先 `forge feedback add`（verbatim 原话）→ triage/planned → 决定建卡 | `project/feedback/F-*.json` |
-| 游戏仓库：验收/发布 | 「做完了吗？可以发布吗？」 | test/check/verify + 无头截图或真机 → 给证据 → 发布流程 | 截图、health、发布版本 |
+| 游戏仓库：验收/发布 | 「做完了吗？可以发布吗？」 | 先按 [spec/07 §2.5](../spec/07-acceptance.md) 选 fast/full gate → 同一 suite 只跑一次并复用证据（test JSON / snapshot meta+hash），verify 只校验证据 → 无头截图或真机 → 给证据 → 发布流程 | 截图、health、gate 报告、发布版本 |
+| 游戏仓库：纯文档/反馈轮 | 「更新一下文档 / 记录这轮反馈」 | fast gate：全量 `npm test` ×1 + check + 受影响证据；跳过快照/bench/独立审计须写理由进 retro | 文档、任务卡、retro |
 | 游戏仓库：收尾开新会话 | 「生成交接，我要开新会话」 | retro（frictions + feedback 关联）→ handoff → 给新会话第一句 | `retro/R-*.json`、`HANDOFF.md` |
 | 新会话（有交接） | 「读 HANDOFF.md 和 AGENTS.md，运行 forge:status；从 §2 继续」 | 只读交接包即可完整接管 | — |
 | 新会话（无交接，小修） | 「读 AGENTS.md，运行 forge:status，看开放反馈和 next actions，继续 <任务>」 | state + status 里的下一步/开放反馈足够续接 | — |
 | 套件仓库：升级套件 | 「基于最近 N 轮象棋反馈升级套件：先看它的 feedback/retro，再 lab sync 看 REPORT，复现≥2 的做 RFC」 | 只读游戏仓库 → `lab sync` → 看反馈闭环/跨项目复现/TOP5 → RFC/任务 → 改模板/API/检查 → 测试 → 版本 bump | `experience/records/**`、`REPORT.md`、RFC/任务、版本 |
 | 元仓库：评估方法 | 「这轮升级前先让元仓库看一下：值不值得、方法有没有变快」 | `metaf lab sync` + `metaf metrics` → 给 RFC/建议/动作（只读，不改套件代码） | `experience/REPORT.md`、`metrics/METHOD-REPORT.md` |
+| 游戏仓库：一次试玩多条反馈 | 「玩了两小时，反馈都在这：…（逐条原话）」 | 逐条 `forge feedback add` → fingerprint 去重 → 写 `docs/PLAYER-FEEDBACK-*.md`（根因/证据/方案/验收）→ 划 A/B/C 批 + 决策点建议默认值 → 建卡双向关联 | `project/feedback/F-*.json`、`docs/PLAYER-FEEDBACK-*.md`、任务卡 |
+| 游戏仓库：批次交付/发布 | 「先发 A 批止血，B/C 之后再说」 | 每批独立验收 + 独立审计 → 原子发布（保留回滚版）→ 回填 close(verifiedBy) → 下一批 | 发布记录、`health`、feedback 状态 |
+| 游戏仓库：上传对局数据 | 「这是这局的日志/棋谱，AI 好像有问题」 | 数据落盘（moves 必选）→ feedback-report 汇总 → 重放/最小复现 → 回归用例 → 基线/校准 → 修复发布 | `F-*.json`（evidence）、回归测试、retro tag=data |
 
 **两种升级模式（都支持）**：
 
@@ -104,7 +108,7 @@
 ### Step 3 · L2：迭代（团队 + worktree + 契约先行）
 
 - Lead 建任务卡、分写域、队友在 worktree 并行；契约/写域先冻结。
-- 验收按 spec/07-acceptance.md：功能 + 感知（截图）+ 数据（数字/门禁）三件套。
+- 验收按 [spec/07-acceptance.md](../spec/07-acceptance.md)：先选 fast/full gate（§2.5）→ 功能 + 感知（截图）+ 数据（数字/门禁）三件套；同一 suite 只跑一次、后续门禁只校验证据（§6.5）。
 
 ### Step 4 · L2：关反馈 + 写 retro（验收口径 = 玩家是否感知到）
 
@@ -134,7 +138,7 @@
 
 - 两个游戏用 file:../game-forge 依赖，node_modules/game-forge 是符号链接；套件改完即已生效，游戏仓库跑一遍：
 
-      npm run forge:status && npm run forge -- check && npm run verify
+      npm run forge:status && npm run forge -- check && npm run verify   # verify 只校验已有证据，不重跑 test/快照（spec/07 §6.5）
 
 - 正式发布走 semver（如 0.3.0 → 0.3.1）；破坏性改动只允许 major，且先改 docs/CONTRACT.md 与兼容检查。
 
@@ -142,7 +146,8 @@
 
     cd /root/workspace/meta-forge
     node bin/metaf.mjs lab sync      # 读登记项目（L1+L2）的 project/retro + project/feedback 原始记录
-    node bin/metaf.mjs metrics       # 7 元指标 + 建议动作 → metrics/METHOD-REPORT.md
+    node bin/metaf.mjs metrics       # 8 元指标（含 validationCoverage）+ 建议动作 + 趋势 → metrics/METHOD-REPORT.md
+    node bin/metaf.mjs --project ../<repo> metrics --readonly --json   # 只读观察接入项目指标（零写入，不改别人仓库）
     node bin/metaf.mjs retro --notes "..." --friction "docs: 三层环路缺实操手册"
     node bin/metaf.mjs handoff
 
@@ -154,7 +159,7 @@
 
 - 新项目：node bin/metaf.mjs init --kind game --name <name> --dir ../<name>；
 - 老项目接入：node bin/metaf.mjs adopt --dir ../<repo>（只补记忆层，不动源码）；
-- 升级 vendored kit：node bin/metaf.mjs upgrade --check → --dry-run → 正式升级；回滚=保留上一版 kit + project/ 数据不动。
+- 升级 vendored kit：node bin/metaf.mjs upgrade --check → --dry-run → 正式升级；v0.3 起「本地修改 + 上游更新」做三方合并（`.metaf/base/` 快照，冲突候选写 `.metaf/conflicts/`，默认不覆盖本地）；回滚=保留上一版 kit + project/ 数据不动。
 - 然后回到 Step 1：玩家下一轮试玩。
 
 ## 3.5 低分回流：L2 玩家低分 → L1 门禁 → L0 心法
@@ -166,6 +171,19 @@
 - **Step C · L0 上浮判定**：同一模式跨项目/跨轮复现 ≥2 → 新 spec/ADR/案例（本例：spec/09 阻塞判据、ADR-0004、案例 002）；单次结论只进案例或 RFC 候选，不直接改心法。
 - **Step D · 回流**：L0 心法 → L1 扫描器/模板 → L2 下一轮立项前先跑检测；若判定重写，诊断书作为下一轮需求输入，旧仓库只当反例基线。
 - **判定口径**：两轨都过才算完成；内部全绿 + 玩家分 <60 = 阻塞（不是"再观察一轮"）。
+
+
+## 3.6 批量反馈 → 批次交付 → 真实数据闭环（2026-12-04/05 象棋实操）
+
+> 适用：一次试玩带回 10+ 条反馈，或玩家上传对局数据指出缺陷。这是 [案例 003](../experience/cases/003-xiangqi-player-data-loop/CASE.md) 的固定路径；心法见 [spec/04 §7/§8](../spec/04-feedback.md)、[spec/11 §5.5](../spec/11-kickoff-production.md)、[spec/09 §2.5](../spec/09-experience-validation.md)。
+
+- **Step A · 批量落盘与分诊（L2）**：逐条 `forge feedback add --summary ... --verbatim ... --source player --tag ... --severity ... --evidence <可读路径>`（原话优先，数据/截图进 evidence）→ fingerprint 去重 → 写 `docs/PLAYER-FEEDBACK-YYYYMMDD.md`（逐条：原话/判定/根因/证据/方案/验收）→ 划 **A 止血（P0）/ B 体验 / C 系统** 三批 + 决策点建议默认值 → `forge task new --feedback F-...` 双向关联。
+  案例量级：2 小时试玩 → 10 条原话 + 2 份上传快照 → 11 条 feedback → 9 张卡。
+- **Step B · 批次化交付与发布（L2）**：每批按 [spec/07 §2.5](../spec/07-acceptance.md) 选档——docs/反馈批 fast gate（test×1 + check）；引擎/UI/发布批 full gate（test×1 + 计时/历史 flake 子集串行×3 + snapshot `--scenario all --dpr 2` + aibench + 真机 E2E）。同一 suite 一批只执行一次，`npm run verify` 只校验已有证据（test 报告 / snapshot meta sha256），不重跑 test/快照（[§6.5](../spec/07-acceptance.md)）→ **发布前独立审计**（fresh-context verifier，见 [spec/07 §3.6](../spec/07-acceptance.md)）→ 原子发布并显式保留回滚版（如 `npm run deploy --keep=8`）→ 回填 `feedback close --verified-by <路径或命令>` → 更新体验证据与 HANDOFF。
+- **Step C · 真实数据回流（L2）**：玩家上传对局（`moves` 必选）→ `npm run feedback-report --moves` 汇总 → 重放定位（案例：L10 根着法排序 P0 / L9 长将送负）→ 最小复现 + 回归用例 → bench/calibrate/playoff 基线 → 相邻档校准 → 修复发布 + `feedback close`（verifiedBy = 复现命令/数据路径）；六步协议见 [spec/04 §8](../spec/04-feedback.md)。
+- **Step D · 上浮与回流（L1/L0）**：L2 retro 带 `data`/`tooling` friction → L1 `forge lab sync` 看跨游戏复现 → 改模板/检查；L0 `metaf lab sync` + `metaf metrics` 看第 8 指标 `validationCoverage`、`feedback-evidence` 检查与趋势（`metrics/history.jsonl`）→ 复现 ≥2 升 RFC → 改 spec/检查/技能 → `metaf upgrade` 分发。案例 003 的 L0 产物：spec/04 §7/§8、spec/09 §2.5、spec/07 §3.6、spec/11 §5.5、spec/08 第 8 指标、ADR-0007。
+
+判定：每批都通过“工程轨 + 价值轨 + 独立审计”才算交付；矩阵缺项或玩家证据缺失即阻塞（[spec/09 §6](../spec/09-experience-validation.md)）。
 
 ## 4. 数据在哪一层（找证据时看这里）
 
@@ -180,8 +198,8 @@
 
 ## 5. 升级与回滚（可持续迭代的关键）
 
-- **L1 消费**：file: 依赖 + symlink，本地立即可用；远端发布用 semver tag。游戏侧升级后必须跑 forge:status / check / verify 作为兼容门禁。
-- **L0 消费**：metaf init/adopt 把 kit vendored 进项目（metaf/bin|lib|templates + .metaf/config.json + .metaf/manifest.json sha256 清单）；upgrade --check 报告版本漂移/本地修改，默认不覆盖被本地改过的文件（--force 才覆盖）。
+- **L1 消费**：file: 依赖 + symlink，本地立即可用；远端发布用 semver tag。游戏侧升级后必须跑 forge:status / check / verify 作为兼容门禁（verify 只校验已有证据，不重跑 test/快照，见 [spec/07 §6.5](../spec/07-acceptance.md)）。
+- **L0 消费**：metaf init/adopt 把 kit vendored 进项目（metaf/bin|lib|templates + .metaf/config.json + .metaf/manifest.json sha256 清单 + .metaf/base 上游快照）；upgrade --check 报告版本漂移/可自动合并/冲突，三方合并成功的文件写回合并结果，冲突默认保留本地并留 `.metaf/conflicts/` 候选（--force 才全覆盖）；旧项目无 base 时保持「只保留不覆盖」的 v0.2 行为。
 - **回滚**：L1 回退到上一个 tag 跑 verify；L0 保留旧 kit 目录，项目 project/ 记忆数据不受影响。
 - **兼容红线**：新字段全部可选；旧游戏/旧 JSON 不失效；check 对版本落后只 warning，不阻塞项目迭代。
 
@@ -218,6 +236,6 @@
 ## 10. 相关文件
 
 - ../contracts/FORMATS.md：三层共用的 JSON 格式契约
-- ../spec/04-feedback.md、../spec/05-experience.md、../spec/08-metrics.md、../spec/09-experience-validation.md（双轨验收/体验证据/低分阻塞判据）
+- ../spec/04-feedback.md、../spec/05-experience.md、../spec/07-acceptance.md（验收 profile/证据复用）、../spec/08-metrics.md、../spec/09-experience-validation.md（双轨验收/体验证据/低分阻塞判据）
 - ../scripts/demo-three-repo-loop.sh：本页 Step 1-8 的可执行演练
 - ../experience/REPORT.md、../metrics/METHOD-REPORT.md：当前真实聚合结果

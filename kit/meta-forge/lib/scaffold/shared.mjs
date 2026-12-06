@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { CliError, runtimeError, usageError } from '../core/errors.mjs';
 import { localIso, readJson, readText, toPosix, writeJson, writeText } from '../core/util.mjs';
@@ -363,6 +363,192 @@ export function joinLimited(items, max = 8) {
 
 export function cliErrorFromUsage(message) {
   return usageError(message);
+}
+
+// —— v0.3 三方合并基线（D-001）：.metaf/base 上游快照 + .metaf/conflicts 冲突候选 ——
+
+export function baseDirOf(root) {
+  return join(root, '.metaf', 'base');
+}
+
+export function conflictsDirOf(root) {
+  return join(root, '.metaf', 'conflicts');
+}
+
+export function baseFileOf(root, rel) {
+  return join(root, '.metaf', 'base', toPosix(rel).split('/').join('/'));
+}
+
+export function conflictFileOf(root, rel) {
+  return join(root, '.metaf', 'conflicts', toPosix(rel).split('/').join('/'));
+}
+
+export function readBuffer(file) {
+  try {
+    return readFileSync(file);
+  } catch (err) {
+    return null;
+  }
+}
+
+// 文本判定：含 NUL 字节按二进制处理（不做行级合并，也不写 base 快照）。
+export function isBinaryBuffer(buffer) {
+  return Boolean(buffer) && buffer.includes(0);
+}
+
+export function readBaseBuffer(root, rel) {
+  return readBuffer(baseFileOf(root, rel));
+}
+
+// 从 entries=[{rel, sourceFile}] 写 .metaf/base/（仅受管文本文件；二进制跳过）。
+export function writeBaseSnapshot(root, entries) {
+  const result = { written: [], binary: [] };
+  for (const entry of entries) {
+    const buffer = readBuffer(entry.sourceFile);
+    if (buffer == null) continue;
+    if (isBinaryBuffer(buffer)) {
+      result.binary.push(entry.rel);
+      continue;
+    }
+    const out = baseFileOf(root, entry.rel);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, buffer);
+    result.written.push(entry.rel);
+  }
+  return result;
+}
+
+// 先清空再写：用于 init、adopt --force、upgrade 成功后刷新基线（避免残留旧快照）。
+export function rebuildBaseSnapshot(root, entries) {
+  rmSync(baseDirOf(root), { recursive: true, force: true });
+  return writeBaseSnapshot(root, entries);
+}
+
+// 清掉上一轮遗留的冲突候选；本轮冲突会重新写入。
+export function clearConflictCandidates(root) {
+  rmSync(conflictsDirOf(root), { recursive: true, force: true });
+}
+
+export function writeConflictCandidate(root, rel, buffer) {
+  const out = conflictFileOf(root, rel);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, buffer);
+  return out;
+}
+
+export function sha256Text(text) {
+  return createHash('sha256').update(String(text), 'utf8').digest('hex');
+}
+
+const DIFF_MAX_LINES = 4000;
+const DIFF_MAX_CELLS = 2500000;
+
+// 单侧行级变更 hunk：base[baseStart, baseEnd) 被 other[otherStart, otherEnd) 替换。
+// 文件过大时返回 null，调用方按冲突处理（零依赖 + 有界内存/时间）。
+export function lineHunks(baseLines, otherLines) {
+  const n = baseLines.length;
+  const m = otherLines.length;
+  if (n > DIFF_MAX_LINES || m > DIFF_MAX_LINES || (n + 1) * (m + 1) > DIFF_MAX_CELLS) return null;
+  const width = m + 1;
+  const dp = new Uint32Array((n + 1) * width);
+  for (let i = 1; i <= n; i += 1) {
+    const row = i * width;
+    const up = row - width;
+    const line = baseLines[i - 1];
+    for (let j = 1; j <= m; j += 1) {
+      if (line === otherLines[j - 1]) dp[row + j] = dp[up + j - 1] + 1;
+      else dp[row + j] = dp[up + j] > dp[row + j - 1] ? dp[up + j] : dp[row + j - 1];
+    }
+  }
+  const matches = [];
+  let i = n;
+  let j = m;
+  while (i > 0 && j > 0) {
+    if (baseLines[i - 1] === otherLines[j - 1]) {
+      matches.push([i - 1, j - 1]);
+      i -= 1;
+      j -= 1;
+    } else if (dp[(i - 1) * width + j] >= dp[i * width + (j - 1)]) {
+      i -= 1;
+    } else {
+      j -= 1;
+    }
+  }
+  matches.reverse();
+  const hunks = [];
+  let baseCursor = 0;
+  let otherCursor = 0;
+  for (const [matchBase, matchOther] of matches) {
+    if (matchBase > baseCursor || matchOther > otherCursor) {
+      hunks.push({ baseStart: baseCursor, baseEnd: matchBase, otherStart: otherCursor, otherEnd: matchOther });
+    }
+    baseCursor = matchBase + 1;
+    otherCursor = matchOther + 1;
+  }
+  if (baseCursor < n || otherCursor < m) {
+    hunks.push({ baseStart: baseCursor, baseEnd: n, otherStart: otherCursor, otherEnd: m });
+  }
+  return hunks;
+}
+
+// 区间重叠或相邻（契约 §3.9 / FORMATS §14：不重叠才合并，重叠/相邻冲突）。
+function hunkRegionTouches(left, right) {
+  return left.baseStart <= right.baseEnd && right.baseStart <= left.baseEnd;
+}
+
+// 同区间同内容的双方改动视为同一改动，只落一次、不算冲突。
+function sameHunkChange(left, right, leftLines, rightLines) {
+  if (left.baseStart !== right.baseStart || left.baseEnd !== right.baseEnd) return false;
+  const a = leftLines.slice(left.otherStart, left.otherEnd);
+  const b = rightLines.slice(right.otherStart, right.otherEnd);
+  return a.length === b.length && a.every((line, index) => line === b[index]);
+}
+
+// 行级三方合并：base=基线快照、local=当前文件、upstream=升级源。
+// 返回 { ok:true, text } 或 { ok:false, reason }。
+export function mergeThreeWay(baseText, localText, upstreamText) {
+  if (localText === upstreamText) return { ok: true, text: localText };
+  if (localText === baseText) return { ok: true, text: upstreamText };
+  if (upstreamText === baseText) return { ok: true, text: localText };
+  const baseLines = String(baseText).split('\n');
+  const localLines = String(localText).split('\n');
+  const upstreamLines = String(upstreamText).split('\n');
+  const localHunks = lineHunks(baseLines, localLines);
+  const upstreamHunks = lineHunks(baseLines, upstreamLines);
+  if (!localHunks || !upstreamHunks) return { ok: false, reason: '文件过大或差异过复杂，按冲突处理' };
+  if (!localHunks.length || !upstreamHunks.length) {
+    return { ok: true, text: localHunks.length ? localText : upstreamText };
+  }
+  const skipUpstream = new Set();
+  for (let li = 0; li < localHunks.length; li += 1) {
+    for (let ui = 0; ui < upstreamHunks.length; ui += 1) {
+      if (!hunkRegionTouches(localHunks[li], upstreamHunks[ui])) continue;
+      if (sameHunkChange(localHunks[li], upstreamHunks[ui], localLines, upstreamLines)) {
+        skipUpstream.add(ui);
+        continue;
+      }
+      return { ok: false, reason: '本地与上游修改同一区域（行级重叠/相邻）' };
+    }
+  }
+  const ops = [];
+  for (const hunk of localHunks) {
+    ops.push({ start: hunk.baseStart, end: hunk.baseEnd, lines: localLines.slice(hunk.otherStart, hunk.otherEnd) });
+  }
+  upstreamHunks.forEach((hunk, index) => {
+    if (skipUpstream.has(index)) return;
+    ops.push({ start: hunk.baseStart, end: hunk.baseEnd, lines: upstreamLines.slice(hunk.otherStart, hunk.otherEnd) });
+  });
+  ops.sort((a, b) => (a.start - b.start) || (a.end - b.end));
+  const merged = [];
+  let cursor = 0;
+  for (const op of ops) {
+    if (op.start < cursor) return { ok: false, reason: '变更区间交错，按冲突处理' };
+    merged.push(...baseLines.slice(cursor, op.start));
+    merged.push(...op.lines);
+    cursor = op.end;
+  }
+  merged.push(...baseLines.slice(cursor));
+  return { ok: true, text: merged.join('\n') };
 }
 
 export function assert(condition, message) {

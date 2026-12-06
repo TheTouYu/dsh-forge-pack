@@ -21,7 +21,8 @@ export const help = [
   '  --force        目标目录非空时覆盖模板/kit 中的同名文件（不删除其他文件）',
   '',
   '产物：templates/<kind>/** + _shared、project/（config/state/debt/…）、AGENTS.md、',
-  'HANDOFF.md、package.json 的 metaf:* 脚本、metaf/（vendored kit）、.metaf/（版本+sha256 清单）。',
+  'HANDOFF.md、package.json 的 metaf:* 脚本、metaf/（vendored kit）、',
+  '.metaf/（版本 + sha256 清单 + base/ 三方合并基线快照）。',
   '',
   '示例：metaf init --kind app --name my-app --dir ../my-app --git-init',
   '退出码：0 成功；2 用法错误；3 运行时错误'
@@ -138,6 +139,11 @@ export async function run(ctx, argv, globals) {
     manifest,
     installedAt: vars.generatedAt
   });
+  // v0.3：.metaf/base/ 上游文本快照（upgrade 行级三方合并基线，FORMATS §14）。
+  const baseSnapshot = shared.rebuildBaseSnapshot(
+    target,
+    Object.keys(manifest.files).map((rel) => ({ rel, sourceFile: join(target, 'metaf', rel.split('/').join('/')) }))
+  );
 
   // 若 kit 中已有 handoff 命令，则用 canonical 实现覆盖初始模板（失败保留模板）。
   const handoffSource = tryGenerateHandoff(target);
@@ -177,6 +183,7 @@ export async function run(ctx, argv, globals) {
         template: templateKind,
         files: kitCopy.copied.length,
         manifestFiles: Object.keys(manifest.files).length,
+        baseFiles: baseSnapshot.written.length,
         handoff: handoffSource
       },
       changes: {
@@ -195,6 +202,7 @@ export async function run(ctx, argv, globals) {
   console.log('  目录：' + displayDir);
   console.log('  模板：' + layer.created.length + ' 个文件（templates/_shared + templates/' + templateKind + '）');
   console.log('  kit：metaf ' + kitVersion + '（vendored ' + kitCopy.copied.length + ' 个文件，清单 ' + Object.keys(manifest.files).length + ' 项）');
+  console.log('  基线：.metaf/base/ ' + baseSnapshot.written.length + ' 个文本文件（upgrade 三方合并用）');
   console.log('  脚本：package.json 注入 metaf:* 共 ' + (merged.added.length + merged.changed.length) + ' 个');
   console.log('  HANDOFF：' + (handoffSource === 'metaf-handoff' ? '由 metaf handoff 生成' : '由 init 模板生成'));
   console.log('  自检：error ' + diag.summary.error + ' · warn ' + diag.summary.warn + ' · info ' + diag.summary.info + '（npm run metaf:doctor 查看详情）');

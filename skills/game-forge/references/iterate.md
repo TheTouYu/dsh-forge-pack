@@ -128,6 +128,8 @@ npm run serve
 - 先固定导出路径/文件名再分析；认真局 = 每手 ≥3s（默认），快速局忽略胜负但计数。
 - 看按关卡胜率、难度票分布、样本量；样本 <30 只给方向；隐私默认本地、不上传。
 - 输出「建议观察清单」而不是结论；字段与工具口径见 docs/TELEMETRY.md 与 templates/game/tools/telemetry-analyze.mjs。
+- **玩家数据定位缺陷（v0.7）**：导出若声称可复盘，`moves` 必选（无 moves 只能统计）；六步 = 重放 → 最小局面 → 回归用例（先红后绿）→ aibench 基线 → calibrate/playoff → 发布记录。真实案例：L10 根着法排序（上界 + tie-break 污染 PV）、L9 长将送负；口径见 docs/TELEMETRY.md §8、docs/DIFFICULTY.md §10。
+- 汇报只给聚合结论 + 复现路径，不把玩家原始 JSON/完整棋谱贴进 issue 或群聊。
 
 ## 11. 测试稳定性（计时类测试串行）
 
@@ -135,4 +137,21 @@ npm run serve
 - 推荐顺序：npm test → npm run check → 截图 → bench/校准（各自单跑）；需要时给计时用例加 --test-concurrency=1。
 - 数字必须带环境（设备/Node 版本/是否并行）；数字抖动先复跑最相关的单个测试文件，再怀疑代码。
 - 偶发不稳定：先固定并写清时限口径单跑复现，再决定调阈值还是改实现；摩擦写进 retro。
+
+### 11.1 快照确定性三规则（v0.7）
+
+1. 固定外部输入：`deviceId`/seed/当前日期/locale 固定或注入，不用 random 与真实时钟。
+2. 每场景重置：对局/结算场景开跑前重置存档、引导标记与计数器，防前序场景污染。
+3. 单跑 = all 逐字节一致：单独跑与 `--scenario all` 产物 sha256 一致，all 跑两遍也一致。
+
+- 工具：`templates/game/tools/snapshot-check.mjs` + `project/snapshots.json`；不一致 = 证据不可信，先修确定性再谈验收。v0.7.1 起构建指纹缓存：输入未变热跑 0 渲染（`--json` 看 `cached/commandCount/cache.state`），发布候选/改确定性代码 `--force` 全量；同一 suite 单轮只跑一次（ITERATION §11.3/§12）。
+- **证据分辨率**：终图固定 dpr2；dpr1 只作冒烟，**不得覆盖 dpr2 终图证据**；截图阶段顺序 = 逻辑/快速图 → dpr2 终图 → 汇报。
+
+## 12. 发布前独立审计（v0.7）
+
+> 来源：v1.5-A 内部 verify 81 检查全绿，fresh-context verifier 仍抓出 2 个 P1（恒真断言、快照存档污染），修后才发布。
+
+- 每个发布候选 delegate 给**不参与实现**的 verifier：只读 diff + 证据，不改代码；verdict = pass / pass-with-risks / fail。
+- 专查：恒真/恒假断言、单跑≠all 的快照污染、不可达 UI（被常驻文案/弹层挡住）、证据与描述不符、覆盖矩阵缺口。
+- 处置：P0 必修；P1 修复 + 补回归 + 复验后才发布；P2 记录顺延。方法见 docs/ITERATION.md §15。
 

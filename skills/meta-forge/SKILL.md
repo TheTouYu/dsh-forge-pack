@@ -33,13 +33,13 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
     node bin/metaf.mjs retro --notes "..." --next "..." --friction "tag: detail"
     node bin/metaf.mjs task new/list/claim/close/pack <id>
     node bin/metaf.mjs feedback add/list/show/triage/close/link
-    node bin/metaf.mjs check [--strict]        # 契约/格式/交接/适配器检查
+    node bin/metaf.mjs check [--strict]        # 契约/格式/交接/适配器检查（项目可配门禁）
     node bin/metaf.mjs lab sync|report         # 跨项目经验聚合
-    node bin/metaf.mjs metrics [--json] [--out <file>]
-    node bin/metaf.mjs doctor [--json]         # 接入健康诊断
+    node bin/metaf.mjs metrics [--json] [--out <file>] [--readonly]
+    node bin/metaf.mjs doctor [--json]         # 接入健康诊断（含 material/production hints）
     node bin/metaf.mjs init --kind <kind> --name <n> --dir <dir>
     node bin/metaf.mjs adopt --dir <existing>
-    node bin/metaf.mjs upgrade [--check|--dry-run|--force]
+    node bin/metaf.mjs upgrade [--check|--dry-run|--force]  # 升级 kit（三方合并/冲突候选）
 
 全局参数：`--project/--repo <dir>`、`--json`（stdout 单个 JSON）、`--quiet`、`-h`、`-v`。
 退出码：0 成功 · 1 校验失败 · 2 用法错误 · 3 运行时错误。
@@ -76,6 +76,13 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 
 交接触发：用户说"生成 handoff"、上下文约 70%、一轮里程碑完成。步骤：retro → state 更新 → handoff → `handoff --check` exit 0 → 给用户开场白。详见 `references/iteration.md`。
 
+## 验收档位（fast / full gate，v0.3.1）
+
+- **fast gate**（纯文档/反馈记录/非引擎小改）：全量 `npm test` ×1 + `metaf check`（+ 项目 check）+ 受影响证据。
+- **full gate**（引擎/UI/计时/快照/发布）：全量 test ×1 + 计时与历史 flake 子集**串行 ×3** + dpr2 终图 + verify 只校验证据 + 发布前独立审计（spec/07 §2.5）。
+- **同一 suite 一轮只跑一次**：test JSON / snapshot meta+sha256 / bench JSON 一次产出，verify/发布只校验证据与哈希、不重跑（spec/07 §6.5）；计时类必须串行（象棋并发 aibench 9 局假红）；跳过项写「跳过什么/为什么/风险」进报告+retro。
+- 成本基线（2026-12-05 同会话串行实测）：全量 test ×3→×1 每轮省 meta 74.4s / game 71.4s / xiangqi 48.3s；verify 去重省 ≈76.6s/轮；L2 单轮验收 **464.9s→227.7s（-51%）**；无变更轮快照门禁 ≈0 渲染（L1 缓存）。
+
 ## 团队协议（Lead / 队友）
 
 - Lead：架构/契约/拆分/集成/验收/沟通/关键决策；必须亲自跑最终验收。
@@ -86,13 +93,19 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 ## 验收清单（交付前必须逐条过）
 
 - [ ] 任务卡每条 acceptance 真实跑过，数字/截图路径进报告。
-- [ ] `npm test` 全绿（关键用例连续 3 次）。
+- [ ] 全量 `npm test` 全绿 ×1；full gate 的计时/历史 flake 子集串行 ×3；本轮档位与跳过项理由进报告（spec/07 §2.5/§6.5）。
 - [ ] UI/可视化：真实渲染截图并亲眼看过（中文/溢出/层级/状态）。
 - [ ] 阶段门禁：M0 立项（GAME-BRIEF/QUALITY-BAR/PRODUCTION-PLAN + 用户确认）与当前阶段 DoD 已过，未用后一阶段产出补前一阶段证据（spec/11）。
 - [ ] 双轨验收：工程轨（test/check/screenshot）与价值轨（playerScore/testers/verbatim/盲测/wiringCoverage）都有证据；体验证据格式见 spec/09。
+- [ ] 感知状态矩阵：玩家可感知状态 → 固定场景 → 证据路径 → 断言，四列齐全；矩阵缺项 = 工程轨未完成（spec/09 §2.5）。
 - [ ] 内容资产接线率 100%（叙事/教程/素材必须出现在玩家可见表面且触发时点明确）；占位素材不得进交付。
+- [ ] 证据链：终图口径（默认 dpr2）+ 可复跑命令；旧图/旧构建不作新证据；单场景与 `--scenario all` 产物一致。
+- [ ] 发布前独立审计：fresh-context verifier 只读 diff/证据，verdict pass / pass-with-risks；P0/P1 修复复验（spec/07 §3.6）。
+- [ ] AI/提示/教练类：耗时预算（≤3s）、loading/超时兜底、文案与阶段绑定、推演只读（spec/07 §3.7）。
+- [ ] 第 8 指标 validationCoverage / falseGreenRate 无 bad 且 highUnverified=0；fixed 玩家反馈有可读 verifiedBy（spec/08 §2）。
 - [ ] 数据/难度：口径、基线、样本量、结论齐全；不足写"方向参考"。
-- [ ] `metaf check` error=0；`metaf doctor` 无 error。
+- [ ] `metaf check` error=0；`metaf doctor` 无 error；项目硬门禁已按成熟度配置（`project/config.json` 的 `checks`，新 game 模板默认 feedback-evidence/validation-evidence=error）。
+- [ ] adapter-hints：adapter 必填验收 kind（game/app = validation+test）已覆盖；material/production 证据（ART-BIBLE/PROVENANCE/GAME-BRIEF/QUALITY-BAR）doctor 无未解释 warn。
 - [ ] 兼容性：LAB_OS v1 / 旧 schema 只读解析通过；新增字段可选。
 - [ ] 生成物由命令生成（HANDOFF/REPORT/快照），未手改。
 - [ ] 工作区干净，无 TBD/占位符；health 与 HEAD 一致。
@@ -108,8 +121,8 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 - `references/bootstrap.md` — 新项目 init 到第一轮迭代。
 - `references/adopt.md` — 已有项目接入、体检、回滚。
 - `references/iteration.md` — 一轮迭代/任务卡/交接完整流程。
-- `references/experience.md` — retro → lab 聚合 → RFC → 案例。
-- `references/metrics.md` — 七个元指标、阈值、动作与诚实性。
+- `references/experience.md` — retro → lab 聚合 → RFC → 案例；真实数据闭环与案例 003。
+- `references/metrics.md` — 八个元指标、阈值、动作、趋势与诚实性。
 
 ## 常见坑
 
@@ -121,4 +134,12 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 - 指标全绿就以为方法变好 → 检查指标是否可测量、action 是否执行。
 - 用"代码看起来对"代替截图/数据 → 感知验收缺失，等于没做。
 - **内部全绿 ≠ 玩家满意**：test/check/截图全过只证明没崩；玩家分 <60 或 high 负反馈未闭环时验收阻塞（spec/09 双轨验收），别拿全绿当发布依据。
+- **覆盖缺口型假阳性**：测试/快照全绿但玩家可感知状态没进矩阵，玩家先发现 P0（spec/09 §2.5）；先补矩阵与独立审计，再改产品。
+- **批量反馈逐条串行或全部合批**：一次试玩 10+ 条要按 A/B/C 批次切、每批一次发布窗口、决策点先给建议默认值（spec/04 §7、spec/11 §5.5）。
+- **真实玩家数据只看不复现**：上传数据先判规则内/缺陷，走六步 triage 并留回归用例（spec/04 §8）；无 moves 的数据只能作方向参考。
 - **先写代码后立项**：质量基准只写形容词、范围只增不减 → 零件齐、体验无；M0 四份文档 + 用户确认后再开工（spec/11）。
+- **硬门禁一次全开**：旧项目/新模板一起报红会被迫跳过检查 → 用 `project/config.json` 的 `checks` 按成熟度渐进升级（新 game 模板已默认 feedback-evidence/validation-evidence=error）。
+- **upgrade 只靠 hash 清单**：本地改过就整文件保留，永远合不进去 → 用 `.metaf/base/` 三方合并（冲突候选在 `.metaf/conflicts/`），旧项目先 `adopt --force` 建基线。
+- **只读观察却写脏接入项目**：直接跑 `metaf metrics` 会写 method.json/报告/history → 观察别人仓库用 `metrics --readonly`。
+- **同一 suite 跑两遍求稳 / verify 里重复跑 test+快照**：把重复当保险；一次执行多处证据复用，后续门禁只校验 test JSON / snapshot meta+hash（spec/07 §6.5）。
+- **计时用例与构建/截图/多 worker 并发跑**：数字失真、假红（象棋 aibench 并发 9 局）；计时类必须串行空跑（spec/07 §6.5）。

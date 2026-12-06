@@ -95,6 +95,23 @@ npm run check               # 文档链接 / 技能结构 / 示例 import 自检
 产物：blueprint.json / build-manual.md / host-project/ / client-ui/ / lua/ / data/ / report.json。
 详见 [docs/QIANXING.md](docs/QIANXING.md) · 决策 [ADR-0003](project/decisions/ADR-0003-qianxing-adapter.md) · 技能 [qianxing-adapt.md](skill/game-forge/references/qianxing-adapt.md)。
 
+## v0.7 · 从「两天 5 次发布」固化的体验闭环（2026-12）
+
+把《弈境·中国象棋》2026-12-04/05 两天真实迭代（7 条 retro · 14 条玩家反馈 · 5 次发布）里可复用的部分固化：**玩家可感知状态的覆盖矩阵、真实数据→缺陷复盘、批次化反馈交付、发布纪律与独立审计**。
+
+| 能力 | 位置 | 命令 / 入口 |
+| --- | --- | --- |
+| 感知状态覆盖矩阵 | [docs/EXPERIENCE-ACCEPTANCE.md](docs/EXPERIENCE-ACCEPTANCE.md) §12 + [模板](templates/game/docs/EXPERIENCE-ACCEPTANCE.md) | 每个可感知状态 = 永久快照 + 验收句 + 断言；装备→五面联动；AI 文案 phase 断言 |
+| 快照确定性门禁 | [templates/game/tools/snapshot-check.mjs](templates/game/tools/snapshot-check.mjs) + `project/snapshots.json` | 单场景 = all、all 两遍 sha256 一致；失败中文列场景；v0.7.1 构建指纹缓存（输入未变热跑 0 渲染，`--force` 强制全量，见 [ITERATION §11.3](docs/ITERATION.md)） |
+| 真实数据→缺陷复盘 | [docs/TELEMETRY.md](docs/TELEMETRY.md) §8 | 重放→最小局面→回归用例→基线→校准→发布记录；`moves` 必选 |
+| 局域网匿名数据通道（opt-in） | [docs/DEPLOY.md](docs/DEPLOY.md) §6 / §9 | `--feedback data/feedback.jsonl` 默认关闭；`feedback-report.mjs` 汇总 |
+| 批量反馈分诊与批次交付 | [docs/LAB_OS.md](docs/LAB_OS.md) §5.7 + [模板](templates/game/docs/PLAYER-FEEDBACK.md) | A/B/C 批次、决策点先给默认值、每批一次发布窗口 |
+| 发布纪律与独立审计 | [docs/DEPLOY.md](docs/DEPLOY.md) §9 · [docs/ITERATION.md](docs/ITERATION.md) §15 | 预览→生产同产物、`--keep` 回滚预算、跳过版本声明、fresh-context verifier |
+| 两天真实案例 | [experience/cases/xiangqi-2026-12-04.md](experience/cases/xiangqi-2026-12-04.md) | 真实数字与失败/摩擦保留，L10 根着法排序与独立审计 2 个 P1 |
+
+原则：**内部全绿只证明没崩；覆盖矩阵缺项、快照不可复现、没有独立审计，都算未验收。** 门槛与红线见 [docs/EXPERIENCE-ACCEPTANCE.md](docs/EXPERIENCE-ACCEPTANCE.md) §12。
+
+
 ## v0.8 · 千星套件正式化（吸收 + 接入）
 
 v0.8 把千星从「子模块」升级为正式 L1 套件：单仓三层双剖面（core/canvas/qianxing），吸收宿主 38 技能/99 工具/14 知识主题（154 条迁移矩阵），并把套件接入新会话与新工程。
@@ -166,15 +183,15 @@ test/         # node --test 单元测试
 | [docs/ITERATION.md](docs/ITERATION.md) | 无头截图 + 浏览器预览的最小迭代闭环 |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | v0.1/v0.2/v0.3 已完成、v0.4 候选与非目标 |
 | [docs/PHASE2-CONTRACT.md](docs/PHASE2-CONTRACT.md) | Experience Lab Phase 2 冻结契约（证据→模式→交付→写域→验收） |
-| [docs/TELEMETRY.md](docs/TELEMETRY.md) | 匿名对局记录 schema、认真局口径、隐私红线、分析流程 |
-| [docs/DIFFICULTY.md](docs/DIFFICULTY.md) | 目标胜率带、bot 玩家模型、样本量规则、A/B 与计时测试串行 |
-| [docs/DEPLOY.md](docs/DEPLOY.md) | 原子发布/回滚/局域网只读服务/安全边界 |
+| [docs/TELEMETRY.md](docs/TELEMETRY.md) | 匿名对局 schema、认真局口径、隐私红线、真实数据→缺陷复盘六步、opt-in 回传 |
+| [docs/DIFFICULTY.md](docs/DIFFICULTY.md) | 目标胜率带、bot 模型、样本量、A/B、AI 缺陷复盘与根搜索稳定性（§10） |
+| [docs/DEPLOY.md](docs/DEPLOY.md) | 原子发布/回滚、只读 vs opt-in 回传、多环境发布纪律与回滚预算（§9） |
 | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | worktree/分支/提交规则、并行所有权地图 |
 | [docs/LAB_OS.md](docs/LAB_OS.md) | Lab OS 冻结规格：CLI、JSON schema、HANDOFF、检查、经验回流 |
 | [docs/SESSION_LIFECYCLE.md](docs/SESSION_LIFECYCLE.md) | 会话开局 → 迭代 → retro+handoff → 新会话的清单 |
 | [docs/TEAM_LEAD.md](docs/TEAM_LEAD.md) | Lead 手册：切卡、worktree、Context Pack、验收、合并 |
 | [docs/KICKOFF.md](docs/KICKOFF.md) | **从零做高品质游戏的操作手册**：立项 → 垂直切片 → 量产 → 发布 + 生产线命令 |
-| [docs/EXPERIENCE-ACCEPTANCE.md](docs/EXPERIENCE-ACCEPTANCE.md) | 双轨验收、全绿假阳性判定、体验契约、体验负责人、材料来源门禁 |
+| [docs/EXPERIENCE-ACCEPTANCE.md](docs/EXPERIENCE-ACCEPTANCE.md) | 双轨验收、全绿假阳性、感知覆盖矩阵（§12）、装备五面联动、phase 断言、独立审计 |
 | [docs/ART-GENERATION.md](docs/ART-GENERATION.md) | 一图多素材 sheet 规范、生图 prompt/适配器、切图/审核/PROVENANCE |
 | [docs/AUDIO-VIDEO-PIPELINE.md](docs/AUDIO-VIDEO-PIPELINE.md) | 音乐/环境音/视频来源登记、music.json、AudioBus 淡入淡出与视频过场 |
 | [docs/STORY-PIPELINE.md](docs/STORY-PIPELINE.md) | 剧本写作规范、CutscenePlayer/DialogueBox、演出覆盖率验收 |

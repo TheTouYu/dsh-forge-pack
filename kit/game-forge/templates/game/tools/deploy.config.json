@@ -17,5 +17,9 @@
     "enabled": true,
     "path": "/__health",
     "timeoutMs": 5000
+  },
+  "feedback": {
+    "enabled": false,
+    "file": "data/feedback.jsonl"
   }
 }

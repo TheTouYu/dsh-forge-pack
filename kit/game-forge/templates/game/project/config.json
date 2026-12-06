@@ -9,6 +9,6 @@
     { "path": "AGENTS.md", "role": "会话启动约束" }
   ],
   "handoff": { "maxLines": 160, "journalTail": 2, "nextActions": 6, "includeRetro": true },
-  "health": { "test": "npm test", "verify": "npm run verify", "check": "npm run forge:check" },
+  "health": { "test": "npm test", "verify": "npm run verify", "check": "npm run forge:check", "snapshotCheck": "npm run snapshot:check" },
   "lab": { "toolkitPath": "../game-forge", "shareRetro": true }
 }

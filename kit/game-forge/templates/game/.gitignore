@@ -1,3 +1,6 @@
 node_modules/
 *.log
 .DS_Store
+
+# 快照产物与增量缓存（生成物，可随时删除；删除后自动全量重跑）
+shots/

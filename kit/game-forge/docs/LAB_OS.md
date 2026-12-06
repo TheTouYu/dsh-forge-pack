@@ -274,6 +274,21 @@ forge task pack 的 Context Pack 必须含（顺序）：
 
 规则：≤120 行；只读 scope 内文件；不内联大段源码；最后打印 spawn prompt 模板（角色、worktree、branch、读 pack、写域、完成后报告 + task close）。
 
+### 5.7 批量反馈分诊（v0.7）
+
+> 来源：象棋一次试玩 10 条反馈 → 11 条 feedback → 9 张任务卡 → A/B/C 三批 → 两天多次发布，6 个决策点先给默认值再开工（案例 [xiangqi-2026-12-04.md](../experience/cases/xiangqi-2026-12-04.md)）。一次只收 1 条反馈不是常态，批量分诊要有固定流程。
+
+1. **原话落盘**：每条玩家原话 `forge feedback add --verbatim 「原话」 --source player --tag … --severity …`；截图/数据走 `--evidence`。先落盘再讨论，禁止只回「我记下了」。
+2. **汇总文档**：建 `docs/PLAYER-FEEDBACK-YYYY-MM-DD.md`（模板 [templates/game/docs/PLAYER-FEEDBACK.md](../templates/game/docs/PLAYER-FEEDBACK.md)），逐条写 原话 / 判定（缺陷/体验/新需求）/ 根因 / 证据 / 方案 / 验收；另附数据事实与流程复盘。
+3. **批次**：A = P0 止血（先发布）、B = 体验升级、C = 系统级（独立验收与发布窗口）；feedback 与任务卡双向关联（`--feedback` / `relatedTasks`），一个批次内可多张卡但写域不重叠。
+4. **决策点**：需要用户拍板的单列一节，每条给**建议默认值 + 影响**（如「建议 A+C 组合」「建议快 5+3 / 标 15+5 / 长 30+10」）；用户一句话即可开工，不等逐条设计。
+5. **交付与回填**：每批完成后回填「实施记录」表（反馈 id / 状态 / 落地内容 / 证据路径）；未做项标 `⏳ 未做（批次 X）`，不静默消失。
+6. **发布**：每批一次发布窗口（[DEPLOY.md](DEPLOY.md) §9）；顺延项写进 next 第一任务 + HANDOFF 声明，不进发布候选。
+7. **闭环**：`forge feedback close <id> --resolution 「…」 --verified-by <证据>`；下一轮用同口径复测，玩家可感知结论写进 retro。
+
+- 禁止：把 10 条反馈摊成 10 张并行卡（写域重叠、无法批次验收）；把「用户没拍板」当阻塞（先按建议默认值开工，变更留痕）；批次之间混发布（无法按批回滚归因）。
+- 与批量分诊配套的验收矩阵见 [EXPERIENCE-ACCEPTANCE.md](EXPERIENCE-ACCEPTANCE.md) §12；真实数据缺陷六步见 [TELEMETRY.md](TELEMETRY.md) §8。
+
 ## 6. 契约检查（lib/checks/**，runChecks）
 
 接口：
