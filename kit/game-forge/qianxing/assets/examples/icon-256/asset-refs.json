@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "name": "assets-selection",
+  "catalogRelease": "2026-10-09-21-05-50",
+  "refs": {
+    "sound": {
+      "ui.click": 50884
+    },
+    "effect": {
+      "ui.icon.pop": 26
+    },
+    "bgm": {
+      "scene.bgm": 10006
+    },
+    "image": {
+      "ui.icon.static": 100002
+    }
+  },
+  "picks": [
+    {
+      "slot": "ui.click",
+      "kind": "sound",
+      "assetId": 50884,
+      "resourceId": "sound:50884",
+      "title": "按钮点击_轻_卡通_03",
+      "purpose": "图元拟合模板 demo：按钮/图标点击确认音",
+      "rationale": "名称含「按钮点击」；描述「单次短促清脆点击，快速衰减」；关键词 单声/短促/高音/清脆/点击声（描述支持）",
+      "verified": false
+    },
+    {
+      "slot": "ui.icon.pop",
+      "kind": "effect",
+      "assetId": 26,
+      "resourceId": "effect:26",
+      "title": "黄色受击光晕",
+      "purpose": "模板实例化时的图标出现光效（候选）",
+      "rationale": "名称「黄色受击光晕」；描述「金黄色亮点带尖状闪光，随后变为淡光消失」；关键词 金黄色/亮点/尖状闪光/圆形柔光/淡出（描述支持）",
+      "verified": false
+    },
+    {
+      "slot": "scene.bgm",
+      "kind": "bgm",
+      "assetId": 10006,
+      "resourceId": "bgm:10006",
+      "title": "畅舒的行歌",
+      "purpose": "demo 展示场景背景音乐（轻快）",
+      "rationale": "名称「畅舒的行歌」；描述「轻快活泼，跳跃律动，俏皮亲近」；关键词 轻快/活泼/俏皮/轻松/稳定脉动（描述支持）",
+      "verified": false
+    },
+    {
+      "slot": "ui.icon.static",
+      "kind": "image",
+      "assetId": 100002,
+      "resourceId": "image:100002",
+      "title": "容器节点 GIA 图元的静态图（圆/椭圆）",
+      "purpose": "容器节点 GIA 图元的静态图（圆/椭圆）",
+      "rationale": "qianxing/shapefit 容器节点模板图元使用静态图 100002；目录无图片资源，手工登记图像 id",
+      "verified": false
+    }
+  ],
+  "integration": {
+    "sound": "game.PlayAudio2D(audioId)：audioId 取 refs.sound[slot]。目录音效 id 是否可直接作为 PlayAudio2D 的 audioId 需在编辑器音效配置/真机确认（未验）。",
+    "effect": "界面动效控件 animationId 或编辑器特效配置：先按 refs.effect[slot] 登记，编辑器内实际引用 id 待差分确认（未验）。",
+    "bgm": "关卡背景音乐在编辑器声音配置中指定；refs.bgm[slot] 作为候选 id 记录（未验）。",
+    "image": "图片资产用编辑器图片库/静态图 id（100001 矩形 / 100002 圆 / 100003 三角等）；目录无图片资源，image 类为手工登记。"
+  }
+}

@@ -18,8 +18,7 @@ whenToUse: 用户要开发/修改/验收用 GameForge 引擎做的 Canvas 游戏
 
 禁止：通读整个仓库、凭聊天记忆继续、跳过 HANDOFF/state。
 
-- 完整生命周期 → [references/session-lifecycle.md](references/session-lifecycle.md)
-- 命令速查 → [references/lab-os.md](references/lab-os.md)
+- 完整生命周期 → [references/session-lifecycle.md](references/session-lifecycle.md)；命令速查 → [references/lab-os.md](references/lab-os.md)
 - 仓库级清单 → `docs/SESSION_LIFECYCLE.md`
 
 ## 0.5 人在环（HITL）协议
@@ -27,6 +26,13 @@ whenToUse: 用户要开发/修改/验收用 GameForge 引擎做的 Canvas 游戏
 用户不会敲命令，只会说「加功能 / 做完了吗 / 我试玩了，反馈是… / 生成交接」。你把话翻译成 Lab OS 动作，**聊天不是记忆，project/ 才是**：听到试玩/反馈 → 先 `npm run forge -- feedback add --verbatim "原话" --summary "一句话问题" --source player --tag ... --severity ...`，再 triage/建卡（禁止只回"我记下了"）；听到「可以发布吗」→ 跑 test/check/verify + 截图/数字给证据；听到「生成交接/开新会话」→ retro（含 frictions/feedback）→ handoff → 给新会话第一句。
 
 - 有 HANDOFF 读 HANDOFF；无 HANDOFF（小修）靠 AGENTS + state + `forge status` 的开放反馈/nextActions 续接；大功能/跨 ≥2 写域/上下文将满 → 主动收尾（话术见 [references/session-lifecycle.md](references/session-lifecycle.md) §9）。
+
+## 0.6 千星奇域任务 → 加载 qianxing-forge
+
+用户说「千星奇域 / 千星沙箱 / UGC 游戏 / 上千星 / 千星适配 / 客户端 Lua / 节点图 / .gia/.gil 写回 / 真机试玩」时：
+1. 加载 `qianxing-forge`（`skill/qianxing-forge/SKILL.md`），按它的能力面路由表进 references（16 篇）。
+2. 本技能的 Canvas 引擎/像素资产/体验验收**不适用于千星运行时**；两者只共享 Lab OS 与仓库门禁。
+3. 千星产物（.gia/.gil、控件树、Lua、数据表、资源选型）的验收口径以 qianxing-forge 为准。
 
 ## 1. 本仓库读什么（按需）
 
@@ -43,6 +49,7 @@ whenToUse: 用户要开发/修改/验收用 GameForge 引擎做的 Canvas 游戏
   - [audio-video.md](references/audio-video.md) —— 音乐/环境音/视频入库、music.json、AudioBus 淡入淡出与视频过场
   - [story-cutscene.md](references/story-cutscene.md) —— 剧本 schema、CutscenePlayer/DialogueBox、演出覆盖率
   - [content-schema.md](references/content-schema.md) —— 英雄/章节/Boss/成长内容契约与 content-check
+  - [qianxing-adapt.md](references/qianxing-adapt.md) —— 千星奇域转发入口（指向 `qianxing-forge`；宿主分工/控件/Lua/写回都在那里）
   - [opponent-growth.md](references/opponent-growth.md) —— 会成长的对手：人格/评分带/受限成长；静态部署见 [deploy.md](references/deploy.md)
   - [session-lifecycle.md](references/session-lifecycle.md) —— 开局/迭代/交接/新会话
   - [team-lead.md](references/team-lead.md) —— Lead 如何切任务、分配、验收、合并
@@ -94,11 +101,9 @@ bash scripts/install-skill.sh   # 把本技能安装到 DSH（新会话可发现
 
 - 逻辑竖屏 **360×640**，原点左上，+y 向下；相机 `x/y` = 视口中心对准的世界坐标。
 - 渲染顺序：**背景 → `r.camera(camera, fn)` 世界 → HUD（camera 回调外）**。
-- 确定性：模拟逻辑禁止 `Math.random()`，用 `game.rng`；粒子纯视觉可例外但必须可复现。
-- 引擎模块顶部不碰 `window/document/localStorage/performance`；浏览器逻辑在函数内保护。
+- 确定性：模拟逻辑禁止 `Math.random()`，用 `game.rng`；引擎模块顶部不碰 `window/document/localStorage/performance`，浏览器逻辑在函数内保护。
 - Node 必须显式给 Assets 传 `fetchJson/loadImage`；无头 canvas 用 @napi-rs/canvas。
-- 玩家可见文字**中文**；像素资产文字只允许 ASCII；图集字段名冻结，资产键只增不改不删。
-- `formatTime` 在 `math` 命名空间（`math.formatTime`）。
+- 玩家可见文字**中文**；像素资产文字只允许 ASCII；图集字段名冻结，资产键只增不改不删；`formatTime` 在 `math` 命名空间（`math.formatTime`）。
 - 破坏性 API 改动必须先通知 Lead 并更新 `docs/CONTRACT.md`；兼容增量允许。
 - Lab OS 契约：`docs/LAB_OS.md` 冻结了 CLI/JSON/HANDOFF 规格，实现按它来。
 
@@ -155,8 +160,7 @@ Lead 手册 → [team-lead.md](references/team-lead.md) / `docs/TEAM_LEAD.md`；
 
 1. 更新 `project/state.json`：nextActions（≤6）与 knownRisks。
 2. `npm run forge:retro -- --notes "..." --next "..."`（摩擦用 `--friction "tag: detail"`）。
-3. `npm run forge:handoff` → `npm run forge:handoff -- --check` 确认通过。
-4. 告诉用户新会话第一句：**「读 HANDOFF.md 和 AGENTS.md，从 §2 继续」**。
+3. `npm run forge:handoff` → `--check` 确认通过；告诉用户新会话第一句「读 HANDOFF.md 和 AGENTS.md，从 §2 继续」。
 
 细节 → [session-lifecycle.md](references/session-lifecycle.md) / `docs/SESSION_LIFECYCLE.md`。
 
@@ -166,15 +170,11 @@ Lead 手册 → [team-lead.md](references/team-lead.md) / `docs/TEAM_LEAD.md`；
 - [ ] `npm run check` 全绿（改 docs/skill/examples 必跑）
 - [ ] `npm run forge -- check` 全绿（合并前/改契约/改 project 必跑）
 - [ ] `npm run assets:check` 通过（改资产必跑）
-- [ ] 无头截图里新内容可见、HUD 正常、无接缝/方框字
-- [ ] 感知验收：unlock / reward / equip / collection / growth-select 截图齐（见 [player-perception.md](references/player-perception.md)）
+- [ ] 无头截图新内容可见、HUD 正常、无接缝/方框字；感知验收截图齐（unlock/reward/equip/collection/growth-select，见 [player-perception.md](references/player-perception.md)）
 - [ ] 体验门禁：`node bin/forge.mjs experience scan <game-dir> --gate` 无 p0；叙事引用率 100%、盲测 ≥6/7、每章新机制、成长维度 ≥3、真人试玩证据落 `project/experience/ACCEPTANCE.json`（playerScore≥60；见 [experience-contract.md](references/experience-contract.md)）
-- [ ] 生产线门禁：`art-review.mjs` / `story-check.mjs` / `content-check.mjs` / `media-ingest.mjs --dry-run` 全过（改动对应内容时；见 `docs/KICKOFF.md`）
-- [ ] 立项文档：GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN 已填且用户确认（新游戏/新阶段必查）
-- [ ] 难度校准：calibrate 相邻阶矩阵无反转、aibench 基线无意外变化（改 AI/数值必跑，见 docs/DIFFICULTY.md）
-- [ ] 玩家数据：认真局口径（默认 ≥3s/手）、样本 <30 只作方向、默认不上传（见 docs/TELEMETRY.md）
-- [ ] 成长可视化：纯 view-model 可单测、band 硬边界不越阶、选择点可见（见 [opponent-growth.md](references/opponent-growth.md)）
-- [ ] 性能/时限类测试与 bench/snapshot **串行**跑，不并行（见 docs/ITERATION.md §12）
+- [ ] 生产线门禁：`art-review.mjs` / `story-check.mjs` / `content-check.mjs` / `media-ingest.mjs --dry-run` 全过（见 `docs/KICKOFF.md`）；立项文档 GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN 已填且用户确认（新游戏/新阶段必查）
+- [ ] 难度校准：calibrate 相邻阶矩阵无反转、aibench 基线无意外变化（见 docs/DIFFICULTY.md）；玩家数据按认真局口径（≥3s/手）、样本 <30 只作方向、默认不上传（见 docs/TELEMETRY.md）
+- [ ] 成长可视化：纯 view-model 可单测、band 硬边界不越阶、选择点可见（见 [opponent-growth.md](references/opponent-growth.md)）；性能/时限类测试与 bench/snapshot **串行**跑（见 docs/ITERATION.md §12）
 - [ ] 同 seed 两次模拟一致；手机 360×640 可玩可点、无横向滚动；新增文字中文；diff 只在自己的写域
 - [ ] 本轮结论已落盘（state/journal/debt/ADR）；汇报含分支 + commits + 验证命令与结果 + 截图 + 风险/next
 
@@ -194,7 +194,7 @@ Lead 手册 → [team-lead.md](references/team-lead.md) / `docs/TEAM_LEAD.md`；
 | 手机音频不响 | autoplay 警告 | `game.audio.attachUnlock(canvas)` |
 | 直接改别人的分支/写域 | 冲突/被回滚 | 只改自己 scope，跨域先沟通 |
 | 内部全绿≠玩家满意 | 测试/截图全绿，玩家却评低分（七侠 10/100） | 跑 experience scan + 真人试玩，验收看玩家价值（见 [experience-contract.md](references/experience-contract.md)） |
+| 编辑器看不到新地图 / 知识没落地 | 用户提过的坑复发 | `maps:resync --map-id <id>` 再刷新列表（sync 阶段已自动化）；新坑必须进代码/测试/AGENTS.md/坑表，只写 journal 不算 |
 
 ## 14. 一句话流程
-
 > 读 HANDOFF/AGENTS → `forge:status` → task pack → 改 + `npm test` + 截图 → `npm run check` → 小步 commit → 验收 → retro + handoff → 告诉用户新会话第一句。

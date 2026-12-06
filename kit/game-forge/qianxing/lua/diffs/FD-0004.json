@@ -1,0 +1,25 @@
+{
+  "id": "FD-0004",
+  "api": "Tween:Complete / Tweenable 颜色字段（imageColor/fontColor/bgColor）",
+  "docId": [
+    "mhtakr07vej4"
+  ],
+  "current": "测试期望 Tween 目标 Color(33,44,55,66) 在 Complete() 后逐通道精确等于目标",
+  "expected": "真机观察：imageColor/fontColor 读回 32,43,54,65；bgColor 读回 32,43,54,66（alpha 精确，RGB 每通道 -1）。疑为颜色插值 float→byte 截断",
+  "evidence": [
+    "2026-12-04_17-24-24_3611_110170759.gia / qax-api-3611 selected-messages.jsonl",
+    "case=tweenable.imageColor/fontColor pass=0 actual=rgba=32,43,54,65；bgColor actual=32,43,54,66",
+    "同批非颜色 tweenable 字段通过",
+    "真机 3612 2026-12-04_17-31-39_3612_110170759.gia（sha256 110151b2e33f2d57a7125ef16bfa4e424308fc2c7c404dc7aa34d18f4c949c8a）：tweenable.fontColor pass=1 actual=rgba=32,43,54,65_target=33,44,55,66（±1 容差后 PASS，现象可复现）"
+  ],
+  "affected": [
+    "qianxing/lua/tests/api-behaviors.mjs",
+    "qianxing/lua/tween.lua",
+    "qianxing/knowledge/client-api.json"
+  ],
+  "priority": "P2",
+  "status": "device-confirmed",
+  "resolution": "颜色 tween 验收用 ±1/通道容差；QAX.tween 文档标注「颜色终值可能 -1/通道（float 截断）」；若后续需要精确值，用字段直写而非 tween。",
+  "createdAt": "2026-12-04T17:30:00+08:00",
+  "updatedAt": "2026-12-04T17:36:00+08:00"
+}

@@ -134,7 +134,8 @@
 
 见 lib/scaffold/*.mjs 与 ADR-0002。要点：
 - doctor：只读，findings（error/warn/info）+ 建议动作 + exit 1 当有 error。
-- init：--kind <generic|game|app|lib|research> --name <name> --dir <dir> [--git-init] [--force] [--json]；复制 templates/<kind>/** 与公共骨架、vendor kit、写 project/config.json、生成 HANDOFF、打印下一步。
+- init：--kind <generic|game|app|lib|research|toolkit|qianxing> --name <name> --dir <dir> [--git-init] [--force] [--json]；复制 templates/<kind>/** 与公共骨架、vendor kit、写 project/config.json、生成 HANDOFF、打印下一步。
+  - kind=qianxing 额外产出 `qianxing.config.json`（宿主/套件配置，schema 见 FORMATS §19）、`docs/QIANXING-KNOWLEDGE.md`（知识索引）与 `tools/design-check.mjs`（M0 设计门禁）；`metaf check` 会跑 `qianxing-host`/`qianxing-kit`/`qianxing-task`。
 - adopt：--dir <existing> [--kind] [--name] [--force] [--json]；只补缺失，不覆盖；AGENTS 追加约束块（已有标记块则跳过）；package.json 存在时补 metaf:* 脚本；vendor kit；打印变化清单。
 - upgrade：见 ADR-0002；--check 只报告版本/漂移 exit 0（有漂移 warning）；--dry-run 列文件；--force 覆盖本地修改；升级后写 .metaf/manifest.json。
 

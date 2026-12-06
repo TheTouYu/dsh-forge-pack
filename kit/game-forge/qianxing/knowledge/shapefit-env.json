@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "game-forge/qianxing/shapefit（shapefit-cli，任务卡 T-20261204-26）",
+  "generatedAt": "2026-12-04T20:20:00+08:00",
+  "verifiedAt": "2026-12-04T20:38:00+08:00",
+  "provenance": {
+    "kind": "machine-environment",
+    "notHostDerived": true,
+    "reason": "本文件记录 primitive/Go 工具链与 Node 运行时的机器事实（探测命令 + 路径 + 文件 sha256），不派生自宿主仓库源码，因此不盖 hostCommit 戳、不随宿主升级重生成；qianxing-knowledge.test.js 的豁免表强制要求本 provenance 存在。",
+    "probedAt": "2026-12-06T15:55:53+08:00",
+    "probeCommand": "node qianxing/shapefit/cli.mjs doctor --json",
+    "probedOn": "Windows Server / Administrator（gf-wt/suite-knowledge，2026-12-06 复探）",
+    "tools": [
+      {
+        "tool": "primitive",
+        "path": "C:\\Users\\Administrator\\go\\bin\\primitive.exe",
+        "source": "userprofile-go-bin",
+        "sizeBytes": 4525568,
+        "sha256": "03a6035d829154f14b332dc0d15c5ee14009a41d8f7ce79f16d0181924a97f1d",
+        "versionLabel": "-h Usage 首行（该工具无 -version 旗标）"
+      },
+      {
+        "tool": "go",
+        "path": "E:\\tools\\go\\bin\\go.exe",
+        "version": "go1.27.4 windows/amd64"
+      },
+      {
+        "tool": "node",
+        "path": "process.execPath",
+        "version": "v24.9.0（shell；run_code 内置 v24.21.0 同满足 >=20）"
+      }
+    ],
+    "hostFilesCited": [],
+    "note": "localMachineVerification / probes / verifiedCommands 为 2026-12-04 首探证据；2026-12-06 复探仅确认 backend 路径、source 与 sha256 未变（doctor ok=true，modules 12/12 ready）。"
+  },
+  "purpose": "qianxing/shapefit 的外部依赖与环境清单：图元拟合后端（fogleman/primitive）怎么装、装在哪、怎么探测、找不到时怎么办。让其他会话/其他机器无需读代码即可发现并验证依赖；也是 doctor 子命令的知识来源。不是安装器。",
+  "runtime": {
+    "engine": "node",
+    "minimum": ">=20",
+    "local": {
+      "shellNode": "v24.9.0",
+      "runCodeBundledNode": "v24.21.0",
+      "note": "仓库要求 Node >= 20；本机真实 shell 为 v24.9.0，DSH run_code 内置运行时为 v24.21.0，两者都满足。零运行时依赖（package.json 无 dependencies，shapefit 只用 node: 内置）。",
+      "platform": "win32",
+      "arch": "x64"
+    }
+  },
+  "dependencies": [
+    {
+      "id": "primitive",
+      "kind": "executable",
+      "required": true,
+      "license": "MIT",
+      "upstream": "https://github.com/fogleman/primitive",
+      "purpose": "唯一外部依赖：把 PNG 拟合成椭圆/矩形/三角形，输出 SVG；本模块负责 SVG→Primitive[]→GIA/Lua/预览。",
+      "install": {
+        "toolchain": {
+          "name": "Go",
+          "required": true,
+          "upstream": "https://go.dev/dl/",
+          "localPath": "E:\\tools\\go\\bin\\go.exe",
+          "version": "go1.27.4 windows/amd64",
+          "pathRegistration": "安装时勾选「Add to PATH」，或手动把 E:\\tools\\go\\bin 加入用户 PATH（见 installSteps）。"
+        },
+        "command": "go install github.com/fogleman/primitive@latest",
+        "commandWithFullPath": "E:\\tools\\go\\bin\\go.exe install github.com/fogleman/primitive@latest",
+        "commandWithFullPathPosix": "/e/tools/go/bin/go.exe install github.com/fogleman/primitive@latest",
+        "installsTo": "%USERPROFILE%\\go\\bin\\primitive.exe（GOPATH/bin；Windows 默认 C:\\Users\\<user>\\go\\bin）",
+        "sourceFallback": "若 go install 拉不到模块（代理/网络），可直接 go build：git clone https://github.com/fogleman/primitive && cd primitive && go build -o %USERPROFILE%\\go\\bin\\primitive.exe .",
+        "verify": "\"%USERPROFILE%\\go\\bin\\primitive.exe\" -h"
+      },
+      "resolution": {
+        "envVar": "GAMEFORGE_PRIMITIVE",
+        "order": [
+          "GAMEFORGE_PRIMITIVE 环境变量（显式路径，最高优先）",
+          "PATH 中的 primitive(.exe)",
+          "%USERPROFILE%\\go\\bin\\primitive.exe",
+          "E:\\tools\\go\\bin\\primitive.exe"
+        ],
+        "note": "顺序写死在 CONTRACT.md §0；backend.mjs 的 findPrimitiveBinary({env,extraPaths}) 必须按此顺序探测，并把命中的 source 回报给 doctor。"
+      },
+      "probe": {
+        "helpFlag": "-h",
+        "versionFlag": null,
+        "versionFlagNote": "fogleman/primitive 没有 -version 旗标（传 -version 会报 flag provided but not defined 并以用法退出），版本判定用 -h 的 Usage 首行 + 文件 sha256/大小。",
+        "helpFirstLine": "Usage of C:\\Users\\Administrator\\go\\bin\\primitive.exe:",
+        "keyFlags": [
+          "-i 输入图片",
+          "-o 输出路径（SVG/K 后缀改格式）",
+          "-n 图元数",
+          "-m 模式（1 三角/2 矩形/3 椭圆/5 旋转矩形/7 旋转椭圆 等）",
+          "-a alpha 0..255",
+          "-r 工作分辨率",
+          "-s 输出尺寸",
+          "-bg 背景色 hex"
+        ],
+        "nondeterminism": "上游用时间种子，同一输入两次拟合结果不同。回归门禁止「两次拟合字节一致」；下游只能吃一次拟合产物（primitives JSON / 内存对象）。"
+      },
+      "localMachineVerification": {
+        "machine": "Windows Server / Administrator（本机 E:\\h\\genshin-ts 与 gf-wt/lua 所在机器）",
+        "path": "C:\\Users\\Administrator\\go\\bin\\primitive.exe",
+        "exists": true,
+        "sizeBytes": 4525568,
+        "sha256": "03a6035d829154f14b332dc0d15c5ee14009a41d8f7ce79f16d0181924a97f1d",
+        "mtime": "2026-12-04T20:05:00+08:00",
+        "helpExitCode": 0,
+        "pathRegistrationObserved": false,
+        "pathEvidence": "真实 shell 里 `where primitive` 与 `where go` 都失败（INFO: Could not find files...），即 E:\\tools\\go\\bin 与 %USERPROFILE%\\go\\bin 均未在当前会话 PATH 生效。因此本机实际命中第 3 档 %USERPROFILE% 回退；doctor 必须能报出 source=userprofile。",
+        "otherCandidates": {
+          "E:\\tools\\go\\bin\\primitive.exe": false,
+          "PATH": false
+        }
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "doctor",
+      "command": "node qianxing/shapefit/cli.mjs doctor --json",
+      "expect": "exit 0；backend.path 指向 primitive.exe，backend.source ∈ [env, path, userprofile, go-bin]；modules 全部 ready；backend.ok=true",
+      "whenMissing": "exit 3；输出 installHint（含 go install 命令）与 candidates 探测明细"
+    },
+    {
+      "id": "backend-fallback",
+      "command": "node -e \"import('./qianxing/shapefit/backend.mjs').then(m => console.log(m.findPrimitiveBinary()))\"",
+      "expect": "返回 { path, source }（本机 source=userprofile）"
+    },
+    {
+      "id": "go-toolchain",
+      "command": "\"E:\\tools\\go\\bin\\go.exe\" version",
+      "expect": "go version go1.27.4 windows/amd64"
+    },
+    {
+      "id": "node-runtime",
+      "command": "node -v",
+      "expect": "v24.x（>=20 即可）"
+    }
+  ],
+  "installSteps": [
+    "1. 确认 Go 已装：\"E:\\tools\\go\\bin\\go.exe\" version 输出 go1.27.4 windows/amd64（未装则先装 Go，勾选 Add to PATH）。",
+    "2. 把 Go 发行版 bin 与 %USERPROFILE%\\go\\bin 加入用户 PATH（当前会话可能未生效，新开终端或直接走第 5 步）：PowerShell：[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ';E:\\tools\\go\\bin;%USERPROFILE%\\go\\bin', 'User')。",
+    "3. 安装拟合后端：\"E:\\tools\\go\\bin\\go.exe\" install github.com/fogleman/primitive@latest（产出 %USERPROFILE%\\go\\bin\\primitive.exe）。",
+    "4. 验证后端：\"%USERPROFILE%\\go\\bin\\primitive.exe\" -h（应打印 Usage...；没有 -version 旗标）。",
+    "5. 验证本模块探测：node qianxing/shapefit/cli.mjs doctor --json（exit 0 且 backend.path 正确；PATH 未生效时应报 source=userprofile）。",
+    "6. 若二进制在非标准位置：set GAMEFORGE_PRIMITIVE=<绝对路径>（当前会话）或 setx GAMEFORGE_PRIMITIVE <绝对路径>（持久化）。"
+  ],
+  "otherMachines": {
+    "linux": "go install github.com/fogleman/primitive@latest → ~/go/bin/primitive；PATH 通常需要把 ~/go/bin 加进 shell profile；本模块第 3 档回退用 $HOME/go/bin（userprofile 等价）。",
+    "macos": "同 linux；若 arm64 版本异常，可用 Rosetta 或 brew 安装 Go 后重新 go install。",
+    "windows": "本文件 installSteps；注意 %USERPROFILE% 变量在部分受限会话（如 DSH run_code 空 env）可能 undefined，backend 需从 process.env 补。",
+    "noNetwork": "离线机器：在联网机准备好 primitive.exe 直接拷到 %USERPROFILE%\\go\\bin\\ 或任一路径并设置 GAMEFORGE_PRIMITIVE；本模块不下载任何东西。"
+  },
+  "constraints": {
+    "zeroRuntimeDeps": true,
+    "noNpmPackages": true,
+    "externalProcessOnly": true,
+    "timeoutDefaultMs": 600000,
+    "controlCountLimit": "未验（生产环境客户端控件数量上限未知）；count > 256 时 CLI 告警不阻断。"
+  },
+  "relatedDocs": [
+    "qianxing/shapefit/CONTRACT.md（§0 后端定位顺序、§5 CLI、§6 验收）",
+    "docs/SHAPEFIT.md（安装/用法/模板导入验证步骤/算法计划）",
+    "qianxing/knowledge/sources.json（上游仓库与许可追溯）"
+  ],
+  "cliIntegration": {
+    "entry": "qianxing/shapefit/cli.mjs",
+    "publicApi": "qianxing/shapefit/index.mjs（core+export 全量 re-export + SHAPEFIT_VERSION）",
+    "forgeCommand": "node bin/forge.mjs qianxing shapefit <子命令> [选项]（转发到 cli.mjs，退出码原样返回）",
+    "subcommands": [
+      "doctor",
+      "fit",
+      "gia",
+      "lua",
+      "validate"
+    ],
+    "exitCodes": {
+      "0": "成功",
+      "1": "拟合/校验失败",
+      "2": "用法错误",
+      "3": "后端缺失或模块未就绪"
+    },
+    "testCommand": "node --test test/shapefit-cli.test.js",
+    "note": "forge 层的全局 --help 会被 lib/lab/cli.mjs 截获，看 shapefit 帮助用 `node bin/forge.mjs qianxing shapefit`（无参）或直接 `node qianxing/shapefit/cli.mjs --help`。"
+  },
+  "verifiedCommands": [
+    {
+      "command": "node qianxing/shapefit/cli.mjs doctor --json",
+      "expectedExit": 0,
+      "observed": "ok=true；backend.path=C:\\Users\\Administrator\\go\\bin\\primitive.exe，source=userprofile-go-bin，-h 探测通过；modules 12/12 ready"
+    },
+    {
+      "command": "node bin/forge.mjs qianxing shapefit fit --input .scratch/shapefit-in/calib-256.png --count 8 --work-size 128 --out .scratch/tmp/forge-fit/calib-forge --name calib-forge --json",
+      "expectedExit": 0,
+      "observed": "ok=true；parse.primitives=9（8 前景 + 1 背景）；PSNR 30.97；6 个产物齐全；GIA validate ok（filePath 默认写入）"
+    },
+    {
+      "command": "node bin/forge.mjs qianxing shapefit validate --gia <out>/calib-forge.container-node.gia --json",
+      "expectedExit": 0,
+      "observed": "ok=true；summary.filePath=114514-<unix秒>-1073741829-\\calib-forge.gia"
+    },
+    {
+      "command": "node qianxing/shapefit/cli.mjs fit --input assets/dist/bg_nebula.png --count 200 --work-size 640 --out <dir> --name nebula --json",
+      "expectedExit": 0,
+      "observed": "ok=true；201 图元（200 前景 + 1 背景）；PSNR 30.81 / RMSE 7.35 / coverage 0.697；backend.background=[23,21,48]；GIA validate ok"
+    }
+  ],
+  "e2eEvidence": {
+    "measureDate": "2026-12-04",
+    "host": "Windows，primitive go install 版（C:\\Users\\Administrator\\go\\bin\\primitive.exe）",
+    "qualityTable": "见 docs/SHAPEFIT.md §6（8 行实测 + 纯色底基线）",
+    "acceptance": "全部实测 PSNR 显著高于均值色基线（验收 §6.4 本机通过）；编辑器导入/真机验证需用户配合，未执行"
+  }
+}

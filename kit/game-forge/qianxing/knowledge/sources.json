@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T13:55:00+08:00",
+  "hostCommit": "4b2e262d",
+  "hostCommitFull": "4b2e262d46af25e38bca808bd2b747bc518957d8",
+  "hostRoot": "E:/h/genshin-ts",
+  "hostBranch": "master",
+  "hostProbedAt": "2026-12-04T13:55:00+08:00",
+  "hostCommandCount": 40,
+  "hostRepoHead": "93957ae5",
+  "hostRepoHeadFull": "93957ae58049ffd5f0a3569931e5c3aaa7d75228",
+  "hostRootNote": "hostRoot / hostToolchain.localPath 是 2026-12-06 的实采记录值，不是运行时默认值（记录值不是默认值）：运行时默认解析见 qianxing/adapters/host-tools.mjs，顺序 env QIANXING_HOST_ROOT → QIANXING_HOST → 项目根 qianxing.config.json（兼容 qianxing.host.json）→ 本记录兜底（source=recorded）→ 明确报错。",
+  "hostRepoHeadNote": "知识基线仍为 hostCommit=4b2e262d（9 个 host 派生 JSON 的戳）；宿主实采 HEAD 为 93957ae5，post-baseline 漂移只告警，不把 4b2e262d 的行号证据改戳新 HEAD。",
+  "official": {
+    "entryDocId": "mh29wpicgvh0",
+    "entryUrl": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh29wpicgvh0",
+    "clientApiDocId": "mhtakr07vej4",
+    "clientApiUrl": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhtakr07vej4",
+    "site": "https://act.mihoyo.com/ys/ugc/tutorial",
+    "editorVersion": "7.2（2026-11-04 更新）",
+    "note": "官方教程站为 SPA；知识点以 docId 为锚，不复制原文"
+  },
+  "corpusSnapshot": {
+    "kind": "community-mirror",
+    "repo": "https://github.com/1475505/Miliastra-knowledge",
+    "commit": "0973567aa4b517cba51a4141decc0cb053c9dfad",
+    "commitDate": "2026-11-17T17:10:09+08:00",
+    "localPath": "/root/workspace/research/qianxing-docs",
+    "counts": {
+      "officialGuide": 213,
+      "officialTutorial": 90,
+      "officialFaq": 13,
+      "client": 11,
+      "bbs": 10,
+      "derivedNodeLines": 19543
+    },
+    "note": "仅派生结构化知识进仓库；原文版权归米哈游，镜像仅作研究语料"
+  },
+  "giaReference": {
+    "repo": "https://github.com/Wu-Yijun/Genshin-Impact-Miliastra-Wonderland-Code-Node-Editor-Pack",
+    "license": "MIT",
+    "version": "2.0.2",
+    "localPath": "/tmp/gia-nodes",
+    "note": "零依赖移植 wire/protobuf/Graph API 子集，文件头标注来源"
+  },
+  "hostToolchain": {
+    "repo": "https://github.com/TheTouYu/genshin-ts",
+    "localPath": "E:/h/genshin-ts",
+    "branch": "master",
+    "head": "4b2e262d",
+    "clonedAt": "2026-12-04",
+    "relationship": "本模块的宿主：负责 .gia/.gil 编解码、地图创建、节点图编译注入、assets:* CLI、服务器控件体系",
+    "forkOf": "https://github.com/josStorer/genshin-ts （npm: genshin-ts）",
+    "license": "MIT",
+    "knownGapDocs": [
+      "research/千星知识图谱/learn-lua71/能力缺口.md",
+      "research/千星知识图谱/learn-lua71/官方API文档-客户端控件.md",
+      "research/千星知识图谱/learn-lua71/官方教程-客户端控件和客户端脚本.md"
+    ],
+    "clientGapSummary": "设计缺口：客户端控件属性写回面（client-* 结构化字段）/ 模板内批量与幂等回滚 / Lua 生成+API 校验 / Tween 与 31 缓动；版本缺口：7 个新节点/属性待正式服 definitions 重生成。which=70 客户端控件模板导入已由 sim:import --apply 覆盖（4b2e262d 实测源码）",
+    "headFull": "4b2e262d46af25e38bca808bd2b747bc518957d8",
+    "previousHead": "065966a4",
+    "packageVersion": "0.2.0",
+    "built": true,
+    "distEntry": "dist/src/cli/gsts.js",
+    "commandCount": 40,
+    "verifiedAt": "2026-12-04T13:55:00+08:00"
+  },
+  "hostKnowledge": [
+    {
+      "topic": "cli-injector-asset-workflows",
+      "sourcePath": "knowledge/cli-injector-asset-workflows",
+      "fileCount": 6,
+      "purpose": "宿主 assets:*/sim:import 的注入与写回口径（配置构建编排、自定义变量资产、注入目录类型解析、信号身份 patch、节点图注入目标与安全）",
+      "access": "只读：<hostRoot>/knowledge/cli-injector-asset-workflows/*.md（宿主根由 host-tools 解析）",
+      "excerpted": false,
+      "note": "引用不复制（避免两处真相）；摘录由 docs/QIANXING-HOST-KNOWLEDGE.md 负责"
+    },
+    {
+      "topic": "compiler-diagnostics",
+      "sourcePath": "knowledge/compiler-diagnostics",
+      "fileCount": 1,
+      "purpose": "编译诊断的本地化与定位（管线各阶段报错如何读）",
+      "access": "只读：<hostRoot>/knowledge/compiler-diagnostics/*.md",
+      "excerpted": false,
+      "note": "引用不复制；对应套件 qianxing/apply 的编译回读"
+    },
+    {
+      "topic": "compiler-pipeline-runtime-ir",
+      "sourcePath": "knowledge/compiler-pipeline-runtime-ir",
+      "fileCount": 5,
+      "purpose": "编译管线与运行时 IR 三阶段契约（表达式/变量语义、IR 生产、物化接缝、诊断定位、typed IR 端到端）",
+      "access": "只读：<hostRoot>/knowledge/compiler-pipeline-runtime-ir/*.md",
+      "excerpted": false,
+      "note": "引用不复制；套件生成器 logic.mjs 的宿主 API 依据"
+    },
+    {
+      "topic": "composite-boundary",
+      "sourcePath": "knowledge/composite-boundary",
+      "fileCount": 13,
+      "purpose": "复合节点边界：身份/生命周期/参数 wire/执行链/校验/引脚路由/节点族例外",
+      "access": "只读：<hostRoot>/knowledge/composite-boundary/*.md",
+      "excerpted": false,
+      "note": "引用不复制；与 qianxing/knowledge/host-capabilities.json 的复合能力对照"
+    },
+    {
+      "topic": "debug-log-format",
+      "sourcePath": "knowledge/debug-log-format",
+      "fileCount": 6,
+      "purpose": "Beyond_Debug_Log 容器/帧编码/展示物与排查工作流（无画面/报错定位）",
+      "access": "只读：<hostRoot>/knowledge/debug-log-format/*.md",
+      "excerpted": false,
+      "note": "引用不复制；套件侧 log-tail 未 vendor（宿主工作树未跟踪），按宿主原文排查"
+    },
+    {
+      "topic": "game-engine-knowledge",
+      "sourcePath": "knowledge/game-engine-knowledge",
+      "fileCount": 24,
+      "purpose": "运行时/引擎语义：控件、变量作用域、信号生产、挂载生命周期、组件编码、加载预算、静态装配族",
+      "access": "只读：<hostRoot>/knowledge/game-engine-knowledge/*.md",
+      "excerpted": false,
+      "note": "引用不复制；其中 football/rubik 属宿主示例项目经验，选读"
+    },
+    {
+      "topic": "game-map-writeback",
+      "sourcePath": "knowledge/game-map-writeback",
+      "fileCount": 2,
+      "purpose": "地图保存布局（Temp/<id>.gil + BeyondLocal）与安全写回（备份/删除/二次确认）",
+      "access": "只读：<hostRoot>/knowledge/game-map-writeback/*.md",
+      "excerpted": false,
+      "note": "引用不复制；套件 maps:resync 纪律（AGENTS.md 铁律）与本文互为引用"
+    },
+    {
+      "topic": "gia-wire-analysis",
+      "sourcePath": "knowledge/gia-wire-analysis",
+      "fileCount": 6,
+      "purpose": "GIA wire 对象模型、工具选择、protobuf presence/往返、连接与信号实例编码",
+      "access": "只读：<hostRoot>/knowledge/gia-wire-analysis/*.md",
+      "excerpted": false,
+      "note": "引用不复制；qax-diff/qax-scan 已 vendor，读图方法可直接用"
+    },
+    {
+      "topic": "official-guide",
+      "sourcePath": "knowledge/official-guide",
+      "fileCount": 18,
+      "purpose": "官方指南的结构化整理（实体/组件/节点/界面/模式/版本）",
+      "access": "只读：<hostRoot>/knowledge/official-guide/*.md",
+      "excerpted": false,
+      "note": "引用不复制；与套件 capabilities.json/limits.json 的官方 doc 条目互补"
+    },
+    {
+      "topic": "project-evolution",
+      "sourcePath": "knowledge/project-evolution",
+      "fileCount": 2,
+      "purpose": "项目演进方法：协作纪律、经验沉淀与决策记录",
+      "access": "只读：<hostRoot>/knowledge/project-evolution/*.md",
+      "excerpted": false,
+      "note": "引用不复制；套件侧对应 ADR/project 记忆"
+    },
+    {
+      "topic": "project-intelligence",
+      "sourcePath": "knowledge/project-intelligence",
+      "fileCount": 3,
+      "purpose": "项目情报：知识查询工具链、知识捕获工作流、宿主足球项目设计案例",
+      "access": "只读：<hostRoot>/knowledge/project-intelligence/*.md",
+      "excerpted": false,
+      "note": "引用不复制；知识查询工具链是宿主 miliastra-knowledge 技能的方法来源"
+    },
+    {
+      "topic": "rubik-autosolve",
+      "sourcePath": "knowledge/rubik-autosolve",
+      "fileCount": 3,
+      "purpose": "魔方自动解示例项目：架构、缺陷族、验证方法（宿主跨领域案例）",
+      "access": "只读：<hostRoot>/knowledge/rubik-autosolve/*.md",
+      "excerpted": false,
+      "note": "引用不复制；仅作方法论参考，不属千星生产链路必需"
+    },
+    {
+      "topic": "static-gil-assets",
+      "sourcePath": "knowledge/static-gil-assets",
+      "fileCount": 4,
+      "purpose": "静态 GIL 资产：装配配置、闭包与 ID 完整性、曲线路径装饰、信号登记/提取",
+      "access": "只读：<hostRoot>/knowledge/static-gil-assets/*.md",
+      "excerpted": false,
+      "note": "引用不复制；与 qianxing/plan.mjs 的静态装配阶段对照"
+    },
+    {
+      "topic": "validation-evidence",
+      "sourcePath": "knowledge/validation-evidence",
+      "fileCount": 3,
+      "purpose": "验证证据方法：真机证据、红绿回归、静态装配生产证据",
+      "access": "只读：<hostRoot>/knowledge/validation-evidence/*.md",
+      "excerpted": false,
+      "note": "引用不复制；套件 L0/L1 与能力账本的证据口径来源"
+    }
+  ],
+  "verification": {
+    "verifiedAt": "2026-12-04T13:55:00+08:00",
+    "method": "只读 git（rev-parse）/ 源码 grep 与行号核对（src/cli/gsts.ts、src/cli/assets_ui.ts、src/cli/assets_ui_container.ts、src/cli/sim_import.ts、src/cli/assets_scripts.ts、ui/src/client-kinds.ts、ui/src/container-subtree.ts）；未执行宿主命令、未写宿主仓库",
+    "hostReachable": true,
+    "officialCorpus": {
+      "status": "unavailable",
+      "legacy": true,
+      "note": "本机没有 /root/workspace/research/qianxing-docs 镜像；官方条目（docId/URL）按 7.2 语料快照 legacy 保留，本轮未重新生成/改写"
+    },
+    "driftPolicy": "test/qianxing-knowledge.test.js 读 sources.hostCommit + sources.hostRoot 比对宿主 git HEAD：宿主不可达时 skip；commit 不一致只输出 warning/diagnostic，不判失败"
+  }
+}

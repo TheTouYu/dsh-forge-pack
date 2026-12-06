@@ -1,11 +1,30 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T22:49:55+08:00",
+  "generatedAt": "2026-12-06T22:45:47+08:00",
   "kitVersion": "0.1.0",
   "files": {
     "lib/checks/kickoff.mjs": [
       "KICKOFF_DOCS",
       "checkKickoffEvidence"
+    ],
+    "lib/checks/qianxing.mjs": [
+      "FIX_HOST",
+      "FIX_KIT",
+      "HOST_CLI_CANDIDATES",
+      "HOST_ROOT_ENV_NAMES",
+      "QIANXING_CONFIG_FILE",
+      "QIANXING_IMPACT",
+      "QIANXING_KIT_DIR",
+      "QIANXING_KIT_ENTRY",
+      "checkQianxingHost",
+      "checkQianxingKit",
+      "checkQianxingTask",
+      "inspectQianxing",
+      "isQianxingProject",
+      "listTaskCards",
+      "qianxingFindings",
+      "readQianxingConfig",
+      "resolveHostRoot"
     ],
     "lib/checks/run-checks.mjs": [
       "help",
@@ -69,6 +88,8 @@
       "GOAL_STATUSES",
       "HANDOFF_SECTIONS",
       "KINDS",
+      "QIANXING_CONFIG_FILE",
+      "QIANXING_HOST_ROOT_SOURCES",
       "SEVERITIES",
       "TASK_STATUSES",
       "assertValid",
@@ -80,6 +101,7 @@
       "validateFeedback",
       "validateHealth",
       "validateMetafConfig",
+      "validateQianxingConfig",
       "validateRetro",
       "validateState",
       "validateTask"
@@ -173,6 +195,7 @@
       "sectionBody",
       "severityLabel",
       "shortStamp",
+      "sortGoals",
       "sortTasks",
       "statusLabel",
       "taskStats",
@@ -271,5 +294,5 @@
       "spawnPrompt"
     ]
   },
-  "totalExports": 215
+  "totalExports": 236
 }

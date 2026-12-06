@@ -1,0 +1,7 @@
+{
+  "name": "qx-fixture-game",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Q5 转换引擎测试夹具（纯数据，无玩法代码）"
+}

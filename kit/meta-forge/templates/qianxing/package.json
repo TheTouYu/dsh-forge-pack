@@ -1,0 +1,17 @@
+{
+  "name": "{{slug}}",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "{{name}} · {{kindLabel}}（metaf init 脚手架；套件 kit 由 dsh-forge-pack 插件铺设）",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "verify": "node --test test/*.test.js",
+    "design": "node tools/design-check.mjs",
+    "forge:qianxing": "node forge-kit/bin/forge.mjs qianxing"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

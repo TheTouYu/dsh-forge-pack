@@ -2,7 +2,7 @@
 import { usageError } from '../core/errors.mjs';
 import {
   countLines, debtStats, feedbackStats, findLastRetro, isoNow, journalTail,
-  loadFeedback, loadTasks, openFeedback, readHealth, shortStamp, sortTasks,
+  loadFeedback, loadTasks, openFeedback, readHealth, shortStamp, sortGoals, sortTasks,
   statusLabel, taskStats
 } from './data.mjs';
 
@@ -20,7 +20,7 @@ const MAX_LINES = 40;
 export function buildStatus(ctx) {
   const config = ctx.config || {};
   const state = ctx.state || {};
-  const goals = Array.isArray(state.goals) ? state.goals : [];
+  const goals = sortGoals(state.goals); // active 优先 + priority 升序：下面按前 5 条截断不会丢掉当前主线
   const nextActions = Array.isArray(state.nextActions) ? state.nextActions : [];
   const tasks = loadTasks(ctx);
   const feedback = loadFeedback(ctx);

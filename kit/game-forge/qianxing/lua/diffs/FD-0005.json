@@ -1,0 +1,25 @@
+{
+  "id": "FD-0005",
+  "api": "game.SetControllerFocus / game.GetControllerFocus",
+  "docId": [
+    "mhbgxf0nynww",
+    "mhtakr07vej4"
+  ],
+  "current": "测试在键鼠设备下对 t_button 设 canControllerFocus=true 后 SetControllerFocus，期望 GetControllerFocus 返回该控件",
+  "expected": "真机观察：键鼠下 is_focus=false / has_focus=false；可能 focus 只在手柄模式生效（官方：设置手柄当前聚焦控件；无聚焦控件时手柄导航事件不触发）",
+  "evidence": [
+    "2026-12-04_17-24-24_3611_110170759.gia / qax-api-3611 selected-messages.jsonl",
+    "case=game.method.SetControllerFocus/GetControllerFocus pass=0 actual=is_focus=false/has_focus=false",
+    "同批 navigation 事件因 C-CONTROLLER 缺失已 skip",
+    "真机 3612 2026-12-04_17-31-39_3612_110170759.gia（sha256 110151b2e33f2d57a7125ef16bfa4e424308fc2c7c404dc7aa34d18f4c949c8a）：SetControllerFocus/GetControllerFocus 按 device 跳过（键鼠）；未复现手柄行为"
+  ],
+  "affected": [
+    "qianxing/lua/tests/api-behaviors.mjs",
+    "qianxing/knowledge/client-api.json"
+  ],
+  "priority": "P2",
+  "status": "device-confirmed",
+  "resolution": "GetDevice()~=Controller 时 Set/GetControllerFocus 记 skip reason=device；手柄环境再验。",
+  "createdAt": "2026-12-04T17:31:00+08:00",
+  "updatedAt": "2026-12-04T17:36:00+08:00"
+}

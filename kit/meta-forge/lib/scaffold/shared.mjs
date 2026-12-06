@@ -5,7 +5,7 @@ import { CliError, runtimeError, usageError } from '../core/errors.mjs';
 import { localIso, readJson, readText, toPosix, writeJson, writeText } from '../core/util.mjs';
 
 // 目标项目 kind 与模板目录一一对应（toolbox 为旧值，归一到 toolkit）。
-export const INIT_KINDS = ['generic', 'game', 'app', 'lib', 'research', 'toolkit'];
+export const INIT_KINDS = ['generic', 'game', 'app', 'lib', 'research', 'toolkit', 'qianxing'];
 export const KIND_LABELS = {
   generic: '通用项目',
   game: '游戏',
@@ -13,7 +13,8 @@ export const KIND_LABELS = {
   lib: '库/SDK',
   research: '研究/实验',
   toolkit: '工具套件',
-  toolbox: '工具套件'
+  toolbox: '工具套件',
+  qianxing: '千星奇域游戏'
 };
 
 // vendored kit 的受管目录（升级/清单只覆盖这些）。
@@ -159,6 +160,7 @@ export function makeVars(input = {}) {
     kitVersion: input.kitVersion || '0.0.0',
     generatedAt: input.generatedAt || localIso(now),
     date,
+    dateCompact: date.replace(/-/g, ''),
     phase: input.phase || '初始化',
     gitInfo: input.gitInfo || '未初始化 git',
     acceptanceSummary: input.acceptanceSummary || '验收命令（见 project/config.json）',

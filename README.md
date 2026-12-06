@@ -1,10 +1,11 @@
 # dsh-forge-pack
 
 把 MetaForge（L0 元方法）和 GameForge（L1 游戏套件）打包成一个可安装的 DSH 插件。
-装上之后，**任何新会话**都直接拥有这两套技能和工具链：
+装上之后，**任何新会话**都直接拥有这三套技能和工具链：
 
 - **L0 MetaForge**：记忆 / 交接 / 反馈 / 经验回流 / 元指标 / 适配器 / 立项与制作阶段门禁，能做任何项目的「构建心法」；
-- **L1 GameForge**：零依赖 Canvas 2D 引擎 + 像素资产套件 + Lab OS + 游戏技能 + **高品质首版生产线**（体验门禁 / 美术生图 / 音频视频 / 叙事演出 / 内容契约）。
+- **L1 GameForge**：零依赖 Canvas 2D 引擎 + 像素资产套件 + Lab OS + 游戏技能 + **高品质首版生产线**（体验门禁 / 美术生图 / 音频视频 / 叙事演出 / 内容契约）；
+- **L1 GameForge · 千星剖面（qianxing）**：千星奇域知识库 / 设计编译 / 客户端控件与 Lua 生成 / 装配 plan·apply / 资源目录 / 图元拟合 + 吸收自宿主（xgenshin-ts）的 16 篇方法参考与三套验证栈。
 
 插件不包含两个成品游戏（xiangqi-master / stardust-survivors），只有方法、套件、模板和技能。
 
@@ -37,7 +38,8 @@ dsh plugin --profile web add /绝对路径/dsh-forge-pack  # 本地开发
 
 - 「从零做个游戏 / 立项」→ 命中 `game-forge` 技能，先读 `forge-kit/docs/KICKOFF.md` 立项（GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN），再写玩法代码；
 - 「做个游戏 / 加内容 / 看看画面 / 美术素材 / 剧情演出」→ 同样命中 `game-forge`；
-- 「把 Lab OS 装进这个项目 / 生成交接 / 经验回流」→ 命中 `meta-forge` 技能。
+- 「把 Lab OS 装进这个项目 / 生成交接 / 经验回流」→ 命中 `meta-forge` 技能；
+- 「做个千星奇域游戏 / 千星沙箱 / UGC / 千星里做象棋」→ 命中 `qianxing-forge` 技能（套件入口 `forge qianxing`，先设计再写 Lua）。
 
 新建工程（命令行，也可以让 Agent 执行）：
 
@@ -45,11 +47,23 @@ dsh plugin --profile web add /绝对路径/dsh-forge-pack  # 本地开发
 # 新游戏：Lab OS 记忆层 + metaf（vendored）+ forge-kit（内置引擎/资产/生产线）+ 可玩示例 + 工具
 node <插件目录>/scripts/init.mjs --kind game --dir ../my-game --name my-game --git-init
 
+# 千星奇域游戏：Lab OS + 首张任务卡 + qianxing 配置/知识索引 + forge-kit（整份套件含 qianxing 剖面）
+node <插件目录>/scripts/init.mjs --kind qianxing --dir ../my-qx --name my-qx --git-init
+
 # 其他领域：generic | app | lib | research | toolkit
 node <插件目录>/scripts/init.mjs --kind app --dir ../my-app
 
 # 已有仓库接入记忆层（不改源码）
 node <插件目录>/scripts/init.mjs --adopt ../existing-repo
+```
+
+千星项目里（先配宿主，再设计→产物）：
+
+```sh
+npm run qianxing:host      # 宿主探测（QIANXING_HOST_ROOT 或 qianxing.config.json；缺宿主明确报错）
+npm run qianxing:build     # 设计 → 蓝图/客户端控件/Lua/装配计划/手册产物
+npm run qianxing:validate  # 蓝图与能力/限制校验（--gate 失败退出码 1）
+npm run forge:status       # Lab OS 现状
 ```
 
 新游戏项目里：
@@ -68,11 +82,11 @@ npm run experience:check                # 体验门禁（无 p0 才可交付）
 ## 结构
 
 ```
-lib/index.js        插件入口：把两套技能注册进主机技能目录（路径在注册时注入）
+lib/index.js        插件入口：把三套技能注册进主机技能目录（路径在注册时注入）
 lib/skill-env-*.md  技能注入的环境说明（套件路径/新工程入口）
-skills/             两套技能原文（meta-forge / game-forge，含 references）
-kit/meta-forge/     MetaForge 零依赖工具链（bin/lib/templates/adapters/spec/contracts/docs）
-kit/game-forge/     GameForge 零依赖套件（engine/assetkit/artkit/audiokit/assets/bin/lib/templates/docs/examples）
+skills/             三套技能原文（meta-forge / game-forge / qianxing-forge，含 references）
+kit/meta-forge/     MetaForge 零依赖工具链（bin/lib/templates/adapters/spec/contracts/docs；kind 含 qianxing）
+kit/game-forge/     GameForge 零依赖套件（engine/assetkit/artkit/audiokit/assets/bin/lib/templates/docs/examples + qianxing/ + suite.json）
 scripts/init.mjs    新工程入口（metaf init / adopt + 游戏项目 forge-kit 铺设 + 生产线工具/示例/脚本）
 scripts/sync-kit.mjs 开发用：把相邻 meta-forge/game-forge 仓库同步进 kit/ 与 skills/
 test/               node --test：技能注册 + init 端到端
@@ -88,13 +102,14 @@ node scripts/sync-kit.mjs              # 真同步（先清空目标目录再复
 npm test                               # 技能注册 + init e2e
 ```
 
-同步范围：meta 的 bin/lib/templates/spec/contracts/adapters/docs/scripts、game 的 engine/assetkit/artkit/audiokit/assets/templates/docs/bin/lib/contracts/scripts/examples、两套 skills。**不要手改 `kit/` 或 `skills/`**，改上游仓库后重跑同步。
+同步范围：meta 的 bin/lib/templates/spec/contracts/adapters/docs/scripts、game 的 engine/assetkit/artkit/audiokit/assets/templates/docs/bin/lib/contracts/scripts/examples/qianxing/suite.json、三套 skills。game 源用 `--game <当前 game-forge 仓库>` 指定（默认 ../game-forge 可能不是最新套件）。**不要手改 `kit/` 或 `skills/`**，改上游仓库后重跑同步。
 
 ## 验证
 
 ```sh
 npm test
 node scripts/init.mjs --kind game --dir /tmp/forge-pack-demo
+node scripts/init.mjs --kind qianxing --dir /tmp/forge-pack-qx
 cd /tmp/forge-pack-demo
 npm test
 node tools/story-check.mjs

@@ -2,6 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { parseArgs } from '../core/args.mjs';
 import { ADAPTER_NAMES, resolveAdapter } from '../core/adapters.mjs';
+import { isQianxingProject, qianxingFindings } from '../checks/qianxing.mjs';
 import {
   HANDOFF_SECTIONS,
   validateConfig,
@@ -187,6 +188,13 @@ export function diagnose(target, options = {}) {
       if (!existsSync(join(target, rel))) {
         push('warn', 'adapter-required', rel, 'adapter=' + adapter.name + ' 建议存在该文件', '创建 ' + rel + '（或修改 project/config.json 的 adapter/要求）');
       }
+    }
+  }
+
+  // 7.5 千星奇域：宿主 / 套件（L0 只做文件级核对；缺宿主/套件 warn，目录指错 error）
+  if (config && isQianxingProject(config, adapter)) {
+    for (const finding of qianxingFindings(target)) {
+      push(finding.severity, finding.id, finding.path, finding.message, finding.action);
     }
   }
 

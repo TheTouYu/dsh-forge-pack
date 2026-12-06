@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="256" height="256">
+<!-- captured 2026-12-04 from fogleman/primitive (MIT), command: primitive -i calib-ellipse.png -o out.svg -m 7 -n 1 -r 256 -s 256 -->
+<rect x="0" y="0" width="256" height="256" fill="#0c0c0c" />
+<g transform="scale(1.000000) translate(0.5 0.5)">
+<g transform="translate(127.048882 119.402014) rotate(110.577770) scale(21.796564 48.382037)"><ellipse fill="#ffffff" fill-opacity="0.501961" cx="0" cy="0" rx="1" ry="1" /></g>
+</g>
+</svg>

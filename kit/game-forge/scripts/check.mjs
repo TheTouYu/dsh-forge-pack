@@ -52,6 +52,9 @@ const required = [
   "docs/LAB_OS.md",
   "docs/SESSION_LIFECYCLE.md",
   "docs/TEAM_LEAD.md",
+  "docs/QIANXING.md",
+  "qianxing/README.md",
+  "contracts/qianxing-blueprint.schema.json",
   "AGENTS.md",
   "HANDOFF.md",
   "scripts/serve.mjs",
@@ -127,6 +130,26 @@ if (existsSync(join(ROOT, SKILL))) {
     if (text.indexOf(file) === -1) warn(SKILL + " 没有提到 " + file + "（新 Agent 会找不到）");
   }
 }
+
+// 3.6 千星知识库：JSON 可解析 + schemaVersion + 关键字段（缺失/损坏即失败）
+const QIANXING_KNOWLEDGE = [
+  ["capabilities.json", (d) => Array.isArray(d.entries) && d.entries.length >= 200 && d.modes],
+  ["limits.json", (d) => Array.isArray(d.rules) && d.rules.length >= 100],
+  ["nodes.json", (d) => Array.isArray(d.nodes) && d.nodes.length >= 500 && Array.isArray(d.enums)],
+  ["client-api.json", (d) => Array.isArray(d.controls) && d.controls.length >= 11 && Array.isArray(d.lifecycle)],
+  ["ui-controls.json", (d) => Array.isArray(d.clientControls) && d.clientControls.length === 11],
+  ["lua-recipes.json", (d) => Array.isArray(d.recipes) && d.recipes.length >= 10],
+  ["host-capabilities.json", (d) => Array.isArray(d.clientControls) && d.clientControls.length === 11 && Array.isArray(d.designGaps)],
+];
+for (const [name, predicate] of QIANXING_KNOWLEDGE) {
+  const rel = "qianxing/knowledge/" + name;
+  if (!existsSync(join(ROOT, rel))) { fail("缺少千星知识库 " + rel); continue; }
+  let data;
+  try { data = JSON.parse(read(rel)); } catch (error) { fail("千星知识库 " + rel + " 不是合法 JSON：" + error.message); continue; }
+  if (!data.schemaVersion) fail("千星知识库 " + rel + " 缺 schemaVersion");
+  if (!predicate(data)) fail("千星知识库 " + rel + " 关键字段不完整");
+}
+if (!existsSync(join(ROOT, "docs/QIANXING.md"))) fail("缺少 docs/QIANXING.md");
 
 // 3.5 Lab OS 文档：行数上限、关键命令、命令白名单（以 docs/LAB_OS.md §5 为准）
 const skillText = existsSync(join(ROOT, SKILL)) ? read(SKILL) : "";

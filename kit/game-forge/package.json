@@ -1,6 +1,6 @@
 {
   "name": "game-forge",
-  "version": "0.3.1",
+  "version": "0.8.0",
   "description": "GameForge: zero-dependency HTML5 canvas game engine + pixel asset kit + Experience Lab OS (feedback/telemetry/difficulty/deploy) + DSH skill for fast WYSIWYG game iteration on mobile.",
   "type": "module",
   "bin": {
@@ -12,7 +12,8 @@
     "./assetkit": "./assetkit/index.js",
     "./manifest": "./assets/dist/atlas.json",
     "./artkit": "./artkit/index.mjs",
-    "./audiokit": "./audiokit/index.mjs"
+    "./audiokit": "./audiokit/index.mjs",
+    "./qianxing": "./qianxing/index.mjs"
   },
   "scripts": {
     "test": "node --test test/*.test.js",
@@ -29,11 +30,14 @@
     "serve": "node scripts/serve.mjs",
     "studio": "node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "verify:stage-a": "node scripts/stage-a-gates.mjs",
     "snapshot:mini": "node examples/mini/snapshot.mjs",
     "skill:install": "bash scripts/install-skill.sh",
     "skill:link": "bash scripts/install-skill.sh --link --force",
     "forge:feedback": "node bin/forge.mjs feedback",
-    "tools:art-review": "node templates/game/tools/art-review.mjs"
+    "tools:art-review": "node templates/game/tools/art-review.mjs",
+    "qianxing": "node bin/forge.mjs qianxing"
   },
   "keywords": [
     "game",

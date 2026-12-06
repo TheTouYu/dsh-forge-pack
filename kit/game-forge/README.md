@@ -83,6 +83,18 @@ npm run check               # 文档链接 / 技能结构 / 示例 import 自检
 
 原则：**先立项再写代码；先垂直切片达到品质，再量产扩展；内部全绿 ≠ 玩家满意。** 阶段门禁与质量基准见 [docs/KICKOFF.md](docs/KICKOFF.md)。
 
+## v0.6 · 千星奇域特供（qianxing）
+
+把通用 GameForge 游戏编译成千星奇域（原神 UGC）工程形态：服务端逻辑/地图/节点图交给宿主 [xgenshin-ts](https://github.com/TheTouYu/genshin-ts) 编译注入；7.1 新客户端控件（11 类）+ 客户端 Lua + 控件索引映射由本套件补齐。
+
+    node bin/forge.mjs qianxing host detect            # 探测宿主（位置/构建/CLI 命令面）
+    node bin/forge.mjs qianxing scaffold <game-dir>    # 生成适配 spec（推断+TODO）
+    node bin/forge.mjs qianxing build <game-dir>       # 编译千星工程包
+    node bin/forge.mjs qianxing validate <game-dir> --gate
+
+产物：blueprint.json / build-manual.md / host-project/ / client-ui/ / lua/ / data/ / report.json。
+详见 [docs/QIANXING.md](docs/QIANXING.md) · 决策 [ADR-0003](project/decisions/ADR-0003-qianxing-adapter.md) · 技能 [qianxing-adapt.md](skill/game-forge/references/qianxing-adapt.md)。
+
 ## 三层协同（L2 游戏 → L1 套件 → L0 元方法）
 
 本仓库是中间的 L1 层：**下游游戏仓库产生反馈/复盘，本仓库聚合成套件升级；本仓库的经验再喂给 L0 元仓库（meta-forge），升级"构建方法"本身。**

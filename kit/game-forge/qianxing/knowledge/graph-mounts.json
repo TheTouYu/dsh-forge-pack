@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "kind": "qianxing-graph-mounts",
+  "generatedBy": "game-forge/qianxing（任务卡 T-20261204-14，反馈 F-20261204-03）",
+  "generatedAt": "2026-12-04",
+  "hostCommit": "4b2e262d",
+  "hostRoot": "E:/h/genshin-ts",
+  "purpose": "节点图挂载与多图协作的权威口径：注入≠生效、事件→宿主矩阵、def/entity 层、技能图执行通道、多图职责、机器可断言判据。plan/apply 与 verify 直接消费本文件；不是官方文档替身，引用处见 sources。",
+  "laws": [
+    {
+      "id": "M1",
+      "statement": "注入 ≠ 生效。节点图必须挂载在会被创建的游戏对象上，由该对象的生命周期/组件事件驱动；没有宿主的图在试玩里永不执行，也不会有任何日志。",
+      "evidence": [
+        "knowledge/game-engine-knowledge/mounting-lifecycle-assets.md:9",
+        "E:/h/teyvat-football/examples/football/gsts.fb20c-server-inject.config.ts:8"
+      ]
+    },
+    {
+      "id": "M2",
+      "statement": "只有 entity 层（root5 场景实体实例）会被场景执行；def 层（root4/root8 模板）只改元件定义，编辑器已摆放的实例各持副本，挂了也不跑。",
+      "evidence": [
+        "src/cli/gil_graph_mounts.ts:28",
+        "src/cli/gil_graph_mounts.ts:340"
+      ]
+    },
+    {
+      "id": "M3",
+      "statement": "宿主由事件决定：全局流程/监听信号/玩家退出/全局计时器→关卡实体；UI 控件组事件→玩家模板+玩家实体；定时器→定时器目标实体；选项卡→带选项卡组件的实体。挂错宿主不报错，但会零触发或按玩家数重复触发。",
+      "evidence": [
+        "docs/knowledge-graph/d/d3a-节点图基础与执行流.md:254",
+        "docs/knowledge-graph/d/d3a-节点图基础与执行流.md:256",
+        "docs/knowledge-graph/d/d3a-节点图基础与执行流.md:260",
+        "docs/knowledge-graph/d/d3a-节点图基础与执行流.md:262"
+      ]
+    },
+    {
+      "id": "M4",
+      "statement": "客户端图（技能图/决策图/过滤器等）不挂实体，执行通道是技能配置绑定（body-f5 / 事件轨道）或单位状态资源；把它们当实体图挂载是无效动作。",
+      "evidence": [
+        "docs/knowledge-graph/d/d3b-客户端图与通信.md:229",
+        "src/cli/assets_skill_config.ts:769"
+      ]
+    },
+    {
+      "id": "M5",
+      "statement": "一个实体可挂多张图（按挂载顺序追加）；单实体上限 10、运行时总上限 700。多图必须按职责拆分（状态仲裁/输入/渲染/决策各一张），经信号与实体自定义变量（黑板）通信，不跨图直改状态。",
+      "evidence": [
+        "docs/ui-tutorial/official-guide-auxiliary-appendix.md:2055",
+        "docs/ui-tutorial/official-guide-auxiliary-appendix.md:2058",
+        "E:/h/teyvat-football/examples/football/ARCHITECTURE-V5.md:21"
+      ]
+    },
+    {
+      "id": "M6",
+      "statement": "「不在 not-mounted 段」不等于会执行：def-only 挂载也会被算作已挂载。验收必须断言 kind=entity 行包含图 id。",
+      "evidence": [
+        "src/cli/gil_graph_mounts.ts:581",
+        "src/cli/gil_graph_mounts.ts:526"
+      ]
+    },
+    {
+      "id": "M7",
+      "statement": "技能节点调用时（服务端）→ 挂施放者角色实体 1090519041；挂关卡实体或玩家九个副本零触发。技能图 20002/20008/20010 走技能配置 body-f5 / 事件轨道绑定，从不经 mounts。",
+      "evidence": [
+        "E:/h/genshin-ts/docs/game-engine-knowledge/graph-mounting.md:91",
+        "docs/knowledge-graph/d/d3b-客户端图与通信.md:229",
+        "src/cli/assets_skill_config.ts:769"
+      ]
+    },
+    {
+      "id": "M8",
+      "statement": "编辑器挂元件是双写（root4 f7 + root5 各副本 f6）；CLI --def 只写 root4+root8、不同步 root5 副本 ⇒ 单独 --def 恒不执行。玩家 UI 图必须是 def 1086324737 + 实体九副本 1086324737..745 全部 --entity。",
+      "evidence": [
+        "E:/h/genshin-ts/docs/game-engine-knowledge/graph-mounting.md:89",
+        "E:/h/teyvat-football/examples/football/gsts.fb20d-ui-inject.config.ts:8"
+      ]
+    },
+    {
+      "id": "M9",
+      "statement": "静态单位不能挂节点图/组件（编辑器禁用；mounts CLI 不校验，挂上也永不执行）。装配只允许动态实体/元件实例。",
+      "evidence": [
+        "E:/h/genshin-ts/docs/ui-tutorial/official-guide-concepts.md:1084",
+        "docs/knowledge-graph/d/d1-概念模型.md:215"
+      ]
+    }
+  ],
+  "layers": {
+    "entity": {
+      "record": "root5 场景实体实例，type 3 槽 f13.f1",
+      "executed": true,
+      "useFor": [
+        "编辑器已摆放的关卡实体/普通实体",
+        "玩家实体 1086324737..745",
+        "角色/元件实例"
+      ]
+    },
+    "def": {
+      "record": "root4 元件定义 f7 + root8 全部实例 f6",
+      "executed": false,
+      "useFor": [
+        "运行时由模板生成的玩家/角色（足球实测双写 def+entity）"
+      ],
+      "caveat": "对编辑器已摆放的场景实例无效：实例各持副本"
+    }
+  },
+  "eventHostMatrix": [
+    {
+      "event": "whenEntityIsCreated / 关卡开始",
+      "host": "关卡实体 1094713345",
+      "layer": "entity",
+      "why": "全局只跑一次；玩家/角色实体按人数各跑一次",
+      "source": "docs/knowledge-graph/d/d3a-节点图基础与执行流.md:256"
+    },
+    {
+      "event": "监听信号（全局解耦）",
+      "host": "关卡实体 1094713345",
+      "layer": "entity",
+      "why": "挂玩家会按玩家数重复收到同一信号",
+      "source": "docs/knowledge-graph/d/d3a-节点图基础与执行流.md:254"
+    },
+    {
+      "event": "玩家退出/实体移除",
+      "host": "关卡实体",
+      "layer": "entity",
+      "why": "只有关卡实体能捕获",
+      "source": "docs/knowledge-graph/d/d3a-节点图基础与执行流.md:256"
+    },
+    {
+      "event": "界面控件组触发时",
+      "host": "玩家模板 def 1086324737 + 玩家实体 1086324737..745",
+      "layer": "def+entity",
+      "why": "只有玩家图能收到；角色侧 1090519041 收不到",
+      "source": "knowledge/game-engine-knowledge/mounting-lifecycle-assets.md:9"
+    },
+    {
+      "event": "定时器触发时",
+      "host": "定时器的目标实体",
+      "layer": "entity",
+      "why": "捕获节点必须挂在该目标实体上",
+      "source": "docs/knowledge-graph/d/d3a-节点图基础与执行流.md:262"
+    },
+    {
+      "event": "选项卡选中时",
+      "host": "挂选项卡组件的实体",
+      "layer": "entity",
+      "why": "事件源是组件持有者",
+      "source": "knowledge/game-engine-knowledge/mounting-lifecycle-assets.md:45"
+    },
+    {
+      "event": "实体自身逻辑（碰撞/移动/状态）",
+      "host": "该实体",
+      "layer": "entity",
+      "why": "生命周期事件属于该对象",
+      "source": "knowledge/game-engine-knowledge/mounting-lifecycle-assets.md:9"
+    },
+    {
+      "event": "技能节点图 / 单位状态节点图",
+      "host": "技能配置（--graph-id）/ 单位状态资源",
+      "layer": "resource",
+      "why": "执行通道不是实体挂载",
+      "source": "docs/knowledge-graph/d/d3b-客户端图与通信.md:229"
+    },
+    {
+      "event": "技能节点调用时（服务端）",
+      "host": "施放者角色实体 1090519041",
+      "layer": "entity",
+      "why": "技能实例在角色上；挂关卡/玩家副本零触发",
+      "source": "E:/h/genshin-ts/docs/game-engine-knowledge/graph-mounting.md:91"
+    },
+    {
+      "event": "职业图 20004 / 道具图 20005",
+      "host": "职业配置 / 道具配置",
+      "layer": "resource",
+      "why": "资源配置引用，不是实体挂载",
+      "source": "docs/ui-tutorial/official-guide-concepts.md:6425-6426"
+    },
+    {
+      "event": "过滤器图 20001/20006",
+      "host": "组件引用（命中检测/选项卡本地过滤器）",
+      "layer": "resource",
+      "why": "组件引用，不是实体挂载",
+      "source": "docs/ui-tutorial/official-guide-concepts.md:6429"
+    }
+  ],
+  "graphKinds": [
+    {
+      "kind": "实体节点图",
+      "side": "server",
+      "executionChannel": "entity-mount",
+      "mountRequired": true,
+      "note": "默认必须 graphMounts；挂关卡实体或逻辑所属实体"
+    },
+    {
+      "kind": "实体节点图",
+      "side": "client",
+      "executionChannel": "entity-mount-or-skill",
+      "mountRequired": false,
+      "note": "客户端图 7 类走技能配置；UI 客户端脚本走客户端控件（Lua），不是节点图"
+    },
+    {
+      "kind": "技能节点图",
+      "side": "client",
+      "executionChannel": "skill-config-bind",
+      "mountRequired": false,
+      "note": "assets:skill-config create --graph-id；不挂实体"
+    },
+    {
+      "kind": "单位状态节点图",
+      "side": "server",
+      "executionChannel": "unit-status-bind",
+      "mountRequired": false,
+      "note": "随状态施加/移除动态附着"
+    },
+    {
+      "kind": "复合节点",
+      "side": "server",
+      "executionChannel": "inlined",
+      "mountRequired": false,
+      "note": "不独立运行，随宿主图"
+    },
+    {
+      "kind": "职业节点图",
+      "side": "server",
+      "executionChannel": "profession-config",
+      "mountRequired": false,
+      "note": "职业配置引用"
+    },
+    {
+      "kind": "道具节点图",
+      "side": "server",
+      "executionChannel": "item-config",
+      "mountRequired": false,
+      "note": "道具配置引用"
+    },
+    {
+      "kind": "过滤器节点图",
+      "side": "server",
+      "executionChannel": "component-ref",
+      "mountRequired": false,
+      "note": "命中检测/选项卡过滤器引用"
+    },
+    {
+      "kind": "造物状态/决策节点图",
+      "side": "server",
+      "executionChannel": "creation-config",
+      "mountRequired": false,
+      "note": "复杂造物配置决策槽"
+    }
+  ],
+  "limits": [
+    {
+      "name": "单个实体关联节点图最大数量",
+      "value": 10,
+      "source": "docs/ui-tutorial/official-guide-auxiliary-appendix.md:2058"
+    },
+    {
+      "name": "运行时总关联节点图最大数量",
+      "value": 700,
+      "source": "docs/ui-tutorial/official-guide-auxiliary-appendix.md:2055"
+    },
+    {
+      "name": "生产节点预算（图内节点）",
+      "value": 2000,
+      "source": "AGENTS.md 节点预算；宿主 src/cli/assets_node_graphs.ts:254"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A1",
+      "rule": "服务端实体图必须有宿主；缺失时 plan 产出 blocking 步骤（reason=GRAPH_HOST_REQUIRED），不得静默跳过。",
+      "planStep": "mount.graph.<graphRef>"
+    },
+    {
+      "id": "A2",
+      "rule": "挂载默认 --entity；layer=def 需要 blueprint 显式 acknowledgeNonExecuting=true，否则 blocking（reason=DEF_LAYER_NOT_EXECUTED）。",
+      "planStep": "mount.graph.<graphRef>"
+    },
+    {
+      "id": "A3",
+      "rule": "attach 命令形如 gsts assets:mounts attach <targetId> --graph <graphId> --entity --gil {gil} --write，回读必须命中 target=<id> kind=entity 且 graphs 含图 id。",
+      "planStep": "mount.graph.<graphRef>"
+    },
+    {
+      "id": "A4",
+      "rule": "verify 断言每张服务端实体图至少出现在一个 kind=entity 行；def-only 视为失败。",
+      "planStep": "verify.mountCoverage"
+    },
+    {
+      "id": "A5",
+      "rule": "蓝图给 entityRef 时必须能解析为真实 entityId（world.entities[].entityId 或 role 常量）；解析不到 fail-closed（reason=ENTITY_NOT_BOUND）。",
+      "planStep": "mount.graph.<graphRef>"
+    },
+    {
+      "id": "A6",
+      "rule": "技能图/单位状态图禁止实体挂载；必须给出 skillConfig/unitStatus 绑定，否则 blocking（reason=SKILL_BINDING_REQUIRED）。",
+      "planStep": "resources.skillBinding.<graphRef>"
+    },
+    {
+      "id": "A7",
+      "rule": "技能节点调用图挂施放者角色实体 1090519041，不得挂关卡实体；技能图（20002/20008/20010）在 mounts 中出现即为错。",
+      "planStep": "verify.mountCoverage"
+    },
+    {
+      "id": "A8",
+      "rule": "玩家 UI 图必须 def 1086324737 + 实体 1086324737..745 全挂；只挂其中一层等于收不到 whenUiControlGroupIsTriggered。",
+      "planStep": "mount.graph.<graphRef>.def.<id>"
+    },
+    {
+      "id": "A9",
+      "rule": "容量断言：单实体挂载图数 ≤10、全图挂载图数 ≤700；单图加权预算 ≤2000（域内）、原始节点 ≤3000。mounts CLI 不校验，须装配层外部断言。",
+      "planStep": "verify.nodeBudget"
+    }
+  ],
+  "realWorld": {
+    "captureDate": "2026-12-04",
+    "cases": [
+      {
+        "mapId": 1073741827,
+        "name": "提瓦特足球 v3",
+        "command": "node E:/h/genshin-ts/bin/gsts.mjs assets:mounts list --gil <map.gil>",
+        "counts": {
+          "graphs": 12,
+          "definitions": 15,
+          "entities": 25
+        },
+        "entityMounts": [
+          {
+            "target": 1094713345,
+            "graphs": [
+              1073741834
+            ],
+            "note": "关卡实体挂 aimPanel（全局 UI）"
+          },
+          {
+            "target": 1082130445,
+            "graphs": [
+              1073741826,
+              1073741835
+            ],
+            "note": "kitListen + forceKit 同实体双图"
+          },
+          {
+            "target": 1077936168,
+            "graphs": [
+              1073741828
+            ],
+            "note": "kitRender 挂球/渲染实体"
+          }
+        ],
+        "defMounts": [
+          {
+            "target": 1077936161,
+            "graphs": [
+              1073741828
+            ]
+          },
+          {
+            "target": 1077936164,
+            "graphs": [
+              1073741828
+            ]
+          }
+        ],
+        "unmounted": [
+          1082130436,
+          1082130437,
+          1082130438,
+          1082130450,
+          1073741830,
+          1073741831,
+          1073741832,
+          1073741833
+        ],
+        "interpretation": "12 图中仅 4 图实挂；kitLoop/kitStatus/kitDecision 属 20002 技能/决策通道（技能配置 body-f5），charProbe/charInit/forceTest 为工具或废弃图。证明『未挂载』不等于漏配，必须按图类型判。 另：1086324737–745 九个玩家实体 graphs=(none) ⇒ 该图当前没有任何图能接收 whenUiControlGroupTriggered；kitLoop 预算 4149（域内）即便被技能配置引用也不可用。",
+        "budget": {
+          "kitLoop": 4149,
+          "kitListen": 865,
+          "forceKit": 542,
+          "note": "加权节点预算，红线 2000；mounts CLI 不校验"
+        }
+      },
+      {
+        "mapId": 1073741850,
+        "name": "GSTS三件套验收",
+        "command": "node E:/h/genshin-ts/bin/gsts.mjs assets:mounts list --gil <map.gil>",
+        "counts": {
+          "graphs": 1,
+          "definitions": 2,
+          "entities": 11
+        },
+        "entityMounts": [],
+        "defMounts": [],
+        "unmounted": [
+          1073741825
+        ],
+        "interpretation": "图 _GSTS_game（When Entity Is Created → Print String \"boot\"）未挂任何实体：试玩零日志的根因。nodeCount=2 的图存在，不等于会运行。"
+      }
+    ]
+  },
+  "pitfalls": [
+    "只看 assets:node-graphs read 的 nodeCount>0 就宣布成功——图存在但没挂载。",
+    "只检查『graphs not mounted anywhere』——def-only 挂载不在该段，但仍不执行。",
+    "把客户端技能图挂到实体上——静默无效，执行通道是技能配置。",
+    "把监听信号挂在玩家实体——多人下按人数重复收到同一信号。",
+    "定时器捕获图挂错实体——定时器照常计时，但回调永不触发。",
+    "把 --def 当挂载用：CLI 不会同步 root5 副本，挂完零执行。",
+    "只挂玩家模板 def 或只挂一个玩家实体：UI 控件事件按玩家实体分发，九副本缺一不可。",
+    "把技能图当实体图挂关卡实体：技能节点调用事件只在施放者角色实体上触发。",
+    "给静态单位挂图：编辑器根本不给挂，CLI 挂上也永不执行。"
+  ],
+  "sources": [
+    "E:/h/genshin-ts/docs/knowledge-graph/d/d3a-节点图基础与执行流.md",
+    "E:/h/genshin-ts/docs/knowledge-graph/d/d3b-客户端图与通信.md",
+    "E:/h/genshin-ts/docs/knowledge-graph/d/d1-概念模型.md",
+    "E:/h/genshin-ts/knowledge/game-engine-knowledge/mounting-lifecycle-assets.md",
+    "E:/h/genshin-ts/src/cli/gil_graph_mounts.ts",
+    "E:/h/genshin-ts/src/cli/assets_node_graphs.ts",
+    "E:/h/genshin-ts/src/cli/assets_skill_config.ts",
+    "E:/h/genshin-ts/docs/ui-tutorial/official-guide-auxiliary-appendix.md",
+    "E:/h/teyvat-football/examples/football/ARCHITECTURE-V5.md",
+    "E:/h/teyvat-football/examples/football/gsts.fb20c-server-inject.config.ts",
+    "E:/h/teyvat-football/examples/football/gsts.fb20d-ui-inject.config.ts"
+  ]
+}

@@ -289,7 +289,7 @@ function renderWithBudget(ctx, maxLines, handoffConfig) {
     risksMax: 3,
     nextMax: handoffConfig.nextActions,
     decisionsMax: 6,
-    goalMax: 8,
+    goalMax: 10,
     constraintsMax: 8,
     feedbackMax: 3,
     evidenceMax: 4,

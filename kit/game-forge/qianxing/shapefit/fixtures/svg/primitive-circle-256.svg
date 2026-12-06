@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="256" height="256">
+<!-- captured 2026-12-04 from fogleman/primitive (MIT), command: primitive -i calib-circle.png -o out.svg -a 255 -m 4 -n 1 -r 256 -s 256 -->
+<rect x="0" y="0" width="256" height="256" fill="#040404" />
+<g transform="scale(1.000000) translate(0.5 0.5)">
+<ellipse fill="#f7f7f7" fill-opacity="1.000000" cx="64" cy="65" rx="20" ry="20" />
+</g>
+</svg>

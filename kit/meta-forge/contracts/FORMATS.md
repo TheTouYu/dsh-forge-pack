@@ -27,8 +27,8 @@
 
 ## 3. 枚举
 
-- kinds：game | app | lib | research | toolbox | toolkit | generic（兼容旧值；本仓库 kind=toolkit）
-- adapters：generic | game | app | lib | research | toolkit（缺省由 kind 推断：game→game，toolkit→toolkit，其余→generic）
+- kinds：game | app | lib | research | toolbox | toolkit | generic | qianxing（兼容旧值；本仓库 kind=toolkit）
+- adapters：generic | game | app | lib | research | toolkit | qianxing（缺省由 kind 推断：game→game，qianxing→qianxing，toolkit→toolkit，其余→generic）
 - goals.status：active | done | paused
 - tasks.status：open | claimed | done | blocked
 - feedback.status：open | triaged | planned | fixed | wontfix | duplicate
@@ -181,7 +181,8 @@ debt：{schemaVersion, items:[{id:"D-001", title, severity:"P0|P1|P2|P3", area, 
       "warnings": [{ "path": "...", "message": "..." }],
       "checks":   [{ "id": "schema-state", "ok": true, "severity": "error|warning", "detail": "..." }] }
 
-- 检查 id 约定：schema-<file>、handoff-structure、handoff-freshness、keyfiles、agents-block、feedback-refs、health-drift、kit-drift、adapter-required、acceptance-cmds、validation-evidence、experience-records、api-snapshot、budgets。
+- 检查 id 约定：schema-<file>、handoff-structure、handoff-freshness、keyfiles、agents-block、feedback-refs、health-drift、kit-drift、adapter-required、acceptance-cmds、validation-evidence、kickoff-evidence、qianxing-host、qianxing-kit、qianxing-task、experience-records、api-snapshot、budgets。
+- qianxing-host / qianxing-kit / qianxing-task（warning）：仅 adapter=qianxing 生效，其余项目 detail 标注「不适用」。规则见 §19 与 adapters/qianxing/ADAPTER.md §5：宿主未配置/不存在只 warning，hostRoot 指错目录（目录在但无宿主 CLI）才 error。
 - validation-evidence（warning）：adapter/kind 为 game|app，或存在 source=player|user 反馈时 — 规则 A：acceptance 必须含 kind=validation；规则 B（honesty）：存在 source=player|user 且 severity=high 且 status=open|triaged|planned 的反馈、同时 health.ok=true（或 health 缺失且前序检查无 error）时告警「验收假阳性风险」，不得宣称 ok；规则 C：存在 assets/ / assetkit/ / artkit/ 但缺 PROVENANCE.json 时告警素材来源未登记。
 
 ## 13. metaf.config.json（经验聚合登记，兼容 lab.config.json）
@@ -243,3 +244,28 @@ debt：{schemaVersion, items:[{id:"D-001", title, severity:"P0|P1|P2|P3", area, 
     export function validateMetafConfig(cfg) -> Result
     // Result = { ok:boolean, errors:[{path,message}], warnings:[{path,message}] }
     export function assertValid(label, result)  // 有 error 时抛 CliError（最多列 8 条）
+    export function validateQianxingConfig(cfg, filePath?) -> Result   // 见 §19
+
+## 19. qianxing.config.json（kind=qianxing 的宿主/套件配置）
+
+    { "schemaVersion": 1,
+      "name": "demo-qx",
+      "hostRoot": "",
+      "hostRootSource": "unset",
+      "suiteKit": "forge-kit",
+      "knowledgeSnapshot": {
+        "hostCommit": "4b2e262d",
+        "hostRepoHead": "93957ae5",
+        "counts": { "capabilities": 272, "limits": 162, "nodes": 558, "uiControlClasses": 12,
+                    "clientControls": 11, "luaRecipes": 18, "hostCommands": 40 }
+      },
+      "notes": "宿主路径二选一：hostRoot 或 QIANXING_HOST_ROOT/QIANXING_HOST" }
+
+- 必填：schemaVersion、name、hostRoot（字符串，可为空）、hostRootSource、suiteKit。
+- hostRoot：宿主仓库根目录；**空字符串 = 未配置（合法）**，此时 qianxing-host 给 warning 而不是 error。
+- hostRootSource：unset | env | config — 谁提供了宿主路径（env 指 QIANXING_HOST_ROOT / QIANXING_HOST）。
+- suiteKit：套件 kit 目录名（缺省 forge-kit，入口 forge-kit/bin/forge.mjs）。
+- knowledgeSnapshot：init 时的知识索引快照（hostCommit/hostRepoHead + 各知识文件条数），**不是全量数据**；完整 JSON 随套件 kit 分发，条数以套件 JSON 为准。
+- notes：可选字符串（人读说明）。
+- 校验器：validateQianxingConfig（lib/core/schema.mjs）；宿主判据：<hostRoot>/bin/gsts.mjs 或 <hostRoot>/dist/src/cli/gsts.js 至少一个存在。
+- 该文件是 adapter=qianxing 的 requiredProjectFiles（缺文件 → check error / doctor warning）。

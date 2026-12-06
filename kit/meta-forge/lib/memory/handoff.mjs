@@ -6,7 +6,7 @@ import { HANDOFF_SECTIONS } from '../core/schema.mjs';
 import {
   debtStats, findLastRetro, isoNow, journalTail, loadFeedback, loadRetros, loadTasks,
   openFeedback, parseHandoffMarkdown, readConstraints, readDecisions, readHandoffMd,
-  readHealth, severityLabel, shortStamp, sortTasks, statusLabel, taskStats
+  readHealth, severityLabel, shortStamp, sortGoals, sortTasks, statusLabel, taskStats
 } from './data.mjs';
 
 export const help = `metaf handoff · 生成/校验交接包（HANDOFF.md + HANDOFF.json）
@@ -69,7 +69,7 @@ function buildModel(ctx) {
       dirty: ctx.git.dirty,
       lastCommits: ctx.git.lastCommits(5)
     },
-    goals: Array.isArray(state.goals) ? state.goals : [],
+    goals: sortGoals(state.goals),
     nextActions: Array.isArray(state.nextActions) ? state.nextActions.map(String) : [],
     knownRisks: Array.isArray(state.knownRisks) ? state.knownRisks.map(String) : [],
     evidence: Array.isArray(state.evidence) ? state.evidence : [],
@@ -122,6 +122,7 @@ function buildSections(model, level) {
   const s2 = heading(HANDOFF_SECTIONS[2]);
   const goalLimit = level > 0 ? 5 : 8;
   if (!model.goals.length) push(s2, ['（state.goals 为空）']);
+  // model.goals 已按 sortGoals 排好（active 优先、priority 升序）：截断不会把当前主线挤掉。
   model.goals.slice(0, goalLimit).forEach((goal, index) => {
     push(s2, [(index + 1) + '. [' + statusLabel(goal.status) + '] ' + goal.id + ' ' + goal.title + (goal.priority ? '（P' + goal.priority + '）' : '')]);
   });

@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "game": {
+    "id": "four-graph-football-demo",
+    "name": "四图协作示例（足球模式）",
+    "description": "按 E:/h/teyvat-football v5 的真实形态做的多图挂载示例：逻辑(关卡实体) / 输入(球) / 渲染(球) / UI(玩家模板+九副本) + 一张技能图(配置绑定，不挂实体)。",
+    "source": {
+      "dir": "examples/qianxing/multi",
+      "kind": "demo"
+    }
+  },
+  "target": {
+    "platform": "qianxing",
+    "editorVersion": "7.2",
+    "mode": "超限模式",
+    "players": 2
+  },
+  "scenes": [
+    {
+      "id": "field",
+      "name": "球场",
+      "description": "四图协作示例场景：球实体同时挂输入与渲染两张图。",
+      "terrain": {
+        "style": "白盒",
+        "size": [
+          64,
+          64
+        ],
+        "notes": "白盒验收"
+      },
+      "entities": [
+        {
+          "id": "ball",
+          "name": "球",
+          "category": "物件",
+          "position": {
+            "x": 0,
+            "y": 1,
+            "z": 0
+          },
+          "rotationY": 0,
+          "scale": 1,
+          "components": [],
+          "nodeGraphIds": [
+            "input",
+            "render"
+          ],
+          "variables": [
+            {
+              "name": "pos",
+              "type": "三维向量",
+              "value": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+              },
+              "scope": "自定义变量"
+            }
+          ],
+          "tags": [],
+          "notes": "多图同实体：input 与 render 按挂载顺序追加到同一个 type 3 槽。"
+        }
+      ]
+    }
+  ],
+  "templates": [],
+  "combat": {
+    "factions": [],
+    "abilities": [],
+    "unitStates": [],
+    "skills": []
+  },
+  "nodeGraphs": [
+    {
+      "id": "logic",
+      "name": "逻辑层·状态仲裁",
+      "kind": "实体节点图",
+      "side": "server",
+      "graphId": 1073741825,
+      "host": {
+        "kind": "entity",
+        "role": "level",
+        "mount": "关卡实体 1094713345：全局流程只执行一次；监听信号/玩家退出也只在这里收"
+      },
+      "variables": [
+        {
+          "name": "state",
+          "type": "整数",
+          "value": 0,
+          "exposed": false
+        }
+      ],
+      "nodes": [
+        {
+          "key": "on-created",
+          "identifier": "Trigger.Entity_Related.On_Created",
+          "id": 1,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "pinValues": {}
+        },
+        {
+          "key": "log",
+          "identifier": "Execution.Common_Node.Print",
+          "id": 2,
+          "position": {
+            "x": 240,
+            "y": 0
+          },
+          "pinValues": {
+            "字符串": "logic-boot"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "kind": "flow",
+          "from": {
+            "node": "on-created",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "log",
+            "pin": "流程输入"
+          }
+        }
+      ],
+      "dsl": ""
+    },
+    {
+      "id": "input",
+      "name": "输入层·玩家操作",
+      "kind": "实体节点图",
+      "side": "server",
+      "graphId": 1073741826,
+      "host": {
+        "kind": "entity",
+        "entityRef": "ball",
+        "mount": "球实体：选项卡/输入事件属于该实体"
+      },
+      "variables": [],
+      "nodes": [
+        {
+          "key": "on-signal",
+          "identifier": "Trigger.Signal.On_Signal",
+          "id": 1,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "pinValues": {
+            "信号名": "ball_impulse"
+          }
+        },
+        {
+          "key": "log",
+          "identifier": "Execution.Common_Node.Print",
+          "id": 2,
+          "position": {
+            "x": 240,
+            "y": 0
+          },
+          "pinValues": {
+            "字符串": "impulse"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "kind": "flow",
+          "from": {
+            "node": "on-signal",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "log",
+            "pin": "流程输入"
+          }
+        }
+      ],
+      "dsl": ""
+    },
+    {
+      "id": "render",
+      "name": "渲染层·只读黑板",
+      "kind": "实体节点图",
+      "side": "server",
+      "graphId": 1073741829,
+      "host": {
+        "kind": "entity",
+        "entityRef": "ball",
+        "mount": "球实体：与 input/logic 同实体多图，按挂载顺序追加"
+      },
+      "variables": [],
+      "nodes": [
+        {
+          "key": "on-created",
+          "identifier": "Trigger.Entity_Related.On_Created",
+          "id": 1,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "pinValues": {}
+        },
+        {
+          "key": "log",
+          "identifier": "Execution.Common_Node.Print",
+          "id": 2,
+          "position": {
+            "x": 240,
+            "y": 0
+          },
+          "pinValues": {
+            "字符串": "render-boot"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "kind": "flow",
+          "from": {
+            "node": "on-created",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "log",
+            "pin": "流程输入"
+          }
+        }
+      ],
+      "dsl": ""
+    },
+    {
+      "id": "hud",
+      "name": "UI 层·控件事件",
+      "kind": "实体节点图",
+      "side": "server",
+      "graphId": 1073741830,
+      "host": {
+        "kind": "player",
+        "role": "player",
+        "mount": "玩家模板 def 1086324737 + 玩家实体九副本 1086324737..745：UI 控件组事件只有玩家图收得到"
+      },
+      "variables": [],
+      "nodes": [
+        {
+          "key": "on-created",
+          "identifier": "Trigger.Entity_Related.On_Created",
+          "id": 1,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "pinValues": {}
+        },
+        {
+          "key": "log",
+          "identifier": "Execution.Common_Node.Print",
+          "id": 2,
+          "position": {
+            "x": 240,
+            "y": 0
+          },
+          "pinValues": {
+            "字符串": "hud-boot"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "kind": "flow",
+          "from": {
+            "node": "on-created",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "log",
+            "pin": "流程输入"
+          }
+        }
+      ],
+      "dsl": ""
+    },
+    {
+      "id": "dash",
+      "name": "客户端技能图·冲刺",
+      "kind": "技能节点图",
+      "side": "client",
+      "graphId": 1082130433,
+      "executionChannel": "skill-config",
+      "host": {
+        "kind": "skill",
+        "mount": "技能配置 body-f5 绑定；不挂实体（挂实体会被 validate/plan 判错）"
+      },
+      "variables": [],
+      "nodes": [],
+      "connections": [],
+      "dsl": ""
+    }
+  ],
+  "ui": [],
+  "content": {},
+  "assets": [],
+  "limits": {
+    "estimates": {},
+    "warnings": []
+  },
+  "coverage": {
+    "supported": [],
+    "approximated": [],
+    "unsupported": [],
+    "score": 0
+  },
+  "buildSteps": [],
+  "world": {
+    "map": {
+      "mode": "reuse",
+      "mapId": 1073741827
+    },
+    "entities": [
+      {
+        "id": "ball",
+        "name": "球",
+        "entityId": 1077936135,
+        "prefabRef": "ball"
+      }
+    ]
+  },
+  "resources": {
+    "levelVariables": [
+      {
+        "name": "goalCount",
+        "type": "int",
+        "default": 0
+      }
+    ],
+    "customVariables": [
+      {
+        "entityRef": "ball",
+        "name": "pos",
+        "type": "vec3"
+      },
+      {
+        "entityRef": "ball",
+        "name": "vel",
+        "type": "vec3"
+      },
+      {
+        "entityRef": "ball",
+        "name": "state",
+        "type": "int",
+        "default": 0
+      }
+    ],
+    "signals": [
+      {
+        "name": "ball_impulse",
+        "params": [
+          {
+            "name": "vel",
+            "type": "vec3"
+          },
+          {
+            "name": "mode",
+            "type": "int"
+          }
+        ]
+      },
+      {
+        "name": "state_changed",
+        "params": [
+          {
+            "name": "prev",
+            "type": "int"
+          },
+          {
+            "name": "next",
+            "type": "int"
+          }
+        ]
+      },
+      {
+        "name": "render_now",
+        "params": []
+      }
+    ]
+  },
+  "host": {
+    "toolchain": "xgenshin-ts",
+    "inject": {
+      "gameRegion": "China",
+      "playerId": 110170759,
+      "mapId": 1073741827,
+      "nodeGraphId": 1073741825
+    }
+  }
+}

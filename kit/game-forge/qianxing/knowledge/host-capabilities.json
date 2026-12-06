@@ -1,0 +1,1025 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "game-forge/qianxing/host（qx-host，任务卡 T-20261204-07）",
+  "generatedAt": "2026-12-04",
+  "hostCommit": "4b2e262d",
+  "hostRoot": "E:/h/genshin-ts",
+  "purpose": "宿主 xgenshin-ts 能力面 + 11 类客户端控件支持矩阵 + 当前真实缺口。供 generate/ 规划命令、manual/ 生成手工步骤、pipeline 校验使用；不是官方文档替身。",
+  "host": {
+    "repo": "https://github.com/TheTouYu/genshin-ts",
+    "forkOf": "https://github.com/josStorer/genshin-ts",
+    "npmPackage": "genshin-ts",
+    "localPath": "E:/h/genshin-ts",
+    "branch": "master",
+    "commit": "4b2e262d",
+    "commitFull": "4b2e262d46af25e38bca808bd2b747bc518957d8",
+    "commitDate": "2026-12-02T17:40:36+08:00",
+    "version": "0.2.0",
+    "built": true,
+    "builtNote": "4b2e262d 在 Windows 本机只读核对：bin/gsts.mjs 与 dist/src/cli/gsts.js 均存在（2026-12-04）；未重跑 npm ci/npm run build",
+    "buildCommand": "cd E:/h/genshin-ts && npm ci && npm run build（本次未执行）",
+    "dispatcher": "node <xgenshin-ts>/bin/gsts.mjs -c <gsts.config.ts> [--noinject]",
+    "gstsBin": "bin/gsts.mjs",
+    "distEntry": "dist/src/cli/gsts.js",
+    "commandsSource": "src/cli/gsts.ts（program.command 注册，行号按 4b2e262d 重取）",
+    "commands": [
+      {
+        "name": "dev",
+        "sourceLine": 1827
+      },
+      {
+        "name": "maps",
+        "sourceLine": 1835
+      },
+      {
+        "name": "maps:rename",
+        "sourceLine": 1848
+      },
+      {
+        "name": "maps:create",
+        "sourceLine": 1858
+      },
+      {
+        "name": "maps:init",
+        "sourceLine": 1868
+      },
+      {
+        "name": "maps:clone",
+        "sourceLine": 1881
+      },
+      {
+        "name": "maps:resync",
+        "sourceLine": 1892
+      },
+      {
+        "name": "assets:static-assemblies",
+        "sourceLine": 1901
+      },
+      {
+        "name": "assets:library-inject",
+        "sourceLine": 1926
+      },
+      {
+        "name": "assets:entities",
+        "sourceLine": 1944
+      },
+      {
+        "name": "assets:terrain",
+        "sourceLine": 1963
+      },
+      {
+        "name": "assets:ui",
+        "sourceLine": 1986
+      },
+      {
+        "name": "assets:scripts",
+        "sourceLine": 2009
+      },
+      {
+        "name": "sim:import",
+        "sourceLine": 2029
+      },
+      {
+        "name": "client:sim",
+        "sourceLine": 2044
+      },
+      {
+        "name": "assets:level-variables",
+        "sourceLine": 2055
+      },
+      {
+        "name": "assets:prefabs",
+        "sourceLine": 2077
+      },
+      {
+        "name": "assets:creations",
+        "sourceLine": 2097
+      },
+      {
+        "name": "assets:factions",
+        "sourceLine": 2118
+      },
+      {
+        "name": "assets:achievements",
+        "sourceLine": 2139
+      },
+      {
+        "name": "assets:gadgets",
+        "sourceLine": 2163
+      },
+      {
+        "name": "assets:resources",
+        "sourceLine": 2175
+      },
+      {
+        "name": "assets:aux",
+        "sourceLine": 2194
+      },
+      {
+        "name": "assets:mounts",
+        "sourceLine": 2214
+      },
+      {
+        "name": "assets:node-graphs",
+        "sourceLine": 2234
+      },
+      {
+        "name": "assets:skill-config",
+        "sourceLine": 2253
+      },
+      {
+        "name": "assets:unit-status",
+        "sourceLine": 2271
+      },
+      {
+        "name": "assets:skill-variables",
+        "sourceLine": 2289
+      },
+      {
+        "name": "assets:global-timers",
+        "sourceLine": 2305
+      },
+      {
+        "name": "assets:structs",
+        "sourceLine": 2323
+      },
+      {
+        "name": "assets:signals",
+        "sourceLine": 2343
+      },
+      {
+        "name": "assets:custom-variables",
+        "sourceLine": 2359
+      },
+      {
+        "name": "variables:verify",
+        "sourceLine": 2369
+      },
+      {
+        "name": "image:import",
+        "sourceLine": 2382
+      },
+      {
+        "name": "image:export",
+        "sourceLine": 2392
+      },
+      {
+        "name": "image:serve",
+        "sourceLine": 2402
+      },
+      {
+        "name": "image:games",
+        "sourceLine": 2412
+      },
+      {
+        "name": "image:inject",
+        "sourceLine": 2422
+      },
+      {
+        "name": "open",
+        "sourceLine": 2432
+      },
+      {
+        "name": "help",
+        "sourceLine": 2441
+      }
+    ],
+    "assetsCommands": [
+      {
+        "name": "assets:static-assemblies",
+        "sourceLine": 1901
+      },
+      {
+        "name": "assets:library-inject",
+        "sourceLine": 1926
+      },
+      {
+        "name": "assets:entities",
+        "sourceLine": 1944
+      },
+      {
+        "name": "assets:terrain",
+        "sourceLine": 1963
+      },
+      {
+        "name": "assets:ui",
+        "sourceLine": 1986
+      },
+      {
+        "name": "assets:scripts",
+        "sourceLine": 2009
+      },
+      {
+        "name": "assets:level-variables",
+        "sourceLine": 2055
+      },
+      {
+        "name": "assets:prefabs",
+        "sourceLine": 2077
+      },
+      {
+        "name": "assets:creations",
+        "sourceLine": 2097
+      },
+      {
+        "name": "assets:factions",
+        "sourceLine": 2118
+      },
+      {
+        "name": "assets:achievements",
+        "sourceLine": 2139
+      },
+      {
+        "name": "assets:gadgets",
+        "sourceLine": 2163
+      },
+      {
+        "name": "assets:resources",
+        "sourceLine": 2175
+      },
+      {
+        "name": "assets:aux",
+        "sourceLine": 2194
+      },
+      {
+        "name": "assets:mounts",
+        "sourceLine": 2214
+      },
+      {
+        "name": "assets:node-graphs",
+        "sourceLine": 2234
+      },
+      {
+        "name": "assets:skill-config",
+        "sourceLine": 2253
+      },
+      {
+        "name": "assets:unit-status",
+        "sourceLine": 2271
+      },
+      {
+        "name": "assets:skill-variables",
+        "sourceLine": 2289
+      },
+      {
+        "name": "assets:global-timers",
+        "sourceLine": 2305
+      },
+      {
+        "name": "assets:structs",
+        "sourceLine": 2323
+      },
+      {
+        "name": "assets:signals",
+        "sourceLine": 2343
+      },
+      {
+        "name": "assets:custom-variables",
+        "sourceLine": 2359
+      }
+    ],
+    "buildEvidence": {
+      "command": "npm ci --no-audit --no-fund && npm run build",
+      "npmCiSeconds": 7,
+      "buildSeconds": 123,
+      "distEntryBytes": 88879,
+      "node": "v24.22.1",
+      "date": "2026-12-04",
+      "legacy": true,
+      "legacyReason": "065966a4 于 2026-12-04 在 Linux 机器上的构建证据；4b2e262d 只读核对，未重跑构建"
+    },
+    "e2eEvidence": {
+      "date": "2026-12-04",
+      "steps": [
+        "detect: found=true built=true commit=065966a4 version=0.2.0 commands=40",
+        "createProject: 8 files，含 gsts.compile.config.ts（无 inject）",
+        "compileProject: ok=true 8.7s，configUsed=gsts.compile.config.ts，产物 dist/src/index.gia(382B)+index.gs.ts+index.json（宿主日志 [ok] .gia (id=1073741825)）",
+        "validateArtifacts: ok=true missing=[]",
+        "injectProject: 结构化失败 reason=compile-failed（Linux 无游戏安装：LOCALAPPDATA not found；注入需 Windows/WSL + 游戏安装）"
+      ],
+      "compileSeconds": 8.7,
+      "giaBytes": 382,
+      "graphId": 1073741825,
+      "testFlags": "可选测试 QIANXING_TEST_REAL_HOST=1 时真实 E2E 通过（6.45s）",
+      "injectNote": "本机为 Android proot/Linux，无原神安装目录：注入路径按宿主部署前提返回结构化错误，不是本模块回归；Windows/WSL 上补验收。",
+      "legacy": true,
+      "legacyReason": "065966a4 时代的真实 CLI 编译 E2E 证据；4b2e262d 未重跑（本任务只读宿主）"
+    },
+    "commandCount": 40,
+    "assetsCommandCount": 23,
+    "previousCommit": "065966a4",
+    "hostRoot": "E:/h/genshin-ts",
+    "probedAt": "2026-12-04T13:55:00+08:00"
+  },
+  "clientControls": [
+    {
+      "control": "容器节点",
+      "officialName": "ContainerControl",
+      "officialDoc": {
+        "docId": "mh3qqq9xc102",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh3qqq9xc102",
+        "title": "容器节点控件",
+        "corpusPath": "research/qianxing-docs/client/mh3qqq9xc102_容器节点控件.md"
+      },
+      "hostKind": "client-container",
+      "typeCode": 91,
+      "note": "CLI 侧 create --type client-container 造「容器组(f502=23+82)+容器节点(86+91)」两件套；运行时脚本类名 ContainerControl。",
+      "hostCreateCommand": "gsts assets:ui create --type client-container --on layout:<布局ID|名称> [--id <新ID>] [--name <名>]",
+      "hostSupport": "supported",
+      "hostSupportDetail": "容器两件套 create 已实现（缺 fam 87/88 根时先预检：有 --system-donor 则补根，否则 fail-closed）；容器子树 discover/instantiate/save-template 已实现；单控件属性编辑不覆盖容器字段。",
+      "evidence": [
+        "ui/src/client-kinds.ts:20 (91: 'client-container-node')；容器组判别=15+23+82（src 注释 2026-10-23 hl 差分）",
+        "ui/src/create-donors-client-container.ts:41,57（模板组/布局实例 donor）",
+        "src/cli/assets_ui.ts:1127-1210（create --type client-container 两件套 + 候选降级 dry-run/--write --yes）",
+        "src/cli/assets_ui_container.ts:1-20（discover / instantiate / save-template 三命令）",
+        "src/cli/assets_ui.ts:1127-1163（create 前 clientUiRootStatus + ensureClientUiHierarchyRoots）"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "ContainerControl 脚本 API 由本模块 Lua 生成器按官方文档输出；宿主不生成/校验"
+      },
+      "ourPlan": "generate/clientui.mjs 输出控件树 controls.json + mapping.md（容器节点 ID 占位→编辑器回填）；宿主 create 容器；模板批量优先走 assets:ui container save-template/instantiate；前置校验 ClientUI 层级根（fam 87/88）存在，缺失时降级为手工导入手册步骤。"
+    },
+    {
+      "control": "文本框",
+      "officialName": "TextBoxControl",
+      "officialDoc": {
+        "docId": "mhnltrr3g966",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhnltrr3g966",
+        "title": "文本框界面控件",
+        "corpusPath": "research/qianxing-docs/official/guide/mhnltrr3g966_文本框界面控件.md"
+      },
+      "hostKind": "client-textbox",
+      "typeCode": 84,
+      "hostCreateCommand": "gsts assets:ui create --type client-textbox --on container:<容器节点ID> [--name <名>] [--id <新ID>]",
+      "hostSupport": "partial",
+      "hostSupportDetail": "默认形态 create 支持（字节 donor）；文本/字号/颜色/对齐/手柄导航等属性由通用 update 面覆盖不全，需真机验收或编辑器手工。",
+      "evidence": [
+        "ui/src/client-kinds.ts:17 (84: 'client-textbox')",
+        "ui/src/create.ts:870-882（CLIENT_CONTROL_KINDS，10 类；容器组另有 donor）",
+        "ui/src/create-donors-client-controls.ts:98（donor）",
+        "src/cli/assets_ui.ts:1065-1121（create --type client-<kind> --on container:<id>）"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "Lua: TextBoxControl 文本/颜色/可见性/手柄导航；官方 mhtakr07vej4"
+      },
+      "ourPlan": "GF 生成控件树 + Lua 引用 index id；create 用宿主默认形态，属性写 mapping.md 手工清单；Lua 侧封装 SetText/颜色/对齐等调用（知识库 client-api.json 背书）。"
+    },
+    {
+      "control": "文本视窗",
+      "officialName": "TextWindowControl",
+      "officialDoc": {
+        "docId": "mhv38jig94kk",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhv38jig94kk",
+        "title": "文本视窗控件",
+        "corpusPath": "research/qianxing-docs/client/mhv38jig94kk_文本视窗控件.md"
+      },
+      "hostKind": "client-textwindow",
+      "typeCode": 94,
+      "hostCreateCommand": "gsts assets:ui create --type client-textwindow --on container:<容器节点ID> [--name <名>]",
+      "hostSupport": "partial",
+      "hostSupportDetail": "默认形态 create 支持；滚动区域/滚动条等视窗参数宿主 create 未覆盖。",
+      "evidence": [
+        "ui/src/client-kinds.ts:22 (94: 'client-textwindow')",
+        "ui/src/create.ts:870-882（CLIENT_CONTROL_KINDS，10 类；容器组另有 donor）",
+        "ui/src/create-donors-client-controls.ts:58（donor）",
+        "src/cli/assets_ui.ts:1065-1121"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "Lua: TextWindowControl 滚动/文本；官方 mhtakr07vej4"
+      },
+      "ourPlan": "生成文本视窗控件 + 滚动参数手工步骤；Lua 生成器输出文本替换/滚动到底等调用；缺宿主 update 命令前不承诺自动化。"
+    },
+    {
+      "control": "图片",
+      "officialName": "ImageControl",
+      "officialDoc": {
+        "docId": "mh2oih9jou22",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2oih9jou22",
+        "title": "图片控件",
+        "corpusPath": "research/qianxing-docs/official/guide/mh2oih9jou22_图片控件.md"
+      },
+      "hostKind": "client-image",
+      "typeCode": 96,
+      "hostCreateCommand": "gsts assets:ui create --type client-image --on container:<容器节点ID> [--name <名>]",
+      "hostSupport": "partial",
+      "hostSupportDetail": "默认形态 create 支持；素材库/遮罩/手柄导航等属性需手工。",
+      "evidence": [
+        "ui/src/client-kinds.ts:24 (96: 'client-image')",
+        "ui/src/create.ts:870-882（CLIENT_CONTROL_KINDS，10 类；容器组另有 donor）",
+        "ui/src/create-donors-client-controls.ts:42（donor）",
+        "src/cli/assets_ui.ts:1065-1121"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "Lua: ImageControl 素材/可见性；官方 mhtakr07vej4"
+      },
+      "ourPlan": "资产计划（generate/asset-plan.mjs）列出 2D 图标→千星素材需求；控件 create 后用 mapping.md 指定素材；Lua 侧仅做显隐/换图调用。"
+    },
+    {
+      "control": "界面动效",
+      "officialName": "UIAnimationControl",
+      "officialDoc": {
+        "docId": "mh2iyk9fa4gy",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2iyk9fa4gy",
+        "title": "界面动效控件",
+        "corpusPath": "research/qianxing-docs/official/guide/mh2iyk9fa4gy_界面动效控件.md"
+      },
+      "hostKind": "client-animation",
+      "typeCode": 98,
+      "hostCreateCommand": "gsts assets:ui create --type client-animation --on container:<容器节点ID> [--name <名>]",
+      "hostSupport": "partial",
+      "hostSupportDetail": "默认形态 create 支持；动效资源绑定/播放参数不在 create 面，且宿主无 Tween 生成校验。",
+      "evidence": [
+        "ui/src/client-kinds.ts:26 (98: 'client-animation')",
+        "ui/src/create.ts:870-882（CLIENT_CONTROL_KINDS，10 类；容器组另有 donor）",
+        "ui/src/create-donors-client-controls.ts:34（donor）",
+        "src/cli/assets_ui.ts:1065-1121"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "Lua: UIAnimationControl + 宿主无关 Tween/TweenSequence（官方 mhtakr07vej4）"
+      },
+      "ourPlan": "Lua 生成器输出动效播放调用 + 补间封装（官方 EaseType 白名单）；控件属性（动效资源）手工；不依赖宿主生成。"
+    },
+    {
+      "control": "全屏界面动效",
+      "officialName": "FullscreenUIAnimationControl",
+      "officialDoc": {
+        "docId": "mhbn4i09l5ns",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhbn4i09l5ns",
+        "title": "全屏界面动效控件",
+        "corpusPath": "research/qianxing-docs/official/guide/mhbn4i09l5ns_全屏界面动效控件.md"
+      },
+      "hostKind": "client-fullscreen-animation",
+      "typeCode": 99,
+      "hostCreateCommand": "gsts assets:ui create --type client-fullscreen-animation --on container:<容器节点ID> [--name <名>]",
+      "hostSupport": "partial",
+      "hostSupportDetail": "默认形态 create 支持；全屏动效资源/播放控制需手工；宿主无 Tween 面。",
+      "evidence": [
+        "ui/src/client-kinds.ts:27 (99: 'client-fullscreen-animation')",
+        "ui/src/create.ts:870-882（CLIENT_CONTROL_KINDS，10 类；容器组另有 donor）",
+        "ui/src/create-donors-client-controls.ts:26（donor）",
+        "src/cli/assets_ui.ts:1065-1121"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "Lua: FullscreenUIAnimationControl；官方 mhtakr07vej4"
+      },
+      "ourPlan": "同界面动效：Lua 生成播放/停止调用；资源与开关参数手工步骤；作为演出层的可选增强。"
+    },
+    {
+      "control": "预设按钮",
+      "officialName": "PresetButton",
+      "officialDoc": {
+        "docId": "mhdbkf04v6y8",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhdbkf04v6y8",
+        "title": "预设按钮控件",
+        "corpusPath": "research/qianxing-docs/client/mhdbkf04v6y8_预设按钮控件.md"
+      },
+      "hostKind": "client-button",
+      "typeCode": 93,
+      "hostCreateCommand": "gsts assets:ui create --type client-button --on container:<容器节点ID> [--name <名>]",
+      "hostSupport": "partial",
+      "hostSupportDetail": "默认形态 create 支持；四态图标+显示文本等按钮属性 create 未覆盖（需手工）。",
+      "evidence": [
+        "ui/src/client-kinds.ts:23 (93: 'client-button')",
+        "ui/src/create.ts:870-882（CLIENT_CONTROL_KINDS，10 类；容器组另有 donor）",
+        "ui/src/create-donors-client-controls.ts:66（donor）",
+        "src/cli/assets_ui.ts:1065-1121"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "Lua: PresetButton 状态/回调；官方 mhtakr07vej4"
+      },
+      "ourPlan": "控件树生成按钮节点 + Lua 注册点击回调（SetOnClick/AddKeyEventListener 类调用按知识库）；四态图标/文本列入手工清单。"
+    },
+    {
+      "control": "按键提示",
+      "officialName": "UIKeyHintControl",
+      "officialDoc": {
+        "docId": "mh265urgupye",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh265urgupye",
+        "title": "按键提示控件",
+        "corpusPath": "research/qianxing-docs/client/mh265urgupye_按键提示控件.md"
+      },
+      "hostKind": "client-keyhint",
+      "typeCode": 95,
+      "hostCreateCommand": "gsts assets:ui create --type client-keyhint --on container:<容器节点ID> [--name <名>]",
+      "hostSupport": "partial",
+      "hostSupportDetail": "默认形态 create 支持；PC/键鼠/手柄快捷键映射属性需手工。",
+      "evidence": [
+        "ui/src/client-kinds.ts:25 (95: 'client-keyhint')",
+        "ui/src/create.ts:870-882（CLIENT_CONTROL_KINDS，10 类；容器组另有 donor）",
+        "ui/src/create-donors-client-controls.ts:50（donor）",
+        "src/cli/assets_ui.ts:1065-1121"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "Lua: UIKeyHintControl；官方 mhtakr07vej4"
+      },
+      "ourPlan": "按输入方案（PC/手柄）生成按键提示控件 + 手工键位映射表；Lua 仅控制显隐。"
+    },
+    {
+      "control": "光标检测区域",
+      "officialName": "CursorEventArea",
+      "officialDoc": {
+        "docId": "mhd4fxr5v6la",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhd4fxr5v6la",
+        "title": "光标检测区域控件",
+        "corpusPath": "research/qianxing-docs/client/mhd4fxr5v6la_光标检测区域控件.md"
+      },
+      "hostKind": "client-cursor-area",
+      "typeCode": 85,
+      "hostCreateCommand": "gsts assets:ui create --type client-cursor-area --on container:<容器节点ID> [--name <名>]",
+      "hostSupport": "partial",
+      "hostSupportDetail": "默认形态 create 支持；检测区域几何/穿透开关等属性需手工。",
+      "evidence": [
+        "ui/src/client-kinds.ts:18 (85: 'client-cursor-area')",
+        "ui/src/create.ts:870-882（CLIENT_CONTROL_KINDS，10 类；容器组另有 donor）",
+        "ui/src/create-donors-client-controls.ts:90（donor）",
+        "src/cli/assets_ui.ts:1065-1121"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "Lua: CursorEventArea 光标进出事件；官方 mhtakr07vej4"
+      },
+      "ourPlan": "GF 的 2D 鼠标/触摸交互映射到光标检测区域 + Lua 事件回调；区域几何手工校准。"
+    },
+    {
+      "control": "网格视窗",
+      "officialName": "GridScrollerControl",
+      "officialDoc": {
+        "docId": "mhfkrr0i7gds",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhfkrr0i7gds",
+        "title": "网格视窗控件",
+        "corpusPath": "research/qianxing-docs/client/mhfkrr0i7gds_网格视窗控件.md"
+      },
+      "hostKind": "client-grid",
+      "typeCode": 92,
+      "hostCreateCommand": "gsts assets:ui create --type client-grid --on container:<容器节点ID> [--name <名>]",
+      "hostSupport": "partial",
+      "hostSupportDetail": "默认形态 create 支持；行列数/单元格/滚动参数需手工。",
+      "evidence": [
+        "ui/src/client-kinds.ts:21 (92: 'client-grid')",
+        "ui/src/create.ts:870-882（CLIENT_CONTROL_KINDS，10 类；容器组另有 donor）",
+        "ui/src/create-donors-client-controls.ts:74（donor）",
+        "src/cli/assets_ui.ts:1065-1121"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "Lua: GridScrollerControl 列表数据/选中；官方 mhtakr07vej4"
+      },
+      "ourPlan": "背包/商店/成就列表 → 网格视窗 + Lua 数据绑定；行列入 mapping.md 手工参数；Lua 生成器给列表刷新调用。"
+    },
+    {
+      "control": "模板引用控件",
+      "officialName": "ReferenceControl",
+      "officialDoc": {
+        "docId": "mhucb6reudwm",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhucb6reudwm",
+        "title": "模板引用控件",
+        "corpusPath": "research/qianxing-docs/client/mhucb6reudwm_模板引用控件.md"
+      },
+      "hostKind": "client-reference",
+      "typeCode": 89,
+      "hostCreateCommand": "gsts assets:ui create --type client-reference --on container:<容器节点ID> [--name <名>]",
+      "hostSupport": "partial",
+      "hostSupportDetail": "默认形态 create 支持；引用目标模板/预览参数需手工；客户端控件模板（which=70）可由 sim:import --apply 导入，模板内批量仍缺（见 designGaps）。",
+      "evidence": [
+        "ui/src/client-kinds.ts:19 (89: 'client-reference')",
+        "ui/src/create.ts:870-882（CLIENT_CONTROL_KINDS，10 类；容器组另有 donor）",
+        "ui/src/create-donors-client-controls.ts:82（donor）",
+        "src/cli/assets_ui.ts:1065-1121"
+      ],
+      "runtimeApi": {
+        "generatedByHost": false,
+        "note": "Lua: ReferenceControl；官方 mhtakr07vej4"
+      },
+      "ourPlan": "复用布局（HUD/背包面板）时生成模板引用控件 + 引用目标手工清单；与 container save-template 组合，模板缺失时降级为整树复制。"
+    }
+  ],
+  "propertyCoverage": {
+    "status": "partial",
+    "summary": "create 面覆盖 11 类默认形态与 --id/--name；update 通用分支（name/content/position/size）面向 root9 记录、不按 kind 拒绝，但 client-* 字段形态未验证； --font-size/--align 只放行 textbox/input-box/message-queue，client-* 的结构化字段（四态图标/行列/动效资源/键位/素材）仍无 CLI 参数，且 client-* 未做真机验收。",
+    "create": {
+      "supportedArgs": [
+        "--type",
+        "--on",
+        "--id",
+        "--name"
+      ],
+      "evidence": [
+        "src/cli/assets_ui.ts:1065-1121（client-<kind>：仅 kind/surface/id/name）",
+        "src/cli/assets_ui.ts:1127-1210（client-container：surface/id/name + 87/88 根预检）",
+        "src/cli/assets_ui.ts:122-183（usage：create 侧 --text/--color/--font-size fail-closed；update 侧通用）"
+      ]
+    },
+    "update": {
+      "declaredArgs": [
+        "--name",
+        "--text",
+        "--content",
+        "--position",
+        "--size",
+        "--color",
+        "--font-size",
+        "--align",
+        "--asset"
+      ],
+      "restrictions": [
+        "src/cli/assets_ui.ts:1451-1465：--font-size/--align 限定 kind=textbox/input-box/message-queue（client-textbox 不在放行名单）",
+        "src/cli/gil_ui.ts:525-570：updateUiControl 通用分支在 root9 记录上直接改 name/content/position/size，不按 kind 拒绝——但 client-* 字段形态未验证，不能据此承诺属性写回",
+        "预设按钮四态、网格行列、动效资源、模板引用目标、键位映射等结构化属性在 CLI 无参数"
+      ],
+      "evidence": [
+        "src/cli/assets_ui.ts:1449-1520",
+        "src/cli/gil_ui.ts:525-570",
+        "ui/mappings.md §0 通用属性"
+      ]
+    },
+    "mustManual": [
+      "文本字号/颜色/对齐（client-textbox 不在 --font-size/--align 放行名单）",
+      "预设按钮四态图标+文本、网格行列/单元格、动效资源绑定、模板引用目标、键位映射、视窗滚动参数",
+      "position/size 走 update 通用分支仅代码路径成立，客户端控件真机验收前仍列手工核对"
+    ],
+    "ourPlan": "generate/clientui.mjs 输出 controls.json + mapping.md（手工属性清单 + 编辑器路径）；宿主 update 面扩展后由 planClientUiCommands 增加 edit 阶段。"
+  },
+  "templateBatch": {
+    "status": "partial",
+    "supported": [
+      "assets:ui container discover：从已导入地图发现容器模板子树（组→节点→全部子控件）",
+      "assets:ui container instantiate：容器模板整棵子树复制成布局实例（布局 f503 追加 + 模板 f14 实例列表 + 脚本挂载随记录复制）",
+      "assets:ui container save-template：实例复制成容器模板（实例 f13 改指新模板 + 同名去重）",
+      "sim:import --apply：导入 GIA which=70 客户端控件模板（模板组 + 容器节点 + 各控件模板），并做脚本 GUID 重映射与 root9 不变量自检（src/cli/sim_import.ts:521,744-860,979）"
+    ],
+    "missing": [
+      "模板内批量创建多控件（一次 CLI 调用 / 模板子树一次装配）",
+      "模板↔实例批量同步的失败回滚与幂等验收（container save-template 已做同名去重）",
+      "客户端控件属性随模板批量下发（与 propertyCoverage 同一缺口）"
+    ],
+    "preconditions": [
+      "地图必须已有 ClientUI 层级根（fam 87/88）：maps:init 会补齐，client-container create 会预检，sim:import --apply 需 --root-donor，container instantiate 缺根默认 fail-closed（编辑器打开会自建并丢弃子树）",
+      "新建 root9 记录 ID 必须 >= 1073742500（CONTAINER_SAFE_ID_FLOOR）",
+      "空容器节点必须带占位子控件 gsts_anchor（1×1、-2000,-2000），否则编辑器保存会剪掉导致挂载丢失",
+      "模板/容器/子控件数量与 ID 不写死，全部从 root9 记录推导（ui/src/container-subtree.ts）"
+    ],
+    "evidence": [
+      "src/cli/assets_ui_container.ts:1-20,304-378（discover / instantiate / save-template）",
+      "src/cli/sim_import.ts:744-860（applyGiaPackage：which=70 模板导入 + 脚本 GUID 重映射 + 自检）",
+      "src/cli/sim_import.ts:368-380（文件头覆盖分析含 378 行过时注释「缺实现」，以实现函数为准）",
+      "ui/src/container-subtree.ts:734-821（87/88 根、克隆去悬空成员）"
+    ]
+  },
+  "clientUiRoots": {
+    "status": "supported",
+    "families": [
+      {
+        "family": 87,
+        "name": "ClientUIRootHierarchyRoot",
+        "purpose": "客户端控件实例树根"
+      },
+      {
+        "family": 88,
+        "name": "ClientUIPrototypeHierarchyRoot",
+        "purpose": "客户端控件模板根"
+      }
+    ],
+    "rules": [
+      "maps:init 初始化骨架后检查 87/88；缺根时从 resources/client-ui-root-donor.gil（或 --system-donor）只读克隆补齐（src/cli/gsts.ts:1435-1490）",
+      "maps:init 发现目标 root9 的 UI 记录数多于模板时拒绝覆盖，需显式 --force（src/cli/gsts.ts:1435-1460）",
+      "assets:ui create --type client-container 先预检 87/88；缺根且有 --system-donor/默认 donor 则补，否则 fail-closed（src/cli/assets_ui.ts:1127-1163）",
+      "assets:ui container instantiate 缺根默认 fail-closed；--system-donor 可补根，--allow-missing-roots 才 WARN 继续（src/cli/assets_ui_container.ts:304-335）",
+      "克隆根必须剔除 f503 成员表里目标图不存在的 ID，否则编辑器保存会重整整棵 ClientUI 树（ui/src/container-subtree.ts:802-821）",
+      "sim:import --apply 在目标图缺 87/88 时 fail-closed，需 --root-donor <含根地图.gil> 或先由编辑器打开保存一次（src/cli/sim_import.ts:942-956）"
+    ],
+    "evidence": [
+      "ui/src/container-subtree.ts:734-821（CLIENT_UI_ROOT_FAMILY / clientUiRootStatus / ensureClientUiHierarchyRoots）",
+      "src/cli/gsts.ts:1435-1490（maps:init 合并补根）",
+      "src/cli/assets_ui.ts:1127-1163（client-container create 预检）",
+      "src/cli/sim_import.ts:942-956（--root-donor 前置）"
+    ]
+  },
+  "placeholderIdRules": {
+    "status": "supported",
+    "safeIdFloor": 1073742500,
+    "rules": [
+      "新建 root9 记录 ID 必须 >= 1073742500（CONTAINER_SAFE_ID_FLOOR）；低于该段会被编辑器动态重分配（ui/src/container-subtree.ts:42,636-638）",
+      "空容器节点会被编辑器保存时剪掉 → 必须带占位子控件 gsts_anchor，1×1、位置 (-2000,-2000)（ui/src/container-subtree.ts:654-728）",
+      "占位子控件必须写进容器 f503 成员表，且 f504 指回容器节点（ui/src/container-subtree.ts:719-726）",
+      "计划/手册中的编辑器分配 ID（布局/容器节点/控件/脚本 guid）用 <...> 占位，必须从 CLI 回读或编辑器回填，不得猜测（qianxing/plan.mjs + mapping.md 规则；plan 的 {gil} 等占位符同样 fail-closed）"
+    ],
+    "evidence": [
+      "ui/src/container-subtree.ts:42（CONTAINER_SAFE_ID_FLOOR = 1073742500）",
+      "ui/src/container-subtree.ts:636-638（--id 下限校验）",
+      "ui/src/container-subtree.ts:654-728（gsts_anchor 占位子控件）"
+    ]
+  },
+  "lua": {
+    "status": "partial",
+    "title": "客户端 Lua 脚本资产",
+    "supported": [
+      "assets:scripts list：列出 f50 脚本登记表、外部文件状态与脚本变量",
+      "assets:scripts register：f50 登记 + external_lua_file 提取 + Temp 同步；--var name=prefabIndex 一并写变量（0609efa7 起）",
+      "assets:scripts update：更新已登记脚本源码（保留 f7/f8 变量）",
+      "assets:scripts variables list/set：f50 条目 f7/f8 脚本变量（客户端控件ID → prefabIndex），--clear 清空；单变量写入与编辑器逐字节一致（0609efa7 起）",
+      "assets:scripts mounts/mount/unmount：f74 挂载（控件 guid ↔ 脚本 guid）"
+    ],
+    "missing": [
+      "TS→Lua 生成（强类型玩法 → .lua）",
+      "Lua 语法/API 白名单校验（仅登记文件，不解析语义）",
+      "沙箱/编辑器运行验证（client:sim 是 qxqy 模拟器桥，不含 Lua 校验）",
+      "多变量 f7/f8 排列顺序无编辑器样本（现有全部快照只有单变量；写入按每变量 f7+f8 相邻）"
+    ],
+    "variables": {
+      "status": "supported",
+      "sinceHostCommit": "0609efa7",
+      "baselineNote": "4b2e262d 时尚无 SCRIPT_VARIABLE_*；0609efa7 起有",
+      "caveat": "多变量 f7/f8 排列无编辑器样本"
+    },
+    "evidence": [
+      "src/cli/assets_scripts.ts:1-10,47-66（4b2e262d 基线：f50 登记/挂载）",
+      "src/cli/sim_import.ts:368-380（4b2e262d 基线：GIA 脚本 GUID 重映射）",
+      "官方教程 mhbgxf0nynww（客户端脚本入口/使用规则）",
+      "官方 API mhtakr07vej4",
+      "0609efa7 src/cli/gil_scripts.ts:32-33,118-161,275-322,464-511（SCRIPT_VARIABLE_FIELDS=[7,8] / KIND_CLIENT_CONTROL=3 / scriptVariableFieldOf / registerScriptInPayload / setScriptVariablesInPayload；post-baseline，行号按 0609efa7 取）",
+      "0609efa7 src/cli/assets_scripts.ts:19,52,77-80,138-155,307-322（--var / variables set / --clear；post-baseline）",
+      "0609efa7 tests/cli_scripts_variables.ts（17 项 PASS；单变量真机副本同值写回逐字节相等）"
+    ],
+    "ourPlan": "本模块 generate/lua.mjs 生成 .lua + 静态白名单校验；宿主 assets:scripts 负责登记/挂载/变量。客户端控件ID 变量用 --var 或 variables set 写入，变量名与生成物 QAX.bind.param(key) 的 SPEC key（indexKey）一致；映射 ID 由 register 分配的脚本 guid 承担（真机 load 的 mappingId 与 f50 guid 同值）。"
+  },
+  "clientControlContainerAsset": {
+    "title": "客户端控件容器（服务器控件）",
+    "officialDoc": {
+      "docId": "mhlz2lrly3dq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhlz2lrly3dq",
+      "title": "客户端控件容器",
+      "corpusPath": "research/qianxing-docs/client/mhlz2lrly3dq_客户端控件容器.md"
+    },
+    "note": "客户端控件容器本体是服务器控件（布局成员），运行时仅当容器激活且可见时客户端控件/脚本生效；运行时 ContainerControl 指容器节点。",
+    "hostSupport": "partial",
+    "hostEvidence": [
+      "src/cli/assets_ui.ts:1127-1210（create --type client-container 两件套 + 87/88 根预检）",
+      "官方教程 mhbgxf0nynww §三"
+    ],
+    "ourPlan": "生成 client-ui/controls.json 时把容器当布局成员（surface=layout），并在 mapping.md 标注激活/可见前置 + 87/88 根前置。"
+  },
+  "designGaps": [
+    {
+      "id": "client-control-property-coverage",
+      "fromGapDoc": "#8（部分关闭）",
+      "title": "客户端控件属性/字段覆盖率",
+      "status": "partial",
+      "summary": "11 类控件 create 默认形态已由宿主 CLI 覆盖（--name/--id）；update 通用分支可改 name/content/position/size，但 --font-size/--align 只放行 textbox/input-box/message-queue，client-* 的结构化字段（四态/行列/动效资源/键位/素材）仍无参数，未做真机验收。",
+      "hostEvidence": [
+        "src/cli/assets_ui.ts:1065-1121（create 客户端控件仅传 kind/surface/id/name）",
+        "src/cli/assets_ui.ts:1451-1465（--font-size/--align 限定；client-textbox 不在内）",
+        "src/cli/gil_ui.ts:525-570（updateUiControl 通用分支）",
+        "ui/mappings.md §2「容器内加客户端控件」只记录 create/kind 判别，未列属性写回"
+      ],
+      "missing": [
+        "client-* 的 --text/--color/--font-size/--align/--asset 独立参数与 kind 校验",
+        "预设按钮四态图标/文本、网格行列、动效资源、模板引用目标、键位映射等结构化属性写回"
+      ],
+      "ourPlan": "generate/clientui.mjs 只承诺 create + mapping.md 手工属性清单；属性写回路线图 = 宿主 assets:ui update 扩展（上游）+ 本模块手工验收清单；不伪造宿主能力。",
+      "officialDocs": [
+        "mhtakr07vej4"
+      ]
+    },
+    {
+      "id": "client-control-template-batch",
+      "fromGapDoc": "#8（部分关闭）",
+      "title": "客户端控件模板内创建/批量",
+      "status": "partial",
+      "summary": "容器子树 discover/instantiate/save-template 已实现（布局实例↔容器模板）；客户端控件模板（GIA which=70）可由 sim:import --apply 导入（模板组+容器节点+各控件模板+脚本 GUID 重映射）；模板内批量多控件与批量同步的幂等/回滚仍缺。",
+      "hostEvidence": [
+        "src/cli/assets_ui_container.ts:1-20,304-378（discover / instantiate / save-template）",
+        "src/cli/sim_import.ts:744-860（applyGiaPackage：which=70 模板导入 + 脚本 GUID 重映射 + root9 自检）",
+        "src/cli/sim_import.ts:368-380（文件头覆盖分析注释已过时，378 行仍写「缺实现」；以实现函数为准）",
+        "ui/src/container-subtree.ts:1-10（判别与装配由记录推导，禁止写死模板 ID）"
+      ],
+      "missing": [
+        "模板内批量创建多控件（一次 CLI 调用 / 模板子树一次装配）",
+        "模板↔实例批量同步的失败回滚与幂等验收",
+        "客户端控件属性随模板批量下发（与 propertyCoverage 同一缺口）"
+      ],
+      "ourPlan": "v0.1 用容器模板 save-template/instantiate 做「面板复用」，整包模板走 sim:import --apply；模板内批量等宿主提供后，planClientUiCommands 增加 template 阶段；否则输出整树复制的手工导入手册。",
+      "officialDocs": [
+        "mhbgxf0nynww"
+      ]
+    },
+    {
+      "id": "lua-generate-validate",
+      "fromGapDoc": "#9（资产面部分关闭）",
+      "title": "客户端 Lua：生成与校验",
+      "status": "missing",
+      "summary": "宿主 assets:scripts 已能登记 Lua 资产（f50 登记表 + external_lua_file 直写 + f74 挂载到控件），但它只搬运文件，不生成 Lua、不解析 Lua API、不校验脚本映射/脚本变量。TS→Lua 生成与 API 校验仍属本模块（脚本面战略缺口）。",
+      "hostEvidence": [
+        "src/cli/assets_scripts.ts:1-10（导入脚本 GIA 的本质=f50 登记 + 外部 lua 文件直写）",
+        "src/cli/assets_scripts.ts:47-66（register/update/mounts/mount/unmount 参数面）",
+        "src/cli/sim_import.ts:368-380（脚本登记 + external lua + f74 挂载 = 可落地）"
+      ],
+      "missing": [
+        "TS→Lua 生成器（强类型写客户端玩法，编译产出 .lua）",
+        "Lua 语法/API 白名单校验（防编造 API，官方 mhtakr07vej4）",
+        "客户端脚本资源管理器「脚本映射 ID」与脚本变量（ControlPrefabIndex/scriptMappingId）自动登记",
+        "沙箱/编辑器运行校验（宿主 client:sim 只桥接 qxqy 模拟器 CLI，不含 Lua 校验）"
+      ],
+      "ourPlan": "本模块 generate/lua.mjs 按官方 API 生成 .lua（知识库 client-api.json 白名单），宿主只做 assets:scripts register/mount；校验分两层=生成期静态白名单校验（本模块）+ 编辑器日志人工验收（宿主不代跑）。",
+      "officialDocs": [
+        "mhtakr07vej4",
+        "mhbgxf0nynww"
+      ]
+    },
+    {
+      "id": "tween-sequence-easing",
+      "fromGapDoc": "#10",
+      "title": "补间动画 / 序列 / 31 缓动",
+      "status": "missing",
+      "summary": "官方客户端 API 提供 Tween/TweenSequence（EaseType 缓动枚举），宿主无任何生成/校验/运行面；本模块需在 Lua 生成层自行封装并提供白名单校验。",
+      "hostEvidence": [
+        "宿主 src/cli 无 Tween/TweenSequence/客户端 Lua API 生成代码（assets:scripts 只登记文件，见上条）",
+        "官方 API 文档 mhtakr07vej4 §补间动画：game.Tween / game.TweenSequence / Tween:SetEase(EaseType)",
+        "能力缺口.md #10：补间动画/动画序列/31 缓动 API 无对应"
+      ],
+      "missing": [
+        "补间调用封装（Tween/TweenSequence 的官方签名与生命周期）",
+        "31 缓动 EaseType 白名单（防拼写/防编造）",
+        "动画资源↔控件绑定与性能预算（帧驱动/计时器管理）"
+      ],
+      "ourPlan": "generate/lua.mjs 生成 tween 封装 + lua-recipes 模板；31 缓动枚举从官方文档派生进 knowledge（qx-client 负责 client-api.json，本模块消费）；宿主保持不介入。",
+      "officialDocs": [
+        "mhtakr07vej4"
+      ]
+    },
+    {
+      "id": "client-server-signal-bridge",
+      "fromGapDoc": "#11",
+      "title": "客户端↔服务器信号桥",
+      "status": "partial",
+      "summary": "客户端节点图↔服务器通信体系在位（client_* definitions + 客户端图编码），但「发送脚本信号/发送客户端脚本信号」节点属 7.1 版本缺口，脚本↔服务器图的双向信号桥在宿主类型面尚未出现。",
+      "hostEvidence": [
+        "src/definitions/client_nodes.ts / client_enums.ts / client_graph_modes.ts（客户端图体系在位）",
+        "research/千星知识图谱/learn-lua71/能力缺口.md 版本缺口 #1/#2（grep 脚本信号 0 命中）",
+        "官方教程 mhbgxf0nynww §五.1：ServerSignal:SendSignal / script:RegisterServerSignalHandler"
+      ],
+      "missing": [
+        "「发送脚本信号」节点（服务器→脚本）类型/属性",
+        "「发送客户端脚本信号」（脚本→服务器）节点",
+        "信号注册表与脚本信号名的映射校验（宿主 assets:signals 只覆盖自定义信号资产）"
+      ],
+      "ourPlan": "生成 Lua 侧 ServerSignal:SendSignal/RegisterServerSignalHandler 封装 + signals 表；节点图侧信号节点等宿主 definitions 重生成后补；v0.1 用命名约定 + mapping.md 桥接表。",
+      "officialDocs": [
+        "mhbgxf0nynww",
+        "mhtakr07vej4"
+      ]
+    }
+  ],
+  "versionGaps": [
+    {
+      "id": "send-script-signal-node",
+      "knowledge": "「发送脚本信号」节点（服务器→脚本）",
+      "hostEvidence": "grep '脚本信号' src/definitions/nodes.ts 0 命中（2026-09-30 取证）",
+      "officialSource": "BV1Zten6VEeD 04:17",
+      "status": "pending-host-definitions",
+      "resolution": "正式服资源同步后宿主 npm run gen 重生成 definitions，第 1-7 项自动进入类型面，无需本模块开发；在此之前 qianxing 产物侧不生成对应节点/属性。",
+      "verification": "legacy",
+      "legacyReason": "7.1 正式服 definitions 未上线；本机无法用宿主 4b2e262d 核实，保留原登记"
+    },
+    {
+      "id": "send-client-script-signal-node",
+      "knowledge": "「发送客户端脚本信号」（脚本→服务器）",
+      "hostEvidence": "同上 0 命中",
+      "officialSource": "BV1uBaP61Ekj 05:38",
+      "status": "pending-host-definitions",
+      "resolution": "正式服资源同步后宿主 npm run gen 重生成 definitions，第 1-7 项自动进入类型面，无需本模块开发；在此之前 qianxing 产物侧不生成对应节点/属性。",
+      "verification": "legacy",
+      "legacyReason": "7.1 正式服 definitions 未上线；本机无法用宿主 4b2e262d 核实，保留原登记"
+    },
+    {
+      "id": "crit-output-on-hit",
+      "knowledge": "受击/攻击命中「是否暴击」输出",
+      "hostEvidence": "nodes.ts:4965 仅暴击跳字 / :12964 暴击率 / :12969 暴击伤害（属性统计面，非事件输出）",
+      "officialSource": "BV1BYeF6JEPg 00:10",
+      "status": "pending-host-definitions",
+      "resolution": "正式服资源同步后宿主 npm run gen 重生成 definitions，第 1-7 项自动进入类型面，无需本模块开发；在此之前 qianxing 产物侧不生成对应节点/属性。",
+      "verification": "legacy",
+      "legacyReason": "7.1 正式服 definitions 未上线；本机无法用宿主 4b2e262d 核实，保留原登记"
+    },
+    {
+      "id": "ability-owner-entity-input",
+      "knowledge": "发起攻击「能力单元所属实体」入参",
+      "hostEvidence": "未搜到（此前只能自身实体）",
+      "officialSource": "BV1BYeF6JEPg 00:42",
+      "status": "pending-host-definitions",
+      "resolution": "正式服资源同步后宿主 npm run gen 重生成 definitions，第 1-7 项自动进入类型面，无需本模块开发；在此之前 qianxing 产物侧不生成对应节点/属性。",
+      "verification": "legacy",
+      "legacyReason": "7.1 正式服 definitions 未上线；本机无法用宿主 4b2e262d 核实，保留原登记"
+    },
+    {
+      "id": "unit-state-forbid-move",
+      "knowledge": "单位状态：角色禁止移动（不含冲刺）",
+      "hostEvidence": "grep '禁止移动' src/definitions/enum.ts 0 命中（:1813 起是移除原因枚举）",
+      "officialSource": "BV1Zten6VEeD 03:43",
+      "status": "pending-host-definitions",
+      "resolution": "正式服资源同步后宿主 npm run gen 重生成 definitions，第 1-7 项自动进入类型面，无需本模块开发；在此之前 qianxing 产物侧不生成对应节点/属性。",
+      "verification": "legacy",
+      "legacyReason": "7.1 正式服 definitions 未上线；本机无法用宿主 4b2e262d 核实，保留原登记"
+    },
+    {
+      "id": "unit-state-complex-flight",
+      "knowledge": "单位状态：复杂造物浮空",
+      "hostEvidence": "enum.ts 浮空命中均为 prefab 名（prefabs.ts:279 浮空爆弹），非状态",
+      "officialSource": "BV1Zten6VEeD 03:40",
+      "status": "pending-host-definitions",
+      "resolution": "正式服资源同步后宿主 npm run gen 重生成 definitions，第 1-7 项自动进入类型面，无需本模块开发；在此之前 qianxing 产物侧不生成对应节点/属性。",
+      "verification": "legacy",
+      "legacyReason": "7.1 正式服 definitions 未上线；本机无法用宿主 4b2e262d 核实，保留原登记"
+    },
+    {
+      "id": "camera-ignore-collision",
+      "knowledge": "镜头忽略碰撞（物件原生碰撞栏）",
+      "hostEvidence": "grep '镜头忽略' src/definitions 0 命中",
+      "officialSource": "BV1Zten6VEeD 03:56",
+      "status": "pending-host-definitions",
+      "resolution": "正式服资源同步后宿主 npm run gen 重生成 definitions，第 1-7 项自动进入类型面，无需本模块开发；在此之前 qianxing 产物侧不生成对应节点/属性。",
+      "verification": "legacy",
+      "legacyReason": "7.1 正式服 definitions 未上线；本机无法用宿主 4b2e262d 核实，保留原登记"
+    }
+  ],
+  "outOfScope": {
+    "note": "7.2 新能力与本模块（客户端控件/Lua 宿主适配）边界无关，仅记录不排期；7.2 快照沿用官方 legacy 条目。",
+    "items": [
+      {
+        "feature": "复杂造物",
+        "docId": "mhb8nl0w8cao",
+        "reason": "7.2 实体/技能建模能力，不属客户端控件+宿主编译注入范围"
+      },
+      {
+        "feature": "拍照功能",
+        "docId": "mhs2w008wf14",
+        "reason": "7.2 更新日志新增章节；详情页登记待核，与本模块无关"
+      }
+    ]
+  },
+  "warnings": [
+    "宿主 4b2e262d 只读核对：bin/gsts.mjs + dist/src/cli/gsts.js 存在，40 条命令（23 条 assets:*）；未执行宿主命令、未写宿主仓库。",
+    "research/千星知识图谱/learn-lua71/能力缺口.md（2026-09-30）早于宿主 UI 命令层：其中 #8 客户端控件容器/#9 Lua 资产已在宿主部分关闭，本文件按 4b2e262d 源码重新定级，不照抄旧结论。",
+    "仍缺：client-* 结构化属性写回、模板内批量/幂等回滚、Lua 生成/API 校验、Tween/TweenSequence/31 缓动封装、脚本↔服务器信号节点。",
+    "7.1 版本缺口 7 项标 legacy：等正式服资源同步后宿主 npm run gen 重生成 definitions 自动关闭，无需本模块开发。"
+  ],
+  "verification": {
+    "verifiedAt": "2026-12-04T13:55:00+08:00",
+    "hostCommit": "4b2e262d",
+    "hostRoot": "E:/h/genshin-ts",
+    "method": "只读 git + 源码行号核对（未执行宿主 CLI、未写宿主仓库）",
+    "officialCorpus": {
+      "status": "unavailable",
+      "legacy": true,
+      "note": "官方 docId/URL 沿用 7.2 语料快照；本机无法回源核对原文"
+    },
+    "legacyEntries": [
+      "versionGaps 7 条（7.1 正式服 definitions 未上线）",
+      "host.buildEvidence / host.e2eEvidence（065966a4 时代构建与 E2E 证据）",
+      "clientControls[].officialDoc（官方文档快照，不重生成）"
+    ]
+  },
+  "provenance": {
+    "hostSources": [
+      "src/cli/gsts.ts（命令面 + maps:init 87/88 根合并；行号见 host.commands）",
+      "src/cli/assets_ui.ts:1065-1210（客户端控件/容器 create；1127-1163 根预检）",
+      "ui/src/create.ts:870-882 + ui/src/create-donors-client-controls.ts + ui/src/client-kinds.ts:17-27（客户端控件 create）",
+      "src/cli/assets_ui_container.ts:244-430 + ui/src/container-subtree.ts:734-821（容器子树 / 87-88 根）",
+      "src/cli/assets_scripts.ts:1-66（Lua 资产登记/挂载）",
+      "src/cli/sim_import.ts:744-860（which=70 模板导入）",
+      "ui/DESIGN.md + ui/mappings.md（Surface/放置面/属性命令面）",
+      "src/definitions/client_*.ts（客户端图体系）"
+    ],
+    "officialDocs": [
+      {
+        "docId": "mhtakr07vej4",
+        "title": "客户端控件API文档",
+        "corpusPath": "research/qianxing-docs/client/mhtakr07vej4_客户端控件API文档.md"
+      },
+      {
+        "docId": "mhbgxf0nynww",
+        "title": "客户端控件和客户端脚本",
+        "corpusPath": "research/qianxing-docs/client/mhbgxf0nynww_客户端控件和客户端脚本.md"
+      },
+      {
+        "docId": "mhlz2lrly3dq",
+        "title": "客户端控件容器",
+        "corpusPath": "research/qianxing-docs/client/mhlz2lrly3dq_客户端控件容器.md"
+      },
+      {
+        "docId": "mh3qqq9xc102",
+        "title": "容器节点控件",
+        "corpusPath": "research/qianxing-docs/client/mh3qqq9xc102_容器节点控件.md"
+      }
+    ],
+    "gapDoc": "xgenshin-ts/research/千星知识图谱/learn-lua71/能力缺口.md（2026-09-30，已局部过期，仅保留版本缺口 1-7 与设计缺口历史编号）",
+    "generatedByTest": "test/qianxing-host.test.js（矩阵 11 行/缺口结构/detect 真仓库断言）+ test/qianxing-knowledge.test.js（宿主 commit 漂移告警）"
+  }
+}

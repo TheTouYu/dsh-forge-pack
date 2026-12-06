@@ -1,0 +1,26 @@
+{
+  "id": "FD-0002",
+  "api": "game.InstantiateClientUIControl(controlPrefabIndex, parent)",
+  "docId": [
+    "mhbgxf0nynww",
+    "mhtakr07vej4"
+  ],
+  "current": "测试假设：只有「存为模板的客户端控件的父节点」支持动态创建；对布局里的容器节点调用应当失败（pitfall.dynamic-create-limit 期望 rejected）",
+  "expected": "真机观察：template=1073742506、parent=容器节点 1073742503（布局里的非模板父节点）调用成功，返回 ClientUITextBoxControl 实例；随后 DestroyClientUIControl 也成功",
+  "evidence": [
+    "真机 QAX API 测试台 2026-12-04 17:24 日志 2026-12-04_17-24-24_3611_110170759.gia（sha256 06f51a84…）",
+    "提取物 E:/h/genshin-ts/.gsts/evidence/qax-api-3611/selected-messages.jsonl（sha256 91f68024…）",
+    "case=game.method.InstantiateClientUIControl pass=1；case=pitfall.dynamic-create-limit pass=0 actual=accepted_non_template_parent",
+    "真机 3612 2026-12-04_17-31-39_3612_110170759.gia（sha256 110151b2e33f2d57a7125ef16bfa4e424308fc2c7c404dc7aa34d18f4c949c8a）：pitfall.dynamic-create-limit pass=1 actual=accepted_non_template_parent__doc_says_template_only（确认可复现）"
+  ],
+  "affected": [
+    "qianxing/lua/tests/api-behaviors.mjs",
+    "qianxing/knowledge/client-api.json",
+    "docs/QIANXING-API-TEST.md"
+  ],
+  "priority": "P1",
+  "status": "device-confirmed",
+  "resolution": "动态创建在布局容器节点上可用；测试改为记录 accepted/rejected 两种观察，并把官方「仅模板父节点」注记标为待复核（可能指模板实例的父节点，而布局容器节点在此场景被接受）。",
+  "createdAt": "2026-12-04T17:27:00+08:00",
+  "updatedAt": "2026-12-04T17:36:00+08:00"
+}

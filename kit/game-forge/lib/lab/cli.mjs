@@ -8,6 +8,7 @@ import { writeContextPack } from './pack.mjs';
 import { addFeedback, closeFeedback, findFeedback, linkFeedback, listFeedback, triageFeedback } from './feedback.mjs';
 import { createRetro } from './retro.mjs';
 import { buildStatus } from './status.mjs';
+import { DELEGATED_COMMANDS, describeBackend, forwardToMetaf, resolveBackend, resolveMetaf } from './metaf.mjs';
 import { claimTask, closeTask, createTask, findTask, listTasks } from './tasks.mjs';
 import { walkFiles } from './util.mjs';
 
@@ -17,6 +18,7 @@ const GLOBAL_HELP = `forge — Forge Lab OS CLI（会话记忆 / 交接 / 任务
 
 全局选项：
   --repo <dir>   指定仓库（默认从 cwd 向上查找 project/config.json）
+  --backend <b>  Lab OS 后端：builtin（默认）| metaf | auto；见 forge lab backend
   --json         机器可读 JSON 输出
   --quiet        只输出错误
   -h, --help     显示帮助
@@ -45,9 +47,11 @@ const GLOBAL_HELP = `forge — Forge Lab OS CLI（会话记忆 / 交接 / 任务
                                         运行契约检查（lib/checks runChecks）
   lab sync                              同步各游戏 retro 到 experience/records 并生成 REPORT.md
   lab report                            只重生成 experience/REPORT.md
+  lab backend [--verify]                查看/验证 Lab OS 后端（metaf 上游是否可用）
   experience scan <game-dir> [--gate]   体验门禁扫描（叙事接线/角色差异/成长/演出/验收证据）
+  qianxing <子命令>                     千星奇域适配：host detect | scaffold | build | validate
 
-退出码：0 成功 · 1 校验失败 · 2 用法错误
+退出码：0 成功 · 1 校验失败 · 2 用法错误 · 3 千星模块缺失
 `;
 
 const COMMAND_HELP = {
@@ -107,6 +111,18 @@ report：只重生成 experience/REPORT.md。`,
   --json  只输出 JSON 报告
   --gate  P0 > 0 时退出码 1（默认始终 0）；目录不存在退出码 2
 不写被测项目：只读源码、package.json、test/ 与 acceptance 配置，不执行项目代码。`,
+  qianxing: `用法：forge qianxing <子命令> [选项]
+
+  host detect [--host <dir>]              探测宿主 xgenshin-ts（位置/commit/构建状态/CLI 命令面）
+  scaffold <game-dir> [--write]           生成千星适配 spec（qianxing/spec.json）
+  build <game-dir> [--out <dir>] [--host <dir>] [--compile]
+                                          编译千星工程包（蓝图/手册/客户端控件/Lua/xgenshin-ts 工程）
+  validate <game-dir> [--blueprint <path>] [--out <dir>] [--gate]
+                                          校验蓝图；--gate 失败退出码 1
+  shapefit <子命令> [选项]                图元拟合：doctor | fit | gia | lua | validate
+                                          （帮助：node qianxing/shapefit/cli.mjs --help）
+
+模块缺失或宿主不可用返回结构化结果；退出码 0 成功 · 1 校验失败 · 2 用法错误 · 3 模块缺失。`,
 };
 
 function commandHelp(command) {
@@ -114,7 +130,7 @@ function commandHelp(command) {
 }
 
 export function parseArgs(argv) {
-  const parsed = { repo: null, json: false, quiet: false, help: false, command: null, rest: [] };
+  const parsed = { repo: null, json: false, quiet: false, help: false, command: null, backend: null, rest: [] };
   for (let index = 0; index < argv.length; index += 1) {
     const token = argv[index];
     if (token === '-h' || token === '--help') {
@@ -138,6 +154,17 @@ export function parseArgs(argv) {
     }
     if (token.startsWith('--repo=')) {
       parsed.repo = token.slice('--repo='.length);
+      continue;
+    }
+    if (token === '--backend') {
+      const value = argv[index + 1];
+      if (!value) throw usageError('--backend 需要一个参数（builtin | metaf | auto）');
+      parsed.backend = value;
+      index += 1;
+      continue;
+    }
+    if (token.startsWith('--backend=')) {
+      parsed.backend = token.slice('--backend='.length);
       continue;
     }
     if (token.startsWith('-') && token !== '-') {
@@ -240,6 +267,11 @@ async function dispatchExperience({ parsed, json, out, jsonOut }) {
     return values.gate && result.summary.p0 > 0 ? 1 : 0;
   }
   throw usageError(`未知 experience 子命令：${subcommand}（支持 scan）`);
+}
+
+async function dispatchQianxing({ parsed, json, out, jsonOut, writeErr }) {
+  const { main: qianxingMain } = await import('../../qianxing/cli.mjs');
+  return await qianxingMain(parsed.rest, { json, out, jsonOut, writeErr });
 }
 
 async function dispatch({ parsed, repo, json, quiet, out, jsonOut, writeErr }) {
@@ -556,7 +588,45 @@ async function dispatch({ parsed, repo, json, quiet, out, jsonOut, writeErr }) {
   if (command === 'lab') {
     const subcommand = rest[0];
     const subRest = rest.slice(1);
-    if (!subcommand) throw usageError('lab 需要子命令：sync|report（运行 forge lab --help 查看用法）');
+    if (!subcommand) throw usageError('lab 需要子命令：sync|report|backend（运行 forge lab --help 查看用法）');
+    if (subcommand === 'backend') {
+      const { values } = parseFlags(subRest, { verify: 'boolean' }, 'lab backend');
+      const backend = resolveBackend({ backend: parsed.backend, root: repo.root, env: process.env });
+      const upstream = backend.metaf || resolveMetaf({ root: repo.root, env: process.env });
+      const view = { ...backend, metaf: upstream };
+      if (json) {
+        jsonOut({
+          ok: backend.ok,
+          backend: backend.name,
+          requested: backend.requested || null,
+          metaf: upstream ? { ok: upstream.ok, bin: upstream.bin, version: upstream.version, source: upstream.source, remedy: upstream.remedy || null } : null,
+          delegatedCommands: DELEGATED_COMMANDS,
+        });
+      } else {
+        for (const line of describeBackend(view)) out(line);
+      }
+      if (!backend.ok) return 2;
+      if (values.verify) {
+        if (!upstream || !upstream.ok) {
+          writeErr('forge lab backend --verify：metaf 不可用，无法验证\n');
+          return 2;
+        }
+        const probe = forwardToMetaf({ bin: upstream.bin, root: repo.root, argv: ['status', '--json'], cwd: repo.root });
+        if (probe.status !== 0) {
+          writeErr('forge lab backend --verify 失败：metaf status 退出码 ' + probe.status + '\n' + (probe.stderr || ''));
+          return probe.status;
+        }
+        let parsedProbe = null;
+        try {
+          parsedProbe = JSON.parse(probe.stdout);
+        } catch {
+          parsedProbe = null;
+        }
+        if (json) jsonOut({ ok: true, verified: true, status: parsedProbe });
+        else out('metaf status：ok' + (parsedProbe && parsedProbe.project ? '（' + parsedProbe.project + '）' : ''));
+      }
+      return 0;
+    }
     if (subcommand === 'sync') {
       const { positionals } = parseFlags(subRest, {}, 'lab sync');
       if (positionals.length > 0) throw usageError(`lab sync 不接受参数：${positionals.join(' ')}`);
@@ -620,6 +690,21 @@ export async function main(argv, options = {}) {
     }
     if (parsed.command === 'experience') {
       return await dispatchExperience({ parsed, json, out, jsonOut });
+    }
+    if (parsed.command === 'qianxing') {
+      return await dispatchQianxing({ parsed, json, out, jsonOut, writeErr });
+    }
+    if (DELEGATED_COMMANDS.includes(parsed.command)) {
+      const backendRoot = loadRepo({ cwd, repo: parsed.repo }).root;
+      const backend = resolveBackend({ backend: parsed.backend, root: backendRoot, env: process.env });
+      if (backend.name === 'invalid') throw usageError(backend.error);
+      if (backend.name === 'metaf') {
+        if (!backend.ok) throw new LabError('Lab OS 后端 metaf 不可用：' + backend.metaf.remedy, 2);
+        const forwarded = forwardToMetaf({ bin: backend.metaf.bin, root: backendRoot, argv, cwd });
+        writeOut(forwarded.stdout);
+        writeErr(forwarded.stderr);
+        return forwarded.status;
+      }
     }
     const repo = loadRepo({ cwd, repo: parsed.repo });
     emitWarnings(repo, writeErr, parsed.quiet);

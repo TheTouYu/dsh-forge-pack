@@ -11,6 +11,7 @@ import { feedbackChecks } from './feedback.mjs';
 import { handoffChecks } from './handoff.mjs';
 import { gameChecks } from './game.mjs';
 import { toolkitChecks } from './toolkit.mjs';
+import { suiteBoundaryChecks } from './suite.mjs';
 
 export { collectApiSurface, buildApiSnapshot, writeApiSnapshot, compareApiSurface, validateSnapshot, resolveApiEntry, describeValue, SNAPSHOT_PATH } from './api.mjs';
 export { collectBudgets, writeBudgets, compareBudgets, validateBudgets, globToRegExp, BUDGETS_PATH, DEFAULT_GLOBS } from './budgets.mjs';
@@ -56,6 +57,7 @@ export async function runChecks(ctx) {
   results.push(...projectChecks(env));
   results.push(...feedbackChecks(env));
   results.push(...handoffChecks(env));
+  results.push(...suiteBoundaryChecks(env));
 
   const kind = options.kind || (config && config.kind) || null;
   if (kind === 'game') {

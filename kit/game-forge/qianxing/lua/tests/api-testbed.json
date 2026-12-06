@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "name": "QAX API 测试台",
+  "contract": "qianxing/lua/tests/API-TEST-CONTRACT.md §6",
+  "map": {
+    "name": "QAX API 测试台",
+    "testbedId": 1073741852,
+    "sourceMapId": 1073741847,
+    "sourceMapName": "GF验收01",
+    "note": "Lead 已建；本 manifest 固定真实值，builder 默认 adopt 不重复 clone。"
+  },
+  "root": {
+    "containerName": "容器节点",
+    "containerId": 1073742503,
+    "showCursor": true,
+    "note": "脚本挂载宿主；T.root == script.object。"
+  },
+  "controls": [
+    {
+      "name": "t_textbox",
+      "kind": "client-textbox",
+      "class": "ClientUITextBoxControl",
+      "prefabIndex": 1073742504
+    },
+    {
+      "name": "t_textwindow",
+      "kind": "client-textwindow",
+      "class": "ClientUITextWindowControl",
+      "prefabIndex": 1073742507
+    },
+    {
+      "name": "t_image",
+      "kind": "client-image",
+      "class": "ClientUIImageControl",
+      "prefabIndex": 1073742505
+    },
+    {
+      "name": "t_button",
+      "kind": "client-button",
+      "class": "ClientUIPresetButtonControl",
+      "prefabIndex": 1073742508
+    },
+    {
+      "name": "t_cursor",
+      "kind": "client-cursor-area",
+      "class": "ClientUICursorEventAreaControl",
+      "prefabIndex": 1073742509
+    },
+    {
+      "name": "t_grid",
+      "kind": "client-grid",
+      "class": "ClientUIGridScrollerControl",
+      "prefabIndex": 1073742510
+    },
+    {
+      "name": "t_keyhint",
+      "kind": "client-keyhint",
+      "class": "ClientUIKeyHintControl",
+      "prefabIndex": 1073742511
+    },
+    {
+      "name": "t_animation",
+      "kind": "client-animation",
+      "class": "ClientUIAnimationControl",
+      "prefabIndex": 1073742512
+    },
+    {
+      "name": "t_fsanim",
+      "kind": "client-fullscreen-animation",
+      "class": "ClientUIFullscreenAnimationControl",
+      "prefabIndex": 1073742513
+    },
+    {
+      "name": "t_reference",
+      "kind": "client-reference",
+      "class": "ClientUIReferenceControl",
+      "prefabIndex": 1073742514
+    }
+  ],
+  "templates": [
+    {
+      "name": "tpl_textbox",
+      "editorName": "probe_text_tpl",
+      "kind": "client-textbox",
+      "source": "t_textbox",
+      "prefabIndex": 1073742506,
+      "note": "client-textbox 模板；T.template('tpl_textbox') -> 1073742506。编辑器里记录名是 probe_text_tpl。"
+    }
+  ],
+  "script": {
+    "name": "qax-api-auto",
+    "path": "default_import_file/lua/qax-api-auto.lua",
+    "note": "主脚本=auto（兼容字段）；真机三件套见 scripts[]"
+  },
+  "scriptVariables": [
+    {
+      "name": "probe_text",
+      "control": "t_textbox",
+      "prefabIndex": 1073742504
+    }
+  ],
+  "signals": {
+    "clientToServer": [
+      "qax_ping"
+    ],
+    "serverToClient": [
+      "qax_pong"
+    ],
+    "note": "已由 Lead 在 1073741852 注册（assets:signals register）。"
+  },
+  "customVariables": [
+    {
+      "scope": "Level",
+      "name": "qax_level_var",
+      "type": "int",
+      "value": 42
+    },
+    {
+      "scope": "PlayerSelf",
+      "name": "qax_player_var",
+      "type": "int",
+      "value": 7,
+      "note": "玩家模板 prefabId 1086324737（4.1.8.11 定义 + 5.1.7.11 全部 9 实例）"
+    },
+    {
+      "scope": "AvatarSelf",
+      "name": "qax_avatar_var",
+      "type": "int",
+      "value": 9,
+      "note": "角色模板 prefabId 1090519041（1 实例）"
+    }
+  ],
+  "textmap": {
+    "id": "qax_text_hello",
+    "value": "QAX本地化OK",
+    "wire": "地图 root35.f2.f1 = { f1=str 变量名, f2=1, f3={ f1=2(语言号), f2=str 值 } }；root35.f2.f2=2",
+    "note": "用户 D2 编辑器保存产生（地图 1073741852，2026-12-04 18:52，after sha ba4d3c19…/445174B）"
+  },
+  "animations": [
+    {
+      "control": "t_animation",
+      "prefabIndex": 1073742512,
+      "animationId": 10001001,
+      "wire": "记录.f505[type=98].f503.f86.f501 (int)",
+      "note": "「雷能量满值1」官方 UI 动效资源；来源=存量样本地图 1073741846 记录 1073742513"
+    },
+    {
+      "control": "t_fsanim",
+      "prefabIndex": 1073742513,
+      "animationId": 10001001,
+      "wire": "记录.f505[type=99].f503.f87.f501 (int，对称推断待真机确认)",
+      "note": "全屏 99 资源槽无已选资源存量样本"
+    }
+  ],
+  "audio": [
+    50884,
+    50883,
+    50872
+  ],
+  "limitations": {
+    "templates": "任务书原计划 tpl_button；Lead 已建测试床只有 probe_text_tpl，未再造第二个模板（避免重复记录）。",
+    "textmap": "C-TEXTMAP verified（真机 3616）：地图 root35.f2 脚本文本变量 qax_text_hello=QAX本地化OK；GetText 返回该值。",
+    "animation": "C-ANIMATION verified（真机 3616）：t_animation/t_fsanim animationId=10001001 读写、playSoundEffect 读写、Play/Stop 全过；全屏 99 f87 对称推断正确。",
+    "serverSignal": "C-SERVER-SIGNAL verified（真机 3616）：服务端图 1073741825 挂关卡实体 1094713345，f22 armed×1 + pong×21，客户端 saw42=true。",
+    "suiteSplit": "真机需要 3 个脚本（auto/behavior/behavior2）；api-testbed.mjs 的 dry-run 规划目前只覆盖主脚本，Lead 已手工 register/mount 三件，改动 source 用 assets:scripts update。"
+  },
+  "scripts": [
+    {
+      "name": "qax-api-auto",
+      "path": "default_import_file/lua/qax-api-auto.lua",
+      "suite": "api-suite.lua",
+      "cases": 686,
+      "guid": 1073741828
+    },
+    {
+      "name": "qax-api-behavior",
+      "path": "default_import_file/lua/qax-api-behavior.lua",
+      "suite": "api-suite-behavior.lua",
+      "cases": 152,
+      "guid": 1073741829
+    },
+    {
+      "name": "qax-api-behavior2",
+      "path": "default_import_file/lua/qax-api-behavior2.lua",
+      "suite": "api-suite-behavior2.lua",
+      "cases": 151,
+      "guid": 1073741830
+    }
+  ]
+}

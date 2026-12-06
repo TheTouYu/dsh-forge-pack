@@ -43,8 +43,12 @@ L2 的经验喂给 L1，L1 的元经验喂给 L0；L0 的升级又能反向加�
     node bin/metaf.mjs upgrade --check                            # 检查工具版本漂移
     node bin/metaf.mjs doctor                                     # 接入健康诊断
 
-适配器：`generic | game | app | lib | research | toolkit`（注册表 `lib/core/adapters.mjs`，
+适配器：`generic | game | app | lib | research | toolkit | qianxing`（注册表 `lib/core/adapters.mjs`，
 说明 `adapters/<name>/ADAPTER.md`，模板 `templates/<name>/`）。
+
+千星奇域（`--kind qianxing`）是第 7 个 kind：不持 canvas 引擎，玩法跑在宿主里，由套件
+`forge-kit/` 提供知识库与 build/plan/apply；宿主路径只来自 `qianxing.config.json` 或
+`QIANXING_HOST_ROOT`/`QIANXING_HOST`（缺宿主/套件只 warning，不阻塞设计阶段）。
 
 ## 文档地图
 
@@ -65,7 +69,7 @@ L2 的经验喂给 L1，L1 的元经验喂给 L0；L0 的升级又能反向加�
 | `contracts/CLI.md` | 命令契约（实现按此） | 用/改 CLI |
 | `contracts/FORMATS.md` | 所有 JSON 格式契约（兼容 LAB_OS v1） | 写文件格式 |
 | `skill/meta-forge/SKILL.md` | 给 DSH Agent 的使用技能 + 5 篇 references | 让 Agent 接入/迭代 |
-| `adapters/*/ADAPTER.md` | 六个领域适配器：接入清单/验收建议/模板/案例 | 选/换适配器 |
+| `adapters/*/ADAPTER.md` | 七个领域适配器（含千星）：接入清单/验收建议/模板/案例 | 选/换适配器 |
 | `experience/` | 跨项目经验记录、REPORT、元案例（`cases/001-xiangqi`） | 方法升级 |
 | `metrics/` | 元指标快照（由 `metaf metrics` 生成） | 看趋势 |
 | `lib/` + `bin/metaf.mjs` | 零依赖实现（本项目自己用自己） | 需要改工具 |

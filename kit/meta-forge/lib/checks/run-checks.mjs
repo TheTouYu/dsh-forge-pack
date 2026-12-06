@@ -14,6 +14,7 @@ import {
 } from '../memory/data.mjs';
 import { handoffMaxLines, validateHandoffText } from '../memory/handoff.mjs';
 import { checkKickoffEvidence } from './kickoff.mjs';
+import { checkQianxingHost, checkQianxingKit, checkQianxingTask } from './qianxing.mjs';
 
 export const help = `metaf check · 契约/格式/交接/适配器检查
 
@@ -22,7 +23,8 @@ export const help = `metaf check · 契约/格式/交接/适配器检查
 
 检查 id（FORMATS §12）：schema-*、handoff-structure、handoff-freshness、keyfiles、
 agents-block、feedback-refs、health-drift、kit-drift、adapter-required、
-acceptance-cmds、validation-evidence、kickoff-evidence、experience-records、api-snapshot、budgets。
+acceptance-cmds、validation-evidence、kickoff-evidence、qianxing-host、qianxing-kit、
+qianxing-task、experience-records、api-snapshot、budgets。
 
 输出：human 每行「✓/⚠/✗ id：detail」+ 统计；--json 输出
 {ok, errors:[{path,message}], warnings:[{path,message}], checks:[{id,ok,severity,detail}]}。
@@ -607,7 +609,10 @@ const CHECKS = [
   ['api-snapshot', checkApiSnapshot],
   ['budgets', checkBudgets],
   ['validation-evidence', checkValidationEvidence],
-  ['kickoff-evidence', checkKickoffEvidence]
+  ['kickoff-evidence', checkKickoffEvidence],
+  ['qianxing-host', checkQianxingHost],
+  ['qianxing-kit', checkQianxingKit],
+  ['qianxing-task', checkQianxingTask]
 ];
 
 export function runChecks(ctx) {

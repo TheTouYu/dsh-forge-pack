@@ -1,0 +1,1740 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://game-forge.local/qianxing-blueprint.schema.json",
+  "title": "GameForge → 千星奇域适配蓝图 (qianxing blueprint) v0.3",
+  "description": "适配编译的唯一事实来源。由 adapt/ 从游戏与 spec 生成，由 generate/ 消费产出 .gia/Lua/数据表/手册。数值与能力引用必须存在于 qianxing/knowledge/。",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "game",
+    "target",
+    "scenes",
+    "templates",
+    "combat",
+    "nodeGraphs",
+    "ui",
+    "content",
+    "assets",
+    "limits",
+    "coverage",
+    "buildSteps"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "game": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "name",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "dir",
+            "kind"
+          ],
+          "properties": {
+            "dir": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "game",
+                "template",
+                "demo"
+              ]
+            },
+            "contentFiles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "analyzedAt": {
+              "type": "string"
+            },
+            "specFile": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "platform",
+        "editorVersion",
+        "mode",
+        "players"
+      ],
+      "properties": {
+        "platform": {
+          "const": "qianxing"
+        },
+        "editorVersion": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "超限模式",
+            "经典模式"
+          ]
+        },
+        "players": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "docSnapshot": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "mirrorSha": {
+              "type": "string"
+            },
+            "officialVersion": {
+              "type": "string"
+            },
+            "generatedAt": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entityTemplate"
+      }
+    },
+    "combat": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "factions",
+        "abilities",
+        "unitStates",
+        "skills"
+      ],
+      "properties": {
+        "factions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "relations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "target",
+                    "relation"
+                  ],
+                  "properties": {
+                    "target": {
+                      "type": "string"
+                    },
+                    "relation": {
+                      "enum": [
+                        "敌对",
+                        "中立",
+                        "友好"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          }
+        },
+        "unitStates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unitState"
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/skill"
+          }
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "projectiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "nodeGraphs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nodeGraph"
+      }
+    },
+    "ui": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/panel"
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "shops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "quests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "achievements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "loots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "ranking": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "localization": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "key",
+              "zh_cn"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "zh_cn": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "story": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assetNeed"
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "estimates",
+        "warnings"
+      ],
+      "properties": {
+        "estimates": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "entityCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uiControlCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "nodeGraphCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "loadScore": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "code",
+              "severity",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "info",
+                  "low",
+                  "med",
+                  "high",
+                  "p0"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "doc": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "checkedRules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "code",
+              "pass"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "pass": {
+                "type": "boolean"
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "supported",
+        "approximated",
+        "unsupported",
+        "score"
+      ],
+      "properties": {
+        "supported": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approximated": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "feature",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "feature": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unsupported": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "feature",
+              "reason"
+            ],
+            "properties": {
+              "feature": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "mitigation": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "buildSteps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "phase",
+          "title",
+          "steps"
+        ],
+        "properties": {
+          "phase": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "estimatedMinutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "verify": {
+                  "type": "string"
+                },
+                "editorPath": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "装配层 v0.2：场景里有什么（地图/地形/元件/实体/装饰物）；v0.3 增真实实体 id（挂载需要）",
+      "properties": {
+        "levelEntityId": {
+          "type": "integer",
+          "description": "关卡实体真实 GUID；缺省 1094713345（宿主默认值）"
+        },
+        "playerTemplateId": {
+          "type": "integer",
+          "description": "玩家模板 def GUID；缺省 1086324737（足球实测）"
+        },
+        "playerEntityIds": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "地图里已存在的玩家实体槽 id（多玩家 UI 图逐槽补挂；模板 def 覆盖运行时实例）"
+        },
+        "map": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "mode": {
+              "enum": [
+                "create",
+                "reuse"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "mapId": {
+              "type": "integer"
+            }
+          }
+        },
+        "terrain": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "prefabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "entities": {
+          "type": "array",
+          "description": "场景实体；entityId 是宿主分配的真实 GUID，entityRef 是蓝图内引用名",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "entityId": {
+                "type": "integer"
+              },
+              "prefabRef": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "aux": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "装配层 v0.2：逻辑可用的资源（变量/信号/成就/阵营/技能/单位状态/计时器/结构体）",
+      "properties": {
+        "levelVariables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "customVariables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "params": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "achievements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "factions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "skillConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "unitStatus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "timers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "structs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "wiring": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "装配层 v0.2：节点图/UI/脚本挂到哪",
+      "properties": {
+        "graphMounts": {
+          "type": "array",
+          "description": "v0.3：节点图挂载（注入≠生效；服务端实体图必须落到 kind=entity）",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "graphRef",
+              "host"
+            ],
+            "properties": {
+              "graphRef": {
+                "type": "string",
+                "description": "nodeGraphs[].id 的引用名"
+              },
+              "host": {
+                "type": "object",
+                "additionalProperties": true,
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "entity",
+                      "player",
+                      "level",
+                      "def",
+                      "skill",
+                      "unitStatus"
+                    ]
+                  },
+                  "role": {
+                    "enum": [
+                      "level",
+                      "player",
+                      "entity",
+                      "skill"
+                    ]
+                  },
+                  "layer": {
+                    "enum": [
+                      "entity",
+                      "def"
+                    ]
+                  },
+                  "entityRef": {
+                    "type": "string"
+                  },
+                  "entityId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "acknowledgeNonExecuting": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "uiMounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "scriptMounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "scripts": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "装配层 v0.2：Lua 脚本注册表与控件索引绑定（indexId=null 表示必须回填）",
+      "properties": {
+        "registry": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "indexBindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "宿主工具链（xgenshin-ts）接线信息；缺失表示仅产出手册不做编译注入",
+      "properties": {
+        "toolchain": {
+          "const": "xgenshin-ts"
+        },
+        "root": {
+          "type": "string",
+          "description": "xgenshin-ts 仓库本地路径"
+        },
+        "version": {
+          "type": "string",
+          "description": "宿主 commit/版本"
+        },
+        "built": {
+          "type": "boolean",
+          "description": "dist/src/cli/gsts.js 是否存在"
+        },
+        "projectDir": {
+          "type": "string",
+          "description": "生成的 gsts 工程目录（相对产物根）"
+        },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "探测到的 CLI 命令面（字符串数组，如 assets:ui/assets:scripts/compile/inject）"
+        },
+        "inject": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "gameRegion": {
+              "type": "string"
+            },
+            "playerId": {
+              "type": "integer"
+            },
+            "mapId": {
+              "type": "integer"
+            },
+            "nodeGraphId": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "adapt": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "适配审计块（Q5 convert 写入，可选）：契约/映射版本、spec 来源、知识库可用性、逐特性覆盖审计。generate 不应依赖它生成产物。",
+      "properties": {
+        "contractVersion": {
+          "type": "string"
+        },
+        "mappingVersion": {
+          "type": "string",
+          "description": "adapt/map.mjs 映射表版本"
+        },
+        "specVersion": {
+          "type": "integer"
+        },
+        "specFile": {
+          "type": "string",
+          "description": "游戏侧 spec 路径（约定 qianxing/spec.json）"
+        },
+        "generator": {
+          "type": "string"
+        },
+        "knowledge": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "available": {
+              "type": "boolean"
+            },
+            "dir": {
+              "type": "string"
+            },
+            "editorVersion": {
+              "type": "string"
+            },
+            "missing": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "source": {
+              "type": "string"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "feature",
+              "status"
+            ],
+            "properties": {
+              "feature": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "supported",
+                  "approximated",
+                  "unsupported"
+                ]
+              },
+              "doc": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "name",
+        "category"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "物件",
+            "造物",
+            "角色",
+            "玩家",
+            "本地投射物",
+            "关卡"
+          ]
+        },
+        "templateRef": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rotationY": {
+          "type": "number"
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "props": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "nodeGraphIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "布尔的",
+                  "整数",
+                  "浮点数",
+                  "字符串",
+                  "三维向量",
+                  "实体",
+                  "GUID"
+                ]
+              },
+              "value": {},
+              "scope": {
+                "enum": [
+                  "自定义变量",
+                  "节点图变量",
+                  "技能变量",
+                  "全局"
+                ]
+              }
+            }
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "entityTemplate": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "name",
+        "category"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "物件",
+            "造物",
+            "角色",
+            "玩家",
+            "本地投射物",
+            "关卡"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "props": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "nodeGraphIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "ability": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "攻击",
+            "治疗",
+            "状态施加",
+            "其它"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "unitState": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "number"
+        },
+        "stackable": {
+          "type": "boolean"
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "nodeGraphId": {
+          "type": "string"
+        }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "name",
+        "ownerType"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "ownerType": {
+          "enum": [
+            "角色",
+            "造物"
+          ]
+        },
+        "cooldown": {
+          "type": "number"
+        },
+        "nodeGraphId": {
+          "type": "string"
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "name",
+        "entities"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "terrain": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "style": {
+              "enum": [
+                "白盒",
+                "自定义地形",
+                "复用奇域资产"
+              ]
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entity"
+          }
+        },
+        "spawnPoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "id",
+              "position"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "team": {
+                "type": "string"
+              },
+              "position": {
+                "$ref": "#/$defs/vec3"
+              },
+              "rotationY": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "nodeGraphIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nodeGraph": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "side",
+        "nodes",
+        "connections"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "实体节点图",
+            "单位状态节点图",
+            "职业节点图",
+            "道具节点图",
+            "技能节点图",
+            "造物状态节点图",
+            "本地过滤器节点图",
+            "造物状态决策节点图",
+            "角色操控技能节点图"
+          ]
+        },
+        "side": {
+          "enum": [
+            "server",
+            "client"
+          ]
+        },
+        "graphId": {
+          "type": "integer",
+          "description": "宿主分配的真实节点图 GID（与 g.server({id}) 一致）；缺省按 host.inject.nodeGraphId + index"
+        },
+        "numericId": {
+          "type": "integer",
+          "description": "graphId 的别名（兼容宿主工程生成器的既有字段名）"
+        },
+        "executionChannel": {
+          "enum": [
+            "entity-mount",
+            "skill-config",
+            "unit-status",
+            "inlined"
+          ],
+          "description": "执行通道；客户端图默认 skill-config，不得实体挂载"
+        },
+        "acknowledgeNonExecuting": {
+          "type": "boolean",
+          "description": "显式承认 layer=def 不执行（仅运行时模板可用）"
+        },
+        "host": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "挂载宿主；v0.3 增 kind/role/layer/entityId 与真实 GUID 解析",
+          "properties": {
+            "kind": {
+              "enum": [
+                "entity",
+                "player",
+                "level",
+                "def",
+                "skill",
+                "unitStatus"
+              ]
+            },
+            "role": {
+              "enum": [
+                "level",
+                "player",
+                "entity",
+                "skill"
+              ]
+            },
+            "layer": {
+              "enum": [
+                "entity",
+                "def"
+              ]
+            },
+            "entityRef": {
+              "type": "string"
+            },
+            "entityId": {
+              "type": "integer"
+            },
+            "unitStateRef": {
+              "type": "string"
+            },
+            "skillRef": {
+              "type": "string"
+            },
+            "classRef": {
+              "type": "string"
+            },
+            "mount": {
+              "type": "string"
+            }
+          }
+        },
+        "templateRef": {
+          "type": "string",
+          "description": "逻辑模板 id（如 wave-spawn / score-hud / victory）"
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "value": {},
+              "exposed": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "key",
+              "identifier"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "identifier": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "constraints": {
+                "type": "string"
+              },
+              "position": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                }
+              },
+              "pinValues": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "kind",
+              "from",
+              "to"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "flow",
+                  "data"
+                ]
+              },
+              "from": {
+                "type": "object",
+                "required": [
+                  "node"
+                ],
+                "properties": {
+                  "node": {
+                    "type": "string"
+                  },
+                  "pin": {}
+                }
+              },
+              "to": {
+                "type": "object",
+                "required": [
+                  "node"
+                ],
+                "properties": {
+                  "node": {
+                    "type": "string"
+                  },
+                  "pin": {}
+                }
+              }
+            }
+          }
+        },
+        "comments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "dsl": {
+          "type": "string"
+        },
+        "giaFile": {
+          "type": "string"
+        }
+      }
+    },
+    "panel": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "name",
+        "controls"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "template": {
+          "type": "string"
+        },
+        "luaModule": {
+          "type": "string"
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          }
+        },
+        "surface": {
+          "enum": [
+            "layout",
+            "floating-page",
+            "library",
+            "container"
+          ],
+          "description": "放置面（对照 xgenshin-ts ui/DESIGN.md Surface 模型）"
+        },
+        "clientScript": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "客户端 Lua 脚本（官方 7.1 客户端脚本资源）",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string",
+              "description": "产物内相对路径 lua/xxx.lua"
+            },
+            "entry": {
+              "type": "string"
+            },
+            "hooks": {
+              "type": "array",
+              "description": "挂载的官方生命周期回调（仅这些名称有效）：OnInit / OnStart / OnEnable / OnDisable / OnUpdate / OnLevelUpdate / OnDestroy（官方 mhtakr07vej4）",
+              "items": {
+                "type": "string"
+              }
+            },
+            "requires": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "indexIds": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "控件索引 id ↔ 控件 id 映射，供 Lua 引用"
+        },
+        "bridge": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "客户端↔服务器信号桥",
+          "properties": {
+            "scriptToServer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "serverToScript": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "description": "千星客户端控件类名，如 ClientUITextBoxControl"
+        },
+        "name": {
+          "type": "string"
+        },
+        "props": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          }
+        }
+      }
+    },
+    "assetNeed": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "kind",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "模型",
+            "图标",
+            "贴图",
+            "特效",
+            "音效",
+            "动画",
+            "其它"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "gfSource": {
+          "type": "string"
+        },
+        "qianxingTarget": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "todo",
+            "manual",
+            "dropped"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

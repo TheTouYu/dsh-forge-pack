@@ -245,6 +245,21 @@ export function taskStats(tasks) {
   return counts;
 }
 
+// 目标排序：active 优先，done 最后；同状态按 priority 升序（0 最高，缺省排同级末），再按 id（数字感知）。
+// 用途：handoff §2 与 status 都按这个顺序截断——否则历史数组顺序会把当前主线（priority=0、后追加）挤掉。
+export function sortGoals(goals) {
+  const order = { active: 0, claimed: 1, blocked: 2, paused: 3, done: 4 };
+  const rankOf = (goal) => (goal && order[goal.status] !== undefined ? order[goal.status] : 3);
+  const priorityOf = (goal) => (goal && typeof goal.priority === 'number' && Number.isFinite(goal.priority) ? goal.priority : Number.MAX_SAFE_INTEGER);
+  return [...(Array.isArray(goals) ? goals : [])].sort((a, b) => {
+    const byStatus = rankOf(a) - rankOf(b);
+    if (byStatus !== 0) return byStatus;
+    const byPriority = priorityOf(a) - priorityOf(b);
+    if (byPriority !== 0) return byPriority;
+    return String(a && a.id).localeCompare(String(b && b.id), undefined, { numeric: true });
+  });
+}
+
 export function sortTasks(tasks) {
   const order = { open: 0, claimed: 1, blocked: 2, done: 3 };
   return [...tasks].sort((a, b) => {

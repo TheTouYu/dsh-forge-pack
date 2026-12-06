@@ -1,0 +1,1102 @@
+{
+  "schemaVersion": 1,
+  "game": {
+    "id": "pixel-tower-guard",
+    "name": "像素守塔人",
+    "description": "手写 demo 蓝图：单场景守塔波次玩法，用于验证 GameForge qianxing 产物生成器端到端流程（客户端控件树 + Lua + 宿主工程 + 数据表 + 手册）。",
+    "source": {
+      "dir": "examples/qianxing/demo",
+      "kind": "demo",
+      "contentFiles": [
+        "examples/qianxing/demo/README.md"
+      ],
+      "specFile": "examples/qianxing/demo/blueprint.json",
+      "analyzedAt": "2026-12-04"
+    }
+  },
+  "target": {
+    "platform": "qianxing",
+    "editorVersion": "7.2（2026-11-04 更新）",
+    "mode": "超限模式",
+    "players": 1,
+    "docSnapshot": {
+      "mirrorSha": "0973567aa4b517cba51a4141decc0cb053c9dfad",
+      "officialVersion": "7.2",
+      "generatedAt": "2026-12-04T00:00:00+08:00"
+    }
+  },
+  "scenes": [
+    {
+      "id": "arena-01",
+      "name": "试炼场",
+      "description": "64x64 白盒场地，中央守护水晶，入口在 -Z 方向。",
+      "terrain": {
+        "style": "白盒",
+        "size": [
+          64,
+          64
+        ],
+        "notes": "先用白盒验收可达性与镜头，再换地形资产。"
+      },
+      "entities": [
+        {
+          "id": "tower-core",
+          "name": "守护水晶",
+          "category": "物件",
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 0
+          },
+          "rotationY": 0,
+          "scale": 1,
+          "components": [
+            {
+              "type": "碰撞",
+              "props": {
+                "shape": "球",
+                "radius": 2
+              }
+            },
+            {
+              "type": "血量",
+              "props": {
+                "hp": 100
+              }
+            }
+          ],
+          "nodeGraphIds": [
+            "wave-spawn"
+          ],
+          "variables": [
+            {
+              "name": "coreHp",
+              "type": "整数",
+              "value": 100,
+              "scope": "自定义变量"
+            },
+            {
+              "name": "wave",
+              "type": "整数",
+              "value": 0,
+              "scope": "节点图变量"
+            }
+          ],
+          "tags": [
+            "objective",
+            "defend"
+          ],
+          "notes": "波次刷怪与胜利/失败判定的挂载宿主。"
+        },
+        {
+          "id": "enemy-spawner",
+          "name": "刷怪点",
+          "category": "造物",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 24
+          },
+          "rotationY": 180,
+          "scale": 1,
+          "components": [
+            {
+              "type": "刷怪",
+              "props": {
+                "interval": 5,
+                "prefab": "enemy-grunt"
+              }
+            }
+          ],
+          "nodeGraphIds": [
+            "wave-spawn"
+          ],
+          "tags": [
+            "spawner"
+          ]
+        },
+        {
+          "id": "player-start",
+          "name": "玩家出生点",
+          "category": "玩家",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": -24
+          },
+          "rotationY": 0,
+          "scale": 1,
+          "components": [],
+          "nodeGraphIds": [],
+          "tags": [
+            "spawn"
+          ]
+        }
+      ],
+      "spawnPoints": [
+        {
+          "id": "p1",
+          "team": "player",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": -24
+          },
+          "rotationY": 0
+        },
+        {
+          "id": "e1",
+          "team": "enemy",
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 24
+          },
+          "rotationY": 180
+        }
+      ],
+      "regions": [
+        {
+          "id": "arena-core",
+          "name": "核心防御圈",
+          "shape": "圆",
+          "radius": 12,
+          "center": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
+        }
+      ],
+      "nodeGraphIds": [
+        "wave-spawn"
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "id": "enemy-grunt",
+      "name": "敌人·小兵",
+      "category": "造物",
+      "source": "blueprint fixture",
+      "components": [
+        {
+          "type": "血量",
+          "props": {
+            "hp": 30
+          }
+        },
+        {
+          "type": "移动",
+          "props": {
+            "speed": 3.5
+          }
+        }
+      ],
+      "nodeGraphIds": [
+        "wave-spawn"
+      ],
+      "notes": "波次刷怪用的最小近战敌人；先用白盒胶囊模型验收。"
+    },
+    {
+      "id": "tower-core-prefab",
+      "name": "守护水晶元件",
+      "category": "物件",
+      "source": "blueprint fixture",
+      "components": [
+        {
+          "type": "碰撞",
+          "props": {
+            "shape": "球",
+            "radius": 2
+          }
+        }
+      ],
+      "nodeGraphIds": [
+        "wave-spawn"
+      ],
+      "notes": "白盒优先：3D 模型未定前用官方基础元件占位。"
+    }
+  ],
+  "combat": {
+    "factions": [
+      {
+        "id": "player",
+        "name": "玩家方",
+        "relations": [
+          {
+            "target": "enemy",
+            "relation": "敌对"
+          }
+        ]
+      },
+      {
+        "id": "enemy",
+        "name": "敌方",
+        "relations": [
+          {
+            "target": "player",
+            "relation": "敌对"
+          }
+        ]
+      }
+    ],
+    "attributes": {
+      "hp": "整数",
+      "attack": "浮点数",
+      "moveSpeed": "浮点数"
+    },
+    "abilities": [
+      {
+        "id": "core-bolt",
+        "name": "晶核弹",
+        "kind": "攻击",
+        "params": {
+          "damage": 12,
+          "cooldown": 1.2,
+          "range": 18
+        },
+        "effects": [
+          {
+            "type": "damage",
+            "value": 12
+          }
+        ]
+      },
+      {
+        "id": "core-repair",
+        "name": "晶核修复",
+        "kind": "治疗",
+        "params": {
+          "heal": 15,
+          "cooldown": 5
+        },
+        "effects": [
+          {
+            "type": "heal",
+            "value": 15
+          }
+        ]
+      }
+    ],
+    "unitStates": [
+      {
+        "id": "slowed",
+        "name": "减速",
+        "duration": 3,
+        "stackable": false,
+        "modifiers": [
+          {
+            "type": "moveSpeed",
+            "operation": "multiply",
+            "value": 0.5
+          }
+        ],
+        "nodeGraphId": "wave-spawn"
+      }
+    ],
+    "skills": [
+      {
+        "id": "tower-overload",
+        "name": "过载炮击",
+        "ownerType": "造物",
+        "cooldown": 12,
+        "nodeGraphId": "wave-spawn",
+        "timeline": [
+          {
+            "time": 0,
+            "action": "前摇"
+          },
+          {
+            "time": 0.6,
+            "action": "发射"
+          }
+        ]
+      }
+    ],
+    "classes": [],
+    "projectiles": []
+  },
+  "nodeGraphs": [
+    {
+      "id": "wave-spawn",
+      "name": "刷怪与胜负",
+      "kind": "实体节点图",
+      "side": "server",
+      "host": {
+        "kind": "entity",
+        "role": "level",
+        "mount": "关卡实体 1094713345：刷怪与胜负属于全局流程，挂关卡实体只执行一次（挂玩家会按人数重复）"
+      },
+      "templateRef": "wave-spawn",
+      "variables": [
+        {
+          "name": "wave",
+          "type": "整数",
+          "value": 0,
+          "exposed": false
+        },
+        {
+          "name": "coreHp",
+          "type": "整数",
+          "value": 100,
+          "exposed": true
+        },
+        {
+          "name": "gameOver",
+          "type": "布尔的",
+          "value": false,
+          "exposed": false
+        }
+      ],
+      "nodes": [
+        {
+          "key": "on-created",
+          "identifier": "Trigger.Entity_Related.On_Created",
+          "id": 1,
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "pinValues": {}
+        },
+        {
+          "key": "set-wave",
+          "identifier": "Execution.Custom_Variable.Set_Variable",
+          "id": 2,
+          "constraints": "变量=wave（节点图变量）",
+          "position": {
+            "x": 240,
+            "y": 0
+          },
+          "pinValues": {
+            "值": 1
+          }
+        },
+        {
+          "key": "log-wave",
+          "identifier": "Execution.Common_Node.Print",
+          "id": 3,
+          "position": {
+            "x": 480,
+            "y": 0
+          },
+          "pinValues": {
+            "字符串": "wave-start"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "kind": "flow",
+          "from": {
+            "node": "on-created",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "set-wave",
+            "pin": "流程输入"
+          }
+        },
+        {
+          "kind": "flow",
+          "from": {
+            "node": "set-wave",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "log-wave",
+            "pin": "流程输入"
+          }
+        }
+      ],
+      "comments": [
+        {
+          "text": "玩家坚持 3 波后胜利；水晶血量归零失败。客户端 HUD 通过服务器信号刷新。"
+        }
+      ],
+      "dsl": ""
+    },
+    {
+      "id": "hud-score",
+      "name": "HUD 数据同步",
+      "kind": "技能节点图",
+      "side": "client",
+      "executionChannel": "skill-config",
+      "host": {
+        "kind": "skill",
+        "mount": "客户端技能图：由技能配置（--graph-id）绑定，随技能实例释放；不挂实体"
+      },
+      "templateRef": "score-hud",
+      "variables": [
+        {
+          "name": "score",
+          "type": "整数",
+          "value": 0
+        }
+      ],
+      "nodes": [],
+      "connections": [],
+      "dsl": ""
+    }
+  ],
+  "ui": [
+    {
+      "id": "hud",
+      "name": "战斗 HUD",
+      "template": "hud-panel",
+      "luaModule": "hud",
+      "layoutId": "默认布局",
+      "surface": "layout",
+      "clientScript": {
+        "id": "hud",
+        "path": "lua/hud.lua",
+        "entry": "OnStart",
+        "hooks": [
+          "OnUpdate"
+        ],
+        "requires": [],
+        "sequence": [
+          {
+            "action": "tween",
+            "control": "title-image",
+            "fields": {
+              "fillAmount": 1
+            },
+            "duration": 0.6,
+            "ease": "OutCubic"
+          },
+          {
+            "action": "wait",
+            "duration": 0.3
+          },
+          {
+            "action": "play-animation",
+            "control": "intro-animation"
+          }
+        ]
+      },
+      "indexIds": {
+        "score-text": 100001
+      },
+      "controls": [
+        {
+          "id": "hud-root",
+          "name": "HUD 容器",
+          "type": "ClientUIContainerControl",
+          "props": {
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "x": 1280,
+              "y": 720
+            },
+            "showCursor": false
+          },
+          "children": [
+            {
+              "id": "score-text",
+              "name": "分数",
+              "type": "ClientUITextBoxControl",
+              "props": {
+                "position": {
+                  "x": -420,
+                  "y": 280
+                },
+                "size": {
+                  "x": 360,
+                  "y": 56
+                },
+                "text": "得分：0",
+                "fontSize": 28,
+                "horizontalAlignment": "Left"
+              }
+            },
+            {
+              "id": "title-image",
+              "name": "标题图",
+              "type": "ClientUIImageControl",
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": 250
+                },
+                "size": {
+                  "x": 480,
+                  "y": 120
+                },
+                "fillType": "Horizontal",
+                "fillAmount": 0
+              }
+            },
+            {
+              "id": "wave-banner",
+              "name": "波次横幅",
+              "type": "ClientUITextWindowControl",
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": 120
+                },
+                "size": {
+                  "x": 640,
+                  "y": 120
+                },
+                "text": "第 1 波",
+                "fontSize": 24
+              }
+            },
+            {
+              "id": "inventory-grid",
+              "name": "道具列表",
+              "type": "ClientUIGridScrollerControl",
+              "props": {
+                "position": {
+                  "x": 420,
+                  "y": -80
+                },
+                "size": {
+                  "x": 360,
+                  "y": 420
+                },
+                "scrollDirection": "Vertical"
+              }
+            },
+            {
+              "id": "hint-interact",
+              "name": "交互提示",
+              "type": "ClientUIKeyHintControl",
+              "props": {
+                "position": {
+                  "x": -460,
+                  "y": -300
+                }
+              }
+            },
+            {
+              "id": "start-button",
+              "name": "开始按钮",
+              "type": "ClientUIPresetButtonControl",
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": -180
+                },
+                "size": {
+                  "x": 280,
+                  "y": 64
+                }
+              }
+            },
+            {
+              "id": "cursor-layer",
+              "name": "光标层",
+              "type": "ClientUICursorEventAreaControl",
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": 0
+                },
+                "size": {
+                  "x": 1280,
+                  "y": 720
+                },
+                "raycastTarget": true
+              }
+            },
+            {
+              "id": "intro-animation",
+              "name": "开场动效",
+              "type": "ClientUIAnimationControl",
+              "props": {}
+            },
+            {
+              "id": "fullscreen-flash",
+              "name": "受击闪屏",
+              "type": "ClientUIFullscreenAnimationControl",
+              "props": {
+                "layer": "AboveAllControls"
+              }
+            },
+            {
+              "id": "tutorial-ref",
+              "name": "教程模板",
+              "type": "ClientUIReferenceControl",
+              "props": {}
+            }
+          ]
+        }
+      ],
+      "bindings": [
+        {
+          "control": "start-button",
+          "event": "cursor-click",
+          "action": "send-signal",
+          "signal": "start_game"
+        },
+        {
+          "control": "wave-banner",
+          "event": "start",
+          "action": "set-text",
+          "text": "第 1 波"
+        },
+        {
+          "control": "hint-interact",
+          "event": "start",
+          "action": "config-keyhint",
+          "keyboard": "InteractKey",
+          "controller": "InteractKey"
+        },
+        {
+          "control": "inventory-grid",
+          "event": "start",
+          "action": "refresh-grid",
+          "labelChild": "label",
+          "rows": [
+            {
+              "text": "火把"
+            },
+            {
+              "text": "药水"
+            },
+            {
+              "text": "钥匙"
+            }
+          ]
+        },
+        {
+          "control": "cursor-layer",
+          "event": "cursor-down",
+          "action": "send-signal",
+          "signal": "interact"
+        },
+        {
+          "control": "hud-root",
+          "event": "key",
+          "key": "InteractKey",
+          "phase": "down",
+          "action": "send-signal",
+          "signal": "interact"
+        },
+        {
+          "control": "start-button",
+          "event": "start",
+          "action": "focus-controller"
+        }
+      ],
+      "bridge": {
+        "scriptToServer": [
+          {
+            "signal": "start_game",
+            "params": [
+              {
+                "type": "string",
+                "value": "hud"
+              }
+            ],
+            "note": "开始按钮 → 服务器开始波次"
+          },
+          {
+            "signal": "interact",
+            "params": [
+              {
+                "type": "int",
+                "value": 1
+              }
+            ],
+            "note": "交互键 → 服务器事件"
+          }
+        ],
+        "serverToScript": [
+          {
+            "signal": "score_changed",
+            "handler": {
+              "action": "set-text",
+              "control": "score-text",
+              "paramIndex": 1,
+              "prefix": "得分："
+            },
+            "note": "服务器节点图发送客户端脚本信号"
+          }
+        ]
+      }
+    },
+    {
+      "id": "result",
+      "name": "结算面板",
+      "template": "result-panel",
+      "luaModule": "result",
+      "surface": "floating-page",
+      "clientScript": {
+        "id": "result",
+        "path": "lua/result.lua",
+        "entry": "OnStart",
+        "hooks": [],
+        "requires": []
+      },
+      "controls": [
+        {
+          "id": "result-root",
+          "name": "结算容器",
+          "type": "ClientUIContainerControl",
+          "props": {
+            "size": {
+              "x": 900,
+              "y": 600
+            }
+          },
+          "children": [
+            {
+              "id": "result-title",
+              "name": "结算标题",
+              "type": "ClientUITextBoxControl",
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": 160
+                },
+                "size": {
+                  "x": 600,
+                  "y": 72
+                },
+                "text": "守住水晶！",
+                "fontSize": 36,
+                "horizontalAlignment": "Middle"
+              }
+            },
+            {
+              "id": "retry-button",
+              "name": "再来一次",
+              "type": "ClientUIPresetButtonControl",
+              "props": {
+                "position": {
+                  "x": 0,
+                  "y": -120
+                },
+                "size": {
+                  "x": 300,
+                  "y": 64
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "bindings": [
+        {
+          "control": "retry-button",
+          "event": "cursor-click",
+          "action": "send-signal",
+          "signal": "retry"
+        }
+      ],
+      "bridge": {
+        "scriptToServer": [
+          {
+            "signal": "retry",
+            "params": []
+          }
+        ],
+        "serverToScript": [
+          {
+            "signal": "result_changed",
+            "handler": {
+              "action": "set-text",
+              "control": "result-title",
+              "paramIndex": 1
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "content": {
+    "items": [
+      {
+        "id": "torch",
+        "name": "火把",
+        "rarity": "普通",
+        "description": "照明用道具",
+        "price": 10,
+        "effects": [
+          {
+            "type": "light"
+          }
+        ]
+      },
+      {
+        "id": "potion",
+        "name": "药水",
+        "rarity": "稀有",
+        "description": "恢复水晶 10 点生命",
+        "price": 25,
+        "effects": [
+          {
+            "type": "heal",
+            "value": 10
+          }
+        ]
+      }
+    ],
+    "shops": [
+      {
+        "id": "shop-wave",
+        "name": "波间补给",
+        "items": [
+          "torch",
+          "potion"
+        ],
+        "currency": "coin"
+      }
+    ],
+    "quests": [
+      {
+        "id": "q-survive",
+        "name": "守住水晶",
+        "description": "坚持 3 波进攻",
+        "objectives": [
+          {
+            "type": "wave",
+            "count": 3
+          }
+        ],
+        "rewards": [
+          {
+            "item": "torch",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "achievements": [
+      {
+        "id": "ach-first-wave",
+        "name": "初战告捷",
+        "description": "完成第 1 波"
+      }
+    ],
+    "loots": [
+      {
+        "id": "loot-grunt",
+        "name": "小兵掉落",
+        "items": [
+          {
+            "id": "torch",
+            "weight": 10
+          }
+        ]
+      }
+    ],
+    "ranking": [
+      {
+        "id": "rank-wave",
+        "name": "波次排行榜",
+        "metric": "wave",
+        "order": "desc"
+      }
+    ],
+    "localization": [
+      {
+        "key": "hud.score",
+        "zh_cn": "得分：",
+        "en": "Score: "
+      },
+      {
+        "key": "hud.start",
+        "zh_cn": "开始",
+        "en": "Start"
+      },
+      {
+        "key": "hud.wave",
+        "zh_cn": "第 {1} 波",
+        "en": "Wave {1}"
+      },
+      {
+        "key": "result.retry",
+        "zh_cn": "再来一次",
+        "en": "Retry"
+      },
+      {
+        "key": "result.victory",
+        "zh_cn": "守住水晶！",
+        "en": "Crystal defended!"
+      }
+    ],
+    "story": [
+      {
+        "id": "intro",
+        "name": "开场旁白",
+        "lines": [
+          "水晶在沉睡。",
+          "守住它。"
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "icon-torch",
+      "kind": "图标",
+      "status": "ready",
+      "source": "assets/dist/atlas.json",
+      "gfSource": "像素 32x32 火把图标",
+      "qianxingTarget": "道具图标",
+      "notes": "可沿用/重绘为千星道具图标尺寸"
+    },
+    {
+      "id": "icon-core",
+      "kind": "图标",
+      "status": "todo",
+      "source": "engine HUD",
+      "gfSource": "水晶血量图标",
+      "qianxingTarget": "HUD 图片控件",
+      "notes": "客户端控件图片需引用图片库自定义素材"
+    },
+    {
+      "id": "model-crystal",
+      "kind": "模型",
+      "status": "manual",
+      "source": "2D 像素水晶",
+      "gfSource": "assets/pixel/crystal.png",
+      "qianxingTarget": "守护水晶元件",
+      "notes": "白盒球体先行，3D 模型排期后替换"
+    },
+    {
+      "id": "model-grunt",
+      "kind": "模型",
+      "status": "todo",
+      "source": "2D 像素小兵",
+      "gfSource": "assets/pixel/enemy-grunt.png",
+      "qianxingTarget": "敌人造物",
+      "notes": "白盒胶囊先行"
+    },
+    {
+      "id": "se-hit",
+      "kind": "音效",
+      "status": "ready",
+      "source": "audiokit 内置音效",
+      "gfSource": "hit.wav",
+      "qianxingTarget": "2D 音效",
+      "notes": "编辑器配置音效 ID 后用 game.PlayAudio2D"
+    },
+    {
+      "id": "vfx-hit",
+      "kind": "特效",
+      "status": "todo",
+      "source": "engine 粒子",
+      "gfSource": "hit-burst",
+      "qianxingTarget": "千星特效",
+      "notes": "编辑器内配置特效资源占位"
+    }
+  ],
+  "limits": {
+    "estimates": {
+      "entityCount": 4,
+      "uiControlCount": 15,
+      "nodeGraphCount": 2,
+      "loadScore": 2.4
+    },
+    "warnings": [
+      {
+        "code": "UI-CONTROL-COUNT",
+        "severity": "info",
+        "message": "客户端控件 15 个；逐帧逻辑与网格刷新需要节制",
+        "doc": "mhtakr07vej4"
+      },
+      {
+        "code": "CLIENT-NO-SAVE",
+        "severity": "high",
+        "message": "客户端脚本无存档能力：结算/存档必须回服务器节点图",
+        "doc": "mhbgxf0nynww"
+      }
+    ],
+    "checkedRules": [
+      {
+        "code": "ui-container-required",
+        "pass": true,
+        "detail": "客户端控件全部位于客户端控件容器内"
+      },
+      {
+        "code": "ui-11-kinds",
+        "pass": true,
+        "detail": "控件类型均在官方 11 类内"
+      }
+    ]
+  },
+  "coverage": {
+    "supported": [
+      "实体/元件布设",
+      "服务端节点图",
+      "客户端控件容器 + 客户端 Lua",
+      "补间动画/动画序列",
+      "数据表与多语言"
+    ],
+    "approximated": [
+      {
+        "feature": "像素美术",
+        "from": "2D 像素贴图",
+        "to": "千星 3D 资产/图片控件",
+        "note": "图标可沿用/重绘，3D 模型白盒优先"
+      },
+      {
+        "feature": "界面 HUD",
+        "from": "Canvas 2D HUD",
+        "to": "客户端控件树 + Lua",
+        "note": "7.1 客户端控件补齐"
+      }
+    ],
+    "unsupported": [
+      {
+        "feature": "浏览器 DOM / CSS 动画",
+        "reason": "千星无 DOM",
+        "mitigation": "改用客户端控件 + Tween/TweenSequence"
+      },
+      {
+        "feature": "本地存档 localStorage",
+        "reason": "客户端脚本无存档能力",
+        "mitigation": "结算/存档走服务器信号桥"
+      }
+    ],
+    "score": 82
+  },
+  "buildSteps": [
+    {
+      "phase": "0",
+      "title": "产物预检",
+      "goal": "生成后先核对产物完整性再进编辑器",
+      "estimatedMinutes": 5,
+      "steps": [
+        {
+          "action": "复核产物清单",
+          "detail": "对照 report.json 的 files 与 counts",
+          "editorPath": "examples/qianxing/demo/out/report.json",
+          "verify": "files 数量与 report.counts 一致"
+        },
+        {
+          "action": "复核 Lua 静态校验",
+          "detail": "lua/lua-check.json summary.failed 应为 0",
+          "editorPath": "examples/qianxing/demo/out/lua/lua-check.json",
+          "verify": "failed = 0"
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    "是否要做联机双人？联机下服务器→客户端信号延迟最低 100ms，HUD 刷新需要节流。",
+    "3D 模型是否复用千星官方元件库，还是单独建模（影响资产排期）。"
+  ],
+  "host": {
+    "toolchain": "xgenshin-ts",
+    "version": "065966a4",
+    "built": false,
+    "projectDir": "host-project",
+    "inject": {
+      "gameRegion": "China",
+      "playerId": 110170759,
+      "mapId": 1073741829,
+      "nodeGraphId": 1073741825
+    }
+  }
+}
