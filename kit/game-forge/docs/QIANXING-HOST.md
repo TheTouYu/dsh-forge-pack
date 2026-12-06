@@ -1,7 +1,7 @@
 # QIANXING-HOST · 宿主工具链集成（xgenshin-ts）
 
 > 模块：qianxing/host/ ｜ 任务卡：project/tasks/T-20261204-07.json ｜ 分支：feat/qianxing-host
-> 宿主：xgenshin-ts（TheTouYu/genshin-ts fork，master@065966a4，MIT）
+> 宿主：xgenshin-ts（TheTouYu/genshin-ts fork，master@4b2e262d，2026-12-02，MIT）｜本机只读核对：E:/h/genshin-ts（知识库 sources.json.hostCommit=4b2e262d）
 > 能力矩阵（机器可读）：qianxing/knowledge/host-capabilities.json ｜ 测试：test/qianxing-host.test.js
 > 官方文档语料：/root/workspace/research/qianxing-docs/；客户端 API 锚点 mhtakr07vej4（客户端控件API文档）
 
@@ -42,9 +42,9 @@ const host = await detectHost();               // 或 detectHost({ root: "/path/
 
 - **探测顺序**：显式 root（显式即唯一，不静默回退）→ env QIANXING_HOST → /root/workspace/xgenshin-ts、/root/workspace/genshin-ts → node_modules/genshin-ts（自 cwd/本模块逐级向上）。
 - **判定为宿主**：存在 bin/gsts.mjs 或 src/cli/gsts.ts，或 package.json name 含 genshin-ts。
-- **commands[] 来源**：src/cli/gsts.ts 的 program.command(...)（当前 40 个，含 23 个 assets:*）；源码不可读时回退 docs/docs/zh/doc/cli/commands.md，再回退内置列表并告警。
+- **commands[] 来源**：src/cli/gsts.ts 的 program.command(...)（4b2e262d：40 个，含 23 个 assets:*，行号见 host-capabilities.json.host.commands）；源码不可读时回退 docs/docs/zh/doc/cli/commands.md，再回退内置列表并告警。
 - **built**：dist/src/cli/gsts.js 是否存在（bin/gsts.mjs 的 import 目标）；gstsBin 指向 bin/gsts.mjs。
-- **clientControlsSupport**：源码级快照（不执行宿主）——类型码来自 ui/src/client-kinds.ts（84/85/89/91/92/93/94/95/96/98/99）、create donor 来自 ui/src/create-donors-client-controls.ts（10 类）、容器子树命令来自 src/cli/assets_ui_container.ts、Lua 登记来自 src/cli/assets_scripts.ts、模板创建缺失来自 src/cli/sim_import.ts 覆盖分析。
+- **clientControlsSupport**：源码级快照（不执行宿主）——类型码来自 ui/src/client-kinds.ts（84/85/89/91/92/93/94/95/96/98/99）、create donor 来自 ui/src/create-donors-client-controls.ts（10 类）、容器子树命令来自 src/cli/assets_ui_container.ts、Lua 登记来自 src/cli/assets_scripts.ts、which=70 模板导入来自 src/cli/sim_import.ts（--apply，4b2e262d 已实现；368-380 的「缺实现」注释已过时）。
 - 兼容：detectHost() 返回「可 await 的 thenable 对象」，await detectHost() 与同步读字段都成立；JSON.stringify 只序列化字段（pipeline 写 host-report.json 安全）。
 - 同步版本 detectHostSync() 供 compile/inject 内部使用。
 
@@ -118,7 +118,7 @@ planClientUiCommands(blueprint) / planScriptCommands(blueprint) 只产命令数�
 | 8 | 按键提示 UIKeyHintControl | client-keyhint / 95 | create --type client-keyhint | partial | 键位映射 |
 | 9 | 光标检测区域 CursorEventArea | client-cursor-area / 85 | create --type client-cursor-area | partial | 区域几何/穿透 |
 | 10 | 网格视窗 GridScrollerControl | client-grid / 92 | create --type client-grid | partial | 行列/单元格/滚动 |
-| 11 | 模板引用控件 ReferenceControl | client-reference / 89 | create --type client-reference | partial | 引用目标 + 模板创建缺 |
+| 11 | 模板引用控件 ReferenceControl | client-reference / 89 | create --type client-reference | partial | 引用目标；模板导入走 sim:import --apply |
 
 > 重要纠偏：research/千星知识图谱/learn-lua71/能力缺口.md（2026-09-30）的 #8 客户端控件容器/#9 Lua 资产已被宿主 10-23/10-28 UI 命令层部分关闭；本矩阵按宿主 master 源码重新定级，不照抄旧结论。
 
@@ -126,8 +126,8 @@ planClientUiCommands(blueprint) / planScriptCommands(blueprint) 只产命令数�
 
 | 缺口 | 状态 | 收敛说明 |
 | --- | --- | --- |
-| G1 客户端控件属性/字段覆盖率 | partial | create 只传 kind/surface/--id/--name；文本/字号/颜色/对齐/几何/素材/四态/行列/动效资源/键位仍需手工（assets_ui.ts:1061-1121, 1421-1495） |
-| G2 客户端控件模板内创建/批量 | partial | 容器子树 discover/instantiate/save-template 有；GIA which=70 客户端控件模板创建缺实现（sim_import.ts:400-420） |
+| G1 客户端控件属性/字段覆盖率 | partial | create 只传 kind/surface/--id/--name；update 通用分支可改 name/content/position/size，但 --font-size/--align 只放行服务端 textbox/input-box/message-queue，client-* 字段形态未验证；四态/行列/动效资源/键位仍需手工（assets_ui.ts:1065-1121, 1451-1465） |
+| G2 客户端控件模板内创建/批量 | partial | 容器子树 discover/instantiate/save-template 有；GIA which=70 模板可由 sim:import --apply 导入（sim_import.ts:744-860）；模板内批量多控件与幂等/回滚仍缺 |
 | G3 客户端 Lua 生成与校验 | missing | 宿主 assets:scripts 只登记 f50/external_lua_file/f74 挂载；TS→Lua、API 白名单、脚本映射/变量、沙箱校验均无（assets_scripts.ts:1-10,47-66） |
 | G4 补间/序列/31 缓动 | missing | 官方 Tween/TweenSequence/EaseType（mhtakr07vej4 §补间动画）宿主零覆盖；本模块 Lua 层封装 + 白名单 |
 | G5 客户端↔服务器信号桥 | partial | 客户端图体系在位；「发送脚本信号/发送客户端脚本信号」节点属 7.1 版本缺口 #1/#2 |
@@ -139,15 +139,29 @@ planClientUiCommands(blueprint) / planScriptCommands(blueprint) 只产命令数�
 
 7.2 新能力（复杂造物 mhb8nl0w8cao、拍照功能 mhs2w008wf14 更新日志）与本模块边界无关，仅记录不排期。
 
+### 8.2 ClientUI 层级根（87/88）与占位 ID 规则（4b2e262d 新增/固化）
+
+| 规则 | 宿主事实 | 证据 |
+| --- | --- | --- |
+| 层级根族号 | 87=ClientUIRootHierarchyRoot（实例树）、88=ClientUIPrototypeHierarchyRoot（模板树） | ui/src/container-subtree.ts:734-741 |
+| 缺根的后果 | 编辑器首次打开会自建两条根，并丢弃/重编号客户端容器子树（挂载随之丢失） | ui/src/container-subtree.ts:775-790 |
+| maps:init | 初始化骨架后检查 87/88，缺根时从 resources/client-ui-root-donor.gil（或 --system-donor）只读克隆补齐；目标 root9 的 UI 记录数多于模板时拒绝覆盖，需 --force | src/cli/gsts.ts:1435-1490 |
+| client-container create | 先预检 87/88；有 --system-donor/默认 donor 则补，否则 fail-closed | src/cli/assets_ui.ts:1127-1163 |
+| sim:import --apply | 缺根时 fail-closed，需 --root-donor <含根地图.gil> 或先由编辑器打开保存一次 | src/cli/sim_import.ts:942-956 |
+| container instantiate | 缺根默认 fail-closed；--system-donor 补根，--allow-missing-roots 才 WARN 继续 | src/cli/assets_ui_container.ts:304-335 |
+| 安全 ID 段 | 新建 root9 记录 ID 必须 >= 1073742500（CONTAINER_SAFE_ID_FLOOR），否则被编辑器动态重分配 | ui/src/container-subtree.ts:42,636-638 |
+| 占位子控件 | 空容器节点会被编辑器保存时剪掉；必须补 gsts_anchor，1×1、位置 (-2000,-2000)，写进 f503 成员表且 f504 指回容器 | ui/src/container-subtree.ts:654-728 |
+| 占位符不猜 | 计划/手册中的布局/容器节点/控件/脚本 guid 用 <...> 占位，必须从 CLI 回读或编辑器回填；plan 的 {gil} 等占位符 fail-closed | qianxing/plan.mjs + mapping.md 规则 |
+
 ## 9. 宿主前置构建（一次性，宿主仓库内）
 
-    cd /root/workspace/xgenshin-ts
+    cd E:/h/genshin-ts
     npm ci
     npm run build          # 产出 dist/src/cli/gsts.js，之后 bin/gsts.mjs 才可执行
 
 - 本模块不代跑构建；未构建时 detectHost().built=false，compile/inject 返回 reason=host-not-built 并提示该命令。
-- **已在本机完成构建（2026-12-04）**：npm ci 205 包约 7s + npm run build 约 123s，产出 dist/src/cli/gsts.js（88.9KB，node v24.22.1）。
-- **真实 E2E 证据（built=true 后）**：detect found=true/built=true/commit=065966a4/commands=40 → createProject（8 文件，含 gsts.compile.config.ts）→ compileProject 走编译专用配置 8.7s，产出 dist/src/index.gia(382B)+index.gs.ts+index.json（宿主日志 [ok] .gia id=1073741825）→ validateArtifacts ok=true missing=[]；可选测试 QIANXING_TEST_REAL_HOST=1 真实 E2E 亦通过（6.45s）。
+- **构建证据（legacy，065966a4 时代）**：npm ci 205 包约 7s + npm run build 约 123s，产出 dist/src/cli/gsts.js（88.9KB，node v24.22.1）。4b2e262d 本机只读核对 bin/gsts.mjs + dist/src/cli/gsts.js 均存在，未重跑构建。
+- **真实 E2E 证据（legacy，065966a4 时代；4b2e262d 未重跑）**：detect found=true/built=true/commit=065966a4/commands=40 → createProject（8 文件，含 gsts.compile.config.ts）→ compileProject 走编译专用配置 8.7s，产出 dist/src/index.gia(382B)+index.gs.ts+index.json（宿主日志 [ok] .gia id=1073741825）→ validateArtifacts ok=true missing=[]；可选测试 QIANXING_TEST_REAL_HOST=1 真实 E2E 亦通过（6.45s）。
 - **注入部署前提**：injectProject 在 Linux/无游戏安装环境会结构化失败（宿主需要 Windows/WSL 的 LOCALAPPDATA + BeyondLocal 地图；错误 [error] LOCALAPPDATA not found / BeyondLocal folder not found）——这是宿主部署前提而非本模块缺陷；Windows/WSL + 真实地图上补验收。
 - 若 10 分钟内构建未完成（网络/磁盘），记录为待续，不阻塞本模块交付（stub 测试已覆盖命令行契约）。
 
@@ -155,7 +169,7 @@ planClientUiCommands(blueprint) / planScriptCommands(blueprint) 只产命令数�
 
 | 风险 | 表现 | 应对 |
 | --- | --- | --- |
-| 宿主 master 前移，CLI 参数/命令变更 | compile/inject 失败或命令缺失 | detect 记录 commit/commandsSource；矩阵记录 commit 065966a4；升级宿主后跑 test/qianxing-host.test.js + forge qianxing host detect |
+| 宿主 master 前移，CLI 参数/命令变更 | compile/inject 失败或命令缺失 | detect 记录 commit/commandsSource；矩阵记录 commit 4b2e262d；升级宿主后跑 test/qianxing-host.test.js + forge qianxing host detect；test/qianxing-knowledge.test.js 对 hostCommit 漂移只告警 |
 | dist 缺失/构建失败 | built=false | 结构化降级为工程源码 + 手册；不静默失败 |
 | 客户端控件类型码变化 | clientControlsSupport.kinds 与 11 不一致 | detect WARN；矩阵测试断言 11 行 |
 | 属性命令面演进（update client-*） | 手工步骤可自动化 | 等宿主提供后更新 host-capabilities.propertyCoverage + planClientUiCommands 增加 edit 阶段 |
@@ -176,7 +190,7 @@ planClientUiCommands(blueprint) / planScriptCommands(blueprint) 只产命令数�
 
 ## 12. 来源与证据
 
-- 宿主源码（master@065966a4）：src/cli/gsts.ts（命令面）、src/cli/assets_ui.ts（客户端控件/容器 create）、src/cli/assets_ui_container.ts（容器子树）、ui/src/client-kinds.ts（类型码）、ui/src/create-donors-client-controls.ts（10 类 donor）、src/cli/assets_scripts.ts（Lua 资产）、src/cli/sim_import.ts（GIA 落地覆盖）、ui/DESIGN.md 与 ui/mappings.md（Surface/命令面）。
+- 宿主源码（master@4b2e262d）：src/cli/gsts.ts（命令面 + maps:init 87/88 根合并）、src/cli/assets_ui.ts（客户端控件/容器 create + 根预检）、src/cli/assets_ui_container.ts（容器子树）、ui/src/client-kinds.ts（类型码）、ui/src/create-donors-client-controls.ts（10 类 donor）、src/cli/assets_scripts.ts（Lua 资产）、src/cli/sim_import.ts（which=70 模板导入 applyGiaPackage:744-860）、ui/src/container-subtree.ts（87/88 根 + gsts_anchor 占位 ID）、ui/DESIGN.md 与 ui/mappings.md（Surface/命令面）。
 - 官方文档：https://act.mihoyo.com/ys/ugc/tutorial/detail/<docId>（docId 见上表与 host-capabilities.json），语料快照 /root/workspace/research/qianxing-docs/。
 - 历史缺口对照：xgenshin-ts/research/千星知识图谱/learn-lua71/能力缺口.md（#8/#9/#10 历史编号保留在 matrix.designGaps[].fromGapDoc；结论按源码重新定级）。
 
@@ -193,6 +207,6 @@ planClientUiCommands(blueprint) / planScriptCommands(blueprint) 只产命令数�
 1. 真实 CLI 纯编译 E2E 已完成（见 §9）；**注入**需 Windows/WSL + 游戏安装 + 真实地图，待在该环境补 compile→inject→编辑器导入验收。
 2. pipeline 透传 commands 到 blueprint.host（或 generate 从 options.host 读），让手册能引用宿主命令面（见附录 A）。
 3. 宿主补齐客户端控件属性写回后，扩展 planClientUiCommands 的 edit 阶段（position/size/文本/四态/动效资源）。
-4. 客户端控件模板（which=70）落地后，把 container save-template 升级为「面板模板批量」。
+4. 客户端控件模板（which=70）已由 sim:import --apply 落地；下一步做「模板内批量多控件 + 幂等/回滚」验收。
 5. Lua 生成器（Q6 generate/lua.mjs）与白名单校验联调；Tween/31 缓动枚举来自 client-api.json。
 

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "T-{{dateCompact}}-01",
+  "title": "首个千星游戏可玩循环：设计 → build → 宿主 plan/apply → 真机验收",
+  "role": "game-owner",
+  "goal": "G1 首个千星游戏可玩循环（宿主内可玩 + 真机证据）",
+  "status": "open",
+  "owner": null,
+  "scope": ["docs/**", "src/**", "test/**", "tools/**", "qianxing.config.json", "project/evidence/**"],
+  "acceptance": [
+    "设计文档齐全：docs/GAME-BRIEF.md + docs/QUALITY-BAR.md + docs/PRODUCTION-PLAN.md 无 TODO，node tools/design-check.mjs exit 0",
+    "套件 build 产物可复现：npm run forge:qianxing -- build . 通过，产物文件清单与 sha 稳定",
+    "宿主 plan/apply 前先只读 plan：npm run forge:qianxing -- plan . 的差异被人工确认后才 apply .；apply 后导出 .gil 并用宿主 CLI 核对节点/控件",
+    "真机证据路径：project/evidence/<日期>-<场景>/ 下同时有日志/截图/录屏与结论文本，health 引用同一路径",
+    "玩家可观察结果：核心循环在宿主内完整跑通（含一次失败与重开）"
+  ],
+  "depends": [],
+  "branch": "feat/qianxing-first-loop",
+  "createdAt": "{{generatedAt}}",
+  "updatedAt": "{{generatedAt}}",
+  "relatedFeedback": []
+}

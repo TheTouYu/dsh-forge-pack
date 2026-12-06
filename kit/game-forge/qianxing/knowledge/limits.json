@@ -1,0 +1,3934 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T01:55:55.632Z",
+  "hostCommit": "4b2e262d",
+  "hostRoot": "E:/h/genshin-ts",
+  "source": {
+    "official": "https://act.mihoyo.com/ys/ugc/tutorial",
+    "entryDocId": "mh29wpicgvh0",
+    "clientApiDocId": "mhtakr07vej4",
+    "corpus": "Miliastra-knowledge community mirror",
+    "mirrorSha": "0973567aa4b517cba51a4141decc0cb053c9dfad",
+    "editorVersion": "7.2（2026-11-04 更新）"
+  },
+  "hostVerification": {
+    "hostCommit": "4b2e262d",
+    "hostRoot": "E:/h/genshin-ts",
+    "verifiedAt": "2026-12-04T13:55:00+08:00",
+    "status": "unchanged",
+    "note": "limits 全部为官方口径（mh74ae9fsg8i / mh29wpicgvh0 等），宿主升级不改写任何数值；官方语料不可达，全部 rules 原句按 legacy 保留。",
+    "legacy": true
+  },
+  "known": {
+    "players": {
+      "超限模式": 8,
+      "经典模式": 4,
+      "doc": "mh29wpicgvh0"
+    },
+    "modes": {
+      "超限模式": {
+        "doc": "mh29wpicgvh0",
+        "playerRange": "1-8 名玩家",
+        "summary": "玩家使用奇偶进入关卡，所有数据可由奇匠在关卡内定义；支持职业/角色技能/自定义仇恨/负载优化/护盾/奇域礼盒/角色等级/扫描标签/主镜头管理/技能资源管理/局内存档管理/角色扰动装置，可新建阵营并动态修改。",
+        "exclusiveFeatures": [
+          "职业",
+          "角色技能",
+          "自定义仇恨",
+          "负载优化",
+          "护盾",
+          "奇域礼盒",
+          "角色等级",
+          "扫描标签",
+          "主镜头管理",
+          "技能资源管理",
+          "局内存档管理",
+          "角色扰动装置",
+          "阵营新建/动态修改"
+        ]
+      },
+      "经典模式": {
+        "doc": "mh29wpicgvh0",
+        "playerRange": "1-4 名玩家",
+        "summary": "玩家使用提瓦特角色进入关卡，保留角色属性/技能/天赋/武器/圣遗物/命座等数据，创作者不可修改；不含超限模式专属能力，不允许新建阵营、阵营不能动态修改。",
+        "exclusiveFeatures": []
+      }
+    },
+    "note": "以下规则为官方文档中带限制语义的原句抽取（未做数值归并）；适配时按 area 检索并回源核对。"
+  },
+  "rules": [
+    {
+      "area": "general",
+      "doc": "mh0xm3ryh9hq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh0xm3ryh9hq",
+      "statement": "检查记录的存在上限为5条，如果超过5条，则新的记录会替换掉最早的检查记录。检查记录仅在当次编辑时保存，重新加载存档则会清理掉之前的记录"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh1w3z96rpne",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh1w3z96rpne",
+      "statement": "4\\. 获取列表最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh1w3z96rpne",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh1w3z96rpne",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh1w3z96rpne",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh1w3z96rpne",
+      "statement": "5\\. 获取列表最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh1w3z96rpne",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh1w3z96rpne",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最小值"
+    },
+    {
+      "area": "general",
+      "doc": "mh29wpicgvh0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh29wpicgvh0",
+      "statement": "_超限模式_：只支持玩家使用奇偶进入关卡游玩，所有数据可由创作者(奇匠)在关卡内定义，最多支持8名玩家。"
+    },
+    {
+      "area": "general",
+      "doc": "mh29wpicgvh0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh29wpicgvh0",
+      "statement": "_经典模式_：允许玩家使用提瓦特中拥有的角色进入关卡游玩（玩家可携带多个角色进入，保留角色属性、技能、天赋、武器、圣遗物、命座等数据，创作者(奇匠)不可修改此部分数据），最多支持4名玩家。"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh2crq9jzueq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2crq9jzueq",
+      "statement": "4\\. 获取列表最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh2crq9jzueq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2crq9jzueq",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh2crq9jzueq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2crq9jzueq",
+      "statement": "5\\. 获取列表最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh2crq9jzueq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2crq9jzueq",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh2crq9jzueq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2crq9jzueq",
+      "statement": "以特定的规则和数量上限筛选在球形范围内的实体，满足条件的实体会组成实体列表输出"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh2crq9jzueq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2crq9jzueq",
+      "statement": "以特定的规则和数量上限筛选在方形范围内的实体，满足条件的实体会组成实体列表输出"
+    },
+    {
+      "area": "entity",
+      "doc": "mh2xoxrop0la",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2xoxrop0la",
+      "statement": "实体的本质是一种集成了数据的个体，是单位在游戏中具象化的体现，是承载功能的最小集合"
+    },
+    {
+      "area": "general",
+      "doc": "mh333vim2h44",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh333vim2h44",
+      "statement": "路径是将一至多个只包含位置和旋转信息的_路点_，汇总为一组路径信息的功能。"
+    },
+    {
+      "area": "text",
+      "doc": "mh3lmk9tmrky",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh3lmk9tmrky",
+      "statement": "_字号调整上限_：运行时字体大小有上限，若达到上限，则会按照字号上限显示"
+    },
+    {
+      "area": "general",
+      "doc": "mh5y5001vqd4",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh5y5001vqd4",
+      "statement": "增加背包最大容量"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh65asiyhv2k",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh65asiyhv2k",
+      "statement": "3\\. 获取列表最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh65asiyhv2k",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh65asiyhv2k",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh65asiyhv2k",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh65asiyhv2k",
+      "statement": "4\\. 获取列表最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh65asiyhv2k",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh65asiyhv2k",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh65asiyhv2k",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh65asiyhv2k",
+      "statement": "以特定的规则和数量上限筛选在球形范围内的实体，满足条件的实体会组成实体列表输出"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh65asiyhv2k",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh65asiyhv2k",
+      "statement": "以特定的规则和数量上限筛选在方形范围内的实体，满足条件的实体会组成实体列表输出"
+    },
+    {
+      "area": "general",
+      "doc": "mh65jrr2yj3i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh65jrr2yj3i",
+      "statement": "一个关卡支持配置多个_普通成就_和一个_极致成就_，极致成就会在所有普通成就完成后自动达成，同时极致成就只有在至少设置了五个普通成就，并完成名称、图片配置后才可生效"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6ate95agb6",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6ate95agb6",
+      "statement": "_无条件增长_：在未超过可获取最大值时，该技能资源量会无条件增长"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6ate95agb6",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6ate95agb6",
+      "statement": "_可获取最大值_：技能资源量的最大值，角色获取的技能资源量无法超过该值"
+    },
+    {
+      "area": "general",
+      "doc": "mh6c3uri84h2",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6c3uri84h2",
+      "statement": "长方体最小生效尺寸：0.5\\*0.5\\*0.5，长方体最大生效尺寸：30\\*30\\*30"
+    },
+    {
+      "area": "general",
+      "doc": "mh6c3uri84h2",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6c3uri84h2",
+      "statement": "圆柱体最小生效尺寸：0.25\\*0.5，圆柱体最大生效尺寸：15\\*30"
+    },
+    {
+      "area": "general",
+      "doc": "mh6fj30p2cmo",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6fj30p2cmo",
+      "statement": "该功能用于_复制指定内容的数据_，存于独立剪贴板内（仅最大储存一份），后续可用于_粘贴并替换目标内容的数据_。数据替换后_标识码不发生变更_，不影响_节点图逻辑的引用_，仅替换_功能数据_。"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh6obvipqv1g",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6obvipqv1g",
+      "statement": "使角色朝目标位置闪现，可以调整闪现后的朝向。可闪现的最大距离为200m"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh6obvipqv1g",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6obvipqv1g",
+      "statement": "给关键行为记录板上添加一个对应ID的关键行为，并会将此刻的时间一同记录。可记录的关键行为最大数量为20"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6rh59iil2i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6rh59iil2i",
+      "statement": "此外，部分效果在同一个状态内无法同时存在，如一个状态下最多提供一种“元素附着”效果，若同时配置了多个_互斥_的效果，则会以最后一个效果为准。"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6rh59iil2i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6rh59iil2i",
+      "statement": "每当叠加状态时，会将新状态的叠加计数一并计入已存在的状态中，但总数不会超过_叠加层数上限_。"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6rh59iil2i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6rh59iil2i",
+      "statement": "不同情况下，叠加层数上限的最大值存在区别。"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6rh59iil2i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6rh59iil2i",
+      "statement": "当可能超出叠加层数上限时，可以选择是否_更新过量叠加数据_。"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6rh59iil2i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6rh59iil2i",
+      "statement": "此情况下叠加层数上限最大为10。"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6rh59iil2i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6rh59iil2i",
+      "statement": "启用_最大延续时长限制_后，延续后的剩余时长无法超过_最大时长_，即使原先的剩余时长超过该值。"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6rh59iil2i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6rh59iil2i",
+      "statement": "此情况下叠加层数上限最大为1000。"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6rh59iil2i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6rh59iil2i",
+      "statement": "若不可叠加，则需要注明不同施加来源的该状态的_并存上限_。"
+    },
+    {
+      "area": "combat",
+      "doc": "mh6rh59iil2i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6rh59iil2i",
+      "statement": "当新施加的状态已达到并存上限时，需要决定后续施加的_同名状态更新策略_："
+    },
+    {
+      "area": "combat",
+      "doc": "mh6rh59iil2i",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh6rh59iil2i",
+      "statement": "_失败，超出并存上限_——目标已持有并存数量上限的其它施加者造成的状态，且不接受顶替"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh7ys59fhtvu",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh7ys59fhtvu",
+      "statement": "获取一个大于等于下限，小于等于上限的随机数。注意该节点生成的随机数包含上下限"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh7ys59fhtvu",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh7ys59fhtvu",
+      "statement": "将多个类型相同的入参(至多10个)拼装为一个列表"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mh7ys59fhtvu",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh7ys59fhtvu",
+      "statement": "将至多50个键值对拼合为一个字典"
+    },
+    {
+      "area": "players",
+      "doc": "mh9fj3rudd9q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh9fj3rudd9q",
+      "statement": "邀请数量：每日最多可共计邀请16名玩家参与试玩，每日零点清除【今日邀请列表】。"
+    },
+    {
+      "area": "players",
+      "doc": "mh9fj3rudd9q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh9fj3rudd9q",
+      "statement": "点击可将最后编辑的关卡上传至多人试玩房间，执行此操作会将所有玩家移至等候区并需要重新进行准备。"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhb09x012qu8",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhb09x012qu8",
+      "statement": "当前不在本战术，且自身和目标距离在 \\[_触发追击的最小距离_，_触发追击的最大距离_ \\] 范围内，才会进入战术"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhb09x012qu8",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhb09x012qu8",
+      "statement": "允许配置多段逃跑移动，段数的取值范围为 \\[_逃跑最少段数_，_逃跑最多段数_) ，每段/每次会计算一个逃跑点位。\\"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhb09x012qu8",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhb09x012qu8",
+      "statement": "允许配置多段逃跑移动，段数的取值范围为 \\[_逃跑最少段数_，_逃跑最多段数_)\\"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhb09x012qu8",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhb09x012qu8",
+      "statement": "默认目标点：与出生位置的高度偏移量为 _相对出生位置最小与最大高度均值_ 的点\\"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhb5tu05hgfc",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhb5tu05hgfc",
+      "statement": "获取一个大于等于下限，小于等于上限的随机数。注意该节点生成的随机数包含上下限"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhb5tu05hgfc",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhb5tu05hgfc",
+      "statement": "将多个类型相同的入参(至多10个)拼装为一个列表"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhb5tu05hgfc",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhb5tu05hgfc",
+      "statement": "将至多50个键值对拼合为一个字典"
+    },
+    {
+      "area": "general",
+      "doc": "mhbgx0rspbqu",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhbgx0rspbqu",
+      "statement": "_堆叠上限_：在道具进入背包时，一个背包栏位里可容纳的道具数量上限"
+    },
+    {
+      "area": "players",
+      "doc": "mhctmgi51lpo",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhctmgi51lpo",
+      "statement": "_光标最多可选目标数_：光标最多可选目标数量"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhf9gq9ssw9e",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhf9gq9ssw9e",
+      "statement": "使角色朝目标位置闪现，可以调整闪现后的朝向。可闪现的最大距离为200m"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhf9gq9ssw9e",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhf9gq9ssw9e",
+      "statement": "给关键行为记录板上添加一个对应ID的关键行为，并会将此刻的时间一同记录。可记录的关键行为最大数量为20"
+    },
+    {
+      "area": "general",
+      "doc": "mhfc0lr1tcke",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhfc0lr1tcke",
+      "statement": "_选择图标_：可配置一个图标资源组，对应各种选中状态，支持配空，若为空则不会显示图标。图标同屏最多显示两个"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhfmxw9fn6n6",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhfmxw9fn6n6",
+      "statement": "获取一个大于等于下限，小于等于上限的随机数。注意该节点生成的随机数包含上下限"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhfmxw9fn6n6",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhfmxw9fn6n6",
+      "statement": "将多个类型相同的入参(至多10个)拼装为一个列表"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhfmxw9fn6n6",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhfmxw9fn6n6",
+      "statement": "将至多50个键值对拼合为一个字典"
+    },
+    {
+      "area": "general",
+      "doc": "mhfua005zpeg",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhfua005zpeg",
+      "statement": "_正向最大视野变化量_：当物件处于正向移动最大速度运动状态下的视野修正值，配置后实际运行时将根据速度在\\[0,最大速度\\]中的位置决定具体FOV修正值，当以最大速度运动时镜头视野=配置值+修正值"
+    },
+    {
+      "area": "general",
+      "doc": "mhfua005zpeg",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhfua005zpeg",
+      "statement": "_正向速率最大参考值_：进行FOV修正的正向运动速度基准"
+    },
+    {
+      "area": "general",
+      "doc": "mhfua005zpeg",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhfua005zpeg",
+      "statement": "_逆向速度视野变化量_：当物件处于逆向移动最大速度运动状态下的视野修正值，配置后实际运行时将根据速度在\\[0,最大速度\\]中的位置决定具体FOV修正值，当以最大速度运动时镜头视野=配置值+修正值"
+    },
+    {
+      "area": "general",
+      "doc": "mhfua005zpeg",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhfua005zpeg",
+      "statement": "_逆向速率最大参考值_：进行FOV修正的正向运动速度基准"
+    },
+    {
+      "area": "combat",
+      "doc": "mhhl0gire830",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhhl0gire830",
+      "statement": "_护盾值耗尽时移除_：默认开启。关闭时，即使护盾值耗尽，单位状态至少会保留1层"
+    },
+    {
+      "area": "combat",
+      "doc": "mhhl0gire830",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhhl0gire830",
+      "statement": "_独立计算_：伤害由每个单位状态下的护盾分别计算一次，吸收伤害量最多的一个护盾生效。"
+    },
+    {
+      "area": "combat",
+      "doc": "mhj4a0rzu4pi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhj4a0rzu4pi",
+      "statement": "_达到次数上限是否销毁技能_：开启时可以配置次数上限"
+    },
+    {
+      "area": "combat",
+      "doc": "mhj4a0rzu4pi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhj4a0rzu4pi",
+      "statement": "_次数上限_：该技能在整个生命周期内可以使用的次数，当技能被使用达到最大次数时，技能会被自动移除"
+    },
+    {
+      "area": "combat",
+      "doc": "mhj4a0rzu4pi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhj4a0rzu4pi",
+      "statement": "如果角色进入该技能后输入保持长按状态，则会持续运行长按状态空动画中配置的技能逻辑，最多为奇匠输入的时长"
+    },
+    {
+      "area": "general",
+      "doc": "mhjdhpi4sd10",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhjdhpi4sd10",
+      "statement": "每个关卡中能够存在的礼盒数量上限为20个"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhjyvxrqz2fy",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhjyvxrqz2fy",
+      "statement": "获取一个大于等于下限，小于等于上限的随机数。注意该节点生成的随机数包含上下限"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhjyvxrqz2fy",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhjyvxrqz2fy",
+      "statement": "将多个类型相同的入参(至多10个)拼装为一个列表"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhjyvxrqz2fy",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhjyvxrqz2fy",
+      "statement": "将至多50个键值对拼合为一个字典"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhk4furvds12",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhk4furvds12",
+      "statement": "4\\. 获取列表最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhk4furvds12",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhk4furvds12",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhk4furvds12",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhk4furvds12",
+      "statement": "5\\. 获取列表最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhk4furvds12",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhk4furvds12",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最小值"
+    },
+    {
+      "area": "ui",
+      "doc": "mhkwucr8awfq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhkwucr8awfq",
+      "statement": "当特殊数字的数据来源为单位状态时，如果在玩家身上，对应的同一个单位状态存在多个（在不同槽位中），则特殊数字这里，【单位状态层数】会显示为当前的总层数，【单位状态剩余可持续时间】会显示为剩余可持续时间最大的值"
+    },
+    {
+      "area": "ui",
+      "doc": "mhls9miyjwjg",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhls9miyjwjg",
+      "statement": "该部分设置影响该地图显示在M键大地图时的可调整缩放比例，限制填入最小值0.1，最大值2，调整颗粒度为0.1"
+    },
+    {
+      "area": "general",
+      "doc": "mhn9vpia00qc",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhn9vpia00qc",
+      "statement": "流逝比例最大为1秒=60分钟"
+    },
+    {
+      "area": "general",
+      "doc": "mhn9vpia00qc",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhn9vpia00qc",
+      "statement": "独立计算：伤害会由每个单位状态各自计算一次，取吸收最多的一个生效"
+    },
+    {
+      "area": "general",
+      "doc": "mhn9vpia00qc",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhn9vpia00qc",
+      "statement": "在匹配时，玩家的队伍人数如果超出分组的最大人数上限，则不能进行该关卡的匹配"
+    },
+    {
+      "area": "general",
+      "doc": "mhn9vpia00qc",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhn9vpia00qc",
+      "statement": "优先将玩家放入必要分组中当前玩家数量距离满足最小玩家数量最近的分组"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhnd4l069tk0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhnd4l069tk0",
+      "statement": "将多个类型相同的入参(至多100个)拼装为一个列表"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhnd4l069tk0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhnd4l069tk0",
+      "statement": "将输入值限制在\\[下限,上限\\]（上下限均包含）后输出。"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhnd4l069tk0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhnd4l069tk0",
+      "statement": "如果输入值在下限到上限范围内，则返回原值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhnd4l069tk0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhnd4l069tk0",
+      "statement": "输入值如果小于下限，则返回下限值；如果输入值大于上限，则返回上限值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhnd4l069tk0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhnd4l069tk0",
+      "statement": "如果下限大于上限，认为是错误输入，返回非法值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhnd4l069tk0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhnd4l069tk0",
+      "statement": "将至多50个键值对拼合为一个字典"
+    },
+    {
+      "area": "load",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+      "statement": "负载需求档位配置越高，提供的负载指标上限越高，关卡编辑时，检测的负载告警上限也越高。"
+    },
+    {
+      "area": "load",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+      "statement": "提供静态编辑的推荐负载指标上限，并对编辑关卡当前状态进行负载估算。"
+    },
+    {
+      "area": "load",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+      "statement": "若超出上限，则进行预警，可能会造成关卡运行时的卡顿和掉帧，甚至闪退等问题。"
+    },
+    {
+      "area": "load",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+      "statement": "若满足上限，则当前编辑状况良好，试玩状况预计良好。但并不能评估节点图等动态运行逻辑带来的负载消耗，不能杜绝运行时可能的卡顿等问题"
+    },
+    {
+      "area": "load",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+      "statement": "和玩家运行关卡时使用的设备相关，目前给定的客户端上限是以普通电脑的硬件条件作为上限投放的"
+    },
+    {
+      "area": "load",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+      "statement": "客户端内存中的-其他，主要包含人数 上限 所需要占用的内存消耗"
+    },
+    {
+      "area": "load",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+      "statement": "服务端将根据配置的最小人数，投放负载。例如1人游玩投放服务端负载为N，那么该关卡投放的负载为最小人数\\*N"
+    },
+    {
+      "area": "combat",
+      "doc": "mho81frl33im",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho81frl33im",
+      "statement": "_使用次数_：技能添加时的默认可使用次数，当使用次数归0时，技能无法使用，每经过一个冷却时间，可以恢复一次使用次数，最大恢复到默认配置的次数，就不会再增加"
+    },
+    {
+      "area": "combat",
+      "doc": "mho81frl33im",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho81frl33im",
+      "statement": "_达到次数上限是否销毁技能_：开启时可以配置次数上限"
+    },
+    {
+      "area": "combat",
+      "doc": "mho81frl33im",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho81frl33im",
+      "statement": "_次数上限_：该技能在整个生命周期内可以使用的次数，当技能被使用达到最大次数时，技能会被自动移除"
+    },
+    {
+      "area": "combat",
+      "doc": "mho81frl33im",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho81frl33im",
+      "statement": "_栏位时长_：可选跟随动画或者自定义，自定义栏位时长不可超过动画时长"
+    },
+    {
+      "area": "combat",
+      "doc": "mho81frl33im",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho81frl33im",
+      "statement": "如果角色进入该动画后输入保持长按状态，则该循环动画会持续播放，最多播放到持续时长"
+    },
+    {
+      "area": "general",
+      "doc": "mhodlcrpht3q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhodlcrpht3q",
+      "statement": "等级模块定义该职业的等级上限，以及每升一级所需要的经验值配置"
+    },
+    {
+      "area": "general",
+      "doc": "mhodlcrpht3q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhodlcrpht3q",
+      "statement": "_体力值上限_：该职业的体力值所能达到的最大值"
+    },
+    {
+      "area": "general",
+      "doc": "mhodlcrpht3q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhodlcrpht3q",
+      "statement": "抗打断状态下，受到任意不超过受打断值上限的打断攻击（打断值大于0的攻击），仅有受击表现，但不会被击退或击飞。同时当前受打断值增加该次攻击造成的打断值（实际增长值还会受到受击者上单位状态的受打断倍率的影响）"
+    },
+    {
+      "area": "general",
+      "doc": "mhodlcrpht3q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhodlcrpht3q",
+      "statement": "当受打断值到达受打断值上限时，进入易受打断状态"
+    },
+    {
+      "area": "general",
+      "doc": "mhodlcrpht3q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhodlcrpht3q",
+      "statement": "易受打断状态下，受打断值恒为受打断值上限，不会增长或衰减。"
+    },
+    {
+      "area": "general",
+      "doc": "mhodlcrpht3q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhodlcrpht3q",
+      "statement": "受到打断攻击时，可能被击退或击飞（取决于该次攻击的击飞力），导致受打断值到达上限的该次攻击同样会造成击退或击飞"
+    },
+    {
+      "area": "general",
+      "doc": "mhodlcrpht3q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhodlcrpht3q",
+      "statement": "_受打断值上限_：决定了受到多少打断值伤害后会进入易受打断状态"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mholjx05ji8w",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mholjx05ji8w",
+      "statement": "3\\. 获取列表最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mholjx05ji8w",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mholjx05ji8w",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mholjx05ji8w",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mholjx05ji8w",
+      "statement": "4\\. 获取列表最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mholjx05ji8w",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mholjx05ji8w",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mholjx05ji8w",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mholjx05ji8w",
+      "statement": "以特定的规则和数量上限筛选在球形范围内的实体，满足条件的实体会组成实体列表输出"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mholjx05ji8w",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mholjx05ji8w",
+      "statement": "以特定的规则和数量上限筛选在方形范围内的实体，满足条件的实体会组成实体列表输出"
+    },
+    {
+      "area": "ui",
+      "doc": "mhozt0r74ng6",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhozt0r74ng6",
+      "statement": "移动端界面最小，需要以移动端16:9适配作为基准确保可点击控件在红框区域内"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhpw06rvah3a",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhpw06rvah3a",
+      "statement": "3\\. 获取列表最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhpw06rvah3a",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhpw06rvah3a",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhpw06rvah3a",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhpw06rvah3a",
+      "statement": "4\\. 获取列表最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhpw06rvah3a",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhpw06rvah3a",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhpw06rvah3a",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhpw06rvah3a",
+      "statement": "以特定的规则和数量上限筛选在球形范围内的实体，满足条件的实体会组成实体列表输出"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhpw06rvah3a",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhpw06rvah3a",
+      "statement": "以特定的规则和数量上限筛选在方形范围内的实体，满足条件的实体会组成实体列表输出"
+    },
+    {
+      "area": "general",
+      "doc": "mhq6wdimcd84",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhq6wdimcd84",
+      "statement": "撤销的记录上限为50步，超出的部分将无法被记录"
+    },
+    {
+      "area": "general",
+      "doc": "mhq6wdimcd84",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhq6wdimcd84",
+      "statement": "撤销的记录上限为20步，超出的部分将无法被记录"
+    },
+    {
+      "area": "entity",
+      "doc": "mhr24urr9kjq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhr24urr9kjq",
+      "statement": "备注：牵引器内置持续时间上限30s，防止无法抵达终点而持续运行。"
+    },
+    {
+      "area": "combat",
+      "doc": "mhr3pdi50u1g",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhr3pdi50u1g",
+      "statement": "b.最大预瞄范围特效"
+    },
+    {
+      "area": "combat",
+      "doc": "mhr3pdi50u1g",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhr3pdi50u1g",
+      "statement": "在预瞄准过程中，会按照配置显示对应的预瞄准特效（例如作为技能最大范围指示、瞄准区域范围指示、预瞄方向指示等）"
+    },
+    {
+      "area": "combat",
+      "doc": "mhr3pdi50u1g",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhr3pdi50u1g",
+      "statement": "b.范围内位置：光标在命中层的实际命中点位置若超出预瞄最大范围，则做与基准对象的连线，返回位置为连线与最大范围的交点"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhrnuz9izfne",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhrnuz9izfne",
+      "statement": "图中框出部分的内容用于客户端节点图的目标日志选取，客户端节点图筛选上限：99（服务器节点图上限保持为10）"
+    },
+    {
+      "area": "ui",
+      "doc": "mhs1f7ibtc6c",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhs1f7ibtc6c",
+      "statement": "如图所示，消息队列数据的最大数量超出消息队列控件的显示范围时，在消息项素材组中添加的界面动效无法被裁切"
+    },
+    {
+      "area": "ui",
+      "doc": "mhs1f7ibtc6c",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhs1f7ibtc6c",
+      "statement": "因此 不推荐将消息队列的最大消息数量配置为超出消息队列控件大小的值"
+    },
+    {
+      "area": "general",
+      "doc": "mhsd6lrx3voe",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhsd6lrx3voe",
+      "statement": "输入超过位数上限"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhte5piu3it0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhte5piu3it0",
+      "statement": "获取一个大于等于下限，小于等于上限的随机数。注意该节点生成的随机数包含上下限"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhte5piu3it0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhte5piu3it0",
+      "statement": "将多个类型相同的入参(至多10个)拼装为一个列表"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhte5piu3it0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhte5piu3it0",
+      "statement": "将至多50个键值对拼合为一个字典"
+    },
+    {
+      "area": "text",
+      "doc": "mhubgk9yy8gy",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhubgk9yy8gy",
+      "statement": "如果不使用字典，只能在关卡实体上使用多个_自定义变量_，每个自定义变量存储每个玩家的分数（在超限模式中最多需要8个自定义变量）"
+    },
+    {
+      "area": "general",
+      "doc": "mhufb90zbnts",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhufb90zbnts",
+      "statement": "定时器由一个循环或不循环的_定时器序列_组成。定时器序列应是一组从小到大排列的，以秒为单位的时间点(最小间隔为0.03秒)，在定时器运行到这些时间点时，会触发【定时器触发时】事件"
+    },
+    {
+      "area": "entity",
+      "doc": "mhufqo0c0tqw",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhufqo0c0tqw",
+      "statement": "每一种组件最多挂载一次。"
+    },
+    {
+      "area": "general",
+      "doc": "mhv1zh9x9nbe",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhv1zh9x9nbe",
+      "statement": "点击【创建任务】可新建奇域任务，单个奇域最多支持配置20个奇域任务"
+    },
+    {
+      "area": "general",
+      "doc": "mhv1zh9x9nbe",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhv1zh9x9nbe",
+      "statement": "_任务奖励_：可关联用于作为奖励的奇域嘉奖礼盒，至多配置3类，奇域任务必须关联奇域嘉奖礼盒才可生效"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhw66orrrfkm",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhw66orrrfkm",
+      "statement": "定时器由一个循环或不循环的定时器序列组成。定时器序列应是一组从小到大排列的，以秒为单位的时间点，在定时器运行到这些时间点时，会触发【定时器触发时】事件。该定时器序列最大限制为100"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhw66orrrfkm",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhw66orrrfkm",
+      "statement": "提升玩家当前职业经验，超出最大等级的部分会无效"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhw66orrrfkm",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhw66orrrfkm",
+      "statement": "9\\. 按最大冷却时间比例设置技能冷却"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhw66orrrfkm",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhw66orrrfkm",
+      "statement": "通过技能最大冷却时间的比例来修改角色某个技能槽位内的技能"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhw66orrrfkm",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhw66orrrfkm",
+      "statement": "计分板上的数据最多显示三条，多余三条的数据即使成功运行了节点逻辑也会不显示在计分板内"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhw66orrrfkm",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhw66orrrfkm",
+      "statement": "1\\. 增加背包最大容量"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhw66orrrfkm",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhw66orrrfkm",
+      "statement": "增加指定背包持有者的背包最大容量"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhw66orrrfkm",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhw66orrrfkm",
+      "statement": "设置指定玩家光标点击时可选取的目标层级与最多选取数量"
+    },
+    {
+      "area": "general",
+      "doc": "mhw9ut96q96y",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhw9ut96q96y",
+      "statement": "需要注意的是，无法通过【_设置仇恨值_】相关节点将仇恨值设置为0来进行脱战（战斗中的仇恨值至少为1，不能设为0）"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhwbqlrw655q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhwbqlrw655q",
+      "statement": "获取一个大于等于下限，小于等于上限的随机浮点数。注意该节点生成的随机数包含上下限"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhwbqlrw655q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhwbqlrw655q",
+      "statement": "获取一个大于等于下限，小于等于上限的随机整数。注意该节点生成的随机数包含上下限"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhwbqlrw655q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhwbqlrw655q",
+      "statement": "5\\. 获取列表最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhwbqlrw655q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhwbqlrw655q",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最大值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhwbqlrw655q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhwbqlrw655q",
+      "statement": "6\\. 获取列表最小值"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhwbqlrw655q",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhwbqlrw655q",
+      "statement": "仅对浮点数列表和整数列表有意义，返回列表中的最小值"
+    },
+    {
+      "area": "entity",
+      "doc": "mhwe1n94b1x6",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhwe1n94b1x6",
+      "statement": "地形编辑中，最小可操作单位为单层地块，大小：5x5，层高：2.5。"
+    },
+    {
+      "area": "nodegraph",
+      "doc": "mhz064iplia4",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhz064iplia4",
+      "statement": "可配置最大距离，当该值较小时，可能无法位移到目标位置"
+    },
+    {
+      "area": "general",
+      "doc": "mhzcw29qjjma",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhzcw29qjjma",
+      "statement": "因为存在局内存档数据量的整体限制，局内存档中所有列表类型的数据都有着最大长度的限制（与自定义变量不同）"
+    },
+    {
+      "area": "general",
+      "doc": "mhzcw29qjjma",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhzcw29qjjma",
+      "statement": "在运行时，局内存档变量中的列表数据可以超出最大长度限制存储，但在存档时，超出长度限制的列表数据会被截取到最大长度限制后存档（即保留前若干个元素，超出长度限制的元素会被丢弃）"
+    },
+    {
+      "area": "general",
+      "doc": "mhzcw29qjjma",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhzcw29qjjma",
+      "statement": "以下图为例，在局内存档结构体定义时，使用的所有列表类型数据都需要定义其长度（下图的词缀id列表长度为10，即最多存放10个整数）"
+    },
+    {
+      "area": "general",
+      "doc": "mhzcw29qjjma",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhzcw29qjjma",
+      "statement": "缩减已发布的局内存档模板的最大长度。"
+    },
+    {
+      "area": "general",
+      "doc": "mhzcw29qjjma",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhzcw29qjjma",
+      "statement": "右侧为该局内存档模板的详细配置，如前文所述，每个模板里包含多条局内存档数据。每条局内存档数据可以选择需要使用的局内存档结构体，并为其定义最大长度"
+    }
+  ],
+  "counts": {
+    "rules": 162,
+    "byArea": {
+      "general": 39,
+      "nodegraph": 77,
+      "entity": 4,
+      "text": 2,
+      "combat": 25,
+      "players": 3,
+      "ui": 5,
+      "load": 7
+    },
+    "editItems": 158,
+    "budgetItems": 110,
+    "adapterTargets": 12,
+    "gaps": 5
+  },
+  "upgrade": {
+    "version": "q1-v1",
+    "by": "qx-capabilities",
+    "at": "2026-12-04",
+    "scope": [
+      "官方「编辑项范围限制」表格结构化（editItemLimits）",
+      "按 area 归并适配预算表（budgets）",
+      "未公布数值 null+note（gaps）"
+    ]
+  },
+  "editItemLimits": {
+    "doc": "mh74ae9fsg8i",
+    "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+    "count": 158,
+    "note": "解析自官方综合指南「编辑项范围限制」表格；数值与说明逐行保留，unit 为空表示原文未标单位",
+    "byArea": {
+      "entities": 41,
+      "general": 8,
+      "players": 2,
+      "logic": 36,
+      "ui": 12,
+      "combat": 8,
+      "content": 51
+    },
+    "items": [
+      {
+        "id": "edit-limit-001",
+        "name": "地块数量上限",
+        "value": 1200,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-002",
+        "name": "物件编辑缩放上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "general",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-003",
+        "name": "运行时实体最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-004",
+        "name": "运行时列表内元素最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "general",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-005",
+        "name": "编辑时列表内元素最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "general",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-006",
+        "name": "编辑时实体最大数量",
+        "value": 3000,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-007",
+        "name": "编辑时实体布设组最大数量",
+        "value": 500,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-008",
+        "name": "单个实体布设组内动态物件最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-009",
+        "name": "编辑时玩家列表最大长度",
+        "value": 8,
+        "unit": null,
+        "note": null,
+        "area": "players",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-010",
+        "name": "编辑时预设点最大数量",
+        "value": 2000,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-011",
+        "name": "单个预设点的单位标签最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-012",
+        "name": "编辑时复苏点最大数量",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-013",
+        "name": "编辑时出生点最大数量",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-014",
+        "name": "单个实体运行时自定义变量最大数量",
+        "value": 500,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-015",
+        "name": "单个实体组件最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-016",
+        "name": "自定义变量最大成员数量",
+        "value": 500,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-017",
+        "name": "全局计时器最大数量",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-018",
+        "name": "单个实体角色扰动装置最大数量",
+        "value": 5,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-019",
+        "name": "额外碰撞组件内额外碰撞最大数量",
+        "value": 5,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-020",
+        "name": "单个额外碰撞内碰撞区域最大数量",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-021",
+        "name": "碰撞触发器组件内触发器最大数量",
+        "value": 5,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-022",
+        "name": "单个碰撞触发器内触发区域最大数量",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-023",
+        "name": "碰撞触发器范围内的实体数量上限",
+        "value": 100,
+        "unit": null,
+        "note": "使用获取范围内实体列表的时候只能拿到最早进入的 100 个实体，另外达上限后不会触发进入碰撞触发器时的事件",
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-024",
+        "name": "单个实体编辑时特效最大数量",
+        "value": 5,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-025",
+        "name": "单个实体运行时特效最大数量",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-026",
+        "name": "命中检测组件可命中实体最大数量",
+        "value": 1100,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-027",
+        "name": "命中检测组件命中时执行能力单元最大数量",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-028",
+        "name": "单个攻击包最大可命中实体数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-029",
+        "name": "基础运动器组件内运动器最大数量",
+        "value": 5,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-030",
+        "name": "能力单元组件内可配置能力单元最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-031",
+        "name": "选项卡组件可配置选项卡最大数量",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-032",
+        "name": "单个实体定时器最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-033",
+        "name": "单个定时器序列最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-034",
+        "name": "音效播放器组件内播放器数量上限",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-035",
+        "name": "音效播放器音量最大值",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-036",
+        "name": "音效播放器播放速度最小值",
+        "value": 0.5,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-037",
+        "name": "音效播放器播放速度最大值",
+        "value": 2,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-038",
+        "name": "音效播放器3D音效范围半径最小值",
+        "value": 1,
+        "unit": "米",
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-039",
+        "name": "音效播放器3D音效范围半径最大值",
+        "value": 1000,
+        "unit": "米",
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-040",
+        "name": "小地图标识上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-041",
+        "name": "阵营上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-042",
+        "name": "环境配置上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-043",
+        "name": "聊天频道最大数量",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-044",
+        "name": "全局标签类型最大数量",
+        "value": 2000,
+        "unit": null,
+        "note": null,
+        "area": "general",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-045",
+        "name": "挂接点数量上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-046",
+        "name": "路径最大数量",
+        "value": 500,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-047",
+        "name": "路径路点最大数量",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-048",
+        "name": "扫描标签模板数量上限",
+        "value": 99,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-049",
+        "name": "护盾模板数量上限",
+        "value": 30,
+        "unit": null,
+        "note": null,
+        "area": "combat",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-050",
+        "name": "自定义元件最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "general",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-051",
+        "name": "运行时总关联节点图最大数量",
+        "value": 700,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-052",
+        "name": "单张节点图节点最大数量",
+        "value": 3000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-053",
+        "name": "全部节点图节点最大数量",
+        "value": 100000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-054",
+        "name": "单个实体关联节点图最大数量",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-055",
+        "name": "单张节点图变量最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-056",
+        "name": "复合节点内节点最大数量",
+        "value": 5000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-057",
+        "name": "单个节点出入参最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-058",
+        "name": "单个节点逻辑出入引脚最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-059",
+        "name": "复合节点最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-060",
+        "name": "单个关卡信号上限",
+        "value": 99,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-061",
+        "name": "节点单个出引脚后继节点最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-062",
+        "name": "职业关联节点图最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-063",
+        "name": "可配置职业最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-064",
+        "name": "职业单位状态最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-065",
+        "name": "单个单位状态可添加效果最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-066",
+        "name": "单位状态让位状态列表内状态最大数量",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-067",
+        "name": "单位状态顶替状态列表内状态最大数量",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-068",
+        "name": "共享时长单位状态最大叠加层数",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-069",
+        "name": "独立时长单位状态最大叠加层数",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-070",
+        "name": "全局单位状态数量上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-071",
+        "name": "职业成长曲线等级的最大值",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "combat",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-072",
+        "name": "造物成长曲线等级的最大值",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "combat",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-073",
+        "name": "全局可配置造物成长曲线最大数量",
+        "value": 9999,
+        "unit": null,
+        "note": null,
+        "area": "combat",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-074",
+        "name": "造物技能数量上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "combat",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-075",
+        "name": "职业可配置技能上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "combat",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-076",
+        "name": "自定义技能最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-077",
+        "name": "自定义技能关联的客户端节点图最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-078",
+        "name": "技能资源数量上限",
+        "value": 2000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-079",
+        "name": "技能动画数量上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-080",
+        "name": "技能状态轨道条目上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-081",
+        "name": "技能分支轨道上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-082",
+        "name": "全局能力单元最大数量",
+        "value": 5000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-083",
+        "name": "能力单元攻击标签最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-084",
+        "name": "能力单元治疗标签最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-085",
+        "name": "字符串的最大长度",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "general",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-086",
+        "name": "体力配置上限",
+        "value": 300,
+        "unit": null,
+        "note": null,
+        "area": "combat",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-087",
+        "name": "动态创建实体时的最大等级",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-088",
+        "name": "攻击伤害衰减的伤害倍率上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "combat",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-089",
+        "name": "结构体最大成员数量",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-090",
+        "name": "道具使用冷却时间上限",
+        "value": 9999,
+        "unit": "秒",
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-091",
+        "name": "道具冷却连带关系组数量上限",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-092",
+        "name": "列表内单道具数量配置上限",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-093",
+        "name": "道具模板数量上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-094",
+        "name": "货币种类上限",
+        "value": 6,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-095",
+        "name": "列表内单货币数量配置上限",
+        "value": 9999999,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-096",
+        "name": "单件装备可配置装备类型上限",
+        "value": 5,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-097",
+        "name": "单件装备可配置装备词条上限",
+        "value": 8,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-098",
+        "name": "单件装备可配置装备标签上限",
+        "value": 5,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-099",
+        "name": "装备栏模板数量上限",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-100",
+        "name": "装备类型模板数量上限",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-101",
+        "name": "装备标签模板数量上限",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-102",
+        "name": "装备词条模板数量上限",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-103",
+        "name": "装备栏槽位限制配置",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-104",
+        "name": "背包格数量配置上限",
+        "value": 500,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-105",
+        "name": "背包模板数量上限",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-106",
+        "name": "掉落物自动吸附拾取距离配置上限",
+        "value": 100,
+        "unit": "米",
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-107",
+        "name": "掉落物物品列表配置上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-108",
+        "name": "运行时掉落物道具列表内容上限",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-109",
+        "name": "商店模板数量上限",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-110",
+        "name": "自定义商店商品动态可添加数量上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-111",
+        "name": "商店组件内商店数量上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-112",
+        "name": "商店模板中页签数量上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-113",
+        "name": "商店模板中自定义商店商品总数的上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-114",
+        "name": "商店模板中单个自定义商品出售数量的下限",
+        "value": 1,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-115",
+        "name": "商店模板中单个自定义商品出售数量的上限",
+        "value": 9999,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-116",
+        "name": "商店模板中商品出售价格的下限",
+        "value": 0,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-117",
+        "name": "商店模板中商品出售价格的上限",
+        "value": 999999,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-118",
+        "name": "商店模板中商品排序优先级值的下限",
+        "value": 0,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-119",
+        "name": "商店模板中商品排序优先级值的上限",
+        "value": 9999,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-120",
+        "name": "界面布局最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-121",
+        "name": "自定义控件模板最大数量",
+        "value": 2000,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-122",
+        "name": "单个界面控件组内界面控件最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-123",
+        "name": "单次玩家屏幕内可显示的界面控件最大数量",
+        "value": 10000,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-124",
+        "name": "卡牌选择器卡牌库卡牌上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-125",
+        "name": "卡牌标题字数上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-126",
+        "name": "卡牌描述字数上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-127",
+        "name": "卡牌标签字数上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-128",
+        "name": "卡牌选择界面标题字数上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "ui",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-129",
+        "name": "可配置的排行榜数量上限",
+        "value": 3,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-130",
+        "name": "段位全服排行榜最低进榜分数线",
+        "value": 400,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-131",
+        "name": "竞技段位计分组数量上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-132",
+        "name": "玩家段位分数上限",
+        "value": 103000,
+        "unit": null,
+        "note": null,
+        "area": "players",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-133",
+        "name": "段位记录的最大连胜、连败、连逃次数",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-134",
+        "name": "竞技段位单次计分下限",
+        "value": -200,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-135",
+        "name": "竞技段位单次计分上限",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-136",
+        "name": "关卡免费奇域礼盒总数限制",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-137",
+        "name": "关卡付费奇域礼盒总数限制",
+        "value": 40,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-138",
+        "name": "关卡付费奇域礼盒购买上限",
+        "value": 999,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-139",
+        "name": "关卡付费奇域礼盒持有上限",
+        "value": 999,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-140",
+        "name": "结构体数量上限",
+        "value": 999,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-141",
+        "name": "局内存档模板数量上限",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-142",
+        "name": "单个局内存档结构体数量上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-143",
+        "name": "单个局内存档数据内结构体长度上限",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-144",
+        "name": "单个关卡局内存档大小限制",
+        "value": 10000,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-145",
+        "name": "局内存档试玩数据上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-146",
+        "name": "段位试玩数据上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-147",
+        "name": "成就试玩数据上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-148",
+        "name": "奇域礼盒试玩数据上限",
+        "value": 60,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-149",
+        "name": "试玩数据单种奇域礼盒数量上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "content",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-150",
+        "name": "特效器模板数量上限",
+        "value": 2000,
+        "unit": null,
+        "note": null,
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-151",
+        "name": "自定义技能实例数量限制",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-152",
+        "name": "技能属性组模板数量上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-153",
+        "name": "超限模式角色在空中Y方向速度最大值",
+        "value": 150,
+        "unit": null,
+        "note": null,
+        "area": "general",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-154",
+        "name": "超限模式角色在空中XZ方向速度最大值",
+        "value": 150,
+        "unit": null,
+        "note": null,
+        "area": "general",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-155",
+        "name": "关键行为记录板上记录的关键行为数量最大值",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-156",
+        "name": "浮点数类型自定义变量的设置精度",
+        "value": 0.0001,
+        "unit": null,
+        "note": "变化低于该精度可能不会生效",
+        "area": "entities",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-157",
+        "name": "战斗文字提示过滤器模板数量上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      },
+      {
+        "id": "edit-limit-158",
+        "name": "战斗文字提示过滤器模板内过滤器数量上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "area": "logic",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+      }
+    ]
+  },
+  "budgets": {
+    "note": "适配预算表：官方上限/规则按 area 归并；adapterTargets 为本模块保守预算（非官方数值）。结构化条目均回链官方 doc id + URL + 原句/表格原文。",
+    "players": [
+      {
+        "id": "budget.players.unlimitedMax",
+        "name": "超限模式玩家数上限",
+        "value": 8,
+        "unit": "人",
+        "doc": "mh29wpicgvh0",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh29wpicgvh0",
+        "statement": "_超限模式_：只支持玩家使用奇偶进入关卡游玩，所有数据可由创作者(奇匠)在关卡内定义，最多支持8名玩家。"
+      },
+      {
+        "id": "budget.players.classicMax",
+        "name": "经典模式玩家数上限",
+        "value": 4,
+        "unit": "人",
+        "doc": "mh29wpicgvh0",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh29wpicgvh0",
+        "statement": "_经典模式_：允许玩家使用提瓦特中拥有的角色进入关卡游玩（玩家可携带多个角色进入，保留角色属性、技能、天赋、武器、圣遗物、命座等数据，创作者(奇匠)不可修改此部分数据），最多支持4名玩家。"
+      },
+      {
+        "id": "budget.players.editListMax",
+        "name": "编辑时玩家列表最大长度",
+        "value": 8,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-009",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "编辑时玩家列表最大长度：8"
+      },
+      {
+        "id": "budget.players.classicSquadMax",
+        "name": "经典模式单玩家可编入角色数上限",
+        "value": 4,
+        "unit": "角色",
+        "doc": "mhvoc3rviq32",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhvoc3rviq32",
+        "statement": "一个玩家最多编入4个角色，两个玩家最多每人编入2个角色，多于二个玩家时只能编入1个角色"
+      },
+      {
+        "id": "budget.players.multiPlaytestInvite",
+        "name": "多人试玩每日邀请上限",
+        "value": 16,
+        "unit": "人",
+        "doc": "mh9fj3rudd9q",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh9fj3rudd9q",
+        "statement": "邀请数量：每日最多可共计邀请16名玩家参与试玩，每日零点清除【今日邀请列表】。"
+      }
+    ],
+    "entities": [
+      {
+        "id": "budget.entities.runtimeMax",
+        "name": "运行时实体最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-003",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "运行时实体最大数量：1000"
+      },
+      {
+        "id": "budget.entities.editMax",
+        "name": "编辑时实体最大数量",
+        "value": 3000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-006",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "编辑时实体最大数量：3000"
+      },
+      {
+        "id": "budget.entities.componentsPerEntity",
+        "name": "单个实体组件最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-015",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个实体组件最大数量：100"
+      },
+      {
+        "id": "budget.entities.spawnGroups",
+        "name": "编辑时实体布设组最大数量",
+        "value": 500,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-007",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "编辑时实体布设组最大数量：500"
+      },
+      {
+        "id": "budget.entities.spawnGroupDynamicObjects",
+        "name": "单个实体布设组内动态物件最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-008",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个实体布设组内动态物件最大数量：100"
+      },
+      {
+        "id": "budget.entities.runtimeListElements",
+        "name": "运行时列表内元素最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-004",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "运行时列表内元素最大数量：1000"
+      },
+      {
+        "id": "budget.entities.editListElements",
+        "name": "编辑时列表内元素最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-005",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "编辑时列表内元素最大数量：100"
+      },
+      {
+        "id": "budget.entities.presetPoints",
+        "name": "编辑时预设点最大数量",
+        "value": 2000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-010",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "编辑时预设点最大数量：2000"
+      },
+      {
+        "id": "budget.entities.spawnPoints",
+        "name": "编辑时出生点最大数量",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-013",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "编辑时出生点最大数量：200"
+      },
+      {
+        "id": "budget.entities.revivePoints",
+        "name": "编辑时复苏点最大数量",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-012",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "编辑时复苏点最大数量：200"
+      },
+      {
+        "id": "budget.entities.customVarsPerEntity",
+        "name": "单个实体运行时自定义变量最大数量",
+        "value": 500,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-014",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个实体运行时自定义变量最大数量：500"
+      },
+      {
+        "id": "budget.entities.timersPerEntity",
+        "name": "单个实体定时器最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-032",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个实体定时器最大数量：100"
+      },
+      {
+        "id": "budget.entities.timerSequence",
+        "name": "单个定时器序列最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-033",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个定时器序列最大数量：100"
+      },
+      {
+        "id": "budget.entities.attachPoints",
+        "name": "挂接点数量上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-045",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "挂接点数量上限：50"
+      },
+      {
+        "id": "budget.entities.effectsEdit",
+        "name": "单个实体编辑时特效最大数量",
+        "value": 5,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-024",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个实体编辑时特效最大数量：5"
+      },
+      {
+        "id": "budget.entities.effectsRuntime",
+        "name": "单个实体运行时特效最大数量",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-025",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个实体运行时特效最大数量：10"
+      },
+      {
+        "id": "budget.entities.unitTagsPerPreset",
+        "name": "单个预设点的单位标签最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-011",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个预设点的单位标签最大数量：20"
+      },
+      {
+        "id": "budget.entities.factions",
+        "name": "阵营上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-041",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "阵营上限：100"
+      },
+      {
+        "id": "budget.entities.paths",
+        "name": "路径最大数量",
+        "value": 500,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-046",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "路径最大数量：500"
+      },
+      {
+        "id": "budget.entities.pathPoints",
+        "name": "路径路点最大数量",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-047",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "路径路点最大数量：50"
+      },
+      {
+        "id": "budget.entities.tileMin",
+        "name": "地形最小可操作单位（单层地块）",
+        "value": null,
+        "note": "5×5、层高 2.5；地块数量上限见 budget.entities.tiles",
+        "doc": "mhwe1n94b1x6",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhwe1n94b1x6",
+        "statement": "地形编辑中，最小可操作单位为单层地块，大小：5x5，层高：2.5。"
+      },
+      {
+        "id": "budget.entities.tiles",
+        "name": "地块数量上限",
+        "value": 1200,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-001",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "地块数量上限：1200"
+      }
+    ],
+    "ui": [
+      {
+        "id": "budget.ui.layouts",
+        "name": "界面布局最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-120",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "界面布局最大数量：100"
+      },
+      {
+        "id": "budget.ui.customControlTemplates",
+        "name": "自定义控件模板最大数量",
+        "value": 2000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-121",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "自定义控件模板最大数量：2000"
+      },
+      {
+        "id": "budget.ui.controlsPerGroup",
+        "name": "单个界面控件组内界面控件最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-122",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个界面控件组内界面控件最大数量：1000"
+      },
+      {
+        "id": "budget.ui.controlsPerScreen",
+        "name": "单次玩家屏幕内可显示的界面控件最大数量",
+        "value": 10000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-123",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单次玩家屏幕内可显示的界面控件最大数量：10000"
+      },
+      {
+        "id": "budget.ui.minimapMarks",
+        "name": "小地图标识上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-040",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "小地图标识上限：50"
+      },
+      {
+        "id": "budget.ui.audioPlayers",
+        "name": "音效播放器组件内播放器数量上限",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-034",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "音效播放器组件内播放器数量上限：10"
+      },
+      {
+        "id": "budget.ui.audioVolumeMax",
+        "name": "音效播放器音量最大值",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-035",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "音效播放器音量最大值：100"
+      },
+      {
+        "id": "budget.ui.audioSpeedMin",
+        "name": "音效播放器播放速度最小值",
+        "value": 0.5,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-036",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "音效播放器播放速度最小值：0.5"
+      },
+      {
+        "id": "budget.ui.audioSpeedMax",
+        "name": "音效播放器播放速度最大值",
+        "value": 2,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-037",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "音效播放器播放速度最大值：2"
+      },
+      {
+        "id": "budget.ui.audio3dMin",
+        "name": "音效播放器3D音效范围半径最小值",
+        "value": 1,
+        "unit": "米",
+        "note": null,
+        "limitRef": "edit-limit-038",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "音效播放器3D音效范围半径最小值：1米"
+      },
+      {
+        "id": "budget.ui.audio3dMax",
+        "name": "音效播放器3D音效范围半径最大值",
+        "value": 1000,
+        "unit": "米",
+        "note": null,
+        "limitRef": "edit-limit-039",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "音效播放器3D音效范围半径最大值：1000米"
+      },
+      {
+        "id": "budget.ui.globalTimers",
+        "name": "全局计时器最大数量",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-017",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "全局计时器最大数量：50"
+      },
+      {
+        "id": "budget.ui.effectTemplates",
+        "name": "特效器模板数量上限",
+        "value": 2000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-150",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "特效器模板数量上限：2000"
+      },
+      {
+        "id": "budget.ui.chatChannels",
+        "name": "聊天频道最大数量",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-043",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "聊天频道最大数量：10"
+      },
+      {
+        "id": "budget.ui.cardPool",
+        "name": "卡牌选择器卡牌库卡牌上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-124",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "卡牌选择器卡牌库卡牌上限：1000"
+      }
+    ],
+    "logic": [
+      {
+        "id": "budget.logic.runtimeLinkedGraphs",
+        "name": "运行时总关联节点图最大数量",
+        "value": 700,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-051",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "运行时总关联节点图最大数量：700"
+      },
+      {
+        "id": "budget.logic.nodesPerGraph",
+        "name": "单张节点图节点最大数量",
+        "value": 3000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-052",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单张节点图节点最大数量：3000"
+      },
+      {
+        "id": "budget.logic.nodesTotal",
+        "name": "全部节点图节点最大数量",
+        "value": 100000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-053",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "全部节点图节点最大数量：100000"
+      },
+      {
+        "id": "budget.logic.graphsPerEntity",
+        "name": "单个实体关联节点图最大数量",
+        "value": 10,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-054",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个实体关联节点图最大数量：10"
+      },
+      {
+        "id": "budget.logic.varsPerGraph",
+        "name": "单张节点图变量最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-055",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单张节点图变量最大数量：100"
+      },
+      {
+        "id": "budget.logic.compositeNodes",
+        "name": "复合节点最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-059",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "复合节点最大数量：1000"
+      },
+      {
+        "id": "budget.logic.nodesPerComposite",
+        "name": "复合节点内节点最大数量",
+        "value": 5000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-056",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "复合节点内节点最大数量：5000"
+      },
+      {
+        "id": "budget.logic.paramsPerNode",
+        "name": "单个节点出入参最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-057",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个节点出入参最大数量：100"
+      },
+      {
+        "id": "budget.logic.flowPinsPerNode",
+        "name": "单个节点逻辑出入引脚最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-058",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个节点逻辑出入引脚最大数量：20"
+      },
+      {
+        "id": "budget.logic.successorsPerPin",
+        "name": "节点单个出引脚后继节点最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-061",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "节点单个出引脚后继节点最大数量：20"
+      },
+      {
+        "id": "budget.logic.signalsPerLevel",
+        "name": "单个关卡信号上限",
+        "value": 99,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-060",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个关卡信号上限：99"
+      },
+      {
+        "id": "budget.logic.classGraphs",
+        "name": "职业关联节点图最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-062",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "职业关联节点图最大数量：20"
+      },
+      {
+        "id": "budget.logic.customSkills",
+        "name": "自定义技能最大数量",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-076",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "自定义技能最大数量：1000"
+      },
+      {
+        "id": "budget.logic.customSkillClientGraphs",
+        "name": "自定义技能关联的客户端节点图最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-077",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "自定义技能关联的客户端节点图最大数量：100"
+      },
+      {
+        "id": "budget.logic.classesMax",
+        "name": "可配置职业最大数量",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-063",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "可配置职业最大数量：100"
+      },
+      {
+        "id": "budget.logic.classSkills",
+        "name": "职业可配置技能上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-075",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "职业可配置技能上限：50"
+      },
+      {
+        "id": "budget.logic.globalAbilityUnits",
+        "name": "全局能力单元最大数量",
+        "value": 5000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-082",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "全局能力单元最大数量：5000"
+      },
+      {
+        "id": "budget.logic.unitStateEffects",
+        "name": "单个单位状态可添加效果最大数量",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-065",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单个单位状态可添加效果最大数量：20"
+      }
+    ],
+    "content": [
+      {
+        "id": "budget.content.itemTemplates",
+        "name": "道具模板数量上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-093",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "道具模板数量上限：1000"
+      },
+      {
+        "id": "budget.content.currencyTypes",
+        "name": "货币种类上限",
+        "value": 6,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-094",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "货币种类上限：6"
+      },
+      {
+        "id": "budget.content.currencyStackMax",
+        "name": "列表内单货币数量配置上限",
+        "value": 9999999,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-095",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "列表内单货币数量配置上限：9999999"
+      },
+      {
+        "id": "budget.content.itemStackMax",
+        "name": "列表内单道具数量配置上限",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-092",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "列表内单道具数量配置上限：200"
+      },
+      {
+        "id": "budget.content.equipmentTypePerItem",
+        "name": "单件装备可配置装备类型上限",
+        "value": 5,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-096",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单件装备可配置装备类型上限：5"
+      },
+      {
+        "id": "budget.content.equipmentAffixPerItem",
+        "name": "单件装备可配置装备词条上限",
+        "value": 8,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-097",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "单件装备可配置装备词条上限：8"
+      },
+      {
+        "id": "budget.content.backpackSlots",
+        "name": "背包格数量配置上限",
+        "value": 500,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-104",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "背包格数量配置上限：500"
+      },
+      {
+        "id": "budget.content.backpackTemplates",
+        "name": "背包模板数量上限",
+        "value": 20,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-105",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "背包模板数量上限：20"
+      },
+      {
+        "id": "budget.content.shopTemplates",
+        "name": "商店模板数量上限",
+        "value": 200,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-109",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "商店模板数量上限：200"
+      },
+      {
+        "id": "budget.content.shopGoods",
+        "name": "自定义商店商品动态可添加数量上限",
+        "value": 1000,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-110",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "自定义商店商品动态可添加数量上限：1000"
+      },
+      {
+        "id": "budget.content.dropPickupRange",
+        "name": "掉落物自动吸附拾取距离配置上限",
+        "value": 100,
+        "unit": "米",
+        "note": null,
+        "limitRef": "edit-limit-106",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "掉落物自动吸附拾取距离配置上限：100米"
+      },
+      {
+        "id": "budget.content.dropList",
+        "name": "掉落物物品列表配置上限",
+        "value": 100,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-107",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "掉落物物品列表配置上限：100"
+      },
+      {
+        "id": "budget.content.shopPages",
+        "name": "商店模板中页签数量上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-112",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "商店模板中页签数量上限：50"
+      },
+      {
+        "id": "budget.content.questsMax",
+        "name": "单奇域奇域任务配置上限",
+        "value": 20,
+        "unit": "个",
+        "doc": "mhv1zh9x9nbe",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhv1zh9x9nbe",
+        "statement": "点击【创建任务】可新建奇域任务，单个奇域最多支持配置20个奇域任务"
+      },
+      {
+        "id": "budget.content.questRewardTypes",
+        "name": "奇域任务奖励关联上限",
+        "value": 3,
+        "unit": "类",
+        "doc": "mhv1zh9x9nbe",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhv1zh9x9nbe",
+        "statement": "_任务奖励_：可关联用于作为奖励的奇域嘉奖礼盒，至多配置3类，奇域任务必须关联奇域嘉奖礼盒才可生效"
+      },
+      {
+        "id": "budget.content.achievementTrialData",
+        "name": "成就试玩数据上限",
+        "value": 50,
+        "unit": null,
+        "note": null,
+        "limitRef": "edit-limit-147",
+        "doc": "mh74ae9fsg8i",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i",
+        "statement": "成就试玩数据上限：50"
+      }
+    ],
+    "load": [
+      {
+        "id": "budget.load.tier",
+        "name": "负载档位与指标上限",
+        "value": null,
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "负载需求档位配置越高，提供的负载指标上限越高，关卡编辑时，检测的负载告警上限也越高。"
+      },
+      {
+        "id": "budget.load.static",
+        "name": "静态负载：推荐上限与估算",
+        "value": null,
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "提供静态编辑的推荐负载指标上限，并对编辑关卡当前状态进行负载估算。"
+      },
+      {
+        "id": "budget.load.over",
+        "name": "静态负载超限预警",
+        "value": null,
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "若超出上限，则进行预警，可能会造成关卡运行时的卡顿和掉帧，甚至闪退等问题。"
+      },
+      {
+        "id": "budget.load.staticScope",
+        "name": "静态负载不覆盖动态逻辑",
+        "value": null,
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "若满足上限，则当前编辑状况良好，试玩状况预计良好。但并不能评估节点图等动态运行逻辑带来的负载消耗，不能杜绝运行时可能的卡顿等问题"
+      },
+      {
+        "id": "budget.load.clientBaseline",
+        "name": "客户端负载上限基准（普通电脑硬件）",
+        "value": null,
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "和玩家运行关卡时使用的设备相关，目前给定的客户端上限是以普通电脑的硬件条件作为上限投放的"
+      },
+      {
+        "id": "budget.load.clientOther",
+        "name": "客户端内存「其他」与人数上限",
+        "value": null,
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "客户端内存中的-其他，主要包含人数 上限 所需要占用的内存消耗"
+      },
+      {
+        "id": "budget.load.serverScale",
+        "name": "服务端负载按最小人数投放",
+        "value": null,
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "服务端将根据配置的最小人数，投放负载。例如1人游玩投放服务端负载为N，那么该关卡投放的负载为最小人数\\*N"
+      },
+      {
+        "id": "budget.load.regionDistance",
+        "name": "区域负载计算视距",
+        "value": 80,
+        "unit": "m",
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "以中心坐标起始，向指定朝向检测的80m范围内，负载计算数值展示"
+      },
+      {
+        "id": "budget.load.regionIndependent",
+        "name": "区域负载独立计算",
+        "value": null,
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "每个关卡内容，都会在每个被包含的区域内独立计算，不相互干扰。"
+      },
+      {
+        "id": "budget.load.distanceFactor",
+        "name": "距离系数二次计算",
+        "value": null,
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "根据实体和中心点的距离，会对实体以距离系数进行二次计算"
+      },
+      {
+        "id": "budget.load.saveUploadBlock",
+        "name": "存档大小超限禁止上传",
+        "value": null,
+        "note": "存档大小上限数值官方未给出",
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "若超出上限，会禁止创作者(奇匠)上传"
+      },
+      {
+        "id": "budget.load.dynamicCapture",
+        "name": "动态负载异常每秒截图",
+        "value": null,
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "试玩时间段内，每一秒进行数据统计。若计算动态负载超出推荐值，则会截图记录"
+      },
+      {
+        "id": "budget.load.unknownThresholds",
+        "name": "负载推荐阈值具体数值",
+        "value": null,
+        "unit": null,
+        "note": "官方指南未公布静态/动态负载推荐阈值的具体数值；以关卡设置-负载设置档位与编辑器实时提示为准",
+        "doc": "mho2hirgodxi",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi",
+        "statement": "提供静态编辑的推荐负载指标上限（未给出具体数值）"
+      }
+    ],
+    "riskChecks": [
+      {
+        "id": "budget.risk.records",
+        "name": "风险检查记录保留上限",
+        "value": 5,
+        "unit": "条",
+        "doc": "mh0xm3ryh9hq",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh0xm3ryh9hq",
+        "statement": "检查记录的存在上限为5条，如果超过5条，则新的记录会替换掉最早的检查记录。检查记录仅在当次编辑时保存，重新加载存档则会清理掉之前的记录"
+      },
+      {
+        "id": "budget.risk.scope",
+        "name": "风险检查范围",
+        "value": null,
+        "doc": "mh0xm3ryh9hq",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh0xm3ryh9hq",
+        "statement": "当奇域配置中使用了不建议的配置方法或违背了某些隐藏规则时，会主动发出提示与说明"
+      },
+      {
+        "id": "budget.risk.notBlock",
+        "name": "风险检查不阻止试玩",
+        "value": null,
+        "doc": "mh0xm3ryh9hq",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh0xm3ryh9hq",
+        "statement": "风险检查中的提示则不会阻止试玩，不会影响功能的正常运行，一般是数据上的错误"
+      },
+      {
+        "id": "budget.risk.crossGraph",
+        "name": "跨逻辑子图运算流连线风险项",
+        "value": null,
+        "doc": "mh0xm3ryh9hq",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh0xm3ryh9hq",
+        "statement": "【存在跨逻辑子图的运算流连线】指的是下图红框中的情况，即将下方逻辑子图中的运算流数据连入了上方逻辑子图中的运算流，会导致数据传递出现错误"
+      },
+      {
+        "id": "budget.risk.vsPlaytest",
+        "name": "风险检查 vs 试玩校验",
+        "value": null,
+        "doc": "mh0xm3ryh9hq",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh0xm3ryh9hq",
+        "statement": "试玩校验中的错误会阻止试玩的正常进行，属于比较严重的阻碍性错误，会导致功能无法正常运行"
+      }
+    ],
+    "workflow": [
+      {
+        "id": "budget.workflow.undoEditor",
+        "name": "撤销记录上限（编辑界面）",
+        "value": 50,
+        "unit": "步",
+        "note": "按原文小节顺序对应「编辑界面内」；回源 mhq6wdimcd84 可复核",
+        "doc": "mhq6wdimcd84",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhq6wdimcd84",
+        "statement": "撤销的记录上限为50步，超出的部分将无法被记录"
+      },
+      {
+        "id": "budget.workflow.undoSandbox",
+        "name": "撤销记录上限（千星沙箱）",
+        "value": 20,
+        "unit": "步",
+        "note": "按原文小节顺序对应「千星沙箱内」；回源 mhq6wdimcd84 可复核",
+        "doc": "mhq6wdimcd84",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhq6wdimcd84",
+        "statement": "撤销的记录上限为20步，超出的部分将无法被记录"
+      },
+      {
+        "id": "budget.workflow.multiPlaytestBlocksPlaytest",
+        "name": "多人试玩房间未解散时无法试玩",
+        "value": null,
+        "doc": "mhie54ik9ovg",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhie54ik9ovg",
+        "statement": "多人试玩房间未解散时，无法进行试玩功能。"
+      },
+      {
+        "id": "budget.workflow.playtestValidation",
+        "name": "试玩校验阻止试玩",
+        "value": null,
+        "doc": "mhie54ik9ovg",
+        "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhie54ik9ovg",
+        "statement": "点击【试玩】按钮后，会执行试玩必要的校验和上传流程，当检测到未满足条件时，将弹出对应的错误码供创作者(奇匠)检查"
+      }
+    ],
+    "adapterTargets": {
+      "policy": "保守适配预算 = floor(官方上限 × 0.8)，仅用于本模块提前预警；超标输出 warning，不阻断生成（--gate 时按严重级处理）",
+      "factor": 0.8,
+      "items": [
+        {
+          "id": "budget.target.runtimeEntities",
+          "name": "运行时实体目标上限",
+          "value": 800,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "运行时实体最大数量",
+            "value": 1000,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.editEntities",
+          "name": "编辑时实体目标上限",
+          "value": 2400,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "编辑时实体最大数量",
+            "value": 3000,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.controlsPerGroup",
+          "name": "单控件组控件目标上限",
+          "value": 800,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "单个界面控件组内界面控件最大数量",
+            "value": 1000,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.layouts",
+          "name": "界面布局目标上限",
+          "value": 80,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "界面布局最大数量",
+            "value": 100,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.nodesPerGraph",
+          "name": "单节点图节点目标上限",
+          "value": 2400,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "单张节点图节点最大数量",
+            "value": 3000,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.totalNodes",
+          "name": "全部节点目标上限",
+          "value": 80000,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "全部节点图节点最大数量",
+            "value": 100000,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.graphsPerEntity",
+          "name": "单实体关联节点图目标上限",
+          "value": 8,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "单个实体关联节点图最大数量",
+            "value": 10,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.customVarsPerEntity",
+          "name": "单实体自定义变量目标上限",
+          "value": 400,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "单个实体运行时自定义变量最大数量",
+            "value": 500,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.timersPerEntity",
+          "name": "单实体定时器目标上限",
+          "value": 80,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "单个实体定时器最大数量",
+            "value": 100,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.effectsRuntimePerEntity",
+          "name": "单实体运行时特效目标上限",
+          "value": 8,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "单个实体运行时特效最大数量",
+            "value": 10,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.spawnGroups",
+          "name": "实体布设组目标上限",
+          "value": 400,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "编辑时实体布设组最大数量",
+            "value": 500,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        },
+        {
+          "id": "budget.target.presetPoints",
+          "name": "预设点目标上限",
+          "value": 1600,
+          "unit": null,
+          "policy": "floor(官方上限×0.8)",
+          "basis": {
+            "name": "编辑时预设点最大数量",
+            "value": 2000,
+            "unit": null,
+            "doc": "mh74ae9fsg8i",
+            "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+          },
+          "note": "本模块保守预算，非官方数值",
+          "doc": "mh74ae9fsg8i",
+          "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh74ae9fsg8i"
+        }
+      ]
+    }
+  },
+  "gaps": [
+    {
+      "id": "unstated.saveUploadBlock",
+      "name": "存档大小超限禁止上传",
+      "value": null,
+      "note": "存档大小上限数值官方未给出",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi"
+    },
+    {
+      "id": "unstated.unknownThresholds",
+      "name": "负载推荐阈值具体数值",
+      "value": null,
+      "note": "官方指南未公布静态/动态负载推荐阈值的具体数值；以关卡设置-负载设置档位与编辑器实时提示为准",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi"
+    },
+    {
+      "id": "unstated.load.clientCap",
+      "name": "客户端计算/内存负载上限具体数值",
+      "value": null,
+      "note": "指南只说明以普通电脑硬件为基准投放，未给出数值",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi"
+    },
+    {
+      "id": "unstated.load.serverCap",
+      "name": "服务端处理器/内存负载上限具体数值",
+      "value": null,
+      "note": "指南给出动态负载报告口径，未给出阈值数值",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi"
+    },
+    {
+      "id": "unstated.load.saveSize",
+      "name": "关卡存档大小上限数值",
+      "value": null,
+      "note": "指南只说明超限禁止上传，未给出字节数",
+      "doc": "mho2hirgodxi",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mho2hirgodxi"
+    }
+  ]
+}

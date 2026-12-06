@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="256" height="256">
+<!-- captured 2026-12-04 from fogleman/primitive (MIT), command: primitive -i calib-tri.png -o out.svg -m 1 -n 1 -r 256 -s 256 -->
+<rect x="0" y="0" width="256" height="256" fill="#2a2a2a" />
+<g transform="scale(1.000000) translate(0.5 0.5)">
+<polygon fill="#ffffff" fill-opacity="0.501961" points="195,199 59,200 131,37" />
+</g>
+</svg>

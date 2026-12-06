@@ -16,6 +16,7 @@ import {
 import { handoffMaxLines, validateHandoffText } from '../memory/handoff.mjs';
 import { checkKickoffEvidence } from './kickoff.mjs';
 import { materialStatus } from './material.mjs';
+import { checkQianxingHost, checkQianxingKit, checkQianxingTask } from './qianxing.mjs';
 
 export const help = `metaf check · 契约/格式/交接/适配器检查
 
@@ -24,8 +25,8 @@ export const help = `metaf check · 契约/格式/交接/适配器检查
 
 检查 id（FORMATS §12）：schema-*、handoff-structure、handoff-freshness、keyfiles、
 agents-block、feedback-refs、feedback-evidence、health-drift、kit-drift、adapter-required、
-adapter-hints、acceptance-cmds、validation-evidence、kickoff-evidence、experience-records、
-api-snapshot、budgets。
+adapter-hints、acceptance-cmds、validation-evidence、kickoff-evidence、qianxing-host、qianxing-kit、
+qianxing-task、experience-records、api-snapshot、budgets。
 
 项目门禁：project/config.json 可选 checks {"<checkId>": "error" | "off"}——"error" 把该检查的
 warning 升为 error；"off" 跳过该检查（契约检查 schema-*/handoff-structure/keyfiles/agents-block/
@@ -673,7 +674,10 @@ const CHECKS = [
   ['api-snapshot', checkApiSnapshot],
   ['budgets', checkBudgets],
   ['validation-evidence', checkValidationEvidence],
-  ['kickoff-evidence', checkKickoffEvidence]
+  ['kickoff-evidence', checkKickoffEvidence],
+  ['qianxing-host', checkQianxingHost],
+  ['qianxing-kit', checkQianxingKit],
+  ['qianxing-task', checkQianxingTask]
 ];
 
 // 契约检查不允许 off（FORMATS §4/§12）：schema-*、handoff-structure、keyfiles、agents-block、api-snapshot、budgets。

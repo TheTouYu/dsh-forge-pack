@@ -324,8 +324,9 @@
       "kind": "实体节点图",
       "side": "server",
       "host": {
-        "entityRef": "tower-core",
-        "mount": "挂到守护水晶实体（wave-spawn）"
+        "kind": "entity",
+        "role": "level",
+        "mount": "关卡实体 1094713345：刷怪与胜负属于全局流程，挂关卡实体只执行一次（挂玩家会按人数重复）"
       },
       "templateRef": "wave-spawn",
       "variables": [
@@ -419,11 +420,12 @@
     {
       "id": "hud-score",
       "name": "HUD 数据同步",
-      "kind": "实体节点图",
+      "kind": "技能节点图",
       "side": "client",
+      "executionChannel": "skill-config",
       "host": {
-        "entityRef": "tower-core",
-        "mount": "客户端节点图：读取 wave/coreHp 并推给客户端脚本"
+        "kind": "skill",
+        "mount": "客户端技能图：由技能配置（--graph-id）绑定，随技能实例释放；不挂实体"
       },
       "templateRef": "score-hud",
       "variables": [

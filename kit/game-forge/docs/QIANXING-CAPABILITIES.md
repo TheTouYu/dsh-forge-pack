@@ -2,6 +2,7 @@
 
 > 数据源：`qianxing/knowledge/capabilities.json`（机器可读，schemaVersion=1）
 > 官方来源：综合指南入口 `mh29wpicgvh0`；语料快照 Miliastra-knowledge `0973567aa4b517cba51a4141decc0cb053c9dfad`；编辑器版本 7.2（2026-11-04 更新）
+> 宿主对齐：xgenshin-ts master@4b2e262d（E:/h/genshin-ts，2026-12-02）；官方条目沿用 7.2 快照（legacy），宿主能力面以 host-capabilities.json 为准
 > 读者：GameForge 千星适配器（adapt/convert）与校验器（validate/coverage）开发者
 > 边界：本文只做能力面的总览与口径说明；宿主命令面见 Q4，客户端控件/Lua 细节见 Q3
 
@@ -48,6 +49,8 @@
 | knownGaps | 7 | 版本缺口/设计缺口/未公布数值/域边界 |
 
 合计能力条目 217（不含 entries 文档目录），满足「实体/组件/系统 ≥120 条」的验收线；另有 63 条条目带条目级 limits。
+
+以上计数与 JSON 实际长度一致（由 `test/qianxing-knowledge.test.js` 用数组长度反算，不在文档里硬编码未来值）；entries、knownGaps、differenceMatrix、clientControls 同理。
 
 ## 4. 模式差异矩阵（capabilities.modes.differenceMatrix，20 行）
 
@@ -165,7 +168,7 @@
 
 | id | 缺口 | 状态 | 来源 |
 | --- | --- | --- | --- |
-| GAP-CLIENT-UI | 7.1 客户端控件容器与 11 类控件 | 部分支持：宿主有容器/控件命令，全量模板与脚本映射待核 | mhtakr07vej4 |
+| GAP-CLIENT-UI | 7.1 客户端控件容器与 11 类控件 | 部分支持：4b2e262d 已支持 11 类 create / 容器子树 / which=70 模板导入；结构化属性写回与脚本映射待补 | mhtakr07vej4 |
 | GAP-CLIENT-LUA | 客户端 Lua 脚本资产 | 宿主可登记/直写，设计→Lua 生成由本模块补 | mhbgxf0nynww |
 | GAP-TWEEN | 补间动画/序列/31 缓动 | 本模块补（宿主无对应） | mhtakr07vej4 |
 | GAP-7.1-NODES | 7.1 新节点/属性（7 项） | 待正式服 definitions 重生成 | mh29wpicgvh0 |

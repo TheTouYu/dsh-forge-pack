@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "name": "{{name}}",
+  "hostRoot": "",
+  "hostRootSource": "unset",
+  "suiteKit": "forge-kit",
+  "knowledgeSnapshot": {
+    "hostCommit": "4b2e262d",
+    "hostRepoHead": "93957ae5",
+    "counts": {
+      "capabilities": 272,
+      "limits": 162,
+      "nodes": 558,
+      "uiControlClasses": 12,
+      "clientControls": 11,
+      "luaRecipes": 18,
+      "hostCommands": 40
+    }
+  },
+  "notes": "宿主路径二选一：本文件 hostRoot（并把 hostRootSource 改为 config），或环境变量 QIANXING_HOST_ROOT / QIANXING_HOST。套件入口是 forge-kit/bin/forge.mjs（forge qianxing 剖面）。knowledgeSnapshot 是 init 时的知识索引快照，完整 JSON 随套件 kit 分发；条数以套件 JSON 为准。"
+}

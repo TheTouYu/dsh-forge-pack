@@ -2,7 +2,7 @@ import { isIsoDate, isNonEmptyString, isObject, isString } from './util.mjs';
 import { CliError } from './errors.mjs';
 import { ADAPTER_NAMES, isKnownAdapterName } from './adapters.mjs';
 
-export const KINDS = ['game', 'app', 'lib', 'research', 'toolbox', 'toolkit', 'generic'];
+export const KINDS = ['game', 'app', 'lib', 'research', 'toolbox', 'toolkit', 'generic', 'qianxing'];
 export const SEVERITIES = ['low', 'med', 'high'];
 export const DEBT_SEVERITIES = ['P0', 'P1', 'P2', 'P3'];
 export const GOAL_STATUSES = ['active', 'done', 'paused'];
@@ -272,6 +272,39 @@ export function validateFeedback(feedback, filePath = 'project/feedback') {
       if (!isObject(item) || !isNonEmptyString(item.path)) pushError(result, 'evidence[' + index + '].path', '必须是非空字符串');
     });
   }
+  return result;
+}
+
+// qianxing.config.json（千星奇域 kind 的宿主/套件配置，独立于 project/config.json）。
+// hostRoot 为空字符串表示未配置（hostRootSource=unset），不算错误。
+export const QIANXING_HOST_ROOT_SOURCES = ['unset', 'env', 'config'];
+export const QIANXING_CONFIG_FILE = 'qianxing.config.json';
+
+export function validateQianxingConfig(config, filePath = QIANXING_CONFIG_FILE) {
+  const result = makeResult();
+  if (!requireObject(result, config, filePath)) return result;
+  requireSchemaVersion(result, config, filePath);
+  requireString(result, config.name, 'name');
+  requireString(result, config.hostRoot, 'hostRoot', true);
+  requireEnum(result, config.hostRootSource, 'hostRootSource', QIANXING_HOST_ROOT_SOURCES);
+  requireString(result, config.suiteKit, 'suiteKit');
+  if (config.knowledgeSnapshot !== undefined) {
+    if (!isObject(config.knowledgeSnapshot)) pushError(result, 'knowledgeSnapshot', '必须是对象');
+    else {
+      for (const key of ['hostCommit', 'hostRepoHead']) {
+        if (config.knowledgeSnapshot[key] !== undefined) requireString(result, config.knowledgeSnapshot[key], 'knowledgeSnapshot.' + key);
+      }
+      if (config.knowledgeSnapshot.counts !== undefined) {
+        if (!isObject(config.knowledgeSnapshot.counts)) pushError(result, 'knowledgeSnapshot.counts', '必须是对象（知识文件 → 条数）');
+        else {
+          for (const [key, value] of Object.entries(config.knowledgeSnapshot.counts)) {
+            if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) pushError(result, 'knowledgeSnapshot.counts.' + key, '必须是非负数字');
+          }
+        }
+      }
+    }
+  }
+  if (config.notes !== undefined) requireString(result, config.notes, 'notes', true);
   return result;
 }
 

@@ -2,6 +2,7 @@
 
 > 适用：GameForge → 千星 7.1 客户端控件/Lua 产物生成。权威来源：官方文档 `mhtakr07vej4`（客户端控件API文档）、`mhbgxf0nynww`（客户端控件和客户端脚本）、11 个控件详情页与官方课程 `mh47p30a87qo`。
 > 机器可读数据：`qianxing/knowledge/client-api.json`（运行时/生命周期/全局/类/game/12 控件类/27 枚举/补间/输入/信号/坑）、`ui-controls.json`（客户端 11 类 + 服务器控件体系）、`lua-recipes.json`（18 条可套用代码）。本文只讲生成器怎么用、哪里会错。
+> 宿主对齐：xgenshin-ts master@4b2e262d（E:/h/genshin-ts）；宿主侧能力/缺口逐条见 client-api.json.hostSurface 与 host-capabilities.json，本文不复制矩阵。
 
 ## 1. 生成器如何消费这四份产物
 
@@ -141,7 +142,9 @@ tw:SetEase(Enum.EaseType.OutCubic):SetRelative(false):Play()
 
 ## 11. 宿主 CLI 能落地什么 / 本模块补什么
 
-- 宿主 xgenshin-ts 已具备客户端控件 CLI（`assets:ui`：client-container + 11 kinds）与客户端脚本登记 CLI（`assets:scripts`，见其 master）。**控件实例的创建/属性/注入优先走宿主**，本模块不重造 .gia/.gil 编解码。
+- 宿主 xgenshin-ts（4b2e262d）已具备客户端控件 CLI（`assets:ui`：client-container + 11 kinds + update 通用分支）、容器子树（`assets:ui container` discover/instantiate/save-template）、GIA which=70 模板导入（`sim:import --apply`）与客户端脚本登记 CLI（`assets:scripts`）。**控件实例的创建优先走宿主**，本模块不重造 .gia/.gil 编解码。
+- 宿主**仍缺**：client-* 结构化属性参数（文本样式/四态/行列/动效资源/键位；--font-size/--align 只放行服务端 textbox/input-box/message-queue）、Tween 生成/校验、脚本映射与脚本变量自动登记；属性写回在真机验收前按 mapping.md 手工步骤处理。
+- 前置：目标图必须已有 ClientUI 层级根（fam 87/88）。maps:init 会自动补根；client-container create 与 sim:import --apply 缺根 fail-closed（create 可用 --system-donor，apply 用 --root-donor）；container instantiate 缺根 fail-closed（--allow-missing-roots 才继续）。新建 root9 记录 ID >= 1073742500，空容器必须带 gsts_anchor 占位子控件（详见 docs/QIANXING-HOST.md §8.2）。
 - 宿主**不提供**的部分由本模块与知识库补齐：控件字段/方法/事件语义、Tween/TweenSequence 目标属性与 31 缓动、输入与信号桥的运行时用法、Lua 代码生成、真机坑规则——即 client-api.json / lua-recipes.json / 本文。
 - 宿主能力矩阵以 `qianxing/knowledge/host-capabilities.json` 为准（由 Q-host 产出；缺失时以 `qianxing/host/detect.mjs` 的探测结果与 warnings 为准，不要复制矩阵进本文档）。
 

@@ -1,0 +1,260 @@
+{
+  "$comment": "套件边界契约：层/剖面/依赖方向/平台词/动态加载声明。由 scripts/check-boundaries.mjs 消费；改动本文件等于改架构规则，需要 Lead 评审（docs/QIANXING-SUITE.md §2）。",
+  "schemaVersion": 1,
+  "name": "game-forge",
+  "version": {
+    "source": "package.json",
+    "policy": "套件 semver；知识库用宿主 hostCommit 戳，不用 semver（见 docs/QIANXING-SUITE.md §5）"
+  },
+  "layers": {
+    "core": {
+      "title": "游戏领域通用（平台无关）",
+      "platformFree": true,
+      "paths": [
+        "lib/lab/",
+        "lib/experience/",
+        "lib/checks/project.mjs",
+        "lib/checks/feedback.mjs",
+        "lib/checks/handoff.mjs",
+        "lib/checks/qianxing.mjs",
+        "lib/checks/suite.mjs",
+        "lib/checks/util.mjs",
+        "lib/suite/",
+        "templates/game/tools/"
+      ],
+      "exclude": [
+        "lib/lab/cli.mjs"
+      ],
+      "note": "P2 搬到 core/ 后只需把 paths 改成 [\"core/\"]；templates/game/tools 的 5 个 art/media 工具运行期加载 canvas 套件，见 dynamicImports.declared；lib/suite/ 是边界检查实现（core），CLI 入口 scripts/check-boundaries.mjs 属 composition"
+    },
+    "canvas": {
+      "title": "剖面 A：浏览器 Canvas",
+      "profile": true,
+      "paths": [
+        "engine/",
+        "assetkit/",
+        "artkit/",
+        "audiokit/",
+        "studio/"
+      ],
+      "publicEntry": "engine/index.js",
+      "external": [
+        "@napi-rs/canvas"
+      ]
+    },
+    "qianxing": {
+      "title": "剖面 B：千星奇域宿主",
+      "profile": true,
+      "paths": [
+        "qianxing/"
+      ],
+      "publicEntry": "qianxing/index.mjs"
+    },
+    "composition": {
+      "title": "组合入口（CLI / 门禁脚本 / 开发服务），不参与发布",
+      "paths": [
+        "bin/",
+        "scripts/",
+        "lib/lab/cli.mjs",
+        "lib/checks/index.mjs",
+        "lib/checks/toolkit.mjs",
+        "lib/checks/api.mjs",
+        "lib/checks/budgets.mjs",
+        "lib/checks/game.mjs"
+      ],
+      "note": "唯一允许同时 import canvas 与 qianxing 的层；P2 可把 qianxing 分发迁到 bin/ 后收紧"
+    },
+    "test": {
+      "title": "测试与夹具",
+      "paths": [
+        "test/"
+      ],
+      "enforce": false
+    },
+    "examples": {
+      "title": "示例与消费方",
+      "paths": [
+        "examples/"
+      ],
+      "enforce": false
+    },
+    "templates": {
+      "title": "L2 项目模板（非套件层）",
+      "paths": [
+        "templates/"
+      ],
+      "enforce": false
+    },
+    "meta": {
+      "title": "文档/契约/记忆/证据/资产产物（不参与 import 判定）",
+      "paths": [
+        "docs/",
+        "contracts/",
+        "project/",
+        "experience/",
+        "skill/",
+        "assets/"
+      ],
+      "enforce": false
+    }
+  },
+  "dependencies": {
+    "core": [],
+    "canvas": [
+      "core"
+    ],
+    "qianxing": [
+      "core"
+    ],
+    "composition": [
+      "core",
+      "canvas",
+      "qianxing"
+    ],
+    "test": [],
+    "examples": [],
+    "templates": [],
+    "meta": []
+  },
+  "dependencySemantics": "层只能 import 自身 + 本表列出的层；core←canvas、core←qianxing；canvas 与 qianxing 互不 import；composition 是唯一双引层。剖面间跨层 import 必须走对方 publicEntry。",
+  "platformWords": {
+    "appliesTo": [
+      "core"
+    ],
+    "words": [
+      "window",
+      "document",
+      "navigator",
+      "localStorage",
+      "sessionStorage",
+      "requestAnimationFrame",
+      "AudioContext",
+      "HTMLCanvasElement",
+      "CanvasRenderingContext2D",
+      "WebGLRenderingContext",
+      "webgl",
+      "browser",
+      "canvas",
+      "engine",
+      "qianxing",
+      "genshin",
+      "宿主"
+    ],
+    "ignore": {
+      "comments": true,
+      "stringLiterals": true,
+      "propertyAccess": true,
+      "regexLiterals": true
+    },
+    "allow": [
+      {
+        "word": "engine",
+        "files": [
+          "templates/game/tools/aibench.mjs",
+          "templates/game/tools/calibrate.mjs",
+          "templates/game/tools/toy-adapter.mjs"
+        ],
+        "reason": "engine 在这些工具里是游戏对象实例/方法名（let engine = adapter.engine(...)），不是对 canvas 引擎模块的引用；平台依赖由 import 层规则判定。"
+      }
+    ]
+  },
+  "dynamicImports": {
+    "policy": "warn",
+    "note": "无法静态解析的 import(表达式) 只报 warning 不 fail；此处声明已知的跨层运行期加载，其他未声明项会在输出中列出。",
+    "declared": [
+      {
+        "files": [
+          "templates/game/tools/art-generate.mjs",
+          "templates/game/tools/art-pipeline.mjs",
+          "templates/game/tools/art-review.mjs",
+          "templates/game/tools/art-slice.mjs",
+          "templates/game/tools/media-ingest.mjs",
+          "templates/game/tools/lib/kit-deps.mjs"
+        ],
+        "kind": "runtime-kit",
+        "loads": [
+          "artkit",
+          "audiokit",
+          "assetkit"
+        ],
+        "reason": "L2 项目内按目录布局（forge-kit / 兄弟仓库 / 本仓库）运行期解析套件模块（tools/lib/kit-deps.mjs），静态 import 不可见；P2 决定拆到 canvas 或改依赖注入。"
+      },
+      {
+        "files": [
+          "lib/checks/api.mjs"
+        ],
+        "kind": "contract-snapshot",
+        "loads": [
+          "engine/index.js"
+        ],
+        "reason": "API 快照检查按 package.json exports 动态加载 canvas 公共入口；composition→canvas 合法。"
+      },
+      {
+        "files": [
+          "qianxing/adapt/spec.mjs",
+          "qianxing/generate/clientui.mjs",
+          "qianxing/generate/project.mjs",
+          "qianxing/lua/tests/api-sim.mjs",
+          "qianxing/pipeline.mjs",
+          "qianxing/shapefit/cli.mjs",
+          "qianxing/shapefit/import.mjs"
+        ],
+        "kind": "host-runtime",
+        "loads": [
+          "宿主适配模块",
+          "Lua 运行时",
+          "qax-diff 宿主工具"
+        ],
+        "reason": "千星宿主能力/工具按 QIANXING_HOST_ROOT 与套件目录在运行期解析（spec/客户端指令/工程构建/模拟器/qax-diff），静态 import 不可见；缺宿主时 fail-closed 或跳过。"
+      },
+      {
+        "files": [
+          "templates/game/tools/aibench.mjs",
+          "templates/game/tools/calibrate.mjs",
+          "templates/game/tools/content-check.mjs",
+          "templates/game/tools/story-check.mjs"
+        ],
+        "kind": "project-content",
+        "loads": [
+          "L2 项目游戏逻辑/内容模块"
+        ],
+        "reason": "模板工具按 --config/项目路径运行期加载 L2 游戏模块并做缓存击穿（?gf=/?v=），路径由项目决定，静态 import 不可见。"
+      }
+    ]
+  },
+  "profiles": {
+    "canvas": {
+      "layers": [
+        "core",
+        "canvas"
+      ],
+      "entry": "engine/index.js",
+      "commands": [
+        "assets",
+        "assets:check",
+        "serve",
+        "studio",
+        "snapshot:mini"
+      ]
+    },
+    "qianxing": {
+      "layers": [
+        "core",
+        "qianxing"
+      ],
+      "entry": "qianxing/index.mjs",
+      "commands": [
+        "forge qianxing",
+        "qianxing:l0",
+        "qianxing:l1"
+      ]
+    }
+  },
+  "commands": {
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "test:boundaries": "node --test test/suite-boundaries.test.js",
+    "check": "node scripts/check.mjs",
+    "forge:check": "node bin/forge.mjs check"
+  },
+  "exceptions": []
+}

@@ -9,7 +9,7 @@ import { apply } from '../lib/index.js'
 
 const PACK_ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 
-test('registers meta-forge and game-forge with the real pack paths', () => {
+test('registers meta-forge, game-forge and qianxing-forge with the real pack paths', () => {
   const registered = []
   const ctx = {
     inject(deps, callback) {
@@ -19,9 +19,9 @@ test('registers meta-forge and game-forge with the real pack paths', () => {
   }
   apply(ctx)
 
-  assert.equal(registered.length, 2)
+  assert.equal(registered.length, 3)
   const byName = new Map(registered.map((skill) => [skill.name, skill]))
-  assert.deepEqual([...byName.keys()].sort(), ['game-forge', 'meta-forge'])
+  assert.deepEqual([...byName.keys()].sort(), ['game-forge', 'meta-forge', 'qianxing-forge'])
   for (const skill of registered) {
     assert.ok(skill.description.length > 20, skill.name + ' needs a description')
     assert.equal(skill.source, 'dsh-forge-pack')
@@ -33,6 +33,9 @@ test('registers meta-forge and game-forge with the real pack paths', () => {
   }
   assert.ok(byName.get('game-forge').content.includes('kit/game-forge'))
   assert.ok(byName.get('meta-forge').content.includes('kit/meta-forge'))
+  assert.ok(byName.get('qianxing-forge').content.includes('kit/game-forge'))
+  assert.ok(byName.get('qianxing-forge').content.includes('QIANXING_HOST_ROOT'))
+  assert.ok(byName.get('qianxing-forge').content.includes('qianxing'))
 })
 
 test('init --kind game creates a Lab OS game project with forge-kit and scripts', () => {
@@ -68,3 +71,47 @@ test('init --kind game creates a Lab OS game project with forge-kit and scripts'
     rmSync(base, { recursive: true, force: true })
   }
 })
+
+test('init --kind qianxing creates a Lab OS qianxing project with the suite kit + host config', () => {
+  const base = mkdtempSync(join(tmpdir(), 'dsh-forge-pack-qx-'))
+  const target = join(base, 'demo-qx')
+  try {
+    const run = spawnSync(process.execPath, [join(PACK_ROOT, 'scripts', 'init.mjs'), '--kind', 'qianxing', '--dir', target, '--name', 'demo-qx'], {
+      encoding: 'utf8',
+      timeout: 180000,
+    })
+    assert.equal(run.status, 0, run.stderr || run.stdout)
+
+    assert.ok(existsSync(join(target, 'AGENTS.md')))
+    assert.ok(existsSync(join(target, 'project', 'state.json')))
+    assert.ok(existsSync(join(target, 'metaf', 'bin', 'metaf.mjs')), 'vendored metaf kit')
+    assert.ok(existsSync(join(target, 'qianxing.config.json')), 'host config from kind template')
+    assert.ok(existsSync(join(target, 'docs', 'QIANXING-KNOWLEDGE.md')), 'knowledge index copy')
+    assert.ok(existsSync(join(target, 'project', 'tasks')), 'first task card directory')
+    assert.ok(existsSync(join(target, 'forge-kit', 'bin', 'forge.mjs')), 'bundled suite CLI')
+    assert.ok(existsSync(join(target, 'forge-kit', 'qianxing', 'cli.mjs')), 'bundled qianxing profile')
+    assert.ok(existsSync(join(target, 'forge-kit', 'suite.json')), 'bundled suite contract')
+
+    const pkg = JSON.parse(readFileSync(join(target, 'package.json'), 'utf8'))
+    assert.equal(pkg.scripts['forge:status'], 'node forge-kit/bin/forge.mjs status')
+    assert.equal(pkg.scripts.qianxing, 'node forge-kit/bin/forge.mjs qianxing')
+    assert.equal(pkg.scripts['qianxing:build'], 'node forge-kit/bin/forge.mjs qianxing build .')
+
+    const help = spawnSync(process.execPath, [join(target, 'forge-kit', 'bin', 'forge.mjs'), 'qianxing', 'host', 'detect', '--json'], {
+      cwd: target,
+      encoding: 'utf8',
+      timeout: 60000,
+      env: { ...process.env, QIANXING_HOST_ROOT: '' },
+    })
+    // 宿主缺失时必须给出机器可读的诊断（found=false + 明确 warnings），而不是静默成功或崩溃。
+    assert.ok(help.status === 0 || help.status === 1 || help.status === 2, 'unexpected exit: ' + help.status)
+    const parsed = JSON.parse(help.stdout || '{}')
+    assert.equal(parsed.schemaVersion, 1)
+    assert.equal(parsed.found, false)
+    assert.ok(Array.isArray(parsed.warnings) && parsed.warnings.length > 0, 'host detect must explain why host was not found')
+    assert.ok(Array.isArray(parsed.candidatesTried))
+  } finally {
+    rmSync(base, { recursive: true, force: true })
+  }
+})
+

@@ -76,7 +76,7 @@ export function validateConfig(config) {
   if (!isObject(config)) return [failure('project/config.json', '必须是 JSON 对象')];
   checkSchemaVersion(config.schemaVersion, errors);
   if (!isNonEmptyString(config.name)) errors.push(failure('name', '必须是非空字符串'));
-  if (!['game', 'toolkit'].includes(config.kind)) errors.push(failure('kind', '必须为 game 或 toolkit'));
+  if (!['game', 'toolkit', 'qianxing'].includes(config.kind)) errors.push(failure('kind', '必须为 game、toolkit 或 qianxing'));
   if (!Array.isArray(config.keyFiles)) {
     errors.push(failure('keyFiles', '必须是数组（每项 {path, role}）'));
   } else {

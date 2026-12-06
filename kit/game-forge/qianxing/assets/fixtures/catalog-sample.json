@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "release": "fixture-2026-12-05",
+  "catalog": {
+    "schemaVersion": 1,
+    "indexVersion": "fixture-index",
+    "sources": [
+      {
+        "project": "SoundEffectPlayer",
+        "count": 3
+      },
+      {
+        "project": "EffectPlayer",
+        "count": 3
+      },
+      {
+        "project": "BgmPlayer",
+        "count": 3
+      }
+    ],
+    "coverage": {
+      "total": 9,
+      "byKind": {
+        "sound": 3,
+        "effect": 3,
+        "bgm": 3
+      }
+    },
+    "assets": [
+      {
+        "resourceId": "sound:40226",
+        "id": "40226",
+        "kind": "sound",
+        "titles": {
+          "zh-CN": "战斗_受击_命中_爆炸_岩_06",
+          "en-US": "Combat_Hit_Impact_Explosion_Geo_06"
+        },
+        "hasAudio": true,
+        "duration": 1.803,
+        "giVersion": "7.0",
+        "category": "4",
+        "description": {
+          "zh-CN": "短促沉闷撞击，带粗糙颗粒质感。",
+          "en-US": "A brief muffled impact with rough grainy texture."
+        },
+        "keywords": {
+          "zh-CN": [
+            "撞击感",
+            "闷响",
+            "低沉",
+            "粗糙",
+            "摩擦声",
+            "短促"
+          ],
+          "en-US": [
+            "impact texture",
+            "muffled thump",
+            "deep",
+            "rough",
+            "friction sound",
+            "brief"
+          ]
+        },
+        "suggestedUses": {
+          "zh-CN": [
+            "动作类音效设计",
+            "影视拟音素材"
+          ],
+          "en-US": [
+            "Action sound design",
+            "Film and TV foley material"
+          ]
+        },
+        "detailedDescription": {
+          "zh-CN": "起音迅速有力，低沉厚重，伴粗糙摩擦沙沙质感，随后快速衰减。"
+        },
+        "audio": {
+          "description": {}
+        }
+      },
+      {
+        "resourceId": "sound:40078",
+        "id": "40078",
+        "kind": "sound",
+        "titles": {
+          "zh-CN": "战斗_远程攻击_法器_魔法元素攻击_草_04",
+          "en-US": "Combat_Ranged Attack_Catalyst_Magic Elemental Attack_Dendro_04"
+        },
+        "hasAudio": true,
+        "duration": 0.884,
+        "giVersion": "7.0",
+        "category": "4",
+        "description": {
+          "zh-CN": "一声短促尖锐的爆裂声，衰减极快。",
+          "en-US": "One brief sharp burst with very fast decay."
+        },
+        "keywords": {
+          "zh-CN": [
+            "短促",
+            "尖锐",
+            "破裂感",
+            "嘶嘶声"
+          ],
+          "en-US": [
+            "brief",
+            "sharp",
+            "popping texture",
+            "hiss"
+          ]
+        },
+        "suggestedUses": {
+          "zh-CN": [
+            "UI交互反馈音",
+            "画面故障闪烁特效",
+            "小型爆炸点缀"
+          ],
+          "en-US": [
+            "UI interaction feedback sounds",
+            "Visual glitch flicker special effects",
+            "Small-explosion accents"
+          ]
+        },
+        "detailedDescription": {
+          "zh-CN": "起音迅速尖锐，带嘶声或撕裂般质感，迅速衰减，整体短促突兀。"
+        },
+        "audio": {
+          "description": {}
+        }
+      },
+      {
+        "resourceId": "sound:50480",
+        "id": "50480",
+        "kind": "sound",
+        "titles": {
+          "zh-CN": "场景物件_碰撞反馈_岩_14",
+          "en-US": "Scene Object_Collision Feedback_Geo_14"
+        },
+        "hasAudio": true,
+        "duration": 1.371,
+        "giVersion": "7.0",
+        "category": "5",
+        "description": {
+          "zh-CN": "沉闷重击后接尖锐碎裂与细碎沙沙散落声，迅速衰减。",
+          "en-US": "A dull heavy hit followed by sharp breaking and fine rustling scatter, rapidly decaying."
+        },
+        "keywords": {
+          "zh-CN": [
+            "重击",
+            "撞击感",
+            "闷响",
+            "碎裂感",
+            "颗粒感",
+            "快速衰减"
+          ],
+          "en-US": [
+            "heavy impact",
+            "impact texture",
+            "muffled thump",
+            "breaking texture",
+            "granular texture",
+            "rapid decay"
+          ]
+        },
+        "suggestedUses": {
+          "zh-CN": [
+            "影视后期中的爆炸或崩塌音效",
+            "动作场景中的打击反馈音"
+          ],
+          "en-US": [
+            "Explosion or collapse audio in film and TV post-production",
+            "Strike feedback sounds in action scenes"
+          ]
+        },
+        "detailedDescription": {
+          "zh-CN": "短促沉闷重击快速起音，随后尖锐破裂与密集细碎颗粒沙沙声，整体迅速衰减。"
+        },
+        "audio": {
+          "description": {}
+        }
+      },
+      {
+        "resourceId": "effect:10004105",
+        "id": "10004105",
+        "kind": "effect",
+        "titles": {
+          "zh-CN": "爆炸烟尘",
+          "en-US": "Explosion Dust"
+        },
+        "hasAudio": true,
+        "duration": 0.9,
+        "isLoop": false,
+        "giVersion": "7.0",
+        "description": {
+          "zh-CN": "灰白小雾团迅速变大，随后变淡消失。",
+          "en-US": "A small grey-white mist puff quickly grows, then fades away."
+        },
+        "keywords": {
+          "zh-CN": [
+            "灰白色",
+            "小雾团",
+            "迅速变大"
+          ],
+          "en-US": [
+            "grey-white",
+            "small mist puff",
+            "rapid growth"
+          ]
+        },
+        "suggestedUses": {},
+        "detailedDescription": {},
+        "audio": {
+          "description": {
+            "zh-CN": "尖锐金属起音转为低沉重击与微弱共鸣"
+          }
+        }
+      },
+      {
+        "resourceId": "effect:10001176",
+        "id": "10001176",
+        "kind": "effect",
+        "titles": {
+          "zh-CN": "红色爆炸预警",
+          "en-US": "Red Explosion Warning"
+        },
+        "hasAudio": false,
+        "isLoop": true,
+        "giVersion": "7.0",
+        "description": {
+          "zh-CN": "小型半透明琥珀色圆片，边缘点缀金色细小亮点。",
+          "en-US": "A small translucent amber disc with tiny golden bright points around its edge."
+        },
+        "keywords": {
+          "zh-CN": [
+            "琥珀色",
+            "小圆片",
+            "半透明",
+            "金色亮点",
+            "亮度变化"
+          ],
+          "en-US": [
+            "amber",
+            "small disc",
+            "translucent",
+            "golden bright points",
+            "brightness variation"
+          ]
+        },
+        "suggestedUses": {},
+        "detailedDescription": {},
+        "audio": {
+          "description": {}
+        }
+      },
+      {
+        "resourceId": "effect:2",
+        "id": "2",
+        "kind": "effect",
+        "titles": {
+          "zh-CN": "白色烟尘",
+          "en-US": "White Dust"
+        },
+        "hasAudio": true,
+        "duration": 1.37,
+        "isLoop": false,
+        "giVersion": "7.0",
+        "description": {
+          "zh-CN": "灰白色烟团迅速膨胀散开并淡出，伴随少量深色颗粒。",
+          "en-US": "Gray-white smoke puffs quickly expand, spread and fade, accompanied by a few dark particles."
+        },
+        "keywords": {
+          "zh-CN": [
+            "灰白色",
+            "烟团",
+            "扩散",
+            "淡出",
+            "半透明",
+            "深色颗粒"
+          ],
+          "en-US": [
+            "gray-white",
+            "smoke puffs",
+            "spreading",
+            "fade-out",
+            "translucent",
+            "dark particles"
+          ]
+        },
+        "suggestedUses": {
+          "zh-CN": [
+            "物体消失或切换时的烟雾过渡"
+          ],
+          "en-US": [
+            "A smoke transition when an object disappears or changes"
+          ]
+        },
+        "detailedDescription": {
+          "zh-CN": "数簇烟团的边缘呈较亮的浅色轮廓，烟团向不同方向散开，透明度逐步增加。烟雾消退后仍可见少量深色颗粒。"
+        },
+        "audio": {
+          "description": {
+            "zh-CN": "快速均匀连续硬质敲击，清脆短促。"
+          }
+        }
+      },
+      {
+        "resourceId": "bgm:10054",
+        "id": "10054",
+        "kind": "bgm",
+        "titles": {
+          "zh-CN": "刺拳如毒蜂！",
+          "en-US": "Sting Like a Bee!"
+        },
+        "hasAudio": true,
+        "duration": 50,
+        "giVersion": "7.0",
+        "category": "101",
+        "description": {
+          "zh-CN": "厚重失真感低层与尖亮合成器感主音交织，电子鼓点和高频碎响提供强驱动。整体紧张、激昂，密集活动与重拍提供较强行动动力。主体强弱较稳定，变化更多来自音色细节与局部轻重。尾部明显减弱，留下很轻的余音和短暂留白。",
+          "en-US": "Heavy distortion-like lows and sharp bright synthesizer-like lead interweave, driven by electronic-style drums and fine high sounds. The overall character is tense and stirring, with dense activity and accents providing strong drive for action. The main dynamics stay fairly stable, with variation chiefly in timbral detail and local accents. The ending becomes markedly quieter, leaving faint resonance and a brief space."
+        },
+        "keywords": {
+          "zh-CN": [
+            "电子鼓点感",
+            "粗粝失真感低层",
+            "尖亮合成器感主音",
+            "局部上升扫动音色",
+            "快速律动",
+            "高密度",
+            "紧迫",
+            "压迫感",
+            "冷峻",
+            "持续推进"
+          ],
+          "en-US": [
+            "electronic-drum feel",
+            "rough distortion-like lows",
+            "sharp bright synth-like lead",
+            "local rising sweep colours",
+            "fast-feeling rhythm",
+            "high density",
+            "urgent",
+            "oppressive",
+            "cool and austere",
+            "persistent momentum"
+          ]
+        },
+        "suggestedUses": {
+          "zh-CN": [
+            "可考虑用于紧凑行动、追逐或战斗片段：密集音型与有重量的重拍可配合动作推进，需按片段张力和画面节奏选用。",
+            "可考虑用于危机逼近、敌人登场或局势升级：低沉重心与较强张力可衬托威压，疏密起伏可供剧情剪辑选择。",
+            "可考虑用于需要持续节奏的行动、准备或机关运转场景：反复脉动与错落敲击可配合重复动作，注意音乐力度与场景其他声音的关系。"
+          ],
+          "en-US": [
+            "Consider it for tight action, pursuit or combat: dense figures and weighty accents may accompany motion, with clips chosen to match tension and visual rhythm.",
+            "Consider it for approaching danger, an enemy reveal or escalation: low weight and strong tension may support menace, while density changes offer options for narrative editing.",
+            "Consider it for actions, preparation or mechanisms needing continuous rhythm: repeated pulses and interlocking strikes may accompany repetitive movement, with dynamics balanced against other scene sounds."
+          ]
+        },
+        "detailedDescription": {
+          "zh-CN": "开头就有较密音型与明确推进，重心和活动感较快建立。音乐没有长时间停留在稀薄引子，而是较早进入紧凑状态。较整齐、有冲击力的低鼓与清脆拍击建立电子鼓点般的骨架，高处细碎节奏持续滚动。重音存在感较强，使音乐带清楚的机械推进和行动动力。低层声音较厚，带失真般的粗颗粒和震荡感，持续脉冲在节拍上咬合。它不仅提供根基，也作为明显音色参与前景，让较强段落更紧绷、有重量。厚实的低层与重拍形成明显重心，给高处活动增加重量；持续共鸣使声音偏深沉，也为紧张或庄重的听感提供基础。\n\n高处主音有较尖锐、明亮的合成器般质感，快速短句和重复动机带穿透力。它与粗厚低层形成频段对照，听觉颜色偏冷、紧张而有冲击。短小动机反复出现，听觉重心较稳定。不同音区、音色和轻重的小变化让重复保有活动感，发展更依靠细节调整而非全新主题。细碎的高频摇响、摩擦或颗粒纹理填在节拍之间，让背景保持活动。它们通常以点缀存在，而非独立、清楚的长旋律。连续短音和较紧凑的重拍共同形成偏快的速度感。音乐持续向前，忙碌感来自音符密度与律动结合，而非已确认的精确速度数值。\n\n局部上升、扫动的噪声感音色跨过持续节拍，高处光泽和粗糙度短暂增加。效果主要表现为音色密度和张力抬高，随后回到较稳定的节奏配置。中段主要音型和支撑关系延续，变化较多发生在局部装饰、音区与轻重。主体没有明显换成完全不同方向，持续性比强烈转折更突出。展开后的主体保持较饱满密度，前景活动、持续背景与低层重心交织。局部细节仍会改变，但整体存在感较强，音乐有明确的行动和叙事参与感。后部仍延续主体音型与整体速度感，没有足够明显的方向反转。局部音色和强弱仍有细小调整，收尾之前保持较连贯的展开。\n\n密集短音、较强重拍与持续推进支持紧迫、紧张的感觉。音乐有较明确的行动动力，较厚位置的压迫感更强，紧凑脉动与有分量的音响共同集中主体张力。低沉重心、较尖锐或模糊的背景纹理使听感偏阴暗、压抑。主要张力是危机感与不安，声部减少时仍有持续低层或紧绷音色牵住注意力，深处的压力保留悬念。部分音色轮廓平滑，低层和持续背景带合成器般的质感，短音却保留清楚颗粒。电子感来自听觉颜色，不能据此确定采样来源或制作方法。前景主要由器乐音色承担，没有辨认到明确的歌词演唱。叙述重点落在旋律、节奏和声部关系上，较长线条的歌唱感并不等同于真实歌声。尾部声音明显减弱，剩下很轻的余音与较空的背景，结束时的重心逐渐退出。收束比主体更稀疏，留下短暂留白。"
+        },
+        "audio": {
+          "description": {}
+        }
+      },
+      {
+        "resourceId": "bgm:10146",
+        "id": "10146",
+        "kind": "bgm",
+        "titles": {
+          "zh-CN": "临阵的战栗",
+          "en-US": "Tremor of Menace"
+        },
+        "hasAudio": true,
+        "duration": 250,
+        "giVersion": "7.0",
+        "category": "102",
+        "description": {
+          "zh-CN": "宽广旋律、弦乐感声部与低处重拍交织，音响有管弦乐式铺陈。整体紧张、激昂，密集活动与重拍提供较强行动动力。主体重复音型持续推进，音响厚度和前景角色随段落变化。尾部明显减弱，留下很轻的余音和短暂留白。",
+          "en-US": "Broad melody, string-like layers and low accents intertwine in an orchestral unfolding. The overall character is tense and stirring, with dense activity and accents providing strong drive for action. The recurring figures keep driving forward as thickness and foreground roles change between passages. The ending becomes markedly quieter, leaving faint resonance and a brief space."
+        },
+        "keywords": {
+          "zh-CN": [
+            "管弦乐感",
+            "弦乐感短音",
+            "弦乐感长音",
+            "反复动机",
+            "铜管感",
+            "厚重打击",
+            "快速律动",
+            "紧迫",
+            "压迫感",
+            "高密度"
+          ],
+          "en-US": [
+            "orchestral character",
+            "short string-like notes",
+            "string-like sustained tones",
+            "repeated motifs",
+            "Brass-like colour",
+            "weighty percussion",
+            "fast-feeling rhythm",
+            "urgent",
+            "oppressive",
+            "high density"
+          ]
+        },
+        "suggestedUses": {
+          "zh-CN": [
+            "可考虑用于紧凑行动、追逐或战斗片段：密集音型与有重量的重拍可配合动作推进，需按片段张力和画面节奏选用。",
+            "可考虑用于危机逼近、敌人登场或局势升级：低沉重心与较强张力可衬托威压，疏密起伏可供剧情剪辑选择。",
+            "可考虑用于需要持续节奏的行动、准备或机关运转场景：反复脉动与错落敲击可配合重复动作，注意音乐力度与场景其他声音的关系。"
+          ],
+          "en-US": [
+            "Consider it for tight action, pursuit or combat: dense figures and weighty accents may accompany motion, with clips chosen to match tension and visual rhythm.",
+            "Consider it for approaching danger, an enemy reveal or escalation: low weight and strong tension may support menace, while density changes offer options for narrative editing.",
+            "Consider it for actions, preparation or mechanisms needing continuous rhythm: repeated pulses and interlocking strikes may accompany repetitive movement, with dynamics balanced against other scene sounds."
+          ]
+        },
+        "detailedDescription": {
+          "zh-CN": "开头就有较密音型与明确推进，重心和活动感较快建立。音乐没有长时间停留在稀薄引子，而是较早进入紧凑状态。弦乐感的短音反复咬住节奏，音头较明确，连续运动提供紧凑底纹；相较于长旋律，它们更强调行动和推进。短小动机反复出现，听觉重心较稳定。不同音区、音色和轻重的小变化让重复保有活动感，发展更依靠细节调整而非全新主题。厚实的低层与重拍形成明显重心，给高处活动增加重量；持续共鸣使声音偏深沉，也为紧张或庄重的听感提供基础。连续短音和较紧凑的重拍共同形成偏快的速度感。音乐持续向前，忙碌感来自音符密度与律动结合，而非已确认的精确速度数值。\n\n前段持续背景与低层逐渐增加，原本较单薄的前景得到更多托衬。声音由疏朗走向饱满，旋律的空间和分量随之打开。弦乐感的持续声部在背景拉开较宽的线条，音与音之间较连贯，为前景旋律增加厚度，也让空间显得更舒展。主旋律以较长、连贯的乐句伸展，局部上行和回落使线条带有呼吸感。背景的小音符或节奏与它形成长短尺度的对照。较明亮、有力量的吹奏感声部撑开旋律，长线条与厚重背景互相叠合，带来开阔、庄重或较外放的音响尺度。打击声有较强的重拍轮廓与低频共鸣，瞬态让乐句更有冲击力；与持续声部结合时，声音厚度和行动感更加突出。\n\n中段声部厚度和节奏存在感增加，前景与背景的交织更紧密。张力主要通过叠加、重音和音区展开抬高，听感比前面更外放。展开后的主体保持较饱满密度，前景活动、持续背景与低层重心交织。局部细节仍会改变，但整体存在感较强，音乐有明确的行动和叙事参与感。密集短音、较强重拍与持续推进支持紧迫、紧张的感觉。音乐有较明确的行动动力，较厚位置的压迫感更强，紧凑脉动与有分量的音响共同集中主体张力。低沉重心、较尖锐或模糊的背景纹理使听感偏阴暗、压抑。主要张力是危机感与不安，声部减少时仍有持续低层或紧绷音色牵住注意力，深处的压力保留悬念。较长余韵和宽广持续声部拉开空间，前景音符仍保有可辨轮廓。细节与背景相互衬托，声音显得开阔，带一些漂浮和纵深感。\n\n后段整体较饱满，短音运动、持续声部与低处重心相互叠置。音乐保持较强存在感，局部重拍和旋律展开进一步集中张力。较厚、较强的段落与收敛配置之间有明显对照。声部增减和重拍让张力时而集中、时而松开，起伏并非简单地一路增强。接近尾部时，密集的短音运动收束为较少的持续音层，留下仍带张力的悬念感。这个转换主要发生在末部，不能据此把此前长时间的急促运动都标成安静。前景主要由器乐音色承担，没有辨认到明确的歌词演唱。叙述重点落在旋律、节奏和声部关系上，较长线条的歌唱感并不等同于真实歌声。尾部声音明显减弱，剩下很轻的余音与较空的背景，结束时的重心逐渐退出。收束比主体更稀疏，留下短暂留白。"
+        },
+        "audio": {
+          "description": {}
+        }
+      },
+      {
+        "resourceId": "bgm:10164",
+        "id": "10164",
+        "kind": "bgm",
+        "titles": {
+          "zh-CN": "游光逐虹",
+          "en-US": "Chasing the Rainbow"
+        },
+        "hasAudio": true,
+        "duration": 96,
+        "giVersion": "7.0",
+        "category": "104",
+        "description": {
+          "zh-CN": "厚重失真感低层与尖亮合成器感主音交织，电子鼓点和高频碎响提供强驱动。整体紧张、激昂，密集活动与重拍提供较强行动动力。主体重复音型持续推进，音响厚度和前景角色随段落变化。尾部声音明显降低，余韵衰减后进入静音。",
+          "en-US": "Heavy distortion-like lows and sharp bright synthesizer-like lead interweave, driven by electronic-style drums and fine high sounds. The overall character is tense and stirring, with dense activity and accents providing strong drive for action. The recurring figures keep driving forward as thickness and foreground roles change between passages. The ending drops clearly in level, with resonance decaying to silence."
+        },
+        "keywords": {
+          "zh-CN": [
+            "合成器感音色",
+            "尖亮合成器感主音",
+            "粗粝失真感低层",
+            "分解和弦",
+            "电子鼓点感",
+            "后部密集碎拍",
+            "弦乐感短音",
+            "快速律动",
+            "高密度",
+            "紧迫"
+          ],
+          "en-US": [
+            "synthesizer-like timbres",
+            "sharp bright synth-like lead",
+            "rough distortion-like lows",
+            "broken chords",
+            "electronic-drum feel",
+            "later dense broken beats",
+            "short string-like notes",
+            "fast-feeling rhythm",
+            "high density",
+            "urgent"
+          ]
+        },
+        "suggestedUses": {
+          "zh-CN": [
+            "可考虑用于紧凑行动、追逐或战斗片段：密集音型与有重量的重拍可配合动作推进，需按片段张力和画面节奏选用。",
+            "可考虑用于需要持续节奏的行动、准备或机关运转场景：反复脉动与错落敲击可配合重复动作，注意音乐力度与场景其他声音的关系。",
+            "可考虑用于建设成果、团队行动或积极叙事的展示：明亮旋律与较饱满推进可衬托画面展开，重拍需与动作节奏配合。"
+          ],
+          "en-US": [
+            "Consider it for tight action, pursuit or combat: dense figures and weighty accents may accompany motion, with clips chosen to match tension and visual rhythm.",
+            "Consider it for actions, preparation or mechanisms needing continuous rhythm: repeated pulses and interlocking strikes may accompany repetitive movement, with dynamics balanced against other scene sounds.",
+            "Consider it for construction results, teamwork or positive narrative presentations: bright melody and full momentum may support expanding visuals, with accents matched to the action."
+          ]
+        },
+        "detailedDescription": {
+          "zh-CN": "开头就有较密音型与明确推进，重心和活动感较快建立。音乐没有长时间停留在稀薄引子，而是较早进入紧凑状态。高处主音有较尖锐、明亮的合成器般质感，快速短句和重复动机带穿透力。它与粗厚低层形成频段对照，听觉颜色偏冷、紧张而有冲击。部分音色轮廓平滑，低层和持续背景带合成器般的质感，短音却保留清楚颗粒。电子感来自听觉颜色，不能据此确定采样来源或制作方法。连续分解和弦把旋律下方连接成流动底纹，单个音符较轻，反复运动却不容易中断，使长线条之外始终有细小的前进感。较整齐、有冲击力的低鼓与清脆拍击建立电子鼓点般的骨架，高处细碎节奏持续滚动。重音存在感较强，使音乐带清楚的机械推进和行动动力。\n\n厚实的低层与重拍形成明显重心，给高处活动增加重量；持续共鸣使声音偏深沉，也为紧张或庄重的听感提供基础。低层声音较厚，带失真般的粗颗粒和震荡感，持续脉冲在节拍上咬合。它不仅提供根基，也作为明显音色参与前景，让较强段落更紧绷、有重量。连续短音和较紧凑的重拍共同形成偏快的速度感。音乐持续向前，忙碌感来自音符密度与律动结合，而非已确认的精确速度数值。紧凑鼓点内部还夹着快速滚动的细碎击打，短促切分令节奏显得更忙、更有冲击。碎拍的速度感与较稳定的低音骨架并存，但这里不指定某种精确流派、拍号或每分钟节拍数。细碎的高频摇响、摩擦或颗粒纹理填在节拍之间，让背景保持活动。它们通常以点缀存在，而非独立、清楚的长旋律。\n\n中段声部厚度和节奏存在感增加，前景与背景的交织更紧密。张力主要通过叠加、重音和音区展开抬高，听感比前面更外放。展开后的主体保持较饱满密度，前景活动、持续背景与低层重心交织。局部细节仍会改变，但整体存在感较强，音乐有明确的行动和叙事参与感。密集短音、较强重拍与持续推进支持紧迫、紧张的感觉。音乐有较明确的行动动力，较厚位置的压迫感更强，紧凑脉动与有分量的音响共同集中主体张力。旋律有较多短小回转和轻巧装饰，线条灵活，局部跳跃与连续跑动相接。听感生动，前景的活动比悠长停驻更突出。\n\n后部仍延续主体音型与整体速度感，没有足够明显的方向反转。局部音色和强弱仍有细小调整，收尾之前保持较连贯的展开。弦乐感的短音反复咬住节奏，音头较明确，连续运动提供紧凑底纹；相较于长旋律，它们更强调行动和推进。短小动机反复出现，听觉重心较稳定。不同音区、音色和轻重的小变化让重复保有活动感，发展更依靠细节调整而非全新主题。较长余韵和宽广持续声部拉开空间，前景音符仍保有可辨轮廓。细节与背景相互衬托，声音显得开阔，带一些漂浮和纵深感。前景主要由器乐音色承担，没有辨认到明确的歌词演唱。叙述重点落在旋律、节奏和声部关系上，较长线条的歌唱感并不等同于真实歌声。尾部响度明显降低，余音继续衰减，最终进入静音。主体的运动退出后留下缓冲，收束的重点是声音逐渐减弱后的空间。"
+        },
+        "audio": {
+          "description": {}
+        }
+      }
+    ]
+  },
+  "media": {
+    "schema": 2,
+    "effect": {
+      "2": {
+        "icon": "2.png",
+        "video": "2_h264.mp4",
+        "audio": "2_aac.m4a"
+      },
+      "10001176": {
+        "icon": "10001176.png",
+        "video": "10001176_h264.mp4"
+      },
+      "10004105": {
+        "icon": "10004105.png",
+        "video": "10004105_h264.mp4",
+        "audio": "10004105_aac.m4a"
+      }
+    },
+    "bgm": {
+      "10054": {
+        "songId": 2130083963,
+        "albumId": 187123179
+      },
+      "10146": {
+        "songId": 1956543021,
+        "albumId": 146627102
+      },
+      "10164": {
+        "songId": 2635292816,
+        "albumId": 250336341
+      }
+    }
+  }
+}

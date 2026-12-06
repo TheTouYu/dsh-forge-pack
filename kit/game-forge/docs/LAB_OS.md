@@ -186,8 +186,10 @@ status：open | claimed | done | blocked。id 格式 T-YYYYMMDD-NN。
 
 ## 5. CLI 规格（bin/forge.mjs）
 
-全局：--repo <dir>（默认 cwd 向上找 project/config.json）、--json、--quiet、--help。
+全局：--repo <dir>（默认 cwd 向上找 project/config.json）、--backend builtin|metaf|auto（默认 builtin）、--json、--quiet、--help。
 退出码：0 成功；1 校验失败；2 用法错误。
+
+Lab OS 后端（ADR-0011）：metaf 是上游，forge 默认仍走 v1 内置实现（行为不变）。`--backend metaf`（或 `FORGE_LAB_BACKEND=metaf`）把 status/handoff/retro/task/feedback 转发给 meta-forge；metaf 不可用时 exit 2 并给修复命令，不静默回退。`forge lab backend [--verify]` 报告/验证上游；metaf 解析顺序：FORGE_METAF_BIN → METAF_ROOT → <repo>/.forge/metaf.json → <repo>/metaf/（vendored）。
 
     forge status                        # ≤40 行：阶段/脏工作区/开放任务/下一步/健康；不写文件
     forge handoff [--check] [--prompt]  # 生成 HANDOFF.md + HANDOFF.json
@@ -208,6 +210,7 @@ status：open | claimed | done | blocked。id 格式 T-YYYYMMDD-NN。
     forge check [--update-api] [--update-budgets] [--json]   # 调 lib/checks runChecks
     forge lab sync [--json]             # game-forge 专用：同步各游戏 retro
     forge lab report [--json]           # game-forge 专用：生成 experience/REPORT.md
+    forge lab backend [--verify] [--json]  # Lab OS 后端：metaf 上游是否可用（见 ADR-0011）
 
 forge retro 行为：
 1. 读 state/config/health/git 自上次 retro 或最近 journal 之后的 commits；

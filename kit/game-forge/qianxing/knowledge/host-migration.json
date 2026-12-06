@@ -1,0 +1,1873 @@
+{
+  "schemaVersion": 1,
+  "kind": "qianxing-host-migration",
+  "hostCommit": "4b2e262d",
+  "hostRepoHead": "93957ae5",
+  "hostRootRef": "qianxing/knowledge/sources.json#hostRoot",
+  "hostRootNote": "实采宿主根记录在 sources.json.hostRoot（记录值不是默认值）；运行时解析见 qianxing/adapters/host-tools.mjs（env QIANXING_HOST_ROOT → QIANXING_HOST → qianxing.config.json → 记录值兜底）。",
+  "inventory": {
+    "method": "find -maxdepth 1（Node readdirSync(Dirent) 等价实现）",
+    "skills": 38,
+    "tools": 99,
+    "toolDirs": 3,
+    "knowledge": 14
+  },
+  "summary": {
+    "skills": 38,
+    "tools": 99,
+    "toolDirs": 3,
+    "knowledge": 14,
+    "total": 154,
+    "byKind": {
+      "knowledge": 14,
+      "skill": 38,
+      "tool": 99,
+      "tool-dir": 3
+    },
+    "byStatus": {
+      "absorbed": 31,
+      "adapted": 15,
+      "covered-by-L0": 5,
+      "host-only": 67,
+      "out": 36
+    }
+  },
+  "entries": [
+    {
+      "id": "knowledge:cli-injector-asset-workflows",
+      "kind": "knowledge",
+      "name": "cli-injector-asset-workflows",
+      "source": "knowledge/cli-injector-asset-workflows",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（宿主 assets:*/sim:import 的注入与写回口径），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:compiler-diagnostics",
+      "kind": "knowledge",
+      "name": "compiler-diagnostics",
+      "source": "knowledge/compiler-diagnostics",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（编译诊断本地化），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:compiler-pipeline-runtime-ir",
+      "kind": "knowledge",
+      "name": "compiler-pipeline-runtime-ir",
+      "source": "knowledge/compiler-pipeline-runtime-ir",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（编译管线与运行时 IR 契约），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:composite-boundary",
+      "kind": "knowledge",
+      "name": "composite-boundary",
+      "source": "knowledge/composite-boundary",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（复合节点边界/编码/生命周期），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:debug-log-format",
+      "kind": "knowledge",
+      "name": "debug-log-format",
+      "source": "knowledge/debug-log-format",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（调试日志编解码与排查），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:game-engine-knowledge",
+      "kind": "knowledge",
+      "name": "game-engine-knowledge",
+      "source": "knowledge/game-engine-knowledge",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（运行时/引擎语义（控件/变量/信号/挂载）），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:game-map-writeback",
+      "kind": "knowledge",
+      "name": "game-map-writeback",
+      "source": "knowledge/game-map-writeback",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（地图保存布局与安全写回），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:gia-wire-analysis",
+      "kind": "knowledge",
+      "name": "gia-wire-analysis",
+      "source": "knowledge/gia-wire-analysis",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（GIA wire 对象模型与往返），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:official-guide",
+      "kind": "knowledge",
+      "name": "official-guide",
+      "source": "knowledge/official-guide",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（官方指南结构化整理），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:project-evolution",
+      "kind": "knowledge",
+      "name": "project-evolution",
+      "source": "knowledge/project-evolution",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（项目演进/协作纪律），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:project-intelligence",
+      "kind": "knowledge",
+      "name": "project-intelligence",
+      "source": "knowledge/project-intelligence",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（项目情报/知识查询），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:rubik-autosolve",
+      "kind": "knowledge",
+      "name": "rubik-autosolve",
+      "source": "knowledge/rubik-autosolve",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（魔方自动解示例项目方法），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:static-gil-assets",
+      "kind": "knowledge",
+      "name": "static-gil-assets",
+      "source": "knowledge/static-gil-assets",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（静态 GIL 装配/闭合/信号），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "knowledge:validation-evidence",
+      "kind": "knowledge",
+      "name": "validation-evidence",
+      "source": "knowledge/validation-evidence",
+      "target": "qianxing/knowledge/sources.json",
+      "status": "adapted",
+      "evidence": [
+        "qianxing/knowledge/sources.json",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "引用不复制：hostKnowledge[] 登记 topic/sourcePath/access（验证证据方法/红绿回归），运行时按 hostRoot 只读访问；14 主题全文留在宿主，避免两处真相",
+      "note": "摘录由 docs/QIANXING-HOST-KNOWLEDGE.md（absorb-skill 写域）负责"
+    },
+    {
+      "id": "skill:agents-md-auditor",
+      "kind": "skill",
+      "name": "agents-md-auditor",
+      "source": ".agents/skills/agents-md-auditor",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "审宿主 AGENTS.md/CLAUDE.md 文档规范；与千星游戏开发链路无关（套件文档门禁在 scripts/check.mjs）",
+      "note": ""
+    },
+    {
+      "id": "skill:beyond-semantic-resource-reverse",
+      "kind": "skill",
+      "name": "beyond-semantic-resource-reverse",
+      "source": ".agents/skills/beyond-semantic-resource-reverse",
+      "target": "skill/qianxing-forge/references/docs.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/docs.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/docs.md（docs.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/beyond-semantic-resource-reverse/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:client-nodegraph-development",
+      "kind": "skill",
+      "name": "client-nodegraph-development",
+      "source": ".agents/skills/client-nodegraph-development",
+      "target": "skill/qianxing-forge/references/nodegraph.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/nodegraph.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/nodegraph.md（nodegraph.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/client-nodegraph-development/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:composite-docs-maintainer",
+      "kind": "skill",
+      "name": "composite-docs-maintainer",
+      "source": ".agents/skills/composite-docs-maintainer",
+      "target": "skill/qianxing-forge/references/docs.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/docs.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/docs.md（docs.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/composite-docs-maintainer/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:composite-docs-navigator",
+      "kind": "skill",
+      "name": "composite-docs-navigator",
+      "source": ".agents/skills/composite-docs-navigator",
+      "target": "skill/qianxing-forge/references/docs.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/docs.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/docs.md（docs.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/composite-docs-navigator/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:context-loss-recovery",
+      "kind": "skill",
+      "name": "context-loss-recovery",
+      "source": ".agents/skills/context-loss-recovery",
+      "target": "HANDOFF.md",
+      "status": "covered-by-L0",
+      "evidence": [],
+      "reason": "由 meta-forge/Lab OS 承担：由 meta-forge/Lab OS 的 HANDOFF + forge handoff 承担（HANDOFF.md/project/state.json），不迁入套件",
+      "note": "由 meta-forge/Lab OS 的 HANDOFF + forge handoff 承担（HANDOFF.md/project/state.json），不迁入套件"
+    },
+    {
+      "id": "skill:debug-log-investigator",
+      "kind": "skill",
+      "name": "debug-log-investigator",
+      "source": ".agents/skills/debug-log-investigator",
+      "target": "skill/qianxing-forge/references/playtest.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/playtest.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/playtest.md（playtest.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/debug-log-investigator/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:device-playtest-loop",
+      "kind": "skill",
+      "name": "device-playtest-loop",
+      "source": ".agents/skills/device-playtest-loop",
+      "target": "skill/qianxing-forge/references/playtest.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/playtest.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/playtest.md（playtest.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/device-playtest-loop/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:diff-capture-cli-builder",
+      "kind": "skill",
+      "name": "diff-capture-cli-builder",
+      "source": ".agents/skills/diff-capture-cli-builder",
+      "target": "skill/qianxing-forge/references/diff.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/diff.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/diff.md（diff.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/diff-capture-cli-builder/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:document-governance",
+      "kind": "skill",
+      "name": "document-governance",
+      "source": ".agents/skills/document-governance",
+      "target": "scripts/check.mjs",
+      "status": "covered-by-L0",
+      "evidence": [],
+      "reason": "由 meta-forge/Lab OS 承担：由 scripts/check.mjs 的链接/技能结构/文档计数门禁承担",
+      "note": "由 scripts/check.mjs 的链接/技能结构/文档计数门禁承担"
+    },
+    {
+      "id": "skill:dsh-plugin-search",
+      "kind": "skill",
+      "name": "dsh-plugin-search",
+      "source": ".agents/skills/dsh-plugin-search",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "DSH 插件检索/安装的宿主运维域；不产出千星产物",
+      "note": ""
+    },
+    {
+      "id": "skill:dsh-session-history",
+      "kind": "skill",
+      "name": "dsh-session-history",
+      "source": ".agents/skills/dsh-session-history",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "检索 DSH 会话历史的宿主运维域；与千星开发无关",
+      "note": ""
+    },
+    {
+      "id": "skill:dsl-nodegraph-development",
+      "kind": "skill",
+      "name": "dsl-nodegraph-development",
+      "source": ".agents/skills/dsl-nodegraph-development",
+      "target": "skill/qianxing-forge/references/nodegraph.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/nodegraph.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/nodegraph.md（nodegraph.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/dsl-nodegraph-development/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:editor-incremental-gia-investigator",
+      "kind": "skill",
+      "name": "editor-incremental-gia-investigator",
+      "source": ".agents/skills/editor-incremental-gia-investigator",
+      "target": "skill/qianxing-forge/references/playtest.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/playtest.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/playtest.md（playtest.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/editor-incremental-gia-investigator/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:game-from-scratch",
+      "kind": "skill",
+      "name": "game-from-scratch",
+      "source": ".agents/skills/game-from-scratch",
+      "target": "skill/qianxing-forge/references/game.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/game.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/game.md（game.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/game-from-scratch/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:game-sfx-kit",
+      "kind": "skill",
+      "name": "game-sfx-kit",
+      "source": ".agents/skills/game-sfx-kit",
+      "target": "skill/qianxing-forge/references/audio.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/audio.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/audio.md（audio.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/game-sfx-kit/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:game-workspace-bootstrap",
+      "kind": "skill",
+      "name": "game-workspace-bootstrap",
+      "source": ".agents/skills/game-workspace-bootstrap",
+      "target": "skill/qianxing-forge/references/bootstrap.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/bootstrap.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/bootstrap.md（bootstrap.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/game-workspace-bootstrap/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:genshin-ts-asset-operations",
+      "kind": "skill",
+      "name": "genshin-ts-asset-operations",
+      "source": ".agents/skills/genshin-ts-asset-operations",
+      "target": "skill/qianxing-forge/references/gil-ops.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/gil-ops.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/gil-ops.md（gil-ops.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/genshin-ts-asset-operations/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:genshin-ts-project-adapter",
+      "kind": "skill",
+      "name": "genshin-ts-project-adapter",
+      "source": ".agents/skills/genshin-ts-project-adapter",
+      "target": "skill/qianxing-forge/references/gil-ops.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/gil-ops.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/gil-ops.md（gil-ops.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/genshin-ts-project-adapter/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:gil-node-graph-editing",
+      "kind": "skill",
+      "name": "gil-node-graph-editing",
+      "source": ".agents/skills/gil-node-graph-editing",
+      "target": "skill/qianxing-forge/references/gil-read.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/gil-read.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/gil-read.md（gil-read.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/gil-node-graph-editing/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:gil-node-graph-reading",
+      "kind": "skill",
+      "name": "gil-node-graph-reading",
+      "source": ".agents/skills/gil-node-graph-reading",
+      "target": "skill/qianxing-forge/references/gil-read.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/gil-read.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/gil-read.md（gil-read.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/gil-node-graph-reading/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:gui-annotation",
+      "kind": "skill",
+      "name": "gui-annotation",
+      "source": ".agents/skills/gui-annotation",
+      "target": "skill/qianxing-forge/references/gui.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/gui.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/gui.md（gui.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/gui-annotation/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:gui-state-machine",
+      "kind": "skill",
+      "name": "gui-state-machine",
+      "source": ".agents/skills/gui-state-machine",
+      "target": "skill/qianxing-forge/references/gui.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/gui.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/gui.md（gui.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/gui-state-machine/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:gui-text-collect",
+      "kind": "skill",
+      "name": "gui-text-collect",
+      "source": ".agents/skills/gui-text-collect",
+      "target": "skill/qianxing-forge/references/gui.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/gui.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/gui.md（gui.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/gui-text-collect/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:gui-world-state",
+      "kind": "skill",
+      "name": "gui-world-state",
+      "source": ".agents/skills/gui-world-state",
+      "target": "skill/qianxing-forge/references/gui.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/gui.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/gui.md（gui.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/gui-world-state/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:image-css-builder",
+      "kind": "skill",
+      "name": "image-css-builder",
+      "source": ".agents/skills/image-css-builder",
+      "target": "skill/qianxing-forge/references/image.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/image.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/image.md（image.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/image-css-builder/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:image-svg-builder",
+      "kind": "skill",
+      "name": "image-svg-builder",
+      "source": ".agents/skills/image-svg-builder",
+      "target": "skill/qianxing-forge/references/image.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/image.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/image.md（image.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/image-svg-builder/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:longtask-dossier",
+      "kind": "skill",
+      "name": "longtask-dossier",
+      "source": ".agents/skills/longtask-dossier",
+      "target": "project/state.json",
+      "status": "covered-by-L0",
+      "evidence": [],
+      "reason": "由 meta-forge/Lab OS 承担：由 task pack + project/tasks + state.json 承担（forge task pack），不迁入套件",
+      "note": "由 task pack + project/tasks + state.json 承担（forge task pack），不迁入套件"
+    },
+    {
+      "id": "skill:lua-2d-ui-game-build",
+      "kind": "skill",
+      "name": "lua-2d-ui-game-build",
+      "source": ".agents/skills/lua-2d-ui-game-build",
+      "target": "skill/qianxing-forge/references/lua-ui.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/lua-ui.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/lua-ui.md（lua-ui.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/lua-2d-ui-game-build/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:miliastra-knowledge",
+      "kind": "skill",
+      "name": "miliastra-knowledge",
+      "source": ".agents/skills/miliastra-knowledge",
+      "target": "skill/qianxing-forge/references/knowledge.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/knowledge.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/knowledge.md（knowledge.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/miliastra-knowledge/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:qxqy-ui-framework",
+      "kind": "skill",
+      "name": "qxqy-ui-framework",
+      "source": ".agents/skills/qxqy-ui-framework",
+      "target": "skill/qianxing-forge/references/ui.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/ui.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/ui.md（ui.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/qxqy-ui-framework/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:reverse-skill-router",
+      "kind": "skill",
+      "name": "reverse-skill-router",
+      "source": ".agents/skills/reverse-skill-router",
+      "target": "skill/qianxing-forge/references/docs.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/docs.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/docs.md（docs.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/reverse-skill-router/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:simulator-2d-route",
+      "kind": "skill",
+      "name": "simulator-2d-route",
+      "source": ".agents/skills/simulator-2d-route",
+      "target": "skill/qianxing-forge/references/sim.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/sim.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/sim.md（sim.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/simulator-2d-route/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:skill-creator",
+      "kind": "skill",
+      "name": "skill-creator",
+      "source": ".agents/skills/skill-creator",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "生成技能文档的元技能；套件技能由 skill/** 写域维护，不属千星能力",
+      "note": ""
+    },
+    {
+      "id": "skill:static-gil-model-builder",
+      "kind": "skill",
+      "name": "static-gil-model-builder",
+      "source": ".agents/skills/static-gil-model-builder",
+      "target": "skill/qianxing-forge/references/blueprint.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/blueprint.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/blueprint.md（blueprint.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/static-gil-model-builder/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "skill:task-prompt-builder",
+      "kind": "skill",
+      "name": "task-prompt-builder",
+      "source": ".agents/skills/task-prompt-builder",
+      "target": "lib/lab/cli.mjs",
+      "status": "covered-by-L0",
+      "evidence": [],
+      "reason": "由 meta-forge/Lab OS 承担：由 forge task pack 生成任务上下文包承担",
+      "note": "由 forge task pack 生成任务上下文包承担"
+    },
+    {
+      "id": "skill:task-retrospective",
+      "kind": "skill",
+      "name": "task-retrospective",
+      "source": ".agents/skills/task-retrospective",
+      "target": "lib/lab/cli.mjs",
+      "status": "covered-by-L0",
+      "evidence": [],
+      "reason": "由 meta-forge/Lab OS 承担：由 forge retro 承担（project/journal + retro）",
+      "note": "由 forge retro 承担（project/journal + retro）"
+    },
+    {
+      "id": "skill:verify-injection",
+      "kind": "skill",
+      "name": "verify-injection",
+      "source": ".agents/skills/verify-injection",
+      "target": "skill/qianxing-forge/references/playtest.md",
+      "status": "absorbed",
+      "evidence": [
+        "skill/qianxing-forge/references/playtest.md",
+        "test/qianxing-absorption.test.js"
+      ],
+      "reason": "技能方法吸收为套件参考：skill/qianxing-forge/references/playtest.md（playtest.md，六段式：何时用/输入/命令/验收/限制/来源）；新会话不读宿主技能目录也能按它执行，宿主只保留底层 CLI 内核",
+      "note": "来源：.agents/skills/verify-injection/SKILL.md @93957ae5；合并自 feat/qianxing-absorb-skill"
+    },
+    {
+      "id": "tool:.tmp-cmp-gia.ts",
+      "kind": "tool",
+      "name": ".tmp-cmp-gia.ts",
+      "source": "tools/.tmp-cmp-gia.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-find-mount.ts",
+      "kind": "tool",
+      "name": ".tmp-find-mount.ts",
+      "source": "tools/.tmp-find-mount.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-gen-script-gia.mjs",
+      "kind": "tool",
+      "name": ".tmp-gen-script-gia.mjs",
+      "source": "tools/.tmp-gen-script-gia.mjs",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-gia-plat.ts",
+      "kind": "tool",
+      "name": ".tmp-gia-plat.ts",
+      "source": "tools/.tmp-gia-plat.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-mount-wire.ts",
+      "kind": "tool",
+      "name": ".tmp-mount-wire.ts",
+      "source": "tools/.tmp-mount-wire.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-official-export.mjs",
+      "kind": "tool",
+      "name": ".tmp-official-export.mjs",
+      "source": "tools/.tmp-official-export.mjs",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-r9-all.ts",
+      "kind": "tool",
+      "name": ".tmp-r9-all.ts",
+      "source": "tools/.tmp-r9-all.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-r92-diff.ts",
+      "kind": "tool",
+      "name": ".tmp-r92-diff.ts",
+      "source": "tools/.tmp-r92-diff.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-read-trans.ts",
+      "kind": "tool",
+      "name": ".tmp-read-trans.ts",
+      "source": "tools/.tmp-read-trans.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-root50.ts",
+      "kind": "tool",
+      "name": ".tmp-root50.ts",
+      "source": "tools/.tmp-root50.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-root74.ts",
+      "kind": "tool",
+      "name": ".tmp-root74.ts",
+      "source": "tools/.tmp-root74.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-top-fields.ts",
+      "kind": "tool",
+      "name": ".tmp-top-fields.ts",
+      "source": "tools/.tmp-top-fields.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-trans-decode.ts",
+      "kind": "tool",
+      "name": ".tmp-trans-decode.ts",
+      "source": "tools/.tmp-trans-decode.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-ui-dig.ts",
+      "kind": "tool",
+      "name": ".tmp-ui-dig.ts",
+      "source": "tools/.tmp-ui-dig.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:.tmp-ui-dig2.ts",
+      "kind": "tool",
+      "name": ".tmp-ui-dig2.ts",
+      "source": "tools/.tmp-ui-dig2.ts",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "临时原型（.tmp- 前缀）：一次性调试脚本，不是宿主稳定接口；依赖宿主 src/ 或本机模拟器路径，不迁移",
+      "note": ""
+    },
+    {
+      "id": "tool:AGENTS.md",
+      "kind": "tool",
+      "name": "AGENTS.md",
+      "source": "tools/AGENTS.md",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "宿主 tools 目录说明文档（只读分析工具的用法）；套件在 qianxing/tools/README.md 重建来源/命令索引，不复制正文",
+      "note": ""
+    },
+    {
+      "id": "tool:agent-coach",
+      "kind": "tool",
+      "name": "agent-coach",
+      "source": "tools/agent-coach",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部运营/会话工具（教练、命令监控、失败账本、轮次报告、子代理裁决），不产出千星产物",
+      "note": ""
+    },
+    {
+      "id": "tool:analyze-composite-gia.ts",
+      "kind": "tool",
+      "name": "analyze-composite-gia.ts",
+      "source": "tools/analyze-composite-gia.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import ../src/thirdparty/Genshin-Impact-Miliastra-Wonderland-Code-Node-Editor-Pack/protobuf/decode.ts），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:analyze-gia-arch.ts",
+      "kind": "tool",
+      "name": "analyze-gia-arch.ts",
+      "source": "tools/analyze-gia-arch.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:check-gil-composite-refs.ts",
+      "kind": "tool",
+      "name": "check-gil-composite-refs.ts",
+      "source": "tools/check-gil-composite-refs.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:cmdmon",
+      "kind": "tool",
+      "name": "cmdmon",
+      "source": "tools/cmdmon",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部运营/会话工具（教练、命令监控、失败账本、轮次报告、子代理裁决），不产出千星产物",
+      "note": ""
+    },
+    {
+      "id": "tool:cmdmon-mine",
+      "kind": "tool",
+      "name": "cmdmon-mine",
+      "source": "tools/cmdmon-mine",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部运营/会话工具（教练、命令监控、失败账本、轮次报告、子代理裁决），不产出千星产物",
+      "note": ""
+    },
+    {
+      "id": "tool:coach",
+      "kind": "tool",
+      "name": "coach",
+      "source": "tools/coach",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部运营/会话工具（教练、命令监控、失败账本、轮次报告、子代理裁决），不产出千星产物",
+      "note": ""
+    },
+    {
+      "id": "tool:codec-selftest.py",
+      "kind": "tool",
+      "name": "codec-selftest.py",
+      "source": "tools/codec-selftest.py",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "宿主 Python 校验/自检脚本（只读）；套件 apply 用自身回读断言，未接此脚本，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:compare-gil-node-graph.ts",
+      "kind": "tool",
+      "name": "compare-gil-node-graph.ts",
+      "source": "tools/compare-gil-node-graph.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:crypto），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:coverage.ts",
+      "kind": "tool",
+      "name": "coverage.ts",
+      "source": "tools/coverage.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import ../src/thirdparty/Genshin-Impact-Miliastra-Wonderland-Code-Node-Editor-Pack/protobuf/decode.ts），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:decode-gia.ts",
+      "kind": "tool",
+      "name": "decode-gia.ts",
+      "source": "tools/decode-gia.ts",
+      "target": "scripts/qianxing-decode-check.mjs",
+      "status": "adapted",
+      "evidence": [
+        "scripts/qianxing-decode-check.mjs",
+        "qianxing/decode-assert.mjs",
+        "test/qianxing-decode-assert.test.js"
+      ],
+      "reason": "注入产物解码器，经 scripts/qianxing-decode-check.mjs 以宿主 tsx 调用；import ../src/thirdparty/.../decode.ts，不可单文件 vendor",
+      "note": "套件侧已有 scripts/qianxing-decode-check.mjs + qianxing/decode-assert.mjs；宿主解析走 qianxing/adapters/host-tools.mjs"
+    },
+    {
+      "id": "tool:decode-gil-raw.ts",
+      "kind": "tool",
+      "name": "decode-gil-raw.ts",
+      "source": "tools/decode-gil-raw.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:decode-gil-signals.ts",
+      "kind": "tool",
+      "name": "decode-gil-signals.ts",
+      "source": "tools/decode-gil-signals.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:diff-gil-files.ts",
+      "kind": "tool",
+      "name": "diff-gil-files.ts",
+      "source": "tools/diff-gil-files.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:crypto），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:dump-layout.ts",
+      "kind": "tool",
+      "name": "dump-layout.ts",
+      "source": "tools/dump-layout.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import ../dist/src/thirdparty/Genshin-Impact-Miliastra-Wonderland-Code-Node-Editor-Pack/protobuf/decode.js），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:evaluate_pkc_retrieval.py",
+      "kind": "tool",
+      "name": "evaluate_pkc_retrieval.py",
+      "source": "tools/evaluate_pkc_retrieval.py",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部基线/闸门数据（性能/失败账本），非能力实现，与千星开发链路无关",
+      "note": ""
+    },
+    {
+      "id": "tool:explain-gil-node-graph.ts",
+      "kind": "tool",
+      "name": "explain-gil-node-graph.ts",
+      "source": "tools/explain-gil-node-graph.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:url），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:export-hmlt-qixia.mjs",
+      "kind": "tool",
+      "name": "export-hmlt-qixia.mjs",
+      "source": "tools/export-hmlt-qixia.mjs",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "一次性导出脚本：import /home/h/miliastra-beyond-simulator/studio/index.js（本机不存在，实测 exit 1）；不可重跑",
+      "note": ""
+    },
+    {
+      "id": "tool:extract-signal-accessories-from-gil.ts",
+      "kind": "tool",
+      "name": "extract-signal-accessories-from-gil.ts",
+      "source": "tools/extract-signal-accessories-from-gil.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:failure-ledger",
+      "kind": "tool",
+      "name": "failure-ledger",
+      "source": "tools/failure-ledger",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部运营/会话工具（教练、命令监控、失败账本、轮次报告、子代理裁决），不产出千星产物",
+      "note": ""
+    },
+    {
+      "id": "tool:failure-ledger.gates.tsv",
+      "kind": "tool",
+      "name": "failure-ledger.gates.tsv",
+      "source": "tools/failure-ledger.gates.tsv",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部运营/会话工具（教练、命令监控、失败账本、轮次报告、子代理裁决），不产出千星产物",
+      "note": ""
+    },
+    {
+      "id": "tool:gap-scan.ts",
+      "kind": "tool",
+      "name": "gap-scan.ts",
+      "source": "tools/gap-scan.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import ../src/thirdparty/Genshin-Impact-Miliastra-Wonderland-Code-Node-Editor-Pack/protobuf/decode.ts），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:gia-verify-pin.ts",
+      "kind": "tool",
+      "name": "gia-verify-pin.ts",
+      "source": "tools/gia-verify-pin.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:gil-guard.py",
+      "kind": "tool",
+      "name": "gil-guard.py",
+      "source": "tools/gil-guard.py",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "宿主 Python 校验/自检脚本（只读）；套件 apply 用自身回读断言，未接此脚本，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:gil-header-check.py",
+      "kind": "tool",
+      "name": "gil-header-check.py",
+      "source": "tools/gil-header-check.py",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "宿主 Python 校验/自检脚本（只读）；套件 apply 用自身回读断言，未接此脚本，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:gil-pin-value-to-link.ts",
+      "kind": "tool",
+      "name": "gil-pin-value-to-link.ts",
+      "source": "tools/gil-pin-value-to-link.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "写回/构造类工具（会生成或修改 .gil）；ADR-0010 D4 红线是不重写宿主写回内核，套件走 qianxing/apply 的宿主 CLI 契约，不搬实现",
+      "note": "宿主写路径仍可用；调用前先备份并在临时图验证"
+    },
+    {
+      "id": "tool:gil-ui-diff.mjs",
+      "kind": "tool",
+      "name": "gil-ui-diff.mjs",
+      "source": "tools/gil-ui-diff.mjs",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "UI/脚本登记表差分；内部 execFileSync('npx', ['tsx','src/cli/gsts.ts']) 依赖宿主 cwd/src，不能作为零依赖 vendor；方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:gui",
+      "kind": "tool",
+      "name": "gui",
+      "source": "tools/gui",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:gui-anchor-mine",
+      "kind": "tool",
+      "name": "gui-anchor-mine",
+      "source": "tools/gui-anchor-mine",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:gui-catalog",
+      "kind": "tool",
+      "name": "gui-catalog",
+      "source": "tools/gui-catalog",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:gui-frames-ingest.py",
+      "kind": "tool",
+      "name": "gui-frames-ingest.py",
+      "source": "tools/gui-frames-ingest.py",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:gui-snap.py",
+      "kind": "tool",
+      "name": "gui-snap.py",
+      "source": "tools/gui-snap.py",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:inject-composite-pin.ts",
+      "kind": "tool",
+      "name": "inject-composite-pin.ts",
+      "source": "tools/inject-composite-pin.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "写回/构造类工具（会生成或修改 .gil）；ADR-0010 D4 红线是不重写宿主写回内核，套件走 qianxing/apply 的宿主 CLI 契约，不搬实现",
+      "note": "宿主写路径仍可用；调用前先备份并在临时图验证"
+    },
+    {
+      "id": "tool:inspect-gil-custom-variables.ts",
+      "kind": "tool",
+      "name": "inspect-gil-custom-variables.ts",
+      "source": "tools/inspect-gil-custom-variables.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:inventory-gia-units.ts",
+      "kind": "tool",
+      "name": "inventory-gia-units.ts",
+      "source": "tools/inventory-gia-units.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:list-gil-node-graphs.ts",
+      "kind": "tool",
+      "name": "list-gil-node-graphs.ts",
+      "source": "tools/list-gil-node-graphs.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:list-gil-skill-configs.ts",
+      "kind": "tool",
+      "name": "list-gil-skill-configs.ts",
+      "source": "tools/list-gil-skill-configs.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import ../src/cli/gil_extract_utils.js），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:log-tail.mjs",
+      "kind": "tool",
+      "name": "log-tail.mjs",
+      "source": "tools/log-tail.mjs",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主工作树未跟踪文件（HEAD 93957ae5 无此文件），且 --help 被忽略、直接读 Beyond_Debug_Log，无用法契约；不作为吸收源",
+      "note": ""
+    },
+    {
+      "id": "tool:merge-gil-composite.ts",
+      "kind": "tool",
+      "name": "merge-gil-composite.ts",
+      "source": "tools/merge-gil-composite.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "写回/构造类工具（会生成或修改 .gil）；ADR-0010 D4 红线是不重写宿主写回内核，套件走 qianxing/apply 的宿主 CLI 契约，不搬实现",
+      "note": "宿主写路径仍可用；调用前先备份并在临时图验证"
+    },
+    {
+      "id": "tool:parse-gia-graphs.ts",
+      "kind": "tool",
+      "name": "parse-gia-graphs.ts",
+      "source": "tools/parse-gia-graphs.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:parse-gil-node-graph.ts",
+      "kind": "tool",
+      "name": "parse-gil-node-graph.ts",
+      "source": "tools/parse-gil-node-graph.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:crypto），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:perf-baseline.tsv",
+      "kind": "tool",
+      "name": "perf-baseline.tsv",
+      "source": "tools/perf-baseline.tsv",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部基线/闸门数据（性能/失败账本），非能力实现，与千星开发链路无关",
+      "note": ""
+    },
+    {
+      "id": "tool:pkc-lock.json",
+      "kind": "tool",
+      "name": "pkc-lock.json",
+      "source": "tools/pkc-lock.json",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主 PKC 特性检索评测/锁数据（研究实验），与千星生产链路无关",
+      "note": ""
+    },
+    {
+      "id": "tool:pkc.py",
+      "kind": "tool",
+      "name": "pkc.py",
+      "source": "tools/pkc.py",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主 PKC 特性检索评测/锁数据（研究实验），与千星生产链路无关",
+      "note": ""
+    },
+    {
+      "id": "tool:preview_markdown.ts",
+      "kind": "tool",
+      "name": "preview_markdown.ts",
+      "source": "tools/preview_markdown.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:qax-anim-set.mjs",
+      "kind": "tool",
+      "name": "qax-anim-set.mjs",
+      "source": "tools/qax-anim-set.mjs",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "写回/构造类工具（会生成或修改 .gil）；ADR-0010 D4 红线是不重写宿主写回内核，套件走 qianxing/apply 的宿主 CLI 契约，不搬实现",
+      "note": "宿主写路径仍可用；调用前先备份并在临时图验证"
+    },
+    {
+      "id": "tool:qax-diff.mjs",
+      "kind": "tool",
+      "name": "qax-diff.mjs",
+      "source": "tools/qax-diff.mjs",
+      "target": "qianxing/tools/vendor/qax-diff.mjs",
+      "status": "absorbed",
+      "evidence": [
+        "qianxing/tools/vendor/qax-diff.mjs",
+        "test/qianxing-absorption.test.js",
+        "qianxing/tools/README.md"
+      ],
+      "reason": "零依赖只读 .gil 语义差分（只 import node:crypto/fs/path/url/process）；已原样 vendor 并由 test/qianxing-absorption.test.js + shapefit 测试覆盖",
+      "note": "宿主 commit 93957ae5（文件最后变更 d17f880c），MIT；sha256 与宿主相同（25c656c9…）"
+    },
+    {
+      "id": "tool:qax-scan.mjs",
+      "kind": "tool",
+      "name": "qax-scan.mjs",
+      "source": "tools/qax-scan.mjs",
+      "target": "qianxing/tools/vendor/qax-scan.mjs",
+      "status": "absorbed",
+      "evidence": [
+        "qianxing/tools/vendor/qax-scan.mjs",
+        "test/qianxing-absorption.test.js",
+        "qianxing/tools/README.md"
+      ],
+      "reason": "零依赖存量 .gil 证据扫描（依赖同目录 qax-diff.mjs）；输入只读，默认写扫描报告（--no-save 可禁）；已原样 vendor 并有 smoke 测试",
+      "note": "宿主 commit 93957ae5（文件最后变更 d17f880c），MIT；sha256 与宿主相同（4f1fbf9c…）"
+    },
+    {
+      "id": "tool:round-report",
+      "kind": "tool",
+      "name": "round-report",
+      "source": "tools/round-report",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部运营/会话工具（教练、命令监控、失败账本、轮次报告、子代理裁决），不产出千星产物",
+      "note": ""
+    },
+    {
+      "id": "tool:scan-gil-custom-variable-candidates.ts",
+      "kind": "tool",
+      "name": "scan-gil-custom-variable-candidates.ts",
+      "source": "tools/scan-gil-custom-variable-candidates.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import ../src/cli/gil_extract_utils.js），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:scan-gil-signal-registry.ts",
+      "kind": "tool",
+      "name": "scan-gil-signal-registry.ts",
+      "source": "tools/scan-gil-signal-registry.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:scan-gil-signals.ts",
+      "kind": "tool",
+      "name": "scan-gil-signals.ts",
+      "source": "tools/scan-gil-signals.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import ./parse-gil-node-graph.js），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:scan-gil-var-pins.ts",
+      "kind": "tool",
+      "name": "scan-gil-var-pins.ts",
+      "source": "tools/scan-gil-var-pins.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:subagent-verdict",
+      "kind": "tool",
+      "name": "subagent-verdict",
+      "source": "tools/subagent-verdict",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部运营/会话工具（教练、命令监控、失败账本、轮次报告、子代理裁决），不产出千星产物",
+      "note": ""
+    },
+    {
+      "id": "tool:topology.ts",
+      "kind": "tool",
+      "name": "topology.ts",
+      "source": "tools/topology.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import ../src/thirdparty/Genshin-Impact-Miliastra-Wonderland-Code-Node-Editor-Pack/protobuf/decode.ts），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:trace-gil-dataflow.ts",
+      "kind": "tool",
+      "name": "trace-gil-dataflow.ts",
+      "source": "tools/trace-gil-dataflow.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import ./parse-gil-node-graph.js），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:trace-gil-exec-flow.ts",
+      "kind": "tool",
+      "name": "trace-gil-exec-flow.ts",
+      "source": "tools/trace-gil-exec-flow.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import ./parse-gil-node-graph.js），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:validate_pkc_bundle.py",
+      "kind": "tool",
+      "name": "validate_pkc_bundle.py",
+      "source": "tools/validate_pkc_bundle.py",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主内部基线/闸门数据（性能/失败账本），非能力实现，与千星开发链路无关",
+      "note": ""
+    },
+    {
+      "id": "tool:wire-inspect.ts",
+      "kind": "tool",
+      "name": "wire-inspect.ts",
+      "source": "tools/wire-inspect.ts",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "只读分析器依赖宿主 src/（import node:fs），单文件搬入套件会 ERR_MODULE_NOT_FOUND；套件未封装调用，方法留宿主",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-act",
+      "kind": "tool",
+      "name": "ys-act",
+      "source": "tools/ys-act",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-afford",
+      "kind": "tool",
+      "name": "ys-afford",
+      "source": "tools/ys-afford",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-annotate",
+      "kind": "tool",
+      "name": "ys-annotate",
+      "source": "tools/ys-annotate",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-annotate-apply",
+      "kind": "tool",
+      "name": "ys-annotate-apply",
+      "source": "tools/ys-annotate-apply",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-annotate-serve",
+      "kind": "tool",
+      "name": "ys-annotate-serve",
+      "source": "tools/ys-annotate-serve",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-brief",
+      "kind": "tool",
+      "name": "ys-brief",
+      "source": "tools/ys-brief",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-collect",
+      "kind": "tool",
+      "name": "ys-collect",
+      "source": "tools/ys-collect",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-coverage",
+      "kind": "tool",
+      "name": "ys-coverage",
+      "source": "tools/ys-coverage",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-detail",
+      "kind": "tool",
+      "name": "ys-detail",
+      "source": "tools/ys-detail",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-find",
+      "kind": "tool",
+      "name": "ys-find",
+      "source": "tools/ys-find",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-gallery",
+      "kind": "tool",
+      "name": "ys-gallery",
+      "source": "tools/ys-gallery",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-gates",
+      "kind": "tool",
+      "name": "ys-gates",
+      "source": "tools/ys-gates",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-guards",
+      "kind": "tool",
+      "name": "ys-guards",
+      "source": "tools/ys-guards",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-layer",
+      "kind": "tool",
+      "name": "ys-layer",
+      "source": "tools/ys-layer",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-perf",
+      "kind": "tool",
+      "name": "ys-perf",
+      "source": "tools/ys-perf",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-probe",
+      "kind": "tool",
+      "name": "ys-probe",
+      "source": "tools/ys-probe",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-review",
+      "kind": "tool",
+      "name": "ys-review",
+      "source": "tools/ys-review",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-screen",
+      "kind": "tool",
+      "name": "ys-screen",
+      "source": "tools/ys-screen",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-scroll-scan",
+      "kind": "tool",
+      "name": "ys-scroll-scan",
+      "source": "tools/ys-scroll-scan",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-scrollbar",
+      "kind": "tool",
+      "name": "ys-scrollbar",
+      "source": "tools/ys-scrollbar",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-slider",
+      "kind": "tool",
+      "name": "ys-slider",
+      "source": "tools/ys-slider",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-snap",
+      "kind": "tool",
+      "name": "ys-snap",
+      "source": "tools/ys-snap",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-usage",
+      "kind": "tool",
+      "name": "ys-usage",
+      "source": "tools/ys-usage",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool:ys-watch",
+      "kind": "tool",
+      "name": "ys-watch",
+      "source": "tools/ys-watch",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 采集/标注/巡检脚本（Python，依赖 Windows 桌面与游戏/编辑器窗口）；套件不复刻 GUI 自动化栈，方法留宿主（qianxing/verify 尚未接入）",
+      "note": ""
+    },
+    {
+      "id": "tool-dir:__pycache__",
+      "kind": "tool-dir",
+      "name": "__pycache__",
+      "source": "tools/__pycache__",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "Python 字节码缓存（非源码能力，find 可见但不应入库）",
+      "note": ""
+    },
+    {
+      "id": "tool-dir:ys-docops",
+      "kind": "tool-dir",
+      "name": "ys-docops",
+      "source": "tools/ys-docops",
+      "target": null,
+      "status": "out",
+      "evidence": [],
+      "reason": "宿主文档运营 CLI（ys-docops，2 个条目），与千星游戏开发链路无关",
+      "note": ""
+    },
+    {
+      "id": "tool-dir:ys-editor",
+      "kind": "tool-dir",
+      "name": "ys-editor",
+      "source": "tools/ys-editor",
+      "target": null,
+      "status": "host-only",
+      "evidence": [],
+      "reason": "GUI 编辑器自动化栈（Python，136 个条目：模型/校准/测试/夹具）；依赖宿主 Windows 桌面与编辑器会话，套件不复刻，方法留宿主",
+      "note": ""
+    }
+  ],
+  "note": " | 2026-12-06 Lead 合并技能动线：38 技能中 29 篇方法吸收为 skill/qianxing-forge/references/*.md（absorbed），5 篇由 L0 承担，4 篇 out。"
+}

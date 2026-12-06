@@ -1,0 +1,25 @@
+{
+  "id": "FD-0003",
+  "api": "TweenSequence:AppendCallback / InsertCallback / Play / Restart / SetOnComplete / Complete",
+  "docId": [
+    "mhtakr07vej4"
+  ],
+  "current": "测试先用 Play();Complete() 立即完成，期望 AppendCallback/InsertCallback/SetOnComplete 与 Play 的回调触发",
+  "expected": "真机 3612（真实时间）：AppendCallback/InsertCallback/Play/SetOnComplete 均 fired=true，Restart callbacks=2；而 3611（Play();Complete() 立即完成）回调 0 次。结论：Complete() 立即完成但**不执行**已排队的回调；回调必须让序列按时间播放。",
+  "evidence": [
+    "2026-12-04_17-24-24_3611_110170759.gia / qax-api-3611 selected-messages.jsonl",
+    "case=TweenSequence.method.AppendCallback/InsertCallback/Play/Restart/SetOnComplete 全部 pass=0 actual=...fired=false / callbacks=0",
+    "同批 Tween.method.SetOnComplete/SetOnStepComplete 在真实时间等待下通过（对照）",
+    "真机 3612 2026-12-04_17-31-39_3612（sha 需补）：TweenSequence 5 条全部 pass=1，actual 带 fired=true / callbacks=2",
+    "真机 3612 2026-12-04_17-31-39_3612_110170759.gia（sha256 110151b2e33f2d57a7125ef16bfa4e424308fc2c7c404dc7aa34d18f4c949c8a）"
+  ],
+  "affected": [
+    "qianxing/lua/tests/api-behaviors.mjs",
+    "qianxing/knowledge/client-api.json"
+  ],
+  "priority": "P1",
+  "status": "verified",
+  "resolution": "测试改为 Play() + 真实时间等待（0.3–0.4s）；QAX 文档/知识库注明 Complete() 不触发序列回调，不能拿 Complete() 验收回调。",
+  "createdAt": "2026-12-04T17:29:00+08:00",
+  "updatedAt": "2026-12-04T17:36:00+08:00"
+}

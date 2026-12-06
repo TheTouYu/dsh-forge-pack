@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "{{generatedAt}}",
+  "phase": "初始化",
+  "goals": [
+    { "id": "G1", "title": "首个千星游戏可玩循环（宿主内可玩 + 真机证据）", "status": "active", "priority": 0 },
+    { "id": "G2", "title": "M0 立项门禁通过：GAME-BRIEF / QUALITY-BAR / PRODUCTION-PLAN 经用户确认", "status": "active", "priority": 1 },
+    { "id": "G3", "title": "宿主与套件接通：hostRoot 可配置、forge-kit 可跑 build/plan/apply", "status": "active", "priority": 2 }
+  ],
+  "nextActions": [
+    "1. 立项：填 docs/GAME-BRIEF.md + docs/QUALITY-BAR.md + docs/PRODUCTION-PLAN.md，让用户拍板三个待定问题（npm run design 转绿前不写 Lua）",
+    "2. 设计第一版：核心动词 ≤5、界面/控件清单、宿主节点图草案（设计文档与验收口径确认后才动 Lua）",
+    "3. 接环境：配置宿主（qianxing.config.json 的 hostRoot 或 export QIANXING_HOST_ROOT=<host>）并确认 forge-kit/bin/forge.mjs 存在",
+    "4. 产物与装配：npm run forge:qianxing -- build . 过，再 plan .（只读）确认差异后人工 apply .，导出 .gil 用宿主 CLI 核对",
+    "5. 真机与感知：宿主内跑通核心循环（含一次失败与重开），证据路径进 project/evidence/ 与 project/metrics/health.json，试玩反馈进 project/feedback/"
+  ],
+  "constraints": [
+    "宿主路径只来自 qianxing.config.json 或 QIANXING_HOST_ROOT/QIANXING_HOST，禁止硬编码",
+    "套件逻辑只在 forge-kit 内，本项目不复刻 plan/build/apply",
+    "先设计后写 Lua；M0 立项门禁未过不得写玩法代码（spec/11）",
+    "真机证据只认宿主里玩家可观察结果，不能用本地模拟代替"
+  ],
+  "knownRisks": [
+    "新机器上宿主与套件通常都未配置：init 后 qianxing-host/qianxing-kit 会给 warning（不是 error）",
+    "套件知识库带 hostCommit 戳（当前 4b2e262d），宿主升级后需要重新核对能力/限制数值",
+    "acceptance 里 suite/build/plan/apply/device 依赖套件与宿主，未就绪时预期失败；命令以 forge qianxing --help 为准"
+  ],
+  "nextSessionPrompt": "读 HANDOFF.md + project/state.json + qianxing.config.json，运行 npm run metaf:status；先确认 M0 立项三文档与 hostRoot/forge-kit 状态，再从 §2 下一步继续。",
+  "owner": { "lead": "lead", "teammates": [] }
+}

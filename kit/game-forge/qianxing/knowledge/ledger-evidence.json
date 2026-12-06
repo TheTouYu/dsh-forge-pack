@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "note": "能力账本证据登记：只登记真机上跑过、能指到具体读数的能力。tier 定义见 capability-ledger.json 的 legend。未登记的能力一律 documented（只有文档宣称）。",
+  "generatedAt": "2026-12-04",
+  "evidence": [
+    {
+      "id": "E-L0-1850",
+      "tier": "T0",
+      "path": "experience/evidence/qianxing-l0-readonly-20261204.json",
+      "at": "2026-12-04",
+      "reproducible": true,
+      "command": "node scripts/qianxing-l0.mjs",
+      "reading": "18/18 只读探针通过 · 26.3s · 地图 1073741850 · sha256=fc1ec731…（地图源）"
+    },
+    {
+      "id": "E-MAP-CREATE",
+      "tier": "T1",
+      "path": "experience/evidence/qianxing-map-create-20261204.json",
+      "at": "2026-12-04",
+      "reproducible": false,
+      "command": "gsts maps:create --name GF验收01",
+      "reading": "新建地图 1073741847「GF验收01」，Save_Level/1073741847/1073741847.gil 落盘"
+    },
+    {
+      "id": "E-TEMP-ACCEPT",
+      "tier": "T1",
+      "path": "experience/evidence/qianxing-temp-map-acceptance-20261204.json",
+      "at": "2026-12-04",
+      "reproducible": false,
+      "command": "forge qianxing apply（临时图 1073741848）",
+      "reading": "信号/关卡变量/UI 容器+控件/Lua 注册挂载/成就 写入后可回读"
+    },
+    {
+      "id": "E-COMPILE",
+      "tier": "T1",
+      "path": "experience/evidence/qianxing-real-host-compile-20261204.json",
+      "at": "2026-12-04",
+      "reproducible": false,
+      "command": "gsts -c gsts.compile.config.ts --noinject",
+      "reading": "真实宿主编译通过，dist/src/game.gia 与 game.json 产出"
+    },
+    {
+      "id": "E-MOUNT",
+      "tier": "T2",
+      "path": "experience/evidence/qianxing-mount-fix-20261204.json",
+      "at": "2026-12-04",
+      "reproducible": false,
+      "command": "gsts assets:mounts attach 1094713345 --graph 1073741825 --entity --write",
+      "reading": "回读 target=1094713345 kind=entity graphs=1073741825；用户试玩确认日志出现 boot（F-20261204-03 fixed）"
+    },
+    {
+      "id": "E-L1",
+      "tier": "T1",
+      "path": "experience/evidence/qianxing-l1-temp-map-20261204.json",
+      "at": "2026-12-04",
+      "reproducible": true,
+      "command": "node scripts/qianxing-l1.mjs",
+      "reading": "临时图 1073741854：apply 15/15 步成功；回读 13 pass + 2 partial；地图已删除（mapStillListed=false）"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "mh3pgiraqkiu",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-MAP-CREATE",
+        "E-MOUNT"
+      ],
+      "note": "关卡实体 1094713345 已创建并作为节点图宿主回读"
+    },
+    {
+      "id": "mhn9vpia00qc",
+      "tier": "T0",
+      "status": "read-verified",
+      "evidence": [
+        "E-L0-1850"
+      ],
+      "note": "maps list 读到关卡元数据（关卡设置本身未改）"
+    },
+    {
+      "id": "mh3id60oxiqw",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-TEMP-ACCEPT",
+        "E-L0-1850"
+      ],
+      "note": "gsts_acceptance_ping params=[value:int] 注册后 inspect 回读"
+    },
+    {
+      "id": "mhnapxrumtzy",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-TEMP-ACCEPT",
+        "E-L0-1850"
+      ],
+      "note": "容器 + 客户端控件创建；ui list 回读 flat 树"
+    },
+    {
+      "id": "mhb3ho0k5l2w",
+      "tier": "T2",
+      "status": "behavior-verified",
+      "evidence": [
+        "E-MOUNT",
+        "E-COMPILE"
+      ],
+      "note": "节点图创建/编译/注入/挂载；用户试玩日志 boot"
+    },
+    {
+      "id": "mhzu1vi0s3ms",
+      "tier": "T2",
+      "status": "behavior-verified",
+      "evidence": [
+        "E-MOUNT"
+      ],
+      "note": "编写并挂到关卡实体后行为可见（1 张图 2 节点）"
+    },
+    {
+      "id": "mh65jrr2yj3i",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-TEMP-ACCEPT"
+      ],
+      "note": "assets:achievements --spec --write 后 list 回读条目"
+    },
+    {
+      "id": "mhso1b9wjica",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-L1"
+      ],
+      "note": "custom-variables --entity 1094713345 --vars wave/hp/flag/tag --write 后 --list 回读 4 个变量"
+    },
+    {
+      "id": "mhcqfc0h5aoo",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-L1"
+      ],
+      "note": "terrain set-range 100..103 × 100..102 写入，list 回读 12 格（[row,col]）"
+    },
+    {
+      "id": "mhe1ixri46ta",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-L1"
+      ],
+      "note": "factions set 1086324737 → 1，get --format json 回读 faction=1"
+    },
+    {
+      "id": "mhhzqw98264i",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-L1"
+      ],
+      "note": "skill-variables create 1207959553，list --json 回读"
+    },
+    {
+      "id": "mhujr59z1756",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-L1"
+      ],
+      "note": "global-timers create + attach（attach 只能 partial：type16 不在导出白名单）"
+    },
+    {
+      "id": "mhudl90wipwg",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-L1"
+      ],
+      "note": "structs create L1_Struct（wave:int/hp:float），list --json 回读"
+    },
+    {
+      "id": "mhd7nxrfa8im",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-L1"
+      ],
+      "note": "unit-status create 1900000001 effects=[1]，list --json 回读"
+    },
+    {
+      "id": "mho81frl33im",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-L1"
+      ],
+      "note": "skill-config create 1228931074，list --json 回读（未绑图）"
+    },
+    {
+      "id": "mhwp5h9d4h3e",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-L1"
+      ],
+      "note": "prefabs create base 10009002 → 1077936983，resources list 回读"
+    },
+    {
+      "id": "mhwylormozcm",
+      "tier": "T0",
+      "status": "read-verified",
+      "evidence": [
+        "E-L0-1850"
+      ],
+      "note": "assets:library-inject --list 回读记录=20；未注入素材"
+    },
+    {
+      "id": "mhut7ai1cnh8",
+      "tier": "T1",
+      "status": "write-verified",
+      "evidence": [
+        "E-L1"
+      ],
+      "note": "entities import 写入 L1_Entity（definitionId 1086324737 + position），export 回读 id/definitionId 一致"
+    }
+  ]
+}

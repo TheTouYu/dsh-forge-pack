@@ -11,7 +11,7 @@ import { diagnose } from './doctor.mjs';
 export const help = [
   'metaf init · 新项目脚手架 + vendored kit',
   '',
-  '用法：metaf init --dir <目录> [--kind generic|game|app|lib|research|toolkit]',
+  '用法：metaf init --dir <目录> [--kind generic|game|app|lib|research|toolkit|qianxing]',
   '                  [--name <名称>] [--git-init] [--force] [--json]',
   '',
   '  --dir <目录>   目标目录（必填；非空目录需加 --force）',

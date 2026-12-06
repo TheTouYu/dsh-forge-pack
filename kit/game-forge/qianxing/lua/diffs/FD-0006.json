@@ -1,0 +1,24 @@
+{
+  "id": "FD-0006",
+  "api": "ClientUIGridScrollerControl:RefreshItems(itemCount, refreshCallback)",
+  "docId": [
+    "mhfkrr0i7gds",
+    "mhtakr07vej4"
+  ],
+  "current": "测试假设 RefreshItems(3, cb) 对每个 index 恰好回调一次，且顺序升序",
+  "expected": "真机 3613 观察：itemCount=3 时回调 6 次，index 序列 0,1,2,0,1,2（dup=3）；官方只承诺按 index 重填、未承诺一次/升序，且网格会复用列表项",
+  "evidence": [
+    "真机 2026-12-04_17-35-02_3613_110170759.gia（sha256 c59940dd…）：case=ClientUIGridScrollerControl.method.RefreshItems pass=1 actual=seen=6_order=0,1,2,0,1,2_dup=3",
+    "2026-12-04_17-31-39_3612：同一 case 首次暴露 order_bad；3613 去掉升序断言后记录到重复"
+  ],
+  "affected": [
+    "qianxing/lua/tests/api-behaviors.mjs",
+    "qianxing/lua/ui.lua（grid_refresh 文档）",
+    "qianxing/knowledge/client-api.json"
+  ],
+  "priority": "P1",
+  "status": "device-confirmed",
+  "resolution": "QAX.ui.grid_refresh / 生成器的 RefreshItems 回调必须按 index 幂等（只重填该 index 的内容，不累加）；测试只断言 n>=itemCount 且 index 合法、记录 order/dup。",
+  "createdAt": "2026-12-04T17:37:00+08:00",
+  "updatedAt": "2026-12-04T17:37:00+08:00"
+}

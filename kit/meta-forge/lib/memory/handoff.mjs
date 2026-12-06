@@ -6,7 +6,7 @@ import { HANDOFF_SECTIONS } from '../core/schema.mjs';
 import {
   debtStats, findLastRetro, isoNow, journalTail, loadFeedback, loadRetros, loadTasks,
   openFeedback, parseHandoffMarkdown, readConstraints, readDecisions, readHandoffMd,
-  readHealth, severityLabel, shortStamp, sortTasks, statusLabel, taskStats
+  readHealth, severityLabel, shortStamp, sortGoals, sortTasks, statusLabel, taskStats
 } from './data.mjs';
 
 export const help = `metaf handoff · 生成/校验交接包（HANDOFF.md + HANDOFF.json）
@@ -69,7 +69,7 @@ function buildModel(ctx) {
       dirty: ctx.git.dirty,
       lastCommits: ctx.git.lastCommits(5)
     },
-    goals: Array.isArray(state.goals) ? state.goals : [],
+    goals: sortGoals(state.goals),
     nextActions: Array.isArray(state.nextActions) ? state.nextActions.map(String) : [],
     knownRisks: Array.isArray(state.knownRisks) ? state.knownRisks.map(String) : [],
     evidence: Array.isArray(state.evidence) ? state.evidence : [],

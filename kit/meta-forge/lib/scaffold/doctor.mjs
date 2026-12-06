@@ -2,6 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { parseArgs } from '../core/args.mjs';
 import { ADAPTER_NAMES, resolveAdapter } from '../core/adapters.mjs';
+import { isQianxingProject, qianxingFindings } from '../checks/qianxing.mjs';
 import {
   HANDOFF_SECTIONS,
   validateConfig,
@@ -224,6 +225,13 @@ export function diagnose(target, options = {}) {
       push('warn', 'adapter-hints', material.declared,
         '玩家可见素材目录 ' + material.assetDir + ' 存在，但缺少来源清单（material 证据）',
         '登记 ' + material.declared + '（sourceType=original-work|ai-generated|commissioned|procedural-placeholder、license、model、prompt、delivered；spec/10、contracts/FORMATS.md §4）');
+    }
+  }
+
+  // 7.5 千星奇域：宿主 / 套件（L0 只做文件级核对；缺宿主/套件 warn，目录指错 error）
+  if (config && isQianxingProject(config, adapter)) {
+    for (const finding of qianxingFindings(target)) {
+      push(finding.severity, finding.id, finding.path, finding.message, finding.action);
     }
   }
 

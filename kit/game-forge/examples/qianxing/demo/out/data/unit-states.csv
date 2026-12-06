@@ -1,2 +1,0 @@
-id,name,duration,stackable,modifiers,nodeGraphId
-slowed,减速,3,false,"[{""type"":""moveSpeed"",""operation"":""multiply"",""value"":0.5}]",wave-spawn

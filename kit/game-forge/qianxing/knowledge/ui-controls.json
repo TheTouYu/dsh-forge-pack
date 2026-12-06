@@ -1,0 +1,2999 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "generatedAt": "2026-12-04T01:55:55.680Z",
+  "revisedAt": "2026-12-04T10:30:00+08:00",
+  "hostCommit": "4b2e262d",
+  "hostRoot": "E:/h/genshin-ts",
+  "source": {
+    "official": "https://act.mihoyo.com/ys/ugc/tutorial",
+    "entryDocId": "mh29wpicgvh0",
+    "clientApiDocId": "mhtakr07vej4",
+    "corpus": "Miliastra-knowledge community mirror",
+    "mirrorSha": "0973567aa4b517cba51a4141decc0cb053c9dfad",
+    "editorVersion": "7.2（2026-11-04 更新）",
+    "note": "客户端 11 类 + 服务器 20 类；字段/方法以 client-api.json 为准"
+  },
+  "qualityNote": "v2 质量升级：客户端 11 类补齐真实字段/方法/事件与 surface/placement；服务器控件体系按官方 UI 教程登记 13 固有 + 19 预制 + 1 客户端控件容器，并标注 19/20 口径差异；新增控件树→Lua 绑定工作流。",
+  "counts": {
+    "client": 11,
+    "clientFieldMethods": 763,
+    "serverIntrinsic": 13,
+    "serverPrefab": 19,
+    "serverContainer": 1,
+    "serverTotal": 20,
+    "serverIntrinsicTotal": 13,
+    "serverCountClaim": 20
+  },
+  "hostMapping": {
+    "hostCommit": "4b2e262d",
+    "hostRoot": "E:/h/genshin-ts",
+    "verifiedAt": "2026-12-04T13:55:00+08:00",
+    "note": "宿主 ui/src/client-kinds.ts 用 client-container-node 表示 91（容器节点）；GameForge 的 client-container 是「容器组 23+82 + 容器节点 86+91」两件套。映射以 kind 为准，typeCode 两边一致。",
+    "kinds": [
+      {
+        "kind": "client-container-node",
+        "className": "ClientUIContainerControl",
+        "typeCode": 91,
+        "hostKind": "client-container（两件套）"
+      },
+      {
+        "kind": "client-textbox",
+        "className": "ClientUITextBoxControl",
+        "typeCode": 84,
+        "hostKind": "client-textbox"
+      },
+      {
+        "kind": "client-textwindow",
+        "className": "ClientUITextWindowControl",
+        "typeCode": 94,
+        "hostKind": "client-textwindow"
+      },
+      {
+        "kind": "client-image",
+        "className": "ClientUIImageControl",
+        "typeCode": 96,
+        "hostKind": "client-image"
+      },
+      {
+        "kind": "client-animation",
+        "className": "ClientUIAnimationControl",
+        "typeCode": 98,
+        "hostKind": "client-animation"
+      },
+      {
+        "kind": "client-fullscreen-animation",
+        "className": "ClientUIFullscreenAnimationControl",
+        "typeCode": 99,
+        "hostKind": "client-fullscreen-animation"
+      },
+      {
+        "kind": "client-button",
+        "className": "ClientUIPresetButtonControl",
+        "typeCode": 93,
+        "hostKind": "client-button"
+      },
+      {
+        "kind": "client-keyhint",
+        "className": "ClientUIKeyHintControl",
+        "typeCode": 95,
+        "hostKind": "client-keyhint"
+      },
+      {
+        "kind": "client-cursor-area",
+        "className": "ClientUICursorEventAreaControl",
+        "typeCode": 85,
+        "hostKind": "client-cursor-area"
+      },
+      {
+        "kind": "client-grid",
+        "className": "ClientUIGridScrollerControl",
+        "typeCode": 92,
+        "hostKind": "client-grid"
+      },
+      {
+        "kind": "client-reference",
+        "className": "ClientUIReferenceControl",
+        "typeCode": 89,
+        "hostKind": "client-reference"
+      }
+    ],
+    "evidence": [
+      "ui/src/client-kinds.ts:17-27",
+      "src/cli/assets_ui.ts:1065-1210",
+      "src/cli/assets_ui_container.ts:1-20"
+    ]
+  },
+  "distinction": {
+    "client": {
+      "id": "client",
+      "title": "7.1 客户端控件体系（11 类）",
+      "count": 11,
+      "surface": "client",
+      "controller": "客户端 Lua 脚本",
+      "host": "必须置于服务器控件「客户端控件容器」画布内或存为客户端控件模板",
+      "doc": "mhbgxf0nynww"
+    },
+    "server": {
+      "id": "server",
+      "title": "服务器界面控件体系（固有 13 + 预制 19 + 客户端控件容器 1）",
+      "countClaim": 20,
+      "surface": "server",
+      "controller": "服务器节点图（含客户端控件容器）",
+      "host": "界面布局/界面控件组库/悬浮交互页",
+      "doc": "mhnapxrumtzy"
+    },
+    "summary": "两套体系平行：客户端控件（7.1 新增）受客户端 Lua 控制，必须依托服务器控件“客户端控件容器”；服务器控件（7.1 前已有）受服务器节点图控制。同名控件（文本框/图片/界面动效等）在两侧各有一套 API，客户端脚本只能操作客户端控件。",
+    "docs": [
+      "mhtakr07vej4",
+      "mhbgxf0nynww",
+      "mhnapxrumtzy"
+    ]
+  },
+  "bindingWorkflow": {
+    "steps": [
+      {
+        "step": 1,
+        "action": "界面控件组管理-界面布局：添加界面控件-客户端控件容器",
+        "detail": "容器是服务器控件；没有容器时客户端控件与脚本都不生效",
+        "doc": "mhbgxf0nynww"
+      },
+      {
+        "step": 2,
+        "action": "选中容器-画布设置-前往编辑，在容器详情中添客户端控件",
+        "detail": "控件只能在此画布或客户端控件模板中添加",
+        "doc": "mhbgxf0nynww"
+      },
+      {
+        "step": 3,
+        "action": "编辑控件并记录控件模板索引（prefabIndex）与层级路径",
+        "detail": "索引用于脚本变量与动态实例化；名称用于 GetChild/FindChild",
+        "doc": "mhbgxf0nynww"
+      },
+      {
+        "step": 4,
+        "action": "客户端脚本资源管理器：新建脚本映射并关联本地 .lua",
+        "detail": "只有建立映射的 lua 会被打包上传",
+        "doc": "mhbgxf0nynww"
+      },
+      {
+        "step": 5,
+        "action": "在客户端控件（通常容器节点）的脚本页签挂载脚本",
+        "detail": "脚本挂载后运行时 script.object=该控件",
+        "doc": "mhbgxf0nynww"
+      },
+      {
+        "step": 6,
+        "action": "配置脚本变量（客户端控件ID=模板索引）→ 运行时拿运行时 ID",
+        "detail": "客户端控件ID变量把模板索引映射成运行时 ID",
+        "doc": "mhbgxf0nynww"
+      },
+      {
+        "step": 7,
+        "action": "试玩：日志面板勾选客户端脚本；排查时 PrintClientUITree/ErrorLog.txt",
+        "detail": "循环调用等异常会写本地日志",
+        "doc": "mhbgxf0nynww"
+      }
+    ],
+    "rules": [
+      "客户端脚本只能拿到客户端控件的模板索引；服务器控件的模板索引无法被客户端脚本调用。",
+      "仅存为模板的客户端控件的父节点支持通过接口动态创建；挂载在主屏中的客户端控件与模板子节点不支持动态创建。",
+      "客户端容器控件隐藏或销毁时，其中的客户端控件销毁；传送/断线重连会销毁全部客户端控件并回到初始状态。",
+      "客户端控件的按键事件按渲染顺序传递，层级/排序靠前的控件优先响应。"
+    ],
+    "doc": "mhbgxf0nynww"
+  },
+  "clientControls": [
+    {
+      "kind": "client-container-node",
+      "className": "ClientUIContainerControl",
+      "name": "容器节点",
+      "code": 91,
+      "order": 1,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mh3qqq9xc102",
+      "apiSection": "24",
+      "summary": "容器节点控件：其他客户端控件的挂点；可让光标常驻、屏蔽按键与点击事件穿透、隔离手柄导航。",
+      "usage": "父子层级挂点；整体移动/缩放/隐藏；隔离手柄导航、屏蔽按键与点击穿透、常驻光标",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "isolateNavigation",
+        "disableKeyEventPassthrough",
+        "disableCursorEventPassthrough",
+        "showCursor"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)"
+      ],
+      "ownFields": [
+        "isolateNavigation",
+        "disableKeyEventPassthrough",
+        "disableCursorEventPassthrough",
+        "showCursor"
+      ],
+      "ownMethods": [],
+      "fieldCount": 29,
+      "methodCount": 36,
+      "events": [
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "顶层 UI 脚本一般挂在容器节点上（script.object 即该控件）。",
+        "光标交互前置条件：showCursor=true 且目标控件 raycastTarget=true。",
+        "官方控件详情 mh3qqq9xc102。"
+      ],
+      "tweenableFields": []
+    },
+    {
+      "kind": "client-textbox",
+      "className": "ClientUITextBoxControl",
+      "name": "文本框",
+      "code": 84,
+      "order": 2,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mhnltrr3g966",
+      "apiSection": "15",
+      "summary": "文本框控件：显示普通文本；支持字号/字色/背景/描边/对齐/字号自适应，额外支持手柄导航。",
+      "usage": "标题/数值/提示/计数/逐字出现；脚本改文字、字号、颜色、背景、对齐",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "text",
+        "fontSize",
+        "fontColor",
+        "bgColor",
+        "enableOutline",
+        "outlineColor",
+        "horizontalAlignment",
+        "verticalAlignment",
+        "adaptiveFontSize",
+        "minimumFontSize"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)"
+      ],
+      "ownFields": [
+        "text",
+        "fontSize",
+        "fontColor",
+        "bgColor",
+        "enableOutline",
+        "outlineColor",
+        "horizontalAlignment",
+        "verticalAlignment",
+        "adaptiveFontSize",
+        "minimumFontSize"
+      ],
+      "ownMethods": [],
+      "fieldCount": 35,
+      "methodCount": 36,
+      "events": [
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "官方控件详情 mhnltrr3g966。",
+        "文本内容含自定义变量时，服务器文本框会实时更新；客户端文本框需脚本赋值。"
+      ],
+      "tweenableFields": [
+        "fontSize",
+        "fontColor",
+        "bgColor",
+        "outlineColor",
+        "minimumFontSize"
+      ]
+    },
+    {
+      "kind": "client-textwindow",
+      "className": "ClientUITextWindowControl",
+      "name": "文本视窗",
+      "code": 94,
+      "order": 3,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mhv38jig94kk",
+      "apiSection": "16",
+      "summary": "文本视窗控件：在文本框基础上支持滚动，用于任务说明/日志/长文本。",
+      "usage": "文本框基础上支持滚动：任务说明/日志/长故事",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "interactable",
+        "showScrollBar",
+        "text",
+        "fontSize",
+        "fontColor",
+        "bgColor",
+        "enableOutline",
+        "outlineColor",
+        "horizontalAlignment",
+        "verticalAlignment",
+        "adaptiveFontSize",
+        "minimumFontSize"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)"
+      ],
+      "ownFields": [
+        "interactable",
+        "showScrollBar",
+        "text",
+        "fontSize",
+        "fontColor",
+        "bgColor",
+        "enableOutline",
+        "outlineColor",
+        "horizontalAlignment",
+        "verticalAlignment",
+        "adaptiveFontSize",
+        "minimumFontSize"
+      ],
+      "ownMethods": [],
+      "fieldCount": 37,
+      "methodCount": 36,
+      "events": [
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "官方控件详情 mhv38jig94kk。"
+      ],
+      "tweenableFields": [
+        "fontSize",
+        "fontColor",
+        "bgColor",
+        "outlineColor",
+        "minimumFontSize"
+      ]
+    },
+    {
+      "kind": "client-image",
+      "className": "ClientUIImageControl",
+      "name": "图片",
+      "code": 96,
+      "order": 4,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mh2oih9jou22",
+      "apiSection": "14",
+      "summary": "图片控件：显示图片并控制颜色、遮罩、边缘羽化与填充（进度/水位/进度环）。",
+      "usage": "图片显示/颜色透明度/遮罩/边缘羽化/填充（进度条/水位/进度环）",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "imageSource",
+        "imageId",
+        "imageColor",
+        "imageType",
+        "enableMask",
+        "enableSoftEdge",
+        "softEdgeMode",
+        "softEdgeWidthX",
+        "softEdgeWidthY",
+        "horizontalSoftRange",
+        "verticalSoftRange",
+        "reverseMaskArea",
+        "fillType",
+        "fillHorizontalType",
+        "fillVerticalType",
+        "fillRadial90Type",
+        "fillRadialType",
+        "fillAmount"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)",
+        "SetImage(imageSource, imageId)",
+        "SetSoftEdgeWidth(widthX, widthY)",
+        "SetFillUnused()",
+        "SetFillHorizontal(fillHorizontalType, fillAmount)",
+        "SetFillVertical(fillVerticalType, fillAmount)",
+        "SetFillRadial90(fillRadial90Type, fillAmount)",
+        "SetFillRadial180(fillRadialType, fillAmount)",
+        "SetFillRadial360(fillRadialType, fillAmount)"
+      ],
+      "ownFields": [
+        "imageSource",
+        "imageId",
+        "imageColor",
+        "imageType",
+        "enableMask",
+        "enableSoftEdge",
+        "softEdgeMode",
+        "softEdgeWidthX",
+        "softEdgeWidthY",
+        "horizontalSoftRange",
+        "verticalSoftRange",
+        "reverseMaskArea",
+        "fillType",
+        "fillHorizontalType",
+        "fillVerticalType",
+        "fillRadial90Type",
+        "fillRadialType",
+        "fillAmount"
+      ],
+      "ownMethods": [
+        "SetImage(imageSource, imageId)",
+        "SetSoftEdgeWidth(widthX, widthY)",
+        "SetFillUnused()",
+        "SetFillHorizontal(fillHorizontalType, fillAmount)",
+        "SetFillVertical(fillVerticalType, fillAmount)",
+        "SetFillRadial90(fillRadial90Type, fillAmount)",
+        "SetFillRadial180(fillRadialType, fillAmount)",
+        "SetFillRadial360(fillRadialType, fillAmount)"
+      ],
+      "fieldCount": 43,
+      "methodCount": 44,
+      "events": [
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "官方控件详情 mh2oih9jou22。",
+        "fillAmount 语义为 0-1 进度；最终以真机可见效果验收。"
+      ],
+      "tweenableFields": [
+        "imageColor",
+        "softEdgeWidthX",
+        "softEdgeWidthY",
+        "horizontalSoftRange",
+        "verticalSoftRange",
+        "fillAmount"
+      ]
+    },
+    {
+      "kind": "client-animation",
+      "className": "ClientUIAnimationControl",
+      "name": "界面动效",
+      "code": 98,
+      "order": 5,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mh2iyk9fa4gy",
+      "apiSection": "22",
+      "summary": "界面动效控件：播放/停止已配置的反馈动效；可设动效层级与是否播放音效。",
+      "usage": "播放/停止已配置反馈动效；层级、音效开关",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "animationId",
+        "playSoundEffect",
+        "layer"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)",
+        "PlayAnimation()",
+        "StopAnimation()"
+      ],
+      "ownFields": [
+        "animationId",
+        "playSoundEffect",
+        "layer"
+      ],
+      "ownMethods": [
+        "PlayAnimation()",
+        "StopAnimation()"
+      ],
+      "fieldCount": 28,
+      "methodCount": 38,
+      "events": [
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "官方控件详情 mh2iyk9fa4gy（服务器控件同名文档；客户端控件 API 见本节）。"
+      ],
+      "tweenableFields": []
+    },
+    {
+      "kind": "client-fullscreen-animation",
+      "className": "ClientUIFullscreenAnimationControl",
+      "name": "全屏动效",
+      "code": 99,
+      "order": 6,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mhbn4i09l5ns",
+      "apiSection": "23",
+      "summary": "全屏动效控件：显示覆盖界面的已配置动效（章节开启/转场/挑战完成）。",
+      "usage": "覆盖界面的已配置动效：章节开启/场景转场/挑战完成",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "animationId",
+        "playSoundEffect"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)"
+      ],
+      "ownFields": [
+        "animationId",
+        "playSoundEffect"
+      ],
+      "ownMethods": [],
+      "fieldCount": 27,
+      "methodCount": 36,
+      "events": [
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "官方控件详情 mhbn4i09l5ns（服务器控件同名文档；客户端控件 API 见本节）。",
+        "API 文档未给出该控件的播放方法；播放通常由界面动效/编辑器配置驱动，勿臆造 Play 接口。"
+      ],
+      "tweenableFields": []
+    },
+    {
+      "kind": "client-button",
+      "className": "ClientUIPresetButtonControl",
+      "name": "预设按钮",
+      "code": 93,
+      "order": 7,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mhdbkf04v6y8",
+      "apiSection": "17",
+      "summary": "预设按钮控件：编辑器可配置四态（默认/悬停/按下/不可用）；脚本控制可交互性与光标事件。",
+      "usage": "四态（默认/悬停/按下/不可用）由编辑器配置；脚本控可交互性与光标事件",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "interactable",
+        "clickAudioId",
+        "raycastTarget"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)",
+        "AddCursorEventListener(eventType, callback)",
+        "RemoveCursorEventListener(eventType, callback)",
+        "RemoveCursorEventListeners(eventType)",
+        "RemoveAllCursorEventListeners()",
+        "SimulateCursorClick()"
+      ],
+      "ownFields": [
+        "interactable",
+        "clickAudioId",
+        "raycastTarget"
+      ],
+      "ownMethods": [
+        "AddCursorEventListener(eventType, callback)",
+        "RemoveCursorEventListener(eventType, callback)",
+        "RemoveCursorEventListeners(eventType)",
+        "RemoveAllCursorEventListeners()",
+        "SimulateCursorClick()"
+      ],
+      "fieldCount": 28,
+      "methodCount": 41,
+      "events": [
+        {
+          "event": "cursor",
+          "enum": "Enum.CursorEventType",
+          "register": "AddCursorEventListener(eventType, callback)",
+          "note": "回调收到 CursorEventData"
+        },
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "官方控件详情 mhdbkf04v6y8。",
+        "四态显示在编辑器配置（引用子控件）；脚本没有 SetImageState / enable 之类接口，只有 interactable/raycastTarget。"
+      ],
+      "tweenableFields": []
+    },
+    {
+      "kind": "client-keyhint",
+      "className": "ClientUIKeyHintControl",
+      "name": "按键提示",
+      "code": 95,
+      "order": 8,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mh265urgupye",
+      "apiSection": "21",
+      "summary": "按键提示控件：按当前输入设备显示对应键鼠/手柄按键提示。",
+      "usage": "按当前设备显示键鼠/手柄按键提示",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "keyboardKeyCode",
+        "controllerKeyCode"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)"
+      ],
+      "ownFields": [
+        "keyboardKeyCode",
+        "controllerKeyCode"
+      ],
+      "ownMethods": [],
+      "fieldCount": 27,
+      "methodCount": 36,
+      "events": [
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "官方控件详情 mh265urgupye。",
+        "切换设备用 game.GetDevice() 判断后分别设置两个字段。"
+      ],
+      "tweenableFields": []
+    },
+    {
+      "kind": "client-cursor-area",
+      "className": "ClientUICursorEventAreaControl",
+      "name": "光标检测区域",
+      "code": 85,
+      "order": 9,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mhd4fxr5v6la",
+      "apiSection": "18",
+      "summary": "光标检测区域控件：接收光标射线事件的透明区域；与图片/文本组合可做按钮、拖拽、多点触控。",
+      "usage": "光标进入/离开/按下/抬起/点击/拖拽/多点触控；与图片/文本组成按钮",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "raycastTarget"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)",
+        "AddCursorEventListener(eventType, callback)",
+        "RemoveCursorEventListener(eventType, callback)",
+        "RemoveCursorEventListeners(eventType)",
+        "RemoveAllCursorEventListeners()",
+        "SimulateCursorClick()"
+      ],
+      "ownFields": [
+        "raycastTarget"
+      ],
+      "ownMethods": [
+        "AddCursorEventListener(eventType, callback)",
+        "RemoveCursorEventListener(eventType, callback)",
+        "RemoveCursorEventListeners(eventType)",
+        "RemoveAllCursorEventListeners()",
+        "SimulateCursorClick()"
+      ],
+      "fieldCount": 26,
+      "methodCount": 41,
+      "events": [
+        {
+          "event": "cursor",
+          "enum": "Enum.CursorEventType",
+          "register": "AddCursorEventListener(eventType, callback)",
+          "note": "回调收到 CursorEventData；支持多点触控 touchId"
+        },
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "官方控件详情 mhd4fxr5v6la。",
+        "使用前提：所在容器节点 showCursor=true。",
+        "多点触控：按 CursorEventData.touchId 区分触点。"
+      ],
+      "tweenableFields": []
+    },
+    {
+      "kind": "client-grid",
+      "className": "ClientUIGridScrollerControl",
+      "name": "网格视窗",
+      "code": 92,
+      "order": 10,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mhfkrr0i7gds",
+      "apiSection": "20",
+      "summary": "网格视窗控件：复用列表滚动容器，用于背包/商品/收藏等列表；列表项来自控件模板。",
+      "usage": "复用列表滚动容器：背包/商品/收藏；RefreshItems 按索引刷新",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "itemCount",
+        "itemPrefabIndex",
+        "raycastTarget",
+        "showScrollBar",
+        "interactable",
+        "scrollDirection",
+        "layoutConstraint",
+        "layoutConstraintFixedCount",
+        "scrollProgress"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)",
+        "RefreshItems(itemCount, refreshCallback)",
+        "GetItemIndex(control)",
+        "GetItemSize()",
+        "GetItemSpacing()",
+        "GetPadding()",
+        "ScrollToItemAt(index, scrollAlignType)",
+        "GetContentLength()"
+      ],
+      "ownFields": [
+        "itemCount",
+        "itemPrefabIndex",
+        "raycastTarget",
+        "showScrollBar",
+        "interactable",
+        "scrollDirection",
+        "layoutConstraint",
+        "layoutConstraintFixedCount",
+        "scrollProgress"
+      ],
+      "ownMethods": [
+        "RefreshItems(itemCount, refreshCallback)",
+        "GetItemIndex(control)",
+        "GetItemSize()",
+        "GetItemSpacing()",
+        "GetPadding()",
+        "ScrollToItemAt(index, scrollAlignType)",
+        "GetContentLength()"
+      ],
+      "fieldCount": 34,
+      "methodCount": 43,
+      "events": [
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "官方控件详情 mhfkrr0i7gds。",
+        "复用列表只加载可见范围内列表项；滚动时必须用 RefreshItems 回调刷新内容。",
+        "列表项来源必须是列表项模板；配在网格视窗层级下的控件不应用滚动效果。"
+      ],
+      "tweenableFields": [
+        "scrollProgress"
+      ]
+    },
+    {
+      "kind": "client-reference",
+      "className": "ClientUIReferenceControl",
+      "name": "模板引用控件",
+      "code": 89,
+      "order": 11,
+      "doc": "mhtakr07vej4",
+      "apiDoc": "mhtakr07vej4",
+      "controlDoc": "mhucb6reudwm",
+      "apiSection": "25",
+      "summary": "模板引用控件：引用其他客户端控件模板并提供预览；运行时行为与被引用模板一致。",
+      "usage": "复用并预览其他客户端控件模板；可查子节点",
+      "placement": {
+        "allowed": [
+          "client-control-container-canvas",
+          "client-control-template"
+        ],
+        "forbidden": [
+          "server-ui-layout-directly"
+        ],
+        "rule": "所有客户端控件只能存在于「服务器控件-客户端控件容器」的画布设置里，或存为客户端控件模板；客户端控件容器本身是服务器控件。",
+        "doc": "mhbgxf0nynww"
+      },
+      "surface": "client",
+      "indexHint": "控件模板索引（prefabIndex）在编辑器客户端控件详情中查看；运行时 ID 用 game.GetClientUIControl(controlId) 取；客户端脚本变量“客户端控件ID”负责把模板索引映射成运行时 ID。",
+      "fields": [
+        "alive",
+        "id",
+        "prefabIndex",
+        "active",
+        "activeInHierarchy",
+        "visible",
+        "name",
+        "parent",
+        "anchoredPositionX",
+        "anchoredPositionY",
+        "sizeDeltaX",
+        "sizeDeltaY",
+        "anchorMinX",
+        "anchorMinY",
+        "anchorMaxX",
+        "anchorMaxY",
+        "pivotX",
+        "pivotY",
+        "localScaleX",
+        "localScaleY",
+        "localScaleZ",
+        "localRotationX",
+        "localRotationY",
+        "localRotationZ",
+        "canControllerFocus",
+        "referencedPrefabIndex"
+      ],
+      "methods": [
+        "GetChildren()",
+        "GetChild(name)",
+        "FindChild(path)",
+        "SetActive(active)",
+        "SetVisible(visible)",
+        "GetSiblingIndex()",
+        "SetSiblingIndex(index)",
+        "SetAsFirstSibling()",
+        "SetAsLastSibling()",
+        "GetAnchoredPosition()",
+        "SetAnchoredPosition(x, y)",
+        "GetSizeDelta()",
+        "SetSizeDelta(x, y)",
+        "GetAnchorMin()",
+        "SetAnchorMin(x, y)",
+        "GetAnchorMax()",
+        "SetAnchorMax(x, y)",
+        "GetPivot()",
+        "SetPivot(x, y)",
+        "GetLocalScale()",
+        "SetLocalScale(x, y, z)",
+        "GetLocalRotation()",
+        "SetLocalRotation(x, y, z)",
+        "GetScriptByPath(scriptPath)",
+        "GetScript(scriptMappingId)",
+        "GetScripts()",
+        "AddKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListener(eventType, callback)",
+        "RemoveKeyEventListeners(eventType)",
+        "RemoveAllKeyEventListeners()",
+        "AddNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListener(eventType, callback)",
+        "RemoveNavigationEventListeners(eventType)",
+        "RemoveAllNavigationEventListeners()",
+        "SetControllerNavigation(navigationDir, navigationMode, navigationTarget)",
+        "GetControllerNavigation(navigationDir)"
+      ],
+      "ownFields": [
+        "referencedPrefabIndex"
+      ],
+      "ownMethods": [],
+      "fieldCount": 26,
+      "methodCount": 36,
+      "events": [
+        {
+          "event": "key",
+          "enum": "Enum.KeyEventType",
+          "register": "AddKeyEventListener(eventType, callback) -> nil",
+          "note": "回调返回 boolean；返回 true=已处理，同容器其他按键不再响应"
+        },
+        {
+          "event": "navigation",
+          "enum": "Enum.ControllerNavigationEventType",
+          "register": "AddNavigationEventListener(eventType, callback)",
+          "note": "需存在已聚焦控件；canControllerFocus=true 才可被摇杆选中"
+        }
+      ],
+      "notes": [
+        "官方控件详情 mhucb6reudwm。",
+        "子节点通过 GetChild/FindChild 查询。"
+      ],
+      "tweenableFields": []
+    }
+  ],
+  "serverControls": [
+    {
+      "id": "server-prefab-1",
+      "className": null,
+      "name": "交互按钮",
+      "kind": "prefab",
+      "doc": "mhwkfsitckrw",
+      "summary": "点击/外接设备输入可触发交互；选择类型为“交互事件”时向节点图发送【界面控件组触发时】事件",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "交互类型"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-2",
+      "className": null,
+      "name": "道具展示",
+      "kind": "prefab",
+      "doc": "mhjja1ipq9ck",
+      "summary": "展示道具/装备；选择“玩家当前装备”或“模板道具”时交互后发送【界面控件组触发时】事件",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "展示设置"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-3",
+      "className": null,
+      "name": "文本框",
+      "kind": "prefab",
+      "doc": "mhnltrr3g966",
+      "summary": "显示预先编辑的文本内容；内容含自定义变量时实时更新",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "文本内容（含自定义变量）"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-4",
+      "className": null,
+      "name": "弹窗",
+      "kind": "prefab",
+      "doc": "mhen7r0djxkg",
+      "summary": "逻辑触发出现的信息/提示/选项/交互界面",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-5",
+      "className": null,
+      "name": "进度条",
+      "kind": "prefab",
+      "doc": "mhwpzpixrad0",
+      "summary": "实时展示需求变量在默认配置范围中的占比",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "进度条功能升级"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-6",
+      "className": null,
+      "name": "计时器",
+      "kind": "prefab",
+      "doc": "mhnrdor7uyra",
+      "summary": "显示时间进度：倒计时/正计时",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "倒计时/正计时"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-7",
+      "className": null,
+      "name": "计分板",
+      "kind": "prefab",
+      "doc": "mhesro0hyn5k",
+      "summary": "显示玩家自定义变量并可据此排名",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "计分板类型"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-8",
+      "className": null,
+      "name": "卡牌选择器",
+      "kind": "prefab",
+      "doc": "mh2teu0bmfbc",
+      "summary": "决策交互面板：决策时间、决策项表现、交互方式；支持已选数量/可重置次数/时间显示",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "可见性",
+        "变换",
+        "决策面板（页面设置/显示已选择数量/显示可重置次数/时间显示/其他设置）"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-9",
+      "className": null,
+      "name": "界面动效",
+      "kind": "prefab",
+      "doc": "mh2iyk9fa4gy",
+      "summary": "在界面布局中显示已配置动效资源；节点图唤起",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "动效设置",
+        "预览设置"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-10",
+      "className": null,
+      "name": "全屏界面动效",
+      "kind": "prefab",
+      "doc": "mhbn4i09l5ns",
+      "summary": "覆盖界面的已配置动效；节点图唤起",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "全屏界面动效设置（与界面动效的区别）"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-11",
+      "className": null,
+      "name": "图片",
+      "kind": "prefab",
+      "doc": "mh2oih9jou22",
+      "summary": "显示图片：静态引用/道具/装备/技能/单位状态/阵营/货币/元件等来源",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "图片类型",
+        "填充颜色",
+        "引用素材资产"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-12",
+      "className": null,
+      "name": "自定义按钮",
+      "kind": "prefab",
+      "doc": "mhtpwgitsigc",
+      "summary": "特殊交互按钮：可配图标与显示文本，交互逻辑同交互按钮",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "基础",
+        "样式",
+        "功能"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-13",
+      "className": null,
+      "name": "自定义开关",
+      "kind": "prefab",
+      "doc": "mhkrafr3w6um",
+      "summary": "点击或映射自定义变量切换开/关，并触发不同逻辑；发送【界面控件组触发时】事件",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "基础",
+        "样式",
+        "功能"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-14",
+      "className": null,
+      "name": "悬浮交互页",
+      "kind": "prefab",
+      "doc": "mh2u2e9o3jn6",
+      "summary": "高级页签/单选项视窗/按键开关的复杂关联界面；展开/关闭页签或单选项视窗可触发服务器节点图事件",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "基础",
+        "样式",
+        "功能",
+        "交互页关闭按钮（基础/样式/功能）",
+        "页签",
+        "单选项视窗"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-15",
+      "className": null,
+      "name": "特殊数字",
+      "kind": "prefab",
+      "doc": "mhkwucr8awfq",
+      "summary": "表现与技能相关的诸多数据",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "特殊数字设置",
+        "注意事项"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-16",
+      "className": null,
+      "name": "图文输入框",
+      "kind": "prefab",
+      "doc": "mh496c08hooo",
+      "summary": "图片与文本混排；图片按文本实际长度动态适配",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "文本框设置",
+        "图片设置"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-17",
+      "className": null,
+      "name": "状态显示区",
+      "kind": "prefab",
+      "doc": "mh4ve00q4j14",
+      "summary": "监听实体单位状态并按自定义样式展示；仅供信息展示不可交互；加入/移出无动画",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "状态项样式",
+        "功能设置",
+        "监听实体对象",
+        "关联单位状态",
+        "单位状态中添加控件推送"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-18",
+      "className": null,
+      "name": "消息队列",
+      "kind": "prefab",
+      "doc": "mhs1f7ibtc6c",
+      "summary": "节点图实时推送指定样式消息（得分/资源/流程）；仅供展示不可交互；加入/移出带动画",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "消息项样式",
+        "功能设置",
+        "消息队列更新方式"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-prefab-19",
+      "className": null,
+      "name": "自定义小地图",
+      "kind": "prefab",
+      "doc": "mhls9miyjwjg",
+      "summary": "上传自定义地图图片、映射场景、按玩家切换小地图；显示小地图标识组件",
+      "fields": [
+        "索引",
+        "设备（键鼠/移动触屏/主机手柄/移动手柄）",
+        "位置",
+        "大小（部分控件支持）",
+        "缩放比例",
+        "旋转（镜像/对称/Z 轴）",
+        "锚点设置",
+        "中心",
+        "层级（越大越靠上）",
+        "初始可见性"
+      ],
+      "configSections": [
+        "上传自定义图片",
+        "映射自定义图片与关卡场景",
+        "地图显示配置",
+        "自定义小地图切换"
+      ],
+      "usage": "预制界面控件：可直接配置进界面布局，也可编辑为界面控件组模板由节点图管理；交互型控件交互后向玩家节点图发送【界面控件组触发时】事件",
+      "placement": {
+        "allowed": [
+          "layout",
+          "library",
+          "template-group",
+          "floating-page-container(部分)"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "索引为控件模板唯一标识，节点图以此引用。",
+        "交互事件只有触发按钮的玩家节点图可以收到。"
+      ]
+    },
+    {
+      "id": "server-client-container",
+      "className": null,
+      "name": "客户端控件容器",
+      "kind": "container",
+      "doc": "mhlz2lrly3dq",
+      "summary": "用于使客户端控件在关卡运行时正常显示的服务器控件；界面布局中不存在客户端控件容器时，所有客户端控件和挂载脚本都无法运行和显示。",
+      "fields": [
+        "索引",
+        "初始可见",
+        "画布设置（前往编辑客户端控件）"
+      ],
+      "configSections": [
+        "画布设置",
+        "容器详情（添加/编辑客户端控件）"
+      ],
+      "usage": "在界面控件组管理-界面布局中【添加界面控件】→客户端控件容器；选中后画布设置-前往编辑，在容器详情中添加客户端控件与挂载脚本",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": []
+      },
+      "surface": "server",
+      "notes": [
+        "客户端控件容器本身是服务器控件（受节点图控制）。",
+        "容器隐藏或关闭时其内客户端控件无法正常显示；容器隐藏/销毁时客户端控件销毁。"
+      ]
+    }
+  ],
+  "intrinsicControls": [
+    {
+      "id": "server-intrinsic-1",
+      "className": null,
+      "name": "小地图",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "位于界面布局左上角；显示带小地图标识的实体（自定义小地图另见预制控件）",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-2",
+      "className": null,
+      "name": "技能区",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "关卡运行时释放角色技能的按键区",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-3",
+      "className": null,
+      "name": "队伍信息",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "显示共同运行关卡的玩家角色信息",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-4",
+      "className": null,
+      "name": "角色生命值条",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "显示当前角色生命值的控件",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-5",
+      "className": null,
+      "name": "摇杆",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "移动端用于操控角色移动的控件",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-6",
+      "className": null,
+      "name": "造物生命值条",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "显示造物名称和血量的控件",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-7",
+      "className": null,
+      "name": "退出按钮",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "关卡运行时中断/退出关卡的按键",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-8",
+      "className": null,
+      "name": "选项卡",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "与选项卡组件关联，满足组件配置时显示对应信息",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-9",
+      "className": null,
+      "name": "聊天按钮",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "关卡运行时展开聊天窗口的按键",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-10",
+      "className": null,
+      "name": "网络状态",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "实时显示当前网络情况的界面控件",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-11",
+      "className": null,
+      "name": "挣扎按钮",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "角色陷入挣扎状态时表示当前状态的界面控件",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-12",
+      "className": null,
+      "name": "语音聊天按钮",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "语音聊天功能设置的界面控件",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    },
+    {
+      "id": "server-intrinsic-13",
+      "className": null,
+      "name": "语音聊天提示队列",
+      "kind": "intrinsic",
+      "doc": "mhnapxrumtzy",
+      "summary": "实时显示当前哪些玩家在语音的界面控件",
+      "fields": [
+        "索引",
+        "初始可见"
+      ],
+      "configSections": [],
+      "usage": "固有界面控件：界面布局默认包含的流程/功能控件，不支持移除/移动/调尺寸，仅少量编辑；由节点图修改表现状态",
+      "placement": {
+        "allowed": [
+          "layout"
+        ],
+        "forbidden": [
+          "removed",
+          "resized",
+          "moved"
+        ]
+      },
+      "surface": "server",
+      "notes": [
+        "索引与初始可见可配置；仅支持少量编辑与可见性调整。"
+      ]
+    }
+  ],
+  "serverCountClaim": {
+    "brief": 20,
+    "officialOverview": 15,
+    "officialDetailed": 19,
+    "intrinsic": 13,
+    "container": 1,
+    "writtenTarget": 20,
+    "explanation": "“20 种界面控件”是社区/任务书口径；官方 UI 教程总览章列 15 项预制控件，逐控件详解章为 19 项（+图文输入框/状态显示区/消息队列/自定义小地图），差 1 项的候选是悬浮交互页内的“页签/单选项视窗”是否单列。本文件按官方 19 项 + 13 项固有 + 1 项客户端控件容器（服务器控件）完整登记，并在 distinction 中标注 19/20 口径差异，不擅自补齐。",
+    "docs": [
+      "mhnapxrumtzy",
+      "mhewyi0fjfvs"
+    ]
+  },
+  "docIndex": {
+    "mhtakr07vej4": {
+      "title": "客户端控件API文档",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhtakr07vej4",
+      "scope": "client"
+    },
+    "mhbgxf0nynww": {
+      "title": "客户端控件和客户端脚本",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhbgxf0nynww",
+      "scope": "client"
+    },
+    "mh29wpicgvh0": {
+      "title": "千星奇域教程入口",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh29wpicgvh0",
+      "scope": "guide"
+    },
+    "mh47p30a87qo": {
+      "title": "3.21客户端脚本——制作点击收集玩法",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/course/detail/mh47p30a87qo",
+      "scope": "client"
+    },
+    "mhlz2lrly3dq": {
+      "title": "客户端控件容器",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhlz2lrly3dq",
+      "scope": "client"
+    },
+    "mh3qqq9xc102": {
+      "title": "容器节点控件",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh3qqq9xc102",
+      "scope": "client"
+    },
+    "mhnltrr3g966": {
+      "title": "mhnltrr3g966",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhnltrr3g966",
+      "scope": "guide"
+    },
+    "mhv38jig94kk": {
+      "title": "文本视窗控件",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhv38jig94kk",
+      "scope": "client"
+    },
+    "mh2oih9jou22": {
+      "title": "mh2oih9jou22",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2oih9jou22",
+      "scope": "guide"
+    },
+    "mhdbkf04v6y8": {
+      "title": "预设按钮控件",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhdbkf04v6y8",
+      "scope": "client"
+    },
+    "mhd4fxr5v6la": {
+      "title": "光标检测区域控件",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhd4fxr5v6la",
+      "scope": "client"
+    },
+    "mhfkrr0i7gds": {
+      "title": "网格视窗控件",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhfkrr0i7gds",
+      "scope": "client"
+    },
+    "mh265urgupye": {
+      "title": "按键提示控件",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh265urgupye",
+      "scope": "client"
+    },
+    "mh2iyk9fa4gy": {
+      "title": "mh2iyk9fa4gy",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2iyk9fa4gy",
+      "scope": "guide"
+    },
+    "mhbn4i09l5ns": {
+      "title": "mhbn4i09l5ns",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhbn4i09l5ns",
+      "scope": "guide"
+    },
+    "mhucb6reudwm": {
+      "title": "模板引用控件",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhucb6reudwm",
+      "scope": "client"
+    },
+    "mhnapxrumtzy": {
+      "title": "界面控件",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhnapxrumtzy",
+      "scope": "guide"
+    },
+    "mhewyi0fjfvs": {
+      "title": "界面控件组管理",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhewyi0fjfvs",
+      "scope": "guide"
+    },
+    "mhwkfsitckrw": {
+      "title": "mhwkfsitckrw",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhwkfsitckrw",
+      "scope": "guide"
+    },
+    "mhjja1ipq9ck": {
+      "title": "mhjja1ipq9ck",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhjja1ipq9ck",
+      "scope": "guide"
+    },
+    "mhen7r0djxkg": {
+      "title": "mhen7r0djxkg",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhen7r0djxkg",
+      "scope": "guide"
+    },
+    "mhwpzpixrad0": {
+      "title": "mhwpzpixrad0",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhwpzpixrad0",
+      "scope": "guide"
+    },
+    "mhnrdor7uyra": {
+      "title": "mhnrdor7uyra",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhnrdor7uyra",
+      "scope": "guide"
+    },
+    "mhesro0hyn5k": {
+      "title": "mhesro0hyn5k",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhesro0hyn5k",
+      "scope": "guide"
+    },
+    "mh2teu0bmfbc": {
+      "title": "mh2teu0bmfbc",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2teu0bmfbc",
+      "scope": "guide"
+    },
+    "mhtpwgitsigc": {
+      "title": "mhtpwgitsigc",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhtpwgitsigc",
+      "scope": "guide"
+    },
+    "mhkrafr3w6um": {
+      "title": "mhkrafr3w6um",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhkrafr3w6um",
+      "scope": "guide"
+    },
+    "mh2u2e9o3jn6": {
+      "title": "mh2u2e9o3jn6",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh2u2e9o3jn6",
+      "scope": "guide"
+    },
+    "mhkwucr8awfq": {
+      "title": "mhkwucr8awfq",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhkwucr8awfq",
+      "scope": "guide"
+    },
+    "mh496c08hooo": {
+      "title": "mh496c08hooo",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh496c08hooo",
+      "scope": "guide"
+    },
+    "mh4ve00q4j14": {
+      "title": "mh4ve00q4j14",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mh4ve00q4j14",
+      "scope": "guide"
+    },
+    "mhs1f7ibtc6c": {
+      "title": "mhs1f7ibtc6c",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhs1f7ibtc6c",
+      "scope": "guide"
+    },
+    "mhls9miyjwjg": {
+      "title": "mhls9miyjwjg",
+      "url": "https://act.mihoyo.com/ys/ugc/tutorial/detail/mhls9miyjwjg",
+      "scope": "guide"
+    }
+  },
+  "servingNote": "serverControls.fields 为官方文档登记的通用/小节配置项；服务器控件由节点图控制，其 API 属服务端节点面（见 Q2 节点知识库）。"
+}

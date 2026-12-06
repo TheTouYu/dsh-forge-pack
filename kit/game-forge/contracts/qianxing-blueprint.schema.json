@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://game-forge.local/qianxing-blueprint.schema.json",
-  "title": "GameForge → 千星奇域适配蓝图 (qianxing blueprint) v0.1",
+  "title": "GameForge → 千星奇域适配蓝图 (qianxing blueprint) v0.3",
   "description": "适配编译的唯一事实来源。由 adapt/ 从游戏与 spec 生成，由 generate/ 消费产出 .gia/Lua/数据表/手册。数值与能力引用必须存在于 qianxing/knowledge/。",
   "type": "object",
   "additionalProperties": true,
@@ -527,6 +527,275 @@
       "type": "array",
       "items": {
         "type": "string"
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "装配层 v0.2：场景里有什么（地图/地形/元件/实体/装饰物）；v0.3 增真实实体 id（挂载需要）",
+      "properties": {
+        "levelEntityId": {
+          "type": "integer",
+          "description": "关卡实体真实 GUID；缺省 1094713345（宿主默认值）"
+        },
+        "playerTemplateId": {
+          "type": "integer",
+          "description": "玩家模板 def GUID；缺省 1086324737（足球实测）"
+        },
+        "playerEntityIds": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "地图里已存在的玩家实体槽 id（多玩家 UI 图逐槽补挂；模板 def 覆盖运行时实例）"
+        },
+        "map": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "mode": {
+              "enum": [
+                "create",
+                "reuse"
+              ]
+            },
+            "name": {
+              "type": "string"
+            },
+            "mapId": {
+              "type": "integer"
+            }
+          }
+        },
+        "terrain": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "prefabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "entities": {
+          "type": "array",
+          "description": "场景实体；entityId 是宿主分配的真实 GUID，entityRef 是蓝图内引用名",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "entityId": {
+                "type": "integer"
+              },
+              "prefabRef": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "aux": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "装配层 v0.2：逻辑可用的资源（变量/信号/成就/阵营/技能/单位状态/计时器/结构体）",
+      "properties": {
+        "levelVariables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "customVariables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "params": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "achievements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "factions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "skillConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "unitStatus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "timers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "structs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "wiring": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "装配层 v0.2：节点图/UI/脚本挂到哪",
+      "properties": {
+        "graphMounts": {
+          "type": "array",
+          "description": "v0.3：节点图挂载（注入≠生效；服务端实体图必须落到 kind=entity）",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "graphRef",
+              "host"
+            ],
+            "properties": {
+              "graphRef": {
+                "type": "string",
+                "description": "nodeGraphs[].id 的引用名"
+              },
+              "host": {
+                "type": "object",
+                "additionalProperties": true,
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "entity",
+                      "player",
+                      "level",
+                      "def",
+                      "skill",
+                      "unitStatus"
+                    ]
+                  },
+                  "role": {
+                    "enum": [
+                      "level",
+                      "player",
+                      "entity",
+                      "skill"
+                    ]
+                  },
+                  "layer": {
+                    "enum": [
+                      "entity",
+                      "def"
+                    ]
+                  },
+                  "entityRef": {
+                    "type": "string"
+                  },
+                  "entityId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "acknowledgeNonExecuting": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "uiMounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "scriptMounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "scripts": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "装配层 v0.2：Lua 脚本注册表与控件索引绑定（indexId=null 表示必须回填）",
+      "properties": {
+        "registry": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "indexBindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
       }
     },
     "host": {
@@ -1095,12 +1364,61 @@
             "client"
           ]
         },
+        "graphId": {
+          "type": "integer",
+          "description": "宿主分配的真实节点图 GID（与 g.server({id}) 一致）；缺省按 host.inject.nodeGraphId + index"
+        },
+        "numericId": {
+          "type": "integer",
+          "description": "graphId 的别名（兼容宿主工程生成器的既有字段名）"
+        },
+        "executionChannel": {
+          "enum": [
+            "entity-mount",
+            "skill-config",
+            "unit-status",
+            "inlined"
+          ],
+          "description": "执行通道；客户端图默认 skill-config，不得实体挂载"
+        },
+        "acknowledgeNonExecuting": {
+          "type": "boolean",
+          "description": "显式承认 layer=def 不执行（仅运行时模板可用）"
+        },
         "host": {
           "type": "object",
           "additionalProperties": true,
+          "description": "挂载宿主；v0.3 增 kind/role/layer/entityId 与真实 GUID 解析",
           "properties": {
+            "kind": {
+              "enum": [
+                "entity",
+                "player",
+                "level",
+                "def",
+                "skill",
+                "unitStatus"
+              ]
+            },
+            "role": {
+              "enum": [
+                "level",
+                "player",
+                "entity",
+                "skill"
+              ]
+            },
+            "layer": {
+              "enum": [
+                "entity",
+                "def"
+              ]
+            },
             "entityRef": {
               "type": "string"
+            },
+            "entityId": {
+              "type": "integer"
             },
             "unitStateRef": {
               "type": "string"

@@ -1,0 +1,305 @@
+#!/usr/bin/env node
+// qianxing/lua/build.mjs — M4.1 Lua 运行时打包器（队友 D，写域内）。
+//
+// 输入：qianxing/lua/{diag,boot,bind,ui,tween,input,signal,audio}.lua（8 个模块）。
+// 输出：
+//   --mode bundle（默认）单文件 IIFE，内部工厂表 + 伪 require，导出 QAX 表；
+//   --mode inline  扁平内联源（函数工厂 + 直接实例化），同样导出 QAX。
+// 默认 stdout；--out <path> 落盘。绝不默认写 qax.lua（Lead 所有）。
+//
+// 模块未全部就绪时构建失败并列出缺失文件；--check 只报告 missing/ok，仍 exit 1。
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const LUA_DIR = path.dirname(fileURLToPath(import.meta.url));
+const ENTRY_FILE = "qax.lua";
+
+export const MODULES = [
+  { name: "diag", file: "diag.lua" },
+  { name: "boot", file: "boot.lua" },
+  { name: "bind", file: "bind.lua" },
+  { name: "ui", file: "ui.lua" },
+  { name: "tween", file: "tween.lua" },
+  { name: "input", file: "input.lua" },
+  { name: "signal", file: "signal.lua" },
+  { name: "audio", file: "audio.lua" },
+];
+
+function usage() {
+  return [
+    "用法: node qianxing/lua/build.mjs [选项]",
+    "",
+    "  --check               只检查 8 个模块文件；missing/empty 时 exit 1",
+    "  --mode bundle|inline  产物形态（默认 bundle）",
+    "  --out <path>          写入文件；缺省输出到 stdout",
+    "  --force               允许 --out 覆盖 qax.lua（Lead 所有，默认拒绝）",
+    "  -h, --help            显示本帮助",
+    "",
+    "bundle：单 chunk，IIFE 内建工厂/伪 require，返回 QAX 表（可独立登记为一份脚本）。",
+    "inline：模块函数与入口实例化平铺，无 require 调用，适合内联进已有脚本。",
+    "入口 qax.lua 仅作 require 形态参考，不参与打包。",
+  ].join("\n");
+}
+
+function parseArgs(argv) {
+  const options = { mode: "bundle", out: null, check: false, force: false, help: false };
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    if (arg === "--check") {
+      options.check = true;
+    } else if (arg === "--mode") {
+      const value = argv[index + 1];
+      if (value === undefined) throw new Error("--mode 需要一个值：bundle 或 inline");
+      if (value !== "bundle" && value !== "inline") {
+        throw new Error("--mode 只支持 bundle 或 inline，收到 " + value);
+      }
+      options.mode = value;
+      index += 1;
+    } else if (arg.startsWith("--mode=")) {
+      const value = arg.slice("--mode=".length);
+      if (value !== "bundle" && value !== "inline") {
+        throw new Error("--mode 只支持 bundle 或 inline，收到 " + value);
+      }
+      options.mode = value;
+    } else if (arg === "--inline") {
+      options.mode = "inline";
+    } else if (arg === "--bundle") {
+      options.mode = "bundle";
+    } else if (arg === "--out") {
+      const value = argv[index + 1];
+      if (value === undefined || value === "") throw new Error("--out 需要一个路径");
+      options.out = value;
+      index += 1;
+    } else if (arg.startsWith("--out=")) {
+      const value = arg.slice("--out=".length);
+      if (value === "") throw new Error("--out 需要一个路径");
+      options.out = value;
+    } else if (arg === "--force") {
+      options.force = true;
+    } else if (arg === "-h" || arg === "--help") {
+      options.help = true;
+    } else {
+      throw new Error("未知参数 " + arg);
+    }
+  }
+  return options;
+}
+
+export function loadModules() {
+  return MODULES.map((module) => {
+    const filePath = path.join(LUA_DIR, module.file);
+    if (!fs.existsSync(filePath)) {
+      return { ...module, filePath, exists: false, source: null, bytes: 0 };
+    }
+    const raw = fs.readFileSync(filePath, "utf8");
+    return {
+      ...module,
+      filePath,
+      exists: true,
+      source: raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n"),
+      bytes: Buffer.byteLength(raw, "utf8"),
+    };
+  });
+}
+
+function statusOf(module) {
+  if (!module.exists) return "missing";
+  if (module.bytes === 0) return "empty";
+  return "ok";
+}
+
+function printCheck(modules) {
+  console.log("[qax] build check — " + LUA_DIR);
+  for (const module of modules) {
+    const status = statusOf(module);
+    const detail = status === "ok" ? module.bytes + " B" : "-";
+    console.log(
+      "  " +
+        status.padEnd(8) +
+        module.file.padEnd(12) +
+        detail,
+    );
+  }
+  const entryPath = path.join(LUA_DIR, ENTRY_FILE);
+  const entry = fs.existsSync(entryPath) ? "present (not bundled)" : "missing (optional)";
+  console.log("  entry   " + ENTRY_FILE.padEnd(12) + entry);
+  const counts = {
+    ok: modules.filter((module) => statusOf(module) === "ok").length,
+    empty: modules.filter((module) => statusOf(module) === "empty").length,
+    missing: modules.filter((module) => statusOf(module) === "missing").length,
+  };
+  const ready = counts.ok === modules.length;
+  console.log(
+    "[qax] summary modules=" +
+      modules.length +
+      " ok=" +
+      counts.ok +
+      " empty=" +
+      counts.empty +
+      " missing=" +
+      counts.missing +
+      " -> " +
+      (ready ? "READY" : "NOT READY"),
+  );
+  return ready;
+}
+
+function normalizeSource(source) {
+  return String(source).replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trimEnd();
+}
+
+function header(modules, mode) {
+  return [
+    "-- qax runtime " + mode + " — generated by qianxing/lua/build.mjs; do not edit.",
+    "-- Runtime: Lua 5.3（千星客户端沙箱；io.* / coroutine.* / string.dump 不可用）。",
+    "-- Modules: " + modules.map((module) => module.file).join(", "),
+    "-- Entry mirrors qianxing/lua/qax.lua; deps are injected, modules never require each other.",
+    "-- Official API anchors: mhtakr07vej4 (client control API) / mhbgxf0nynww (tutorial).",
+  ];
+}
+
+function entryLines(load, withReturn = true) {
+  const lines = [
+    "local diag = " + load("diag") + ".new()",
+    "local QAX = { diag = diag }",
+    "QAX.boot = " + load("boot") + ".new({ diag = diag })",
+    "QAX.bind = " + load("bind") + ".new({ diag = diag, script = script })",
+    "QAX.ui = " + load("ui") + ".new({ diag = diag })",
+    "QAX.tween = " + load("tween") + ".new({ diag = diag })",
+    "QAX.input = " + load("input") + ".new({ diag = diag })",
+    "QAX.signal = " + load("signal") + ".new({ diag = diag, script = script })",
+    "QAX.audio = " + load("audio") + ".new({ diag = diag, clock = os.clock })",
+  ];
+  if (withReturn) lines.push("return QAX");
+  return lines;
+}
+
+export function renderBundle(modules) {
+  const lines = header(modules, "bundle");
+  lines.push("", "local QAX = (function()", "  local factories = {}", "  local cache = {}", "");
+  lines.push("  local function load_module(name)");
+  lines.push("    local cached = cache[name]");
+  lines.push("    if cached ~= nil then return cached end");
+  lines.push("    local factory = factories[name]");
+  lines.push("    if factory == nil then");
+  lines.push('      error("qax bundle: unknown module " .. tostring(name), 2)');
+  lines.push("    end");
+  lines.push("    local module = factory()");
+  lines.push("    cache[name] = module");
+  lines.push("    return module");
+  lines.push("  end");
+
+  for (const module of modules) {
+    lines.push("");
+    lines.push('  factories["' + module.name + '"] = function()');
+    lines.push(normalizeSource(module.source));
+    lines.push("  end");
+  }
+
+  lines.push("");
+  for (const line of entryLines((name) => 'load_module("' + name + '")')) {
+    lines.push("  " + line);
+  }
+  lines.push("end)()", "", "return QAX");
+  return lines.join("\n") + "\n";
+}
+
+export function renderInline(modules, options = {}) {
+  const withReturn = options.withReturn !== false;
+  const lines = header(modules, "inline");
+  lines.push("");
+  for (const module of modules) {
+    lines.push("local function qax_module_" + module.name + "()");
+    lines.push(normalizeSource(module.source));
+    lines.push("end", "");
+  }
+  for (const line of entryLines((name) => "qax_module_" + name + "()", withReturn)) {
+    lines.push(line);
+  }
+  return lines.join("\n") + "\n";
+}
+
+// 生成器用：8 个模块全部就绪时返回 inline 源；缺失时抛出可读错误（不产出半截运行时）。
+export function inlineRuntime(options = {}) {
+  const modules = loadModules();
+  const unavailable = modules.filter((module) => statusOf(module) !== "ok");
+  if (unavailable.length > 0) {
+    throw new Error(
+      "qax inline runtime 不完整：" +
+        unavailable.map((module) => module.file + "(" + statusOf(module) + ")").join(", ") +
+        "；先跑 node qianxing/lua/build.mjs --check",
+    );
+  }
+  return renderInline(modules, { withReturn: options.withReturn !== false });
+}
+
+function main() {
+  let options;
+  try {
+    options = parseArgs(process.argv.slice(2));
+  } catch (error) {
+    console.error("[qax] build: " + error.message);
+    console.error(usage());
+    process.exitCode = 2;
+    return;
+  }
+
+  if (options.help) {
+    console.log(usage());
+    return;
+  }
+
+  const modules = loadModules();
+  if (options.check) {
+    const ready = printCheck(modules);
+    process.exitCode = ready ? 0 : 1;
+    return;
+  }
+
+  const unavailable = modules.filter((module) => statusOf(module) !== "ok");
+  if (unavailable.length > 0) {
+    console.error(
+      "[qax] build aborted: " +
+        unavailable.map((module) => module.file + "(" + statusOf(module) + ")").join(", ") +
+        "；模块未全部就绪，不产出半截 bundle。先跑 --check。",
+    );
+    process.exitCode = 1;
+    return;
+  }
+
+  const source =
+    options.mode === "inline" ? renderInline(modules) : renderBundle(modules);
+
+  if (options.out) {
+    const outPath = path.resolve(process.cwd(), options.out);
+    if (outPath === path.join(LUA_DIR, ENTRY_FILE) && !options.force) {
+      console.error(
+        "[qax] build: 拒绝覆盖 " +
+          ENTRY_FILE +
+          "（Lead 所有）。如确需请显式 --force；默认产物走 stdout 或另选 --out。",
+      );
+      process.exitCode = 1;
+      return;
+    }
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, source, "utf8");
+    console.log(
+      "[qax] wrote " +
+        outPath +
+        " (mode=" +
+        options.mode +
+        ", bytes=" +
+        Buffer.byteLength(source, "utf8") +
+        ")",
+    );
+    return;
+  }
+
+  process.stdout.write(source);
+}
+
+const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : "";
+if (invokedPath === fileURLToPath(import.meta.url)) {
+  main();
+}

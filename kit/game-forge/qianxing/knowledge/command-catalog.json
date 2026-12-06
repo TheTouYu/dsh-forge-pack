@@ -1,0 +1,3534 @@
+{
+  "schemaVersion": 1,
+  "kind": "qianxing-command-catalog",
+  "generatedBy": "game-forge/qianxing（子代理 catalog；23 条 assets 命令能力目录 + 17 条未接入命令批次）",
+  "generatedAt": "2026-12-04",
+  "hostCommit": "4b2e262d",
+  "hostRoot": "E:/h/genshin-ts",
+  "purpose": "千星宿主 23 条 assets:* 命令的静态能力目录：读写面、子命令/flag 归属、只读/写入 argv 模板、回读断言、接入状态与三批接入清单。plan/apply 的后续扩展按本文件排期；不是宿主源码替身，行号/语法以 hostCommit=4b2e262d 的 src/cli/*.ts 为准。",
+  "readOnlyLaw": "读写面按调用判定：不带 --write/--output 的调用不写地图。唯一显式例外：assets:creations export-template 用 --out 直接写模板 JSON（已计入该命令 writeFlags）。所有命令均支持不写盘调用，但 assets:prefabs / assets:aux 没有 list/read 子命令，其不写盘调用只是候选预览。",
+  "commands": [
+    {
+      "name": "assets:signals",
+      "sourceLine": 2343,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "inspect",
+          "mode": "read",
+          "note": "只读；宿主只有文本输出，无 --format json"
+        },
+        {
+          "name": "register",
+          "mode": "write"
+        },
+        {
+          "name": "update",
+          "mode": "write"
+        },
+        {
+          "name": "repair",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "inspect",
+            "register",
+            "update",
+            "repair"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "inspect",
+            "register",
+            "update",
+            "repair"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "register",
+            "update",
+            "repair"
+          ],
+          "note": "候选输出，与 --write 互斥"
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "register",
+            "update",
+            "repair"
+          ]
+        },
+        {
+          "name": "--template-gil",
+          "value": "<file>",
+          "subcommands": [
+            "register",
+            "repair"
+          ]
+        },
+        {
+          "name": "--template-signal",
+          "value": "<name>",
+          "subcommands": [
+            "register",
+            "repair"
+          ]
+        },
+        {
+          "name": "--target-signal",
+          "value": "<name>",
+          "subcommands": [
+            "update",
+            "repair"
+          ]
+        },
+        {
+          "name": "--name",
+          "value": "<name>",
+          "subcommands": [
+            "register",
+            "update",
+            "repair"
+          ]
+        },
+        {
+          "name": "--param",
+          "value": "<name:type>",
+          "subcommands": [
+            "register",
+            "update",
+            "repair"
+          ],
+          "note": "可重复，≤12 个；faction/faction_list 不可用"
+        },
+        {
+          "name": "--send-id",
+          "value": "<id>",
+          "subcommands": [
+            "register",
+            "repair"
+          ]
+        },
+        {
+          "name": "--monitor-id",
+          "value": "<id>",
+          "subcommands": [
+            "register",
+            "repair"
+          ]
+        },
+        {
+          "name": "--server-id",
+          "value": "<id>",
+          "subcommands": [
+            "register",
+            "repair"
+          ]
+        },
+        {
+          "name": "--client-script-id",
+          "value": "<id>",
+          "subcommands": [
+            "register",
+            "repair"
+          ]
+        },
+        {
+          "name": "--signal-version",
+          "value": "<n>",
+          "subcommands": [
+            "register",
+            "update",
+            "repair"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:signals inspect --gil {gil}",
+      "writeInvocation": "gsts assets:signals register --gil {gil} --name <信号名> --param value:int --write",
+      "readback": {
+        "command": "gsts assets:signals inspect --gil {gil}",
+        "assert": "输出含 signals=<N>，且目标信号行 `<name> send=<id> monitor=<id> server=<id> clientScript=<id> params=[<name:type> ...]` 与注册参数逐项一致"
+      },
+      "connected": true,
+      "connectedSince": "M2",
+      "batch": "none",
+      "priority": "P0",
+      "notes": "已接入 plan 的 resources 阶段（register + inspect 文本回读）。register 会一并写四条内置复合定义；缺 clientScript 条会「信号有问题」拒载，回读必须看到 clientScript=<id>。 usage 虽声明 --config，但 assets_signals.ts 的 parseArgs 不消费它；--map-id 定位请用命令前的全局 -c。",
+      "m8": {
+        "status": "connected",
+        "planStep": null,
+        "l1": null,
+        "evidence": null
+      }
+    },
+    {
+      "name": "assets:level-variables",
+      "sourceLine": 2055,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        },
+        {
+          "name": "create",
+          "mode": "write"
+        },
+        {
+          "name": "update",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--entity",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "create",
+            "update"
+          ],
+          "note": "缺省 1094713345（关卡实体）"
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "create",
+            "update"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "create",
+            "update"
+          ],
+          "note": "需全局 -c/--config（命令前）"
+        },
+        {
+          "name": "--name",
+          "value": "<name>",
+          "subcommands": [
+            "create",
+            "update"
+          ]
+        },
+        {
+          "name": "--new-name",
+          "value": "<name>",
+          "subcommands": [
+            "update"
+          ]
+        },
+        {
+          "name": "--type",
+          "value": "<type>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--value",
+          "value": "<v>",
+          "subcommands": [
+            "create",
+            "update"
+          ],
+          "note": "标量/vec3/列表/字典语法"
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "update"
+          ],
+          "note": "与 --write 互斥"
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create",
+            "update"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "list",
+            "create",
+            "update"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:level-variables list --gil {gil} --format json",
+      "writeInvocation": "gsts assets:level-variables create --gil {gil} --name wave --type int --value 0 --entity 1094713345 --write",
+      "readback": {
+        "command": "gsts assets:level-variables list --gil {gil} --format json",
+        "assert": "JSON `variables[]` 中存在 name/type/value 与写入一致的条目；1850 当前 variables=[]"
+      },
+      "connected": true,
+      "connectedSince": "M2",
+      "batch": "none",
+      "priority": "P0",
+      "notes": "已接入 plan 的 resources 阶段。关卡变量挂在 root5 关卡实体的 f7[11]。11；类型名从宿主 TYPE_CODES 白名单取。",
+      "m8": {
+        "status": "connected",
+        "planStep": null,
+        "l1": null,
+        "evidence": null
+      }
+    },
+    {
+      "name": "assets:ui",
+      "sourceLine": 1986,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        },
+        {
+          "name": "anchor save",
+          "mode": "write"
+        },
+        {
+          "name": "anchor list",
+          "mode": "read"
+        },
+        {
+          "name": "diff",
+          "mode": "read"
+        },
+        {
+          "name": "clone",
+          "mode": "write"
+        },
+        {
+          "name": "create",
+          "mode": "write"
+        },
+        {
+          "name": "update",
+          "mode": "write"
+        },
+        {
+          "name": "delete",
+          "mode": "write"
+        },
+        {
+          "name": "container discover",
+          "mode": "read"
+        },
+        {
+          "name": "container instantiate",
+          "mode": "write"
+        },
+        {
+          "name": "container save-template",
+          "mode": "write"
+        },
+        {
+          "name": "template list",
+          "mode": "read"
+        },
+        {
+          "name": "template clone",
+          "mode": "write"
+        },
+        {
+          "name": "template create",
+          "mode": "write"
+        },
+        {
+          "name": "variables list",
+          "mode": "read"
+        },
+        {
+          "name": "states",
+          "mode": "read"
+        },
+        {
+          "name": "floating-page/tab/state/material/rich-image/queue 高级面",
+          "mode": "write",
+          "note": "默认 dry-run；写回须 --write --yes"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "anchor",
+            "diff",
+            "clone",
+            "create",
+            "update",
+            "delete",
+            "container",
+            "template",
+            "variables",
+            "states"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "clone",
+            "update",
+            "delete",
+            "container instantiate",
+            "container save-template",
+            "template clone",
+            "template create"
+          ],
+          "note": "候选输出"
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create",
+            "update",
+            "delete",
+            "clone",
+            "container instantiate",
+            "container save-template",
+            "template clone",
+            "template create"
+          ]
+        },
+        {
+          "name": "--yes",
+          "value": null,
+          "subcommands": [
+            "container instantiate",
+            "container save-template"
+          ],
+          "note": "容器子树写回必须与 --write 同时出现"
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "list",
+            "anchor",
+            "diff",
+            "container discover",
+            "container instantiate",
+            "container save-template",
+            "template list",
+            "variables list",
+            "states"
+          ]
+        },
+        {
+          "name": "--tree",
+          "value": null,
+          "subcommands": [
+            "list"
+          ]
+        },
+        {
+          "name": "--flat",
+          "value": null,
+          "subcommands": [
+            "list"
+          ],
+          "note": "JSON 顶层为 flat[]，用于断言 newId/childId"
+        },
+        {
+          "name": "--kind",
+          "value": "<kind>",
+          "subcommands": [
+            "list"
+          ]
+        },
+        {
+          "name": "--path",
+          "value": "<path>",
+          "subcommands": [
+            "list"
+          ]
+        },
+        {
+          "name": "--label",
+          "value": "<名>",
+          "subcommands": [
+            "anchor save"
+          ]
+        },
+        {
+          "name": "--anchor",
+          "value": "<label|file>",
+          "subcommands": [
+            "diff"
+          ]
+        },
+        {
+          "name": "--donor-gil",
+          "value": "<file>",
+          "subcommands": [
+            "clone"
+          ]
+        },
+        {
+          "name": "--id",
+          "value": "<id>",
+          "subcommands": [
+            "create",
+            "clone",
+            "container instantiate",
+            "container save-template",
+            "template clone",
+            "template create"
+          ]
+        },
+        {
+          "name": "--type",
+          "value": "<kind>",
+          "subcommands": [
+            "create"
+          ],
+          "note": "textbox/interactive-button/custom-button/image/floating-page/tab/client-* 等"
+        },
+        {
+          "name": "--on",
+          "value": "<surface>",
+          "subcommands": [
+            "create"
+          ],
+          "note": "layout:<id|名> / container:<容器节点ID> / 悬浮页:<页ID>:<容器ID>"
+        },
+        {
+          "name": "--name",
+          "value": "<名>",
+          "subcommands": [
+            "create",
+            "clone",
+            "update",
+            "container save-template",
+            "template clone",
+            "template create"
+          ]
+        },
+        {
+          "name": "--position",
+          "value": "<x,y>",
+          "subcommands": [
+            "create",
+            "update",
+            "template create"
+          ]
+        },
+        {
+          "name": "--size",
+          "value": "<w,h>",
+          "subcommands": [
+            "create",
+            "update",
+            "template create"
+          ]
+        },
+        {
+          "name": "--text",
+          "value": "<text>",
+          "subcommands": [
+            "update"
+          ],
+          "note": "create 侧 fail-closed"
+        },
+        {
+          "name": "--content",
+          "value": "<text>",
+          "subcommands": [
+            "update"
+          ]
+        },
+        {
+          "name": "--color",
+          "value": "<#RRGGBB>",
+          "subcommands": [
+            "update"
+          ]
+        },
+        {
+          "name": "--font-size",
+          "value": "<n>",
+          "subcommands": [
+            "update"
+          ],
+          "note": "仅 textbox/input-box/message-queue"
+        },
+        {
+          "name": "--align",
+          "value": "<align>",
+          "subcommands": [
+            "update"
+          ],
+          "note": "同上限制"
+        },
+        {
+          "name": "--asset",
+          "value": "<素材索引ID>",
+          "subcommands": [
+            "create",
+            "update",
+            "template create"
+          ]
+        },
+        {
+          "name": "--layout",
+          "value": "<id>",
+          "subcommands": [
+            "create",
+            "container instantiate"
+          ]
+        },
+        {
+          "name": "--instance",
+          "value": "<id|名>",
+          "subcommands": [
+            "container save-template"
+          ]
+        },
+        {
+          "name": "--container",
+          "value": "<id|名|all>",
+          "subcommands": [
+            "container discover",
+            "container instantiate"
+          ]
+        },
+        {
+          "name": "--baseline",
+          "value": "<before.gil>",
+          "subcommands": [
+            "container discover",
+            "container instantiate"
+          ]
+        },
+        {
+          "name": "--force",
+          "value": null,
+          "subcommands": [
+            "container instantiate"
+          ]
+        },
+        {
+          "name": "--top-level",
+          "value": null,
+          "subcommands": [
+            "template clone"
+          ]
+        },
+        {
+          "name": "--page",
+          "value": "<页ID>",
+          "subcommands": [
+            "variables list",
+            "floating-page variable add"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:ui list --gil {gil} --flat --format json",
+      "writeInvocation": "gsts assets:ui create --gil {gil} --type client-container --on layout:<layoutId> --name <容器名> --format json --write --yes",
+      "readback": {
+        "command": "gsts assets:ui list --gil {gil} --flat --format json",
+        "assert": "JSON `flat[]` 中找到 create 返回的容器 childId 与控件 newId（flat[].id）；1850 当前 flat=21 个节点"
+      },
+      "connected": true,
+      "connectedSince": "M3",
+      "batch": "none",
+      "priority": "P0",
+      "notes": "已接入 plan 的 ui 阶段。容器 create 返回 childId、单控件返回 newId，必须回填后再做 --on container:<childId>；容器子树写回必须 --write --yes。属性写回仍为部分覆盖（client-* 结构化字段无 CLI 参数）。",
+      "m8": {
+        "status": "connected",
+        "planStep": null,
+        "l1": null,
+        "evidence": null
+      }
+    },
+    {
+      "name": "assets:scripts",
+      "sourceLine": 2009,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        },
+        {
+          "name": "register",
+          "mode": "write"
+        },
+        {
+          "name": "update",
+          "mode": "write"
+        },
+        {
+          "name": "mounts",
+          "mode": "read"
+        },
+        {
+          "name": "mount",
+          "mode": "write"
+        },
+        {
+          "name": "unmount",
+          "mode": "write"
+        },
+        {
+          "name": "variables list",
+          "mode": "read"
+        },
+        {
+          "name": "variables set",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "register",
+            "update",
+            "mounts",
+            "mount",
+            "unmount",
+            "variables"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "register",
+            "update",
+            "mounts",
+            "mount",
+            "unmount",
+            "variables"
+          ]
+        },
+        {
+          "name": "--name",
+          "value": "<name>",
+          "subcommands": [
+            "register",
+            "update",
+            "variables set"
+          ],
+          "note": "register 必填"
+        },
+        {
+          "name": "--path",
+          "value": "<lua路径>",
+          "subcommands": [
+            "register"
+          ],
+          "note": "自动补 default_import_file/ 前缀"
+        },
+        {
+          "name": "--source",
+          "value": "<code>",
+          "subcommands": [
+            "register",
+            "update"
+          ]
+        },
+        {
+          "name": "--source-file",
+          "value": "<file>",
+          "subcommands": [
+            "register",
+            "update"
+          ]
+        },
+        {
+          "name": "--guid",
+          "value": "<id>",
+          "subcommands": [
+            "register",
+            "update",
+            "variables set"
+          ]
+        },
+        {
+          "name": "--host",
+          "value": "<guid>",
+          "subcommands": [
+            "mount",
+            "unmount"
+          ]
+        },
+        {
+          "name": "--script",
+          "value": "<guid>",
+          "subcommands": [
+            "mount",
+            "unmount"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "register",
+            "update",
+            "mount",
+            "unmount",
+            "variables set"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "register",
+            "update",
+            "mount",
+            "unmount",
+            "variables set"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "list",
+            "register",
+            "update"
+          ]
+        },
+        {
+          "name": "--var",
+          "value": "<name>=<idx>",
+          "subcommands": [
+            "register",
+            "variables set"
+          ],
+          "note": "可重复"
+        },
+        {
+          "name": "--clear",
+          "value": null,
+          "subcommands": [
+            "variables set"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:scripts list --gil {gil} --format json",
+      "writeInvocation": "gsts assets:scripts register --gil {gil} --name <脚本名> --path default_import_file/<脚本名>.lua --source-file {outDir}/<脚本名>.lua --format json --write",
+      "readback": {
+        "command": "gsts assets:scripts list --gil {gil} --format json",
+        "assert": "JSON `entries[]` 含新脚本 guid/name，external 字节数与源文件一致；挂载用 mounts --format json 断言 host/script 配对"
+      },
+      "connected": true,
+      "connectedSince": "M3",
+      "batch": "none",
+      "priority": "P0",
+      "notes": "已接入 plan 的 scripts 阶段。mount 的 --host 是 root9 控件 guid（ui list flat[].id 同源）；--script 必须先在 f50 登记。",
+      "m8": {
+        "status": "connected",
+        "planStep": null,
+        "l1": null,
+        "evidence": null
+      }
+    },
+    {
+      "name": "assets:mounts",
+      "sourceLine": 2214,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "attach",
+          "mode": "write"
+        },
+        {
+          "name": "detach",
+          "mode": "write"
+        },
+        {
+          "name": "list",
+          "mode": "read"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--graph",
+          "value": "<graph-id>",
+          "subcommands": [
+            "attach",
+            "detach",
+            "list"
+          ],
+          "note": "list 无 target 时也可按图反查"
+        },
+        {
+          "name": "--def",
+          "value": null,
+          "subcommands": [
+            "attach",
+            "detach",
+            "list"
+          ],
+          "note": "模板层，不执行"
+        },
+        {
+          "name": "--entity",
+          "value": null,
+          "subcommands": [
+            "attach",
+            "detach",
+            "list"
+          ],
+          "note": "场景实体层（默认，执行层）"
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "attach",
+            "detach",
+            "list"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "attach",
+            "detach",
+            "list"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "attach",
+            "detach"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "attach",
+            "detach"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:mounts list --gil {gil}",
+      "writeInvocation": "gsts assets:mounts attach <targetId> --graph <graphId> --entity --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:mounts list --gil {gil}",
+        "assert": "输出含 `target=<targetId> kind=entity graphs=<graphId>`；且 `== graphs not mounted anywhere ==` 段不含该图 id；def 行命中只算 partial"
+      },
+      "connected": true,
+      "connectedSince": "M4.5（mount 阶段）",
+      "batch": "none",
+      "priority": "P0",
+      "notes": "已接入 plan 的 mount 阶段。只认 kind=entity；def-only 挂载不会出现在 not-mounted 段，不能用「不在未挂载段」证明会执行。文档里程碑表记 M4.5，部分交接文档称 M5。",
+      "m8": {
+        "status": "connected",
+        "planStep": null,
+        "l1": null,
+        "evidence": null
+      }
+    },
+    {
+      "name": "assets:node-graphs",
+      "sourceLine": 2234,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "create",
+          "mode": "write"
+        },
+        {
+          "name": "read",
+          "mode": "read"
+        },
+        {
+          "name": "patch",
+          "mode": "write"
+        },
+        {
+          "name": "layout",
+          "mode": "write"
+        },
+        {
+          "name": "validate",
+          "mode": "read"
+        },
+        {
+          "name": "def-clean",
+          "mode": "write"
+        },
+        {
+          "name": "delete",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "read",
+            "patch",
+            "layout",
+            "validate",
+            "def-clean",
+            "delete"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "create",
+            "read",
+            "patch",
+            "layout",
+            "validate",
+            "def-clean",
+            "delete"
+          ]
+        },
+        {
+          "name": "--name",
+          "value": "<string>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--graph-id",
+          "value": "<id>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--type",
+          "value": "<id|中文名>",
+          "subcommands": [
+            "create"
+          ],
+          "note": "20000-20010"
+        },
+        {
+          "name": "--graph",
+          "value": "<id|name>",
+          "subcommands": [
+            "read",
+            "patch"
+          ]
+        },
+        {
+          "name": "--src-gil",
+          "value": "<file>",
+          "subcommands": [
+            "patch"
+          ]
+        },
+        {
+          "name": "--node",
+          "value": "<n>",
+          "subcommands": [
+            "read"
+          ]
+        },
+        {
+          "name": "--composite",
+          "value": "<id|name>",
+          "subcommands": [
+            "read"
+          ]
+        },
+        {
+          "name": "--category",
+          "value": "<name>",
+          "subcommands": [
+            "read"
+          ]
+        },
+        {
+          "name": "--json",
+          "value": null,
+          "subcommands": [
+            "read"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "patch",
+            "def-clean"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create",
+            "patch",
+            "layout",
+            "def-clean",
+            "delete"
+          ]
+        },
+        {
+          "name": "--dry-run",
+          "value": null,
+          "subcommands": [
+            "def-clean",
+            "delete"
+          ]
+        },
+        {
+          "name": "--all-unused",
+          "value": null,
+          "subcommands": [
+            "def-clean"
+          ]
+        },
+        {
+          "name": "--include-system",
+          "value": null,
+          "subcommands": [
+            "def-clean"
+          ]
+        },
+        {
+          "name": "--force",
+          "value": null,
+          "subcommands": [
+            "def-clean"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:node-graphs read --gil {gil} --json",
+      "writeInvocation": "gsts assets:node-graphs create --gil {gil} --type 20000 --graph-id <graphId> --name <图名> --write",
+      "readback": {
+        "command": "gsts assets:node-graphs read --gil {gil} --json",
+        "assert": "JSON `graphs[]` 含目标 id/name 且 `nodeCount>0`；复合节点定义在 composites[] 中可查"
+      },
+      "connected": true,
+      "connectedSince": "M2",
+      "batch": "none",
+      "priority": "P0",
+      "notes": "已接入 plan 的 compile/inject 回读（read --json）。patch/def-clean 默认预览，--write 才落盘；read 用 --json 而不是 --format。 注册项虽声明 --config，但 parseArgs 不消费；--map-id 定位用命令前的全局 -c。",
+      "m8": {
+        "status": "connected",
+        "planStep": null,
+        "l1": null,
+        "evidence": null
+      }
+    },
+    {
+      "name": "assets:entities",
+      "sourceLine": 1944,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "export",
+          "mode": "read",
+          "note": "默认子命令；裸命令即只读导出"
+        },
+        {
+          "name": "import",
+          "mode": "write"
+        },
+        {
+          "name": "patch",
+          "mode": "write"
+        },
+        {
+          "name": "apply-candidate",
+          "mode": "write"
+        },
+        {
+          "name": "delete",
+          "mode": "write",
+          "note": "源码支持但 usage 顶部未列"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--entities",
+          "value": "<file>",
+          "subcommands": [
+            "import"
+          ]
+        },
+        {
+          "name": "--definitions-gil",
+          "value": "<file>",
+          "subcommands": [
+            "import"
+          ]
+        },
+        {
+          "name": "--candidate",
+          "value": "<file>",
+          "subcommands": [
+            "apply-candidate"
+          ]
+        },
+        {
+          "name": "--expect-source-hash",
+          "value": "<sha256>",
+          "subcommands": [
+            "apply-candidate",
+            "import"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "export",
+            "import",
+            "patch",
+            "apply-candidate",
+            "delete"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "export",
+            "import",
+            "patch",
+            "apply-candidate",
+            "delete"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "export",
+            "import",
+            "patch",
+            "apply-candidate",
+            "delete"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "import",
+            "patch",
+            "apply-candidate",
+            "delete"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "import",
+            "patch",
+            "apply-candidate",
+            "delete"
+          ]
+        },
+        {
+          "name": "--color",
+          "value": "<#RRGGBB>",
+          "subcommands": [
+            "patch"
+          ]
+        },
+        {
+          "name": "--position",
+          "value": "<x,y,z>",
+          "subcommands": [
+            "patch"
+          ]
+        },
+        {
+          "name": "--rotation",
+          "value": "<x,y,z>",
+          "subcommands": [
+            "patch"
+          ]
+        },
+        {
+          "name": "--scale",
+          "value": "<x,y,z>",
+          "subcommands": [
+            "patch"
+          ]
+        },
+        {
+          "name": "--attach-aux",
+          "value": "<aux-id>",
+          "subcommands": [
+            "patch"
+          ]
+        },
+        {
+          "name": "--detach-aux",
+          "value": "<aux-id>",
+          "subcommands": [
+            "patch"
+          ]
+        },
+        {
+          "name": "--aux",
+          "value": "<aux-id>",
+          "subcommands": [
+            "patch"
+          ]
+        },
+        {
+          "name": "--remove-component",
+          "value": "<typeCode>",
+          "subcommands": [
+            "patch"
+          ],
+          "note": "可重复"
+        },
+        {
+          "name": "--tab-options",
+          "value": "<标签a,标签b>",
+          "subcommands": [
+            "patch"
+          ]
+        },
+        {
+          "name": "--remove-aux",
+          "value": "<aux-id>",
+          "subcommands": [
+            "delete"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:entities export --gil {gil} --format json",
+      "writeInvocation": "gsts assets:entities import --entities {outDir}/entities.json --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:entities export --gil {gil} --format json",
+        "assert": "JSON `entities[]` 含写入的 id/definitionId/name/position；1850 当前 entities=11、字段含 auxIds/components/resourceId/rotation/scale"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "world",
+      "priority": "P0",
+      "notes": "裸 `assets:entities` 默认 export，且对 --entities/--write fail-closed（防止误判已写入）；写操作必须显式写 import/apply-candidate。patch 是记录级局部替换，apply-candidate 需要 --expect-source-hash 防源变更。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "world.entities",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:prefabs",
+      "sourceLine": 2077,
+      "side": "write",
+      "subcommands": [
+        {
+          "name": "create",
+          "mode": "write"
+        },
+        {
+          "name": "convert",
+          "mode": "write"
+        },
+        {
+          "name": "update",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--base",
+          "value": "<officialResourceId>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--id",
+          "value": "<newId>",
+          "subcommands": [
+            "create",
+            "convert",
+            "update"
+          ],
+          "note": "create 需 ≥1077936129"
+        },
+        {
+          "name": "--name",
+          "value": "<name>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--static",
+          "value": null,
+          "subcommands": [
+            "create",
+            "convert"
+          ],
+          "note": "create 造 root8 type400 静态实例；convert 目标为静态"
+        },
+        {
+          "name": "--dynamic",
+          "value": null,
+          "subcommands": [
+            "convert"
+          ]
+        },
+        {
+          "name": "--position",
+          "value": "<x,y,z>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--force",
+          "value": null,
+          "subcommands": [
+            "update"
+          ],
+          "note": "覆盖实体组件槽（丢弃逐实体编辑）"
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "convert",
+            "update"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "convert",
+            "update"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create",
+            "convert",
+            "update"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "create",
+            "convert",
+            "update"
+          ]
+        }
+      ],
+      "readOnly": false,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": null,
+      "writeInvocation": "gsts assets:prefabs create --base 10009002 --id <newId> --name <元件名> --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:resources list --gil {gil} --format json",
+        "assert": "JSON `prefabs[]` 存在 id=<newId> 且 kind=\"custom-definition\"、resourceId=<--base>；静态形态 static=true"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "world",
+      "priority": "P0",
+      "notes": "与任务简报的差异：不只有 create，源码还有 convert（--static/--dynamic）与 update（--force）；但没有 list/read，读回必须借 assets:resources。不带 --write/--output 只打印候选，不落盘。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "world.prefab.<id>",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:terrain",
+      "sourceLine": 1963,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "set-range",
+          "mode": "write"
+        },
+        {
+          "name": "list",
+          "mode": "read"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--col-min",
+          "value": "<n>",
+          "subcommands": [
+            "set-range"
+          ]
+        },
+        {
+          "name": "--col-max",
+          "value": "<n>",
+          "subcommands": [
+            "set-range"
+          ]
+        },
+        {
+          "name": "--row-min",
+          "value": "<n>",
+          "subcommands": [
+            "set-range"
+          ]
+        },
+        {
+          "name": "--row-max",
+          "value": "<n>",
+          "subcommands": [
+            "set-range"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "set-range"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "set-range"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "list",
+            "set-range"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "set-range"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "set-range"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:terrain list --gil {gil} --format json",
+      "writeInvocation": "gsts assets:terrain set-range --gil {gil} --col-min 100 --col-max 119 --row-min 100 --row-max 119 --write",
+      "readback": {
+        "command": "gsts assets:terrain list --gil {gil} --format json",
+        "assert": "JSON `tiles` 长度 = (colMax-colMin+1)*(rowMax-rowMin+1)，且含 [rowMin,colMin]；1850 当前 count=400"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "world",
+      "priority": "P0",
+      "notes": "与简报的差异：源码 readTerrainTiles 返回 [row, col]（f1=(row<<16)|col），不是 [col,row]；text 输出按 col 分组。set-range 是整表替换，范围外 tile 会被删除。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "world.terrain",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:static-assemblies",
+      "sourceLine": 1901,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "preview",
+          "mode": "write",
+          "note": "默认子命令（不写 --write 时只预览）"
+        },
+        {
+          "name": "inspect",
+          "mode": "read"
+        },
+        {
+          "name": "plan",
+          "mode": "read",
+          "note": "必须 --asset-config"
+        },
+        {
+          "name": "export",
+          "mode": "read",
+          "note": "必须 --gil 或 --map-id"
+        },
+        {
+          "name": "tab-options",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--asset-config",
+          "value": "<file>",
+          "subcommands": [
+            "preview",
+            "plan",
+            "export",
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--config",
+          "value": "<file>",
+          "subcommands": [
+            "preview",
+            "plan",
+            "export",
+            "tab-options"
+          ],
+          "note": "已废弃别名"
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "preview",
+            "inspect",
+            "plan",
+            "export",
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "preview",
+            "inspect",
+            "plan",
+            "export",
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "preview",
+            "inspect",
+            "plan",
+            "export",
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "preview",
+            "inspect",
+            "plan",
+            "export",
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--assembly",
+          "value": "<index>",
+          "subcommands": [
+            "preview"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "preview",
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--name",
+          "value": "<expected-name>",
+          "subcommands": [
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--options",
+          "value": "<opt1,opt2>",
+          "subcommands": [
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--region-name",
+          "value": "<name>",
+          "subcommands": [
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--region-type",
+          "value": "box|sphere",
+          "subcommands": [
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--region-size",
+          "value": "<x,y,z>",
+          "subcommands": [
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--region-radius",
+          "value": "<n>",
+          "subcommands": [
+            "tab-options"
+          ]
+        },
+        {
+          "name": "--region-center",
+          "value": "<x,y,z>",
+          "subcommands": [
+            "tab-options"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:static-assemblies inspect --gil {gil} --format json",
+      "writeInvocation": "gsts assets:static-assemblies --asset-config {outDir}/static-assemblies.config.ts --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:static-assemblies inspect --gil {gil} --format json",
+        "assert": "JSON 中 definitions/instances 含装配新增的 prefabId；templateCandidates[].closureStatus=complete；源 sha 在只读前后不变"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "world",
+      "priority": "P0",
+      "notes": "inspect/plan/export 拒绝 --write（源码显式报错）；默认 preview 读 gsts.config.ts，--asset-config 才是新写法，--config 只是 deprecated 别名。tab-options 需 instance-id + --name + --options。",
+      "m8": {
+        "status": "conditional",
+        "planStep": "world.staticAssemblies",
+        "l1": null,
+        "requires": "world.staticAssemblies[0].assetConfig",
+        "evidence": null
+      }
+    },
+    {
+      "name": "assets:achievements",
+      "sourceLine": 2139,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        },
+        {
+          "name": "apply",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--spec",
+          "value": "<file>",
+          "subcommands": [
+            "apply"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "apply"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "apply"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "apply"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "apply"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "list",
+            "apply"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:achievements list --gil {gil}",
+      "writeInvocation": "gsts assets:achievements apply --spec {outDir}/achievements.json --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:achievements list --gil {gil}",
+        "assert": "输出含 `成就容器 root25：普通成就 N 条 + 极致成就 1 条` 与逐条 `#<id> <名称> ...`；N 与 spec.normal 数量一致"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "resources",
+      "priority": "P1",
+      "notes": "list --format json 在宿主 4b2e262d 实测崩溃：prettyStableJson 拒绝 undefined（exit 1，[error] canonical JSON does not support undefined）；回读只用文本。apply 只重建 root25.f3 成就组，计分组/排行榜保留。1850 实测 普通 1 + 极致 1（合计 2 条）。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "resources.achievements",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:factions",
+      "sourceLine": 2118,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        },
+        {
+          "name": "get",
+          "mode": "read"
+        },
+        {
+          "name": "set",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--target",
+          "value": "<recordId>",
+          "subcommands": [
+            "get",
+            "set"
+          ]
+        },
+        {
+          "name": "--faction",
+          "value": "<0|id|名>",
+          "subcommands": [
+            "set"
+          ]
+        },
+        {
+          "name": "--layer",
+          "value": "entity|instance",
+          "subcommands": [
+            "get",
+            "set"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "get",
+            "set"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "get",
+            "set"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "set"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "set"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "list",
+            "get",
+            "set"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:factions list --gil {gil}",
+      "writeInvocation": "gsts assets:factions set --target <recordId> --faction <id|名> --layer entity --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:factions get --target <recordId> --layer entity --gil {gil}",
+        "assert": "输出含 `record=<id> layer=entity ... faction=<目标值>`；list 文本含 `阵营表（root11）：N 个` 与 `带阵营槽的记录：M 条`"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "resources",
+      "priority": "P1",
+      "notes": "阵营表在 root11；0=默认（写空 message）。元件定义 root4 不保存阵营，set 只能 entity（root5）或 instance（root8）；系统实体（如关卡实体）没有阵营槽。1850 实测 3 个阵营、10 条带槽记录。list/get/set 都支持 --format json；json 模式下文本日志走 stderr、JSON 走 stdout——只看 stderr 会误判为「忽略 --format」。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "resources.faction.<target>",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:structs",
+      "sourceLine": 2323,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        },
+        {
+          "name": "inspect",
+          "mode": "read"
+        },
+        {
+          "name": "create",
+          "mode": "write"
+        },
+        {
+          "name": "update",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--name",
+          "value": "<名>",
+          "subcommands": [
+            "inspect",
+            "create",
+            "update"
+          ]
+        },
+        {
+          "name": "--member",
+          "value": "<名>:<类型>[=<引用>]",
+          "subcommands": [
+            "create"
+          ],
+          "note": "可重复"
+        },
+        {
+          "name": "--archived",
+          "value": null,
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--add-member",
+          "value": "<名>:<类型>",
+          "subcommands": [
+            "update"
+          ],
+          "note": "可重复"
+        },
+        {
+          "name": "--remove-member",
+          "value": "<名>",
+          "subcommands": [
+            "update"
+          ],
+          "note": "可重复"
+        },
+        {
+          "name": "--rename-member",
+          "value": "<旧>=<新>",
+          "subcommands": [
+            "update"
+          ]
+        },
+        {
+          "name": "--set-default",
+          "value": "<成员>=<值>",
+          "subcommands": [
+            "update"
+          ]
+        },
+        {
+          "name": "--set-type",
+          "value": "<成员>=<类型>",
+          "subcommands": [
+            "update"
+          ]
+        },
+        {
+          "name": "--rename-struct",
+          "value": "<新名>",
+          "subcommands": [
+            "update"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "inspect",
+            "create",
+            "update"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "inspect",
+            "create",
+            "update"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "update"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create",
+            "update"
+          ]
+        },
+        {
+          "name": "--json",
+          "value": null,
+          "subcommands": [
+            "list",
+            "inspect"
+          ],
+          "note": "没有 --format；JSON 走 --json"
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:structs list --gil {gil} --json",
+      "writeInvocation": "gsts assets:structs create --name <结构体名> --member hp:int --member pos:vec3 --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:structs inspect --name <结构体名> --gil {gil} --json",
+        "assert": "JSON 含结构体 id/name/members[]，成员名/类型与 --member 一致；list 的 count 增加 1；1850 当前 count=0"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "resources",
+      "priority": "P1",
+      "notes": "没有 --format，只有 --json。create/update 在不带 --output/--write 时只打印计划（「尚未写盘」文案仍在，但 --write 分支已实现并做写后回读）。建结构体会向地图物化 9 条节点族记录，update 改成员会重写该结构体的全部物化节点族。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "resources.struct.<name>",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:global-timers",
+      "sourceLine": 2305,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        },
+        {
+          "name": "create",
+          "mode": "write"
+        },
+        {
+          "name": "attach",
+          "mode": "write"
+        },
+        {
+          "name": "set-duration",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--name",
+          "value": "<名>",
+          "subcommands": [
+            "create",
+            "attach",
+            "set-duration"
+          ]
+        },
+        {
+          "name": "--duration",
+          "value": "<float>",
+          "subcommands": [
+            "create",
+            "set-duration"
+          ]
+        },
+        {
+          "name": "--countdown",
+          "value": null,
+          "subcommands": [
+            "create"
+          ],
+          "note": "f3=1；倒计时/负计时"
+        },
+        {
+          "name": "--positive",
+          "value": null,
+          "subcommands": [
+            "create"
+          ],
+          "note": "f3 missing；正计时"
+        },
+        {
+          "name": "--entity",
+          "value": "<场景实体ID>",
+          "subcommands": [
+            "attach"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "create",
+            "attach",
+            "set-duration"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "create",
+            "attach",
+            "set-duration"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "attach",
+            "set-duration"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create",
+            "attach",
+            "set-duration"
+          ]
+        },
+        {
+          "name": "--json",
+          "value": null,
+          "subcommands": [
+            "list"
+          ],
+          "note": "没有 --format"
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:global-timers list --gil {gil} --json",
+      "writeInvocation": "gsts assets:global-timers create --name <计时器名> --duration 30 --countdown --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:global-timers list --gil {gil} --json",
+        "assert": "JSON `timers[]` 含 name/duration/type；attach 后另用 entities export 断言目标实体 components[] 出现 type=16（f26.f1=计时器名）；1850 当前 timers=[]"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "resources",
+      "priority": "P1",
+      "notes": "root12 计时器定义 + root5 实体组件 type16。positive=f3 missing，countdown=f3=1；set-duration 是倒计时节拍周期的运行时真值。list 只有 --json，没有 --format。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "resources.timer.<name>",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:custom-variables",
+      "sourceLine": 2359,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "--list",
+          "mode": "read",
+          "note": "需 --entity"
+        },
+        {
+          "name": "--vars",
+          "mode": "write",
+          "note": "需 --entity"
+        },
+        {
+          "name": "--delete",
+          "mode": "write",
+          "note": "需 --entity"
+        },
+        {
+          "name": "配置模式",
+          "mode": "write",
+          "note": "读 gsts.config.ts 的 assets.customVariables；--operation 选条"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--config",
+          "value": "<file>",
+          "subcommands": [
+            "--list",
+            "--vars",
+            "--delete",
+            "配置模式"
+          ],
+          "note": "默认 cwd/gsts.config.ts；必须放在命令之后（源码 argv.slice(3) 不吃全局 -c）"
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "--list",
+            "--vars",
+            "--delete",
+            "配置模式"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "--list",
+            "--vars",
+            "--delete",
+            "配置模式"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "--vars",
+            "--delete",
+            "配置模式"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "--vars",
+            "--delete",
+            "配置模式"
+          ]
+        },
+        {
+          "name": "--operation",
+          "value": "<index>",
+          "subcommands": [
+            "配置模式"
+          ]
+        },
+        {
+          "name": "--entity",
+          "value": "<id>",
+          "subcommands": [
+            "--list",
+            "--vars",
+            "--delete"
+          ]
+        },
+        {
+          "name": "--vars",
+          "value": "<a=1;b=[x,y]>",
+          "subcommands": [
+            "--vars"
+          ]
+        },
+        {
+          "name": "--delete",
+          "value": "<a;b>",
+          "subcommands": [
+            "--delete"
+          ]
+        },
+        {
+          "name": "--list",
+          "value": null,
+          "subcommands": [
+            "--list"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "--list",
+            "--vars",
+            "--delete",
+            "配置模式"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:custom-variables --gil {gil} --entity 1094713345 --list --format json",
+      "writeInvocation": "gsts assets:custom-variables --gil {gil} --entity 1094713345 --vars \"wave=1;label=hi\" --write",
+      "readback": {
+        "command": "gsts assets:custom-variables --gil {gil} --entity 1094713345 --list --format json",
+        "assert": "JSON `variables[]` 中 name/type/value 与写入逐项一致；1850 当前 variables=[]"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "resources",
+      "priority": "P0",
+      "notes": "与简报的差异：源码总是先 loadConfig(--config 或默认 cwd/gsts.config.ts)，所以即使 --list 也必须有 config；全局 `-c` 在命令前会被 process.argv.slice(3) 错位（实测打印 usage），正确写法是命令后给 --config。--vars 语法 a=1;b=[x,y];d:dict=k1=[a,b]&k2=3；--entity 必须恰好配 --vars/--list/--delete 之一。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "resources.customVariables.<entity>",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:skill-config",
+      "sourceLine": 2253,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        },
+        {
+          "name": "create",
+          "mode": "write"
+        },
+        {
+          "name": "delete",
+          "mode": "write",
+          "note": "usage 顶部未列，源码支持"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "create",
+            "delete"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "create",
+            "delete"
+          ]
+        },
+        {
+          "name": "--id",
+          "value": "<id>",
+          "subcommands": [
+            "create",
+            "delete"
+          ],
+          "note": "create 必须显式指定"
+        },
+        {
+          "name": "--name",
+          "value": "<string>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--template",
+          "value": "<普通技能|36|自定义技能|6|自定义造物|28>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--skill-type",
+          "value": "瞬发|instant|普通|normal",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--graph-id",
+          "value": "<id[,id...]>",
+          "subcommands": [
+            "create"
+          ],
+          "note": "绑定节点图；瞬发 body f5 多值 / 普通事件轨道限 1 个"
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "delete"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create",
+            "delete"
+          ]
+        },
+        {
+          "name": "--json",
+          "value": null,
+          "subcommands": [
+            "list"
+          ],
+          "note": "没有 --format"
+        },
+        {
+          "name": "--force",
+          "value": null,
+          "subcommands": [
+            "delete"
+          ],
+          "note": "仍被 root5 引用时也删"
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:skill-config list --gil {gil} --json",
+      "writeInvocation": "gsts assets:skill-config create --gil {gil} --id <配置id> --name <技能名> --template 普通技能 --skill-type 瞬发 --graph-id <graphId> --write",
+      "readback": {
+        "command": "gsts assets:skill-config list --gil {gil} --json",
+        "assert": "JSON `skillConfigs[]` 含 id/name/graphIds 与创建参数一致；空图文本为 `(no skill configs found)`，1850 当前 skillConfigs=[]"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "bindings",
+      "priority": "P1",
+      "notes": "技能配置 ID 分配规则未闭合，create 必须显式 --id。--graph-id 是「图→技能配置」的绑定通道（技能图不走 assets:mounts）。usage 声明 --config 但源码 parseArgs 不消费，项目配置要用全局 -c（命令前）。delete 默认拒绝仍被 root5 实体引用的配置，--force 才删。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "bindings.skillConfig.<id>",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:unit-status",
+      "sourceLine": 2271,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        },
+        {
+          "name": "create",
+          "mode": "write"
+        },
+        {
+          "name": "add-effect",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--id",
+          "value": "<id>",
+          "subcommands": [
+            "create",
+            "add-effect"
+          ]
+        },
+        {
+          "name": "--name",
+          "value": "<名>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--effects",
+          "value": "<id,id,...>",
+          "subcommands": [
+            "create",
+            "add-effect"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "create",
+            "add-effect"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "create",
+            "add-effect"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "add-effect"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create",
+            "add-effect"
+          ]
+        },
+        {
+          "name": "--json",
+          "value": null,
+          "subcommands": [
+            "list"
+          ],
+          "note": "没有 --format"
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:unit-status list --gil {gil} --json",
+      "writeInvocation": "gsts assets:unit-status create --id <状态id> --name <状态名> --effects 1,2 --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:unit-status list --gil {gil} --json",
+        "assert": "JSON `unitStatuses[]` 含 id/name/effects[]；空图文本为 `(no unit statuses found)`，1850 当前 unitStatuses=[]"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "bindings",
+      "priority": "P1",
+      "notes": "root15/16 定义 + root6 folder 11 / typeValue 1900。已知 effect 用 donor 字节，未知 effect 退化为最小结构 {1: effectId}，后续需补 donor。list 只有 --json。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "bindings.unitStatus.<id>",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:skill-variables",
+      "sourceLine": 2289,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        },
+        {
+          "name": "create",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--config",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "create"
+          ],
+          "note": "仅与 --map-id 搭配；不替代 --gil"
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list",
+            "create"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list",
+            "create"
+          ]
+        },
+        {
+          "name": "--id",
+          "value": "<id>",
+          "subcommands": [
+            "create"
+          ],
+          "note": "段起点 1207959553"
+        },
+        {
+          "name": "--name",
+          "value": "<name>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--count",
+          "value": "<n>",
+          "subcommands": [
+            "create"
+          ],
+          "note": "一次建 n 个，名字按 <name><序号> 顺延"
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--json",
+          "value": null,
+          "subcommands": [
+            "list"
+          ],
+          "note": "没有 --format"
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:skill-variables list --gil {gil} --json",
+      "writeInvocation": "gsts assets:skill-variables create --gil {gil} --id 1207959553 --name kit_a --write",
+      "readback": {
+        "command": "gsts assets:skill-variables list --gil {gil} --json",
+        "assert": "JSON `skillVariables[]` 含 id/name；文本态为 `skillVariables=<N>`，1850 当前 skillVariables=[]"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "bindings",
+      "priority": "P1",
+      "notes": "root15 type=30；ID 段起点 1207959553。create 必须 --id；--count>1 时名字从 1 起追加序号，一次写回/备份。list 只有 --json。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "bindings.skillVariable.<id>",
+        "l1": "pass",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:resources",
+      "sourceLine": 2175,
+      "side": "read",
+      "subcommands": [
+        {
+          "name": "list",
+          "mode": "read"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "list"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "list"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "list"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [],
+      "readOnlyInvocation": "gsts assets:resources list --gil {gil} --format json",
+      "writeInvocation": null,
+      "readback": {
+        "command": "gsts assets:resources list --gil {gil} --format json",
+        "assert": "JSON 顶层 {schemaVersion,kind:\"resources-list\",prefabs,entities}；entities[] 含 definitionId/id/name/position，prefabs[] 含 id/name/kind/resourceId；1850 当前 prefabs=2、entities=11"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "inspector",
+      "priority": "P0",
+      "notes": "纯只读：源码没有 --write/--output 分支，也没有子命令以外的写路径。是 prefabs 无读命令时的唯一回读通道；root4/6/8/27 缺章节时 prefabs 解析会 catch，至少仍列 root5 实体。",
+      "m8": {
+        "status": "deferred",
+        "planStep": null,
+        "l1": null,
+        "note": "只读巡检命令：装配链不需要写它；L0 已覆盖",
+        "evidence": null
+      }
+    },
+    {
+      "name": "assets:creations",
+      "sourceLine": 2097,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "create",
+          "mode": "write",
+          "note": "默认子命令"
+        },
+        {
+          "name": "export-template",
+          "mode": "write",
+          "note": "写模板 JSON，--out 直接落盘，不受 --write 控制"
+        },
+        {
+          "name": "inspect",
+          "mode": "read",
+          "note": "必须 --target"
+        },
+        {
+          "name": "skill add",
+          "mode": "write"
+        },
+        {
+          "name": "skill bind",
+          "mode": "write"
+        },
+        {
+          "name": "skill remove",
+          "mode": "write",
+          "note": "源码支持但 usage 未列"
+        },
+        {
+          "name": "decision bind",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--name",
+          "value": "<名>",
+          "subcommands": [
+            "create",
+            "skill add"
+          ]
+        },
+        {
+          "name": "--id",
+          "value": "<defId>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--instance-id",
+          "value": "<id>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--template",
+          "value": "<file>",
+          "subcommands": [
+            "create"
+          ]
+        },
+        {
+          "name": "--base",
+          "value": "<resId>",
+          "subcommands": [
+            "create",
+            "export-template"
+          ]
+        },
+        {
+          "name": "--def",
+          "value": "<id>",
+          "subcommands": [
+            "export-template"
+          ]
+        },
+        {
+          "name": "--out",
+          "value": "<file>",
+          "subcommands": [
+            "export-template"
+          ],
+          "note": "模板输出路径；写盘不依赖 --write"
+        },
+        {
+          "name": "--target",
+          "value": "<id>",
+          "subcommands": [
+            "inspect",
+            "skill add",
+            "skill bind",
+            "skill remove",
+            "decision bind"
+          ]
+        },
+        {
+          "name": "--layer",
+          "value": "def|instance|entity",
+          "subcommands": [
+            "inspect",
+            "skill add",
+            "skill bind",
+            "skill remove",
+            "decision bind"
+          ]
+        },
+        {
+          "name": "--index",
+          "value": "<n>",
+          "subcommands": [
+            "skill bind",
+            "skill remove"
+          ]
+        },
+        {
+          "name": "--skill-config",
+          "value": "<cfgId>",
+          "subcommands": [
+            "skill add",
+            "skill bind"
+          ]
+        },
+        {
+          "name": "--cfg",
+          "value": "<cfgId>",
+          "subcommands": [
+            "skill add",
+            "skill bind"
+          ],
+          "note": "--skill-config 的别名"
+        },
+        {
+          "name": "--graph",
+          "value": "<graphId>",
+          "subcommands": [
+            "decision bind"
+          ]
+        },
+        {
+          "name": "--cd",
+          "value": "<秒>",
+          "subcommands": [
+            "skill add",
+            "skill bind"
+          ]
+        },
+        {
+          "name": "--ignore-public-cd",
+          "value": null,
+          "subcommands": [
+            "skill add",
+            "skill bind"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "export-template",
+            "inspect",
+            "skill add",
+            "skill bind",
+            "skill remove",
+            "decision bind"
+          ]
+        },
+        {
+          "name": "--map-id",
+          "value": "<id>",
+          "subcommands": [
+            "create",
+            "export-template",
+            "inspect",
+            "skill add",
+            "skill bind",
+            "skill remove",
+            "decision bind"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "create",
+            "skill add",
+            "skill bind",
+            "skill remove",
+            "decision bind"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create",
+            "skill add",
+            "skill bind",
+            "skill remove",
+            "decision bind"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "create",
+            "export-template",
+            "inspect",
+            "skill add",
+            "skill bind",
+            "skill remove",
+            "decision bind"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output",
+        "--out"
+      ],
+      "readOnlyInvocation": "gsts assets:creations inspect --target <造物记录id> --gil {gil}",
+      "writeInvocation": "gsts assets:creations create --template {outDir}/creation-30007001.json --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:creations inspect --target <造物记录id> --gil {gil}",
+        "assert": "文本含 `record=<id> layer=... name=... base=... decision=<gid> skills=<N> publicCd=...`；skill/decision 写后逐项对照"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "world",
+      "priority": "P2",
+      "notes": "与简报的差异：还有 skill add/bind/remove 与 decision bind；--out 是 export-template 专用（不是 --output），且 export-template 不带 --write 也会写模板 JSON——这是「不带 --write/--output 即只读」的唯一显式例外，必须按 --out 判定写盘。inspect 必须 --target，缺省按 entity→instance→def 找层。",
+      "m8": {
+        "status": "conditional",
+        "planStep": "world.creations",
+        "l1": null,
+        "requires": "world.creations[].template（编辑器产出的干净造物 JSON）",
+        "evidence": null
+      }
+    },
+    {
+      "name": "assets:aux",
+      "sourceLine": 2194,
+      "side": "write",
+      "subcommands": [
+        {
+          "name": "attach",
+          "mode": "write"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--host",
+          "value": "<entityId|prefabId>",
+          "subcommands": [
+            "attach"
+          ]
+        },
+        {
+          "name": "--resource",
+          "value": "<decoResourceId>",
+          "subcommands": [
+            "attach"
+          ]
+        },
+        {
+          "name": "--name",
+          "value": "<name>",
+          "subcommands": [
+            "attach"
+          ]
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "attach"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "attach"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "attach"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "attach"
+          ]
+        }
+      ],
+      "readOnly": false,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": null,
+      "writeInvocation": "gsts assets:aux attach --host <entityId|prefabId> --resource <decoResourceId> --gil {gil} --write",
+      "readback": {
+        "command": "gsts assets:entities export --gil {gil} --format json",
+        "assert": "目标宿主实体的 `auxIds[]` 含新装饰物记录 id（root27）；无 aux 列表命令，必须借 entities export 回读"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "world",
+      "priority": "P1",
+      "notes": "没有 list/read；attach 会双写宿主与装饰物的引用。host 可为 root5 场景实体 / root4 元件定义 / root8 模型；不带 --write/--output 只打印候选，不落盘。",
+      "m8": {
+        "status": "integrated",
+        "planStep": "world.aux.<host>.<resource>",
+        "l1": "partial",
+        "evidence": "experience/evidence/qianxing-l1-temp-map-20261204.json"
+      }
+    },
+    {
+      "name": "assets:gadgets",
+      "sourceLine": 2163,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "search",
+          "mode": "read",
+          "note": "联网公共 API；只读结果"
+        },
+        {
+          "name": "get",
+          "mode": "read",
+          "note": "联网公共 API"
+        },
+        {
+          "name": "create-entity",
+          "mode": "write",
+          "note": "查 API 后委托 assets:entities import"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--name",
+          "value": "<中文名>",
+          "subcommands": [
+            "search",
+            "create-entity"
+          ],
+          "note": "create-entity 时可覆盖实体名"
+        },
+        {
+          "name": "--id",
+          "value": "<list_id>",
+          "subcommands": [
+            "get",
+            "create-entity"
+          ]
+        },
+        {
+          "name": "--limit",
+          "value": "<n>",
+          "subcommands": [
+            "search"
+          ],
+          "note": "缺省 20"
+        },
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "create-entity"
+          ]
+        },
+        {
+          "name": "--position",
+          "value": "<x,y,z>",
+          "subcommands": [
+            "create-entity"
+          ]
+        },
+        {
+          "name": "--scale",
+          "value": "<x,y,z>",
+          "subcommands": [
+            "create-entity"
+          ]
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "create-entity"
+          ]
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "create-entity"
+          ]
+        },
+        {
+          "name": "--format",
+          "value": "text|json",
+          "subcommands": [
+            "search",
+            "get",
+            "create-entity"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:gadgets search --name <中文名> --limit 20 --format json",
+      "writeInvocation": "gsts assets:gadgets create-entity --id <listId> --gil {gil} --name <名> --position x,y,z --write",
+      "readback": {
+        "command": "gsts assets:entities export --gil {gil} --format json",
+        "assert": "新实体 name/definitionId/resourceId 与 search/get 的 list_id/名称对应；1850 无 create-entity 读数（依赖联网）"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "inspector",
+      "priority": "P2",
+      "notes": "与简报的差异：不只有 search，源码还有 get 与 create-entity（后者查 API 后委托 assets:entities import 落实体）。API 主机 https://ugc.070077.xyz，离线/受限网络不可用；测试与 plan 默认应跳过或显式标 deferred。",
+      "m8": {
+        "status": "deferred",
+        "planStep": null,
+        "l1": null,
+        "note": "联网公共 API，L0/L1 要求离线确定性",
+        "evidence": null
+      }
+    },
+    {
+      "name": "assets:library-inject",
+      "sourceLine": 1926,
+      "side": "readwrite",
+      "subcommands": [
+        {
+          "name": "--list",
+          "mode": "read"
+        },
+        {
+          "name": "注入",
+          "mode": "write",
+          "note": "无位置子命令；--names 过滤"
+        }
+      ],
+      "flags": [
+        {
+          "name": "--gil",
+          "value": "<file>",
+          "subcommands": [
+            "--list",
+            "注入"
+          ]
+        },
+        {
+          "name": "--list",
+          "value": null,
+          "subcommands": [
+            "--list"
+          ]
+        },
+        {
+          "name": "--css",
+          "value": "<dir>",
+          "subcommands": [
+            "注入"
+          ],
+          "note": "缺省 assets/images"
+        },
+        {
+          "name": "--names",
+          "value": "<a,b>",
+          "subcommands": [
+            "注入"
+          ]
+        },
+        {
+          "name": "--group-name",
+          "value": "<s>",
+          "subcommands": [
+            "注入"
+          ],
+          "note": "缺省 图片"
+        },
+        {
+          "name": "--output",
+          "value": "<file>",
+          "subcommands": [
+            "注入"
+          ],
+          "note": "候选 + 独立回读验证"
+        },
+        {
+          "name": "--write",
+          "value": null,
+          "subcommands": [
+            "注入"
+          ]
+        }
+      ],
+      "readOnly": true,
+      "writeFlags": [
+        "--write",
+        "--output"
+      ],
+      "readOnlyInvocation": "gsts assets:library-inject --gil {gil} --list",
+      "writeInvocation": "gsts assets:library-inject --gil {gil} --names <资产a,资产b> --write",
+      "readback": {
+        "command": "gsts assets:library-inject --gil {gil} --list",
+        "assert": "输出含 `source=<gil> 记录=<N>`（注入后 N 增加），且新资产容器/组出现在 [容器] 段；1850 当前 记录=20 / 容器=1（默认布局 14 组）"
+      },
+      "connected": false,
+      "connectedSince": null,
+      "batch": "inspector",
+      "priority": "P2",
+      "notes": "没有 --format；--list 只读，注入前要求 --css 目录存在且含 .css（缺省 assets/images，按文件名排序）。--output 先写候选再做独立回读验证；--write 自动备份 + Temp 同步。",
+      "m8": {
+        "status": "deferred",
+        "planStep": null,
+        "l1": null,
+        "note": "素材库注入（assets/images/*.css）不属 M8 三批；L0 只读已覆盖 --list",
+        "evidence": null
+      }
+    }
+  ],
+  "batches": [
+    {
+      "id": "world",
+      "label": "场景装配",
+      "planStage": "world",
+      "commands": [
+        "assets:entities",
+        "assets:prefabs",
+        "assets:terrain",
+        "assets:static-assemblies",
+        "assets:aux",
+        "assets:creations"
+      ],
+      "targetSteps": [
+        "world.entities",
+        "world.prefab.<id>",
+        "world.terrain",
+        "world.staticAssemblies",
+        "world.aux.<host>.<resource>",
+        "world.creations"
+      ],
+      "readbackAssertions": [
+        "assets:entities --format json：entities[] 含 name/id 且 definitionId 与蓝图一致",
+        "assets:resources list --format json：prefabs[] 含新 id",
+        "assets:terrain list --format json：tiles 含 [rowMin,colMin]/[rowMax,colMax] 且数量 = 宽×高",
+        "assets:entities --format json：实体 auxIds 非空（root4 元件定义层无读命令，只能 partial）"
+      ],
+      "risks": [
+        "aux 只有写路径；挂到 root4 元件定义时宿主无独立读命令，回读只能 partial（attach stdout 回显 auxIds）",
+        "关卡实体 1094713345 与玩家模板 1086324737 都没有 f5 slot 40（实测 aux 报 has no f5 slot 40）",
+        "creations 依赖编辑器产出的模板 JSON；static-assemblies 依赖真实 assets 配置（宿主自带 gsts.config.ts 的 assets 不是对象）"
+      ]
+    },
+    {
+      "id": "resources",
+      "label": "地图资源",
+      "planStage": "resources",
+      "commands": [
+        "assets:achievements",
+        "assets:factions",
+        "assets:structs",
+        "assets:custom-variables",
+        "assets:global-timers"
+      ],
+      "targetSteps": [
+        "resources.achievements",
+        "resources.faction.<target>",
+        "resources.struct.<name>",
+        "resources.customVariables.<entity>",
+        "resources.timer.<name>"
+      ],
+      "readbackAssertions": [
+        "achievements apply 后用 list 文本断言成就名（--format json 实测崩溃）",
+        "factions get --format json：JSON.faction 等于目标值（文本行走 stderr）",
+        "structs list --json：structs[] 含 name",
+        "custom-variables --entity --list --format json：variables[] 含键名",
+        "global-timers list --json：timers[] 含 name"
+      ],
+      "risks": [
+        "factions 关卡实体无阵营槽（系统实体），要选 root5 普通实体",
+        "custom-variables 必须模块级 --config（全局 -c 会掉 usage）",
+        "achievements apply 要求 extreme.name 必填；list --format json 崩溃"
+      ]
+    },
+    {
+      "id": "bindings",
+      "label": "资源-宿主绑定",
+      "planStage": "bindings",
+      "commands": [
+        "assets:skill-config",
+        "assets:unit-status",
+        "assets:skill-variables"
+      ],
+      "targetSteps": [
+        "bindings.skillConfig.<id>",
+        "bindings.unitStatus.<id>",
+        "bindings.skillVariable.<id>"
+      ],
+      "readbackAssertions": [
+        "skill-config list --json：skillConfigs[] 含 id 且绑定 graphIds",
+        "unit-status list --json：unitStatuses[] 含 id",
+        "skill-variables list --json：skillVariables[] 含 id"
+      ],
+      "risks": [
+        "skill-config --id 必须显式（分配规则未闭合）",
+        "技能图执行通道是 skill-config --graph-id，不是 mounts；不要复用 parseMountSurvey",
+        "timers 的实体组件槽 f7 type16 不在 entities 导出白名单，attach 只能 partial 回读"
+      ]
+    },
+    {
+      "id": "inspector",
+      "label": "巡检/外部依赖（不进装配链）",
+      "planStage": null,
+      "commands": [
+        "assets:resources",
+        "assets:gadgets",
+        "assets:library-inject"
+      ],
+      "targetSteps": [],
+      "readbackAssertions": [
+        "assets:resources list 与 assets:library-inject --list 已在 L0 只读冒烟覆盖",
+        "gadgets 联网，L0 显式排除"
+      ],
+      "risks": [
+        "只是巡检命令，不产生写盘；不要为了覆盖率把它们塞进 plan"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 23,
+    "connected": 6,
+    "notConnected": 17,
+    "byBatch": {
+      "world": 6,
+      "resources": 5,
+      "bindings": 3,
+      "inspector": 3,
+      "none": 6
+    },
+    "bySide": {
+      "read": 1,
+      "readwrite": 20,
+      "write": 2
+    },
+    "readOnly": 21,
+    "writeOnly": 2,
+    "byPriority": {
+      "P0": 12,
+      "P1": 8,
+      "P2": 3
+    },
+    "notes": "connected=true 表示 M2/M3 起已接入的 6 条；17 条未接入命令的 M8 状态见每条 m8 字段（integrated/conditional/deferred）。integrated=plan 产出可执行步骤且 T1 临时图回归通过（aux 为 partial）；conditional=有步骤但需外部配置/模板；deferred=未编排（只读/联网）。",
+    "m8": {
+      "integrated": 12,
+      "conditional": 2,
+      "deferred": 3,
+      "connected": 6
+    }
+  }
+}

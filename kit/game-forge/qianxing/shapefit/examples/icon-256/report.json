@@ -1,0 +1,854 @@
+{
+  "tool": "qianxing-shapefit",
+  "version": "0.1.0",
+  "ok": true,
+  "name": "icon-256",
+  "input": "C:\\Users\\Administrator\\Desktop\\gf-wt\\lua\\.scratch\\shapefit-in\\icon-256.png",
+  "outputDir": "C:\\Users\\Administrator\\Desktop\\gf-wt\\lua\\qianxing\\shapefit\\examples\\icon-256",
+  "width": 256,
+  "height": 256,
+  "parse": {
+    "primitives": 41
+  },
+  "backend": {
+    "path": "C:\\Users\\Administrator\\go\\bin\\primitive.exe",
+    "command": [
+      "C:\\Users\\Administrator\\go\\bin\\primitive.exe",
+      "-i",
+      "C:\\Users\\Administrator\\AppData\\Local\\Temp\\shapefit-pD9dqI\\input.png",
+      "-o",
+      "C:\\Users\\Administrator\\AppData\\Local\\Temp\\shapefit-pD9dqI\\output.svg",
+      "-a",
+      "160",
+      "-r",
+      "256",
+      "-s",
+      "256",
+      "-m",
+      "3",
+      "-n",
+      "20",
+      "-m",
+      "5",
+      "-n",
+      "20"
+    ],
+    "elapsedMs": 3128,
+    "random": true,
+    "modes": [
+      3,
+      5
+    ],
+    "alpha": 160,
+    "workSize": 256,
+    "background": [
+      35,
+      60,
+      63
+    ]
+  },
+  "metrics": {
+    "psnr": 23.910490061135555,
+    "rmse": 16.256074366732324,
+    "coverage": 0.8520607144224878,
+    "psnrByCount": [
+      {
+        "count": 1,
+        "psnr": 13.81195089735632
+      },
+      {
+        "count": 2,
+        "psnr": 14.834661403770735
+      },
+      {
+        "count": 5,
+        "psnr": 16.900192764392187
+      },
+      {
+        "count": 10,
+        "psnr": 18.805527825161537
+      },
+      {
+        "count": 20,
+        "psnr": 21.397606560919414
+      },
+      {
+        "count": 41,
+        "psnr": 23.910490061135555
+      }
+    ]
+  },
+  "options": {
+    "count": 40,
+    "modes": [
+      3,
+      5
+    ],
+    "alpha": 160,
+    "workSize": 256,
+    "outputSize": 256,
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "transparent": false,
+    "refine": true
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "summary": {
+      "bytes": 36051,
+      "payloadBytes": 36027,
+      "gameVersion": "7.1.0",
+      "filePath": "114514-1796387828-1073741829-\\icon-256.gia",
+      "templateCount": 1,
+      "template": {
+        "guid": 1073741850,
+        "name": "icon-256",
+        "which": 70
+      },
+      "children": [
+        1073741851,
+        1073741852,
+        1073741853,
+        1073741854,
+        1073741855,
+        1073741856,
+        1073741857,
+        1073741858,
+        1073741859,
+        1073741860,
+        1073741861,
+        1073741862,
+        1073741863,
+        1073741864,
+        1073741865,
+        1073741866,
+        1073741867,
+        1073741868,
+        1073741869,
+        1073741870,
+        1073741871,
+        1073741872,
+        1073741873,
+        1073741874,
+        1073741875,
+        1073741876,
+        1073741877,
+        1073741878,
+        1073741879,
+        1073741880,
+        1073741881,
+        1073741882,
+        1073741883,
+        1073741884,
+        1073741885,
+        1073741886,
+        1073741887,
+        1073741888,
+        1073741889,
+        1073741890,
+        1073741891
+      ],
+      "accessories": [
+        {
+          "guid": 1073741851,
+          "index": 3,
+          "name": "1",
+          "assetId": 100001,
+          "color": 4280499263,
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "size": {
+            "x": 256,
+            "y": 256
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741852,
+          "index": 4,
+          "name": "2",
+          "assetId": 100002,
+          "color": 3791498240,
+          "offset": {
+            "x": 0.5,
+            "y": -82.5
+          },
+          "size": {
+            "x": 58,
+            "y": 50
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741853,
+          "index": 5,
+          "name": "3",
+          "assetId": 100002,
+          "color": 2690840227,
+          "offset": {
+            "x": -3.5,
+            "y": 45.5
+          },
+          "size": {
+            "x": 106,
+            "y": 50
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741854,
+          "index": 6,
+          "name": "4",
+          "assetId": 100002,
+          "color": 3042312071,
+          "offset": {
+            "x": 0.5,
+            "y": -40.5
+          },
+          "size": {
+            "x": 84,
+            "y": 28
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741855,
+          "index": 7,
+          "name": "5",
+          "assetId": 100002,
+          "color": 3024092818,
+          "offset": {
+            "x": 48.5,
+            "y": 3.5
+          },
+          "size": {
+            "x": 28,
+            "y": 84
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741856,
+          "index": 8,
+          "name": "6",
+          "assetId": 100002,
+          "color": 3124755601,
+          "offset": {
+            "x": -49.5,
+            "y": 3.5
+          },
+          "size": {
+            "x": 28,
+            "y": 78
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741857,
+          "index": 9,
+          "name": "7",
+          "assetId": 100002,
+          "color": 3674189824,
+          "offset": {
+            "x": -0.5,
+            "y": -76.5
+          },
+          "size": {
+            "x": 32,
+            "y": 60
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741858,
+          "index": 10,
+          "name": "8",
+          "assetId": 100002,
+          "color": 3690178561,
+          "offset": {
+            "x": 1.5,
+            "y": -94.5
+          },
+          "size": {
+            "x": 74,
+            "y": 24
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741859,
+          "index": 11,
+          "name": "9",
+          "assetId": 100002,
+          "color": 3053980453,
+          "offset": {
+            "x": 84.5,
+            "y": -93.5
+          },
+          "size": {
+            "x": 100,
+            "y": 174
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741860,
+          "index": 12,
+          "name": "10",
+          "assetId": 100002,
+          "color": 3389986864,
+          "offset": {
+            "x": 97.5,
+            "y": 32.5
+          },
+          "size": {
+            "x": 68,
+            "y": 510
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741861,
+          "index": 13,
+          "name": "11",
+          "assetId": 100002,
+          "color": 3775664420,
+          "offset": {
+            "x": 24.5,
+            "y": 7.5
+          },
+          "size": {
+            "x": 28,
+            "y": 60
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741862,
+          "index": 14,
+          "name": "12",
+          "assetId": 100002,
+          "color": 3711820679,
+          "offset": {
+            "x": -36.5,
+            "y": -27.5
+          },
+          "size": {
+            "x": 28,
+            "y": 26
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741863,
+          "index": 15,
+          "name": "13",
+          "assetId": 100002,
+          "color": 2903314997,
+          "offset": {
+            "x": -78.5,
+            "y": -71.5
+          },
+          "size": {
+            "x": 70,
+            "y": 136
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741864,
+          "index": 16,
+          "name": "14",
+          "assetId": 100002,
+          "color": 3943701039,
+          "offset": {
+            "x": -42.5,
+            "y": -123.5
+          },
+          "size": {
+            "x": 510,
+            "y": 40
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741865,
+          "index": 17,
+          "name": "15",
+          "assetId": 100002,
+          "color": 3272019232,
+          "offset": {
+            "x": -3.5,
+            "y": -7.5
+          },
+          "size": {
+            "x": 60,
+            "y": 50
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741866,
+          "index": 18,
+          "name": "16",
+          "assetId": 100002,
+          "color": 3627934343,
+          "offset": {
+            "x": 39.5,
+            "y": -26.5
+          },
+          "size": {
+            "x": 28,
+            "y": 26
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741867,
+          "index": 19,
+          "name": "17",
+          "assetId": 100002,
+          "color": 4144829733,
+          "offset": {
+            "x": -28.5,
+            "y": 15.5
+          },
+          "size": {
+            "x": 20,
+            "y": 36
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741868,
+          "index": 20,
+          "name": "18",
+          "assetId": 100002,
+          "color": 3071483201,
+          "offset": {
+            "x": -30.5,
+            "y": 108.5
+          },
+          "size": {
+            "x": 510,
+            "y": 76
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741869,
+          "index": 21,
+          "name": "19",
+          "assetId": 100002,
+          "color": 3064037021,
+          "offset": {
+            "x": -1.5,
+            "y": 34.5
+          },
+          "size": {
+            "x": 44,
+            "y": 28
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741870,
+          "index": 22,
+          "name": "20",
+          "assetId": 100002,
+          "color": 4044430128,
+          "offset": {
+            "x": 41.5,
+            "y": -67.5
+          },
+          "size": {
+            "x": 42,
+            "y": 46
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741871,
+          "index": 23,
+          "name": "21",
+          "assetId": 100002,
+          "color": 4279443255,
+          "offset": {
+            "x": -49.5,
+            "y": -66.5
+          },
+          "size": {
+            "x": 60,
+            "y": 48
+          },
+          "rotation": 0
+        },
+        {
+          "guid": 1073741872,
+          "index": 24,
+          "name": "22",
+          "assetId": 100001,
+          "color": 3675660865,
+          "offset": {
+            "x": -78.5,
+            "y": 47.5
+          },
+          "size": {
+            "x": 31,
+            "y": 121
+          },
+          "rotation": 126
+        },
+        {
+          "guid": 1073741873,
+          "index": 25,
+          "name": "23",
+          "assetId": 100001,
+          "color": 3355423488,
+          "offset": {
+            "x": -28.5,
+            "y": -101.5
+          },
+          "size": {
+            "x": 6,
+            "y": 22
+          },
+          "rotation": -85
+        },
+        {
+          "guid": 1073741874,
+          "index": 26,
+          "name": "24",
+          "assetId": 100001,
+          "color": 3325684871,
+          "offset": {
+            "x": -11.5,
+            "y": 57.5
+          },
+          "size": {
+            "x": 20,
+            "y": 49
+          },
+          "rotation": -73
+        },
+        {
+          "guid": 1073741875,
+          "index": 27,
+          "name": "25",
+          "assetId": 100001,
+          "color": 3205174052,
+          "offset": {
+            "x": 3.5,
+            "y": 24.5
+          },
+          "size": {
+            "x": 4,
+            "y": 44
+          },
+          "rotation": 178
+        },
+        {
+          "guid": 1073741876,
+          "index": 28,
+          "name": "26",
+          "assetId": 100001,
+          "color": 3404853490,
+          "offset": {
+            "x": 9.5,
+            "y": 31.5
+          },
+          "size": {
+            "x": 21,
+            "y": 4
+          },
+          "rotation": -106
+        },
+        {
+          "guid": 1073741877,
+          "index": 29,
+          "name": "27",
+          "assetId": 100001,
+          "color": 2902439424,
+          "offset": {
+            "x": 26.5,
+            "y": -95.5
+          },
+          "size": {
+            "x": 25,
+            "y": 10
+          },
+          "rotation": 133
+        },
+        {
+          "guid": 1073741878,
+          "index": 30,
+          "name": "28",
+          "assetId": 100001,
+          "color": 4013744261,
+          "offset": {
+            "x": 36.5,
+            "y": 38.5
+          },
+          "size": {
+            "x": 66,
+            "y": 14
+          },
+          "rotation": -51
+        },
+        {
+          "guid": 1073741879,
+          "index": 31,
+          "name": "29",
+          "assetId": 100001,
+          "color": 3373605181,
+          "offset": {
+            "x": -101.5,
+            "y": -27.5
+          },
+          "size": {
+            "x": 217,
+            "y": 79
+          },
+          "rotation": 92
+        },
+        {
+          "guid": 1073741880,
+          "index": 32,
+          "name": "30",
+          "assetId": 100001,
+          "color": 1900147086,
+          "offset": {
+            "x": -24.5,
+            "y": -34.5
+          },
+          "size": {
+            "x": 17,
+            "y": 53
+          },
+          "rotation": -131
+        },
+        {
+          "guid": 1073741881,
+          "index": 33,
+          "name": "31",
+          "assetId": 100001,
+          "color": 3154096640,
+          "offset": {
+            "x": -4.5,
+            "y": -57.5
+          },
+          "size": {
+            "x": 33,
+            "y": 8
+          },
+          "rotation": 61
+        },
+        {
+          "guid": 1073741882,
+          "index": 34,
+          "name": "32",
+          "assetId": 100001,
+          "color": 3725333797,
+          "offset": {
+            "x": -35.5,
+            "y": 2.5
+          },
+          "size": {
+            "x": 7,
+            "y": 25
+          },
+          "rotation": 7
+        },
+        {
+          "guid": 1073741883,
+          "index": 35,
+          "name": "33",
+          "assetId": 100001,
+          "color": 4279311409,
+          "offset": {
+            "x": 49.5,
+            "y": -54.5
+          },
+          "size": {
+            "x": 67,
+            "y": 30
+          },
+          "rotation": 38
+        },
+        {
+          "guid": 1073741884,
+          "index": 36,
+          "name": "34",
+          "assetId": 100001,
+          "color": 4282244228,
+          "offset": {
+            "x": 24.5,
+            "y": -36.5
+          },
+          "size": {
+            "x": 39,
+            "y": 22
+          },
+          "rotation": 28
+        },
+        {
+          "guid": 1073741885,
+          "index": 37,
+          "name": "35",
+          "assetId": 100001,
+          "color": 4293192681,
+          "offset": {
+            "x": 16.5,
+            "y": 41.5
+          },
+          "size": {
+            "x": 4,
+            "y": 13
+          },
+          "rotation": -83
+        },
+        {
+          "guid": 1073741886,
+          "index": 38,
+          "name": "36",
+          "assetId": 100001,
+          "color": 3336164571,
+          "offset": {
+            "x": -9.5,
+            "y": 23.5
+          },
+          "size": {
+            "x": 14,
+            "y": 7
+          },
+          "rotation": 180
+        },
+        {
+          "guid": 1073741887,
+          "index": 39,
+          "name": "37",
+          "assetId": 100001,
+          "color": 3174949766,
+          "offset": {
+            "x": -47.5,
+            "y": 22.5
+          },
+          "size": {
+            "x": 53,
+            "y": 21
+          },
+          "rotation": -110
+        },
+        {
+          "guid": 1073741888,
+          "index": 40,
+          "name": "38",
+          "assetId": 100001,
+          "color": 4279047718,
+          "offset": {
+            "x": 21.5,
+            "y": 14.5
+          },
+          "size": {
+            "x": 32,
+            "y": 18
+          },
+          "rotation": -83
+        },
+        {
+          "guid": 1073741889,
+          "index": 41,
+          "name": "39",
+          "assetId": 100001,
+          "color": 3741320213,
+          "offset": {
+            "x": -12.5,
+            "y": 31.5
+          },
+          "size": {
+            "x": 4,
+            "y": 12
+          },
+          "rotation": -24
+        },
+        {
+          "guid": 1073741890,
+          "index": 42,
+          "name": "40",
+          "assetId": 100001,
+          "color": 3124748935,
+          "offset": {
+            "x": 51.5,
+            "y": 0.5
+          },
+          "size": {
+            "x": 23,
+            "y": 32
+          },
+          "rotation": 172
+        },
+        {
+          "guid": 1073741891,
+          "index": 43,
+          "name": "41",
+          "assetId": 100001,
+          "color": 2801806883,
+          "offset": {
+            "x": 1.5,
+            "y": 45.5
+          },
+          "size": {
+            "x": 32,
+            "y": 4
+          },
+          "rotation": 2
+        }
+      ],
+      "platforms": 4,
+      "primitives": 41,
+      "warnings": []
+    }
+  },
+  "warnings": [
+    "effective background [35,60,63] taken from the primitive SVG; requested background [255,255,255] is only used to flatten alpha input before fitting"
+  ],
+  "files": [
+    {
+      "name": "icon-256.primitives.json",
+      "path": "C:\\Users\\Administrator\\Desktop\\gf-wt\\lua\\qianxing\\shapefit\\examples\\icon-256\\icon-256.primitives.json",
+      "bytes": 9908
+    },
+    {
+      "name": "icon-256.container-node.gia",
+      "path": "C:\\Users\\Administrator\\Desktop\\gf-wt\\lua\\qianxing\\shapefit\\examples\\icon-256\\icon-256.container-node.gia",
+      "bytes": 36051
+    },
+    {
+      "name": "icon-256.lua",
+      "path": "C:\\Users\\Administrator\\Desktop\\gf-wt\\lua\\qianxing\\shapefit\\examples\\icon-256\\icon-256.lua",
+      "bytes": 6673
+    },
+    {
+      "name": "icon-256.preview.png",
+      "path": "C:\\Users\\Administrator\\Desktop\\gf-wt\\lua\\qianxing\\shapefit\\examples\\icon-256\\icon-256.preview.png",
+      "bytes": 16567
+    },
+    {
+      "name": "icon-256.compare.png",
+      "path": "C:\\Users\\Administrator\\Desktop\\gf-wt\\lua\\qianxing\\shapefit\\examples\\icon-256\\icon-256.compare.png",
+      "bytes": 54234
+    },
+    {
+      "name": "report.json",
+      "path": "C:\\Users\\Administrator\\Desktop\\gf-wt\\lua\\qianxing\\shapefit\\examples\\icon-256\\report.json"
+    }
+  ],
+  "durationMs": 3471,
+  "generatedAt": "2026-12-04T12:37:08.394Z"
+}

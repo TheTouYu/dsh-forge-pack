@@ -18,6 +18,7 @@
 | --- | --- |
 | generic | test · verify |
 | game | test · verify · screenshot · data · perf |
+| qianxing | design · build · plan · apply · manual（真机） · validation（感知） |
 | app | test · verify · screenshot |
 | lib | test · verify · data |
 | research | test · data · manual |

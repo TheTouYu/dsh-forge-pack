@@ -16,7 +16,8 @@ export const KICKOFF_DOCS = [
   }
 ];
 
-const KICKOFF_KINDS = ['game', 'app'];
+// qianxing 是 L2 游戏 kind（宿主内跑），立项门禁同样适用。
+const KICKOFF_KINDS = ['game', 'qianxing', 'app'];
 
 export function checkKickoffEvidence(ctx) {
   const check = { id: 'kickoff-evidence', severity: 'warning', errors: [], warnings: [], detail: '' };

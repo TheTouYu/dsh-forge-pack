@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game-forge/qianxing/asset-selection.schema.json",
+  "title": "千星资源选型清单（asset-selection）",
+  "description": "qianxing/assets 的选型清单：搜索→预览→入清单；生成器与 Lua 只消费 assetId 引用。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "name",
+    "picks"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "catalog": {
+      "type": "object",
+      "properties": {
+        "release": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "indexVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cachePath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "counts": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "picks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slot",
+          "kind",
+          "resourceId",
+          "assetId",
+          "rationale"
+        ],
+        "properties": {
+          "slot": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$",
+            "description": "用途槽位（生成器/Lua 的键）"
+          },
+          "kind": {
+            "enum": [
+              "sound",
+              "effect",
+              "bgm",
+              "image"
+            ]
+          },
+          "resourceId": {
+            "type": "string",
+            "pattern": "^(sound|effect|bgm|image):[0-9]+$"
+          },
+          "assetId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "生成器/Lua 引用的数字 id"
+          },
+          "title": {
+            "type": "string"
+          },
+          "duration": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "isLoop": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hasAudio": {
+            "type": "boolean"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "href": {
+            "type": "string"
+          },
+          "media": {
+            "type": "object"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "description": "匹配依据：名称/描述/关键词/试听结论，一句话"
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "是否已在编辑器/真机确认该 assetId 可用"
+          }
+        }
+      }
+    }
+  },
+  "x-kind-notes": {
+    "sound": "目录 sound：音效；运行时候选 game.PlayAudio2D(assetId)（待确认目录 id 是否即编辑器 audioId）",
+    "effect": "目录 effect：特效；候选 UI 动效 animationId / 编辑器特效配置（待确认）",
+    "bgm": "目录 bgm：背景音乐；候选关卡音乐配置（待确认）",
+    "image": "目录不含图片：image 为手工登记（编辑器图片库/静态图 100001-100003）"
+  }
+}

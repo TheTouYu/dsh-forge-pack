@@ -2,7 +2,7 @@
 
 > 机器可读目录：qianxing/knowledge/nodes.json（558 节点 + 274 枚举 + 57 事件 + 55 目标节点映射）。
 > 本文是给生成器（qianxing/generate/）、宿主编译器与人工适配用的规则摘要，所有结论带官方 doc id。官方 URL 模板：https://act.mihoyo.com/ys/ugc/tutorial/detail/<docId>。
-> 来源分级：**机器权威** = 宿主 xgenshin-ts（master@065966a4）的 src/definitions/nodes.ts、src/thirdparty/.../node_data/{node_id,node_pin_records}.ts、resources/client_node_metadata.json、resources/node_definitions.json 与 GIA 参考数据 data.json（v2.1.0 / 游戏 6.2.0）；**语义权威** = 官方 guide 节点文档（7.x 快照）。
+> 来源分级：**机器权威** = 宿主 xgenshin-ts（master@4b2e262d，E:/h/genshin-ts）的 src/definitions/nodes.ts、src/thirdparty/.../node_data/{node_id,node_pin_records}.ts、resources/client_node_metadata.json、resources/node_definitions.json 与 GIA 参考数据 data.json（v2.1.0 / 游戏 6.2.0）；**语义权威** = 官方 guide 节点文档（7.x 快照）。4b2e262d 与 065966a4 在上述节点数据路径无 diff，本目录 558/274/57/55 的计数与 selfCheck 沿用（见 nodes.json.hostVerification）。
 
 ## 0. nodes.json 结构与自检
 
@@ -17,6 +17,8 @@
 | pendingNodes[] | 7 条 7.1 新增/变更（status=pending-7.1，只登记名称+来源，无 identifier） |
 | targetFamilies[] | 事件/执行/流程控制/查询/运算 5 族 55 个目标 → 节点映射与宿主证据 |
 | selfCheck | 生成期自检结果（下） |
+
+宿主对齐（4b2e262d）：git diff 065966a4..4b2e262d 对 src/definitions、node_data、resources/node_definitions.json、resources/client_node_metadata.json 为空，节点数据未变；本目录不因宿主升级新增/删除节点。pendingNodes 7 条与 hostOnlyNodes 2 条仍标 legacy（等正式服 npm run gen）。
 
 生成期自检（确定性，写入 selfCheck）：referenceConsistency.mismatches=0（558 节点 identifier/id/flow/pins 与 data.json 逐字段一致）；hostConsistency.server={total:434,idInHostDefinitions:433,pinRecordFound:434,pinCountMatch:413}、client={total:124,idInHostMetadata:120}；无法反查的 5 条均为 Hidden 类（GM 调用/相机/测试信号/图结束），宿主不对外暴露；pinCountMatch 413/434 的差异来自宿主 pin_records 对 hidden/hole 引脚的省略。目标节点族 55/55 覆盖（51 直连节点 + 2 组合模式 + 2 宿主专有节点）。文档来源：513 节点精确命中官方节点文档，45 个 6.x 隐藏/改名节点回退到分类文档（docApprox:true）；summary 558/558 有值（518 直接来自 data.json，40 个空描述节点回退官方节点文档的「节点功能」文本）。注意 **key 不是唯一主键**：558 条节点只有 492 个不同 key，66 组为服务端/客户端双端同名节点（如 Get_Custom_Variable 同时有 server 50 与 client 200016）——精确引用请一律用唯一的 identifier（或 key+side）。
 
@@ -154,6 +156,31 @@
 | 镜头忽略碰撞（原生碰撞配置项） | option | #7，BV1Zten6VEeD 03:56 |
 
 宿主专有节点（hostOnlyNodes，6.2 data.json 快照缺失、宿主机器数据已定义，identifier=null 不编造）：切换自身执行状态（nodeType switch_to_self_execution_status，id 200128，客户端，造物状态决策图）、按顺序唯一执行（nodeType node_graph_begins，id 200126，造物状态/决策图起点，10 条顺序出流）。7.1 正式服上线后重跑宿主 npm run gen，这些条目应转为正式节点并补齐 identifier/pins。
+
+## 12.5 运行时节点族（Runtime.*，不在 nodes.json 里）
+
+宿主的 `addCharacterSkill` / `createCustomSkillInstance` / `castSpecifiedSkillInstance` 是 **beyond 模式的运行时辅助函数**
+（`src/definitions/nodes.ts` + `node_modes.ts` 标 `beyond`），GIA 编辑器没有同款节点，所以不进 558 节点目录。
+GIA 的「添加角色技能」(`Execution.Skill.Add_Skill`) 只有三参、没有原槽位处理，拿来冒充会编出缺参链。
+
+| identifier | 宿主签名 | 说明 |
+| --- | --- | --- |
+| `Runtime.Skill.Add_Character_Skill` | `addCharacterSkill(char, configId, slot, handling) → bigint` | 装配；返回被切换出去的实例 ID |
+| `Runtime.Skill.Create_Custom_Skill_Instance` | `createCustomSkillInstance(char, configId) → bigint` | 实例 ID 落玩家自定义变量或节点图变量 |
+| `Runtime.Skill.Cast_Specified_Skill_Instance` | `castSpecifiedSkillInstance(char, instanceId, checkKey)` | 吃**实例 ID**，不是配置 ID |
+| `Runtime.Signal.Print_Param` | `f.printString(evt.params.x)` | 验收 onSignal 收到参数 |
+
+- 定义处：`qianxing/runtime-nodes.mjs`（含槽位线号表：CustomSkillSlot1=3121 … CustomSkillSlot12=3132，原槽位处理 2810/2811/2812）。
+- 白名单：`qianxing/adapt/map.mjs` 的 `knownNodeIdentifiers` 并入 `runtimeNodeIdentifiers()`，否则 validate 判「不在知识库目录」。
+- 编译器：`qianxing/generate/logic.mjs` 直出 `f.*` 调用，并在产物行尾写 `// @gsts:enum <enum>.<name>=<wire>`；`compileLogic().decode` 同时返回结构化事实。
+- 硬约束：技能模板 6↔20002 / 36↔20010 / 28↔20008（宿主 fail closed）；程序化施放必须 **6 自定义技能 + 瞬发 + 20002**，
+  36/20010 需要按键或操控状态，cast 帧全对也可能零 `f8`。
+- **技能配置 ID 段**：6→0x41800001(1098907649)、36→0x49400001(1228931073)、28→0x47000001(1191182337)。
+  用错段 CLI 照收，编辑器加载时迁 id，图里 `configId` 悬空 → add/create 返回空、客户端图零 `f8`（2026-12-04 实测）。
+- `evt.params` 只在 `.onSignal(Signal.x, ...)` 时存在（宿主按注册表逐参 markPin）；传字符串字面量时 `evt.params` 是 undefined。
+- 字节级验证：`node scripts/qianxing-decode-check.mjs --project <host-project> --graph-id <cast 图 id> --config-id <技能配置 id>`
+  用宿主 `tools/decode-gia.ts` 解注入产物，断言节点 395/809/817 存在、添加角色技能引脚含 3121（原槽位处理 2810）、
+  **反向断言不含 3132**、装配与创建节点都带同一技能配置 ID。纯断言实现在 `qianxing/decode-assert.mjs`（可单测）。
 
 ## 13. 维护与自检
 

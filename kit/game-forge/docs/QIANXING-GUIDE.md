@@ -77,8 +77,8 @@ node bin/forge.mjs qianxing validate <game-dir> --gate
 
 ### 4.1 client-ui/ —— 客户端控件树与挂载
 
-- client-ui/controls.json：11 类客户端控件树、surface、父子层级、控件索引 id ↔ Lua 引用映射、信号桥。
-- client-ui/mapping.md：人读挂载手册（CLI 优先 + 编辑器手工兜底 + 索引 id 对照表）。
+- client-ui/controls.json：11 类客户端控件树、surface、父子层级、控件解析（FD-0001）↔ Lua 引用映射、信号桥。
+- client-ui/mapping.md：人读挂载手册（CLI 优先 + 编辑器手工兜底 + 控件名/路径/索引回退对照表）。
 - client-ui/host-commands.json：xgenshin-ts assets:ui 命令面（宿主 planClientUiCommands 存在时优先；fallbackCommands 为内置明细）。
 - client-ui/script-commands.json：assets:scripts register/mount 命令面。
 

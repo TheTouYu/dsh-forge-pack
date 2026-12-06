@@ -48,8 +48,8 @@ export function configCheck(env) {
   }
   if (config.schemaVersion !== 1) errors.push(withFix('config.schemaVersion 必须为 1', CONFIG_FIX));
   if (!isText(config.name)) errors.push(withFix('config.name 必须是非空字符串', CONFIG_FIX));
-  if (config.kind !== 'game' && config.kind !== 'toolkit') {
-    errors.push(withFix('config.kind 必须是 game 或 toolkit', CONFIG_FIX));
+  if (!['game', 'toolkit', 'qianxing'].includes(config.kind)) {
+    errors.push(withFix('config.kind 必须是 game、toolkit 或 qianxing', CONFIG_FIX));
   }
   if (config.toolkit != null && !isText(config.toolkit)) {
     errors.push(withFix('config.toolkit 必须是字符串（toolkit 仓库名）', CONFIG_FIX));

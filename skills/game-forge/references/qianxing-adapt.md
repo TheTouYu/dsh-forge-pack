@@ -1,53 +1,42 @@
-# 千星奇域适配（qianxing）
+# 千星奇域适配（转发说明）
 
-> GameForge 通用游戏 → 千星奇域（原神 UGC）工程形态。宿主工具链 **xgenshin-ts**（/root/workspace/xgenshin-ts）
-> 负责 .gia/.gil、地图创建、节点图编译注入、assets:* CLI；本套件补的是 7.1 新客户端控件（11 类）+ 客户端 Lua
-> + 设计编译（spec → blueprint → 产物）。完整方法见 docs/QIANXING.md。
+> 本文件不再承载千星方法正文。**千星奇域任务的唯一技能入口是 `qianxing-forge`。**
+> 宿主只作为可配置的能力提供方（`.gia/.gil` 编解码、编译器、注入、地图写回）；方法与验收判据已吸收进套件技能，
+> 不再把宿主仓库当文档入口。
 
-## 什么时候读
+## 什么时候用本文件
 
-- 用户说「把游戏转成千星形态 / 上千星 / 千星适配 / 客户端控件 / 千星 Lua / 节点图导出」。
-- 要给 GameForge 游戏做千星版本（HUD→客户端控件、玩法→节点图/服务端逻辑、内容→数据表）。
+- 你从 `game-forge` 技能点进来，想确认「千星任务该加载哪个技能」。
+- 需要一句话判断：这件事属于 Canvas 引擎还是千星沙箱。
 
-## 命令（不动游戏源码，产物写 <game-dir>/qianxing/out）
+## 入口
 
-    node bin/forge.mjs qianxing host detect [--host <xgenshin-ts>]
-    node bin/forge.mjs qianxing scaffold <game-dir> [--write]
-    # 人工补全 <game-dir>/qianxing/spec.json
-    node bin/forge.mjs qianxing build <game-dir> [--out dir] [--host dir] [--compile]
-    node bin/forge.mjs qianxing validate <game-dir> [--gate]
-
-## 分工红线（不重造轮子）
-
-| 能力 | 归属 |
+| 任务 | 去哪里 |
 | --- | --- |
-| .gia/.gil 编解码、地图创建/写回、节点图编译注入、资产 CLI | xgenshin-ts（子进程） |
-| 7.1 客户端控件 11 类 + 客户端 Lua + 控件索引映射 + 信号桥 | 本套件（qianxing/generate/clientui+lua） |
-| 能力/限制/节点/客户端 API 知识 | qianxing/knowledge/*.json（每条带 doc id） |
+| 千星总入口（能力面路由表） | [`skill/qianxing-forge/SKILL.md`](../../qianxing-forge/SKILL.md) |
+| 从零到真机可玩 | [`references/game.md`](../../qianxing-forge/references/game.md) |
+| 2D UI + Lua / 文字框高 / 真机差异 | [`references/lua-ui.md`](../../qianxing-forge/references/lua-ui.md) |
+| 声明式 UI / 层序 / 控件树 | [`references/ui.md`](../../qianxing-forge/references/ui.md) |
+| 节点图（服务端调客户端 / DSL） | [`references/nodegraph.md`](../../qianxing-forge/references/nodegraph.md) |
+| 读/改真实图 | [`references/gil-read.md`](../../qianxing-forge/references/gil-read.md) |
+| .gil 资源写回 / 编译诊断 | [`references/gil-ops.md`](../../qianxing-forge/references/gil-ops.md) |
+| 静态模型拼装 | [`references/blueprint.md`](../../qianxing-forge/references/blueprint.md) |
+| 新工程 / 目录链接 | [`references/bootstrap.md`](../../qianxing-forge/references/bootstrap.md) |
+| 图片素材 → GIA | [`references/image.md`](../../qianxing-forge/references/image.md) |
+| 音效选型/接入 | [`references/audio.md`](../../qianxing-forge/references/audio.md) |
+| 能力/限制/节点/API 查询 | [`references/knowledge.md`](../../qianxing-forge/references/knowledge.md) |
+| 真机试玩 / 注入核验 / 日志 | [`references/playtest.md`](../../qianxing-forge/references/playtest.md) |
+| 差分取证 | [`references/diff.md`](../../qianxing-forge/references/diff.md) |
+| GUI 采集/标注 | [`references/gui.md`](../../qianxing-forge/references/gui.md) |
+| 文档导航/维护 | [`references/docs.md`](../../qianxing-forge/references/docs.md) |
 
-## 文件地图
+## 分工（一句话）
 
-- qianxing/knowledge/{capabilities,limits,nodes,client-api,ui-controls,lua-recipes,host-capabilities}.json
-- qianxing/adapt/*：scaffold（游戏→spec）、map（映射表）、convert（spec→blueprint）、coverage
-- qianxing/blueprint/validate.mjs：结构+能力+限制+客户端控件校验
-- qianxing/generate/*：clientui / lua / project / tables / manual / asset-plan
-- qianxing/host/*：detect / xgenshin / stub（宿主适配，缺失时结构化降级）
-- 契约：contracts/qianxing-blueprint.schema.json；ADR：project/decisions/ADR-0003-qianxing-adapter.md
+- `game-forge`：Canvas 引擎、像素资产、浏览器游戏、Lab OS 会话协议。
+- `qianxing-forge`：千星奇域（千星沙箱）的生成、装配、注入、写回、真机验证与知识查询。
+- 宿主 `<hostRoot>`（显式 `--host` 或 `QIANXING_HOST` 配置）：只提供能力，不当作文档入口。
 
-## 验证（必须给证据）
+## 命令从哪查
 
-    node --test test/qianxing-*.test.js
-    node bin/forge.mjs qianxing host detect        # 宿主 found/built/commands
-    node bin/forge.mjs qianxing build <demo> && node bin/forge.mjs qianxing validate <demo> --gate
-
-- 产物检查：client-ui/controls.json（11 类控件、索引映射）、lua/*.lua（官方 API、静态校验通过）、
-  build-manual.md（含编辑器路径与验证点）、report.json（覆盖/限制/警告）。
-- 真机验收：.gia 导入、客户端脚本映射、控件索引 id 核对；失败降级为手册指引（不伪造通过）。
-
-## 常见坑
-
-- 客户端控件必须通过服务器控件里的「客户端控件容器」生效；索引 id 来自客户端控件模板详情，不是类名。
-- Lua 5.3：无 io/coroutine/string.dump；先写 fillType 再写 fillAmount（真机实证）；日志面板先清再复现。
-- 客户端无存档能力：结算/存档必须走服务器（发送客户端脚本信号 → 服务器节点图）。
-- 宿主未构建（dist/src/cli/gsts.js 缺失）时只产源码+手册；先 cd xgenshin-ts && npm ci && npm run build。
-- 不承诺像素资产自动转 3D 模型：资产层只给需求清单 + 2D 图标沿用 + 白盒原型路径。
+`node bin/forge.mjs qianxing --help`；宿主探测 `node bin/forge.mjs qianxing host detect --json`。
+完整命令面与门禁见 [`skill/qianxing-forge/SKILL.md`](../../qianxing-forge/SKILL.md) §5。

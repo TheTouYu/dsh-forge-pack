@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "name": "assets-selection",
+  "createdAt": "2026-12-05T12:19:45.593Z",
+  "catalog": {
+    "release": "2026-10-09-21-05-50",
+    "indexVersion": "ceb62a9f1fa366c44210337bdd04ea0e11d6843e43015a16a9f60af6e7638b29",
+    "cachePath": "C:\\Users\\Administrator\\.cache\\ugc-asset-search-v1\\catalog.json",
+    "counts": {
+      "sound": 1997,
+      "effect": 3193,
+      "bgm": 188,
+      "total": 5378
+    }
+  },
+  "picks": [
+    {
+      "slot": "ui.click",
+      "kind": "sound",
+      "resourceId": "sound:50884",
+      "assetId": 50884,
+      "title": "按钮点击_轻_卡通_03",
+      "duration": 0.151,
+      "isLoop": null,
+      "hasAudio": true,
+      "keywords": [
+        "单声",
+        "短促",
+        "高音",
+        "清脆",
+        "点击声",
+        "快速衰减"
+      ],
+      "href": "https://tool.xiaomol444.xyz/SoundEffectPlayer?id=50884",
+      "media": {
+        "audio": "https://oss.xiaomol444.xyz/ugc-tool-data/SoundEffectPlayer/audio/50884.mp3"
+      },
+      "purpose": "图元拟合模板 demo：按钮/图标点击确认音",
+      "rationale": "名称含「按钮点击」；描述「单次短促清脆点击，快速衰减」；关键词 单声/短促/高音/清脆/点击声（描述支持）",
+      "verified": false
+    },
+    {
+      "slot": "ui.icon.pop",
+      "kind": "effect",
+      "resourceId": "effect:26",
+      "assetId": 26,
+      "title": "黄色受击光晕",
+      "duration": 1.17,
+      "isLoop": false,
+      "hasAudio": true,
+      "keywords": [
+        "金黄色",
+        "亮点",
+        "尖状闪光",
+        "圆形柔光",
+        "淡出"
+      ],
+      "href": "https://tool.xiaomol444.xyz/EffectPlayer?id=26",
+      "media": {
+        "icon": "https://oss.xiaomol444.xyz/ugc-tool-data/EffectPlayer/icon/26.png",
+        "video": "https://oss.xiaomol444.xyz/ugc-tool-data/EffectPlayer/webm/26_h264.mp4",
+        "audio": "https://oss.xiaomol444.xyz/ugc-tool-data/EffectPlayer/audio/26_aac.m4a"
+      },
+      "purpose": "模板实例化时的图标出现光效（候选）",
+      "rationale": "名称「黄色受击光晕」；描述「金黄色亮点带尖状闪光，随后变为淡光消失」；关键词 金黄色/亮点/尖状闪光/圆形柔光/淡出（描述支持）",
+      "verified": false
+    },
+    {
+      "slot": "scene.bgm",
+      "kind": "bgm",
+      "resourceId": "bgm:10006",
+      "assetId": 10006,
+      "title": "畅舒的行歌",
+      "duration": 86,
+      "isLoop": null,
+      "hasAudio": true,
+      "keywords": [
+        "手风琴感音色",
+        "簧片质感",
+        "轻快",
+        "活泼",
+        "俏皮",
+        "轻松",
+        "摇摆步态",
+        "灵动装饰",
+        "悠长旋律",
+        "稳定脉动"
+      ],
+      "href": "https://tool.xiaomol444.xyz/BgmPlayer?id=10006",
+      "media": {
+        "song": "https://music.163.com/song?id=2068982791",
+        "cover": "https://oss.xiaomol444.xyz/ugc-tool-data/BgmPlayer/album_pic/170961185.jpg"
+      },
+      "purpose": "demo 展示场景背景音乐（轻快）",
+      "rationale": "名称「畅舒的行歌」；描述「轻快活泼，跳跃律动，俏皮亲近」；关键词 轻快/活泼/俏皮/轻松/稳定脉动（描述支持）",
+      "verified": false
+    },
+    {
+      "slot": "ui.icon.static",
+      "kind": "image",
+      "resourceId": "image:100002",
+      "assetId": 100002,
+      "title": "容器节点 GIA 图元的静态图（圆/椭圆）",
+      "duration": null,
+      "isLoop": null,
+      "hasAudio": false,
+      "keywords": [],
+      "href": "",
+      "media": {},
+      "purpose": "容器节点 GIA 图元的静态图（圆/椭圆）",
+      "rationale": "qianxing/shapefit 容器节点模板图元使用静态图 100002；目录无图片资源，手工登记图像 id",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "generatedAt": "2026-12-04T01:55:55.680Z",
+  "revisedAt": "2026-12-04T10:30:00+08:00",
+  "source": {
+    "official": "https://act.mihoyo.com/ys/ugc/tutorial",
+    "entryDocId": "mh29wpicgvh0",
+    "clientApiDocId": "mhtakr07vej4",
+    "corpus": "Miliastra-knowledge community mirror",
+    "mirrorSha": "0973567aa4b517cba51a4141decc0cb053c9dfad",
+    "editorVersion": "7.2（2026-11-04 更新）",
+    "note": "以官方 API 文档为准；生成器按 recipe 组合产出 Lua"
+  },
+  "qualityNote": "v2 质量升级：11 条浅样例替换/扩充为 18 条生成器可直接套用的完整片段，全部 API 名与官方文档 mhtakr07vej4 对拍；每条带禁例与检查点。",
+  "counts": {
+    "recipes": 18
+  },
+  "recipeMeta": {
+    "count": 18,
+    "covered": [
+      "生命周期",
+      "控件查找",
+      "按钮",
+      "fill",
+      "Tween",
+      "TweenSequence",
+      "光标拖拽/多点触控",
+      "网格列表",
+      "模板实例化",
+      "按键提示",
+      "文本视窗日志",
+      "信号桥",
+      "i18n",
+      "自定义变量",
+      "手柄导航",
+      "错误日志",
+      "动效/音效",
+      "关卡时停"
+    ]
+  },
+  "antiHallucination": [
+    {
+      "wrong": "game.tween.Tween / Tween.new",
+      "right": "game.Tween(object, tweenDataTable, duration)",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "TweenSequence.new()",
+      "right": "game.TweenSequence()",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "anchorPositionX / anchorPositionY",
+      "right": "anchoredPositionX / anchoredPositionY",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "Enum.EaseType.EaseOut",
+      "right": "Enum.EaseType.OutQuad（31 个成员见 enums[EaseType]）",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "game.ui.FindControl(id)",
+      "right": "game.GetClientUIControl(controlId) 或 script.object:GetChild(name)",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "area:OnCursorEvent(type, cb)",
+      "right": "area:AddCursorEventListener(Enum.CursorEventType.CursorClick, cb)",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "data:GetPosition()",
+      "right": "data:GetUIPos() / GetPressUIPos() / GetUIPosDelta()",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "grid:SetItemCount(n) / OnItemRender(cb)",
+      "right": "grid:RefreshItems(itemCount, callback(control, index))",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "btn:SetImageState(...) / btn.enable",
+      "right": "编辑器配置四态；脚本用 interactable / raycastTarget / AddCursorEventListener",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "game.localization.GetText(key) / GetCurrentLanguage()",
+      "right": "game.GetText(textMapId) / game.GetLanguageType()",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "sig:AddInt(v):SendSignal() 链式",
+      "right": "Add* 返回 nil；分开调用 sig:AddInt(v) 再 sig:SendSignal()",
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "wrong": "服务器→客户端节点“发送脚本信号”",
+      "right": "官方教程节点名【发送客户端脚本信号】（社区口径差异已登记）",
+      "doc": "mhbgxf0nynww"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "lifecycle-bootstrap",
+      "title": "生命周期引导与控件缓存",
+      "goal": "用一个挂在容器节点上的脚本完成初始化、控件缓存、逐帧开关与销毁清理，作为所有生成脚本的骨架。",
+      "when": "任何客户端脚本入口",
+      "prerequisites": [
+        "脚本已挂到容器节点（script.object=该容器）",
+        "容器所在界面布局已放置客户端控件容器且激活/可见"
+      ],
+      "code": "-- 挂载点：容器节点（客户端控件树根）\nlocal ui = { root = nil, ready = false }\n\nfunction OnInit()\n    -- script.object = 脚本所挂载的宿主对象（容器节点）\n    ui.root = script.object\nend\n\nfunction OnStart()\n    if ui.root == nil or ui.root.alive ~= true then\n        printerr(\"[hud] root 不可用，脚本终止初始化\")\n        return\n    end\n    -- 按编辑器中的控件名称取子控件（GetChild 只查直接子控件，深层用 FindChild(\"路径\")）\n    ui.scoreText = ui.root:GetChild(\"分数文本\")\n    ui.hpBar = ui.root:FindChild(\"血条/填充\")\n    if ui.scoreText == nil then printerr(\"[hud] 缺少子控件: 分数文本\") end\n    ui.ready = true\nend\n\nfunction OnEnable()\n    script:EnableUpdate(true)   -- 确认逐帧开启（默认开启；如被关闭则重新启用）\nend\n\nfunction OnDisable()\n    script:EnableUpdate(false)\nend\n\nfunction OnUpdate(dt)\n    if ui.ready ~= true then return end\n    -- 逐帧逻辑（UI 动画/计时器放这里，不受关卡时停影响）\nend\n\nfunction OnDestroy()\n    ui.ready = false\nend",
+      "forbidden": [
+        "保守约定：不在 OnInit 里取子控件（官方未承诺 OnInit 阶段控件树已就绪；官方课程是在脚本顶层取）",
+        "不要省略 ui.ready 守卫",
+        "不要用 OnUpdate 处理需要受关卡时停的关卡逻辑（那用 OnLevelUpdate）"
+      ],
+      "checks": [
+        "OnStart 之后 ui.* 均有值或打印了缺失日志",
+        "每个 OnUpdate 入口都有 ready 判断"
+      ],
+      "sources": [
+        "mhbgxf0nynww",
+        "mhtakr07vej4"
+      ],
+      "notes": [
+        "生命周期回调由运行时按固定名称查找调用；script:Invoke 用于调用本脚本内定义的全局函数，不用于跨脚本。",
+        "OnUpdate 不受关卡时停影响，OnLevelUpdate 受时停影响。"
+      ],
+      "doc": "mhbgxf0nynww"
+    },
+    {
+      "id": "find-control",
+      "title": "按脚本变量/模板索引安全取控件",
+      "goal": "控件引用不写死：脚本变量登记客户端控件模板索引，运行时拿到运行时 ID 再取控件；提供判空与存活检查。",
+      "when": "需要按索引绑定多个同类控件（列表项、动态面板）",
+      "prerequisites": [
+        "客户端脚本资源管理器里已建“客户端控件ID”脚本变量并填模板索引",
+        "控件已存在于容器画布或客户端控件模板"
+      ],
+      "code": "-- 脚本变量：在客户端脚本资源管理器 -> 编辑脚本变量，登记“客户端控件ID”类型变量\n-- 例：变量名 scoreTextId，值=编辑器里该控件的模板索引\nlocal function getControlByVar(paramName)\n    local runtimeId = script:GetParam(paramName)\n    if runtimeId == nil then\n        printerr(\"[ui] 脚本变量缺失: \" .. paramName)\n        return nil\n    end\n    local control = game.GetClientUIControl(runtimeId)\n    if control == nil or control.alive ~= true then\n        printerr(\"[ui] 控件不存在或已销毁: \" .. paramName .. \" -> \" .. tostring(runtimeId))\n        return nil\n    end\n    return control\nend\n\n-- 两个等价入口：\n-- 1) 按名称/路径从挂载对象取（推荐给固定 UI）\nlocal scoreText = script.object:GetChild(\"分数文本\")\n-- 2) 按脚本变量取运行时 ID（推荐给索引驱动的控件）\nlocal bar = getControlByVar(\"hpBarId\")\n\n-- 若知道模板索引、需要新建实例：父节点必须“已存为模板的客户端控件父节点”\nlocal row = game.InstantiateClientUIControl(rowPrefabIndex, ui.listRoot)",
+      "forbidden": [
+        "不要把服务器控件模板索引传给客户端 API（只能客户端控件模板）",
+        "不要省略 alive 检查",
+        "不要写 game.ui.FindControl 之类不存在的接口"
+      ],
+      "checks": [
+        "变量缺失时打印了错误日志而不是静默失败",
+        "对 nil 的使用点都有判空"
+      ],
+      "sources": [
+        "mhbgxf0nynww",
+        "mhtakr07vej4"
+      ],
+      "notes": [
+        "client-api.json: globals[script].methods[GetParam] / gameGroups[ui].methods[GetClientUIControl]",
+        "脚本变量在客户端脚本资源管理器右键“编辑脚本变量”配置。"
+      ],
+      "doc": "mhbgxf0nynww"
+    },
+    {
+      "id": "button-three-states",
+      "title": "预设按钮：四态编辑器 + 脚本交互",
+      "goal": "预设按钮的默认/悬停/按下/不可用四态在编辑器里引用子控件配置；脚本负责可交互性、点击回调与音效。",
+      "when": "按钮/卡片/选项等可点击元素",
+      "prerequisites": [
+        "按钮四个状态已在编辑器引用子控件（引用同一或不同子控件）",
+        "按钮或叠加的光标检测区域 raycastTarget=true",
+        "所在容器节点 showCursor=true"
+      ],
+      "code": "local handlers = {}\n\n-- 绑定点击：回调必须保存引用，销毁时才能 RemoveCursorEventListener\nlocal function bindClick(button, handler)\n    if button == nil or button.alive ~= true then return end\n    button.raycastTarget = true\n    button.interactable = true\n    button:AddCursorEventListener(Enum.CursorEventType.CursorClick, handler)\n    handlers[#handlers + 1] = { control = button, eventType = Enum.CursorEventType.CursorClick, handler = handler }\nend\n\nlocal function unbindAll()\n    for i = 1, #handlers do\n        local item = handlers[i]\n        if item.control ~= nil and item.control.alive == true then\n            item.control:RemoveCursorEventListener(item.eventType, item.handler)\n        end\n    end\n    handlers = {}\nend\n\n-- 脚本只能控制“是否可用”，不能直接切四态：不可用时改 interactable\nlocal function setButtonEnabled(button, enabled)\n    if button == nil then return end\n    button.interactable = enabled\nend\n\nlocal startButton = script.object:GetChild(\"开始按钮\")\nbindClick(startButton, function(_data)\n    print(\"[ui] 开始按钮被点击\")\n    game.ServerSignal(\"start_game\"):SendSignal()   -- 无参数信号可以直接链式 SendSignal\nend)\n\nfunction OnDestroy()\n    unbindAll()\nend",
+      "forbidden": [
+        "不要臆造 SetImageState / enable 字段（官方无此接口）",
+        "不要重复 bindClick 同一按钮（会重复触发）",
+        "不要依赖 CursorDown 当点击，用 CursorClick"
+      ],
+      "checks": [
+        "按钮被禁用时不再触发回调",
+        "OnDestroy 里移除了监听"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mhbgxf0nynww",
+        "mhdbkf04v6y8"
+      ],
+      "notes": [
+        "四态（默认/悬停/按下/不可用）是编辑器配置，脚本只切 interactable。",
+        "点击音效在编辑器按钮设置里配置 clickAudioId。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "fill-progress",
+      "title": "fill 进度条/水位/进度环",
+      "goal": "用官方 SetFill* 组合方法设置填充方式与进度；初始化定方向，后续用 fillAmount 补间。",
+      "when": "血条/经验条/水位/技能冷却环",
+      "prerequisites": [
+        "图片控件已设置图片来源与素材",
+        "填充方向确定：Horizontal/Vertical/Radial90/180/360"
+      ],
+      "code": "local function clamp01(v)\n    v = tonumber(v) or 0\n    if v < 0 then return 0 end\n    if v > 1 then return 1 end\n    return v\nend\n\n-- 一次性设置填充方式 + 初始进度（推荐：避免字段写入顺序问题）\nlocal function initBar(bar, fillType)\n    if bar == nil then return end\n    if fillType == Enum.ImageFillType.Vertical then\n        bar:SetFillVertical(Enum.ImageFillVerticalType.Bottom, 0)\n    elseif fillType == Enum.ImageFillType.Radial360 then\n        bar:SetFillRadial360(Enum.ImageFillRadialType.Bottom, 0)\n    elseif fillType == Enum.ImageFillType.Radial180 then\n        bar:SetFillRadial180(Enum.ImageFillRadialType.Bottom, 0)\n    elseif fillType == Enum.ImageFillType.Radial90 then\n        bar:SetFillRadial90(Enum.ImageFillRadial90Type.BottomLeft, 0)\n    else\n        bar:SetFillHorizontal(Enum.ImageFillHorizontalType.Left, 0)\n    end\nend\n\n-- 运行时更新：0-1\nlocal function setProgress(bar, ratio)\n    if bar == nil then return end\n    bar.fillAmount = clamp01(ratio)\nend\n\n-- 平滑变化：fillAmount 是 Tweenable；fillType 不是，必须在建补间之前定好\nlocal function tweenProgress(bar, targetRatio, duration)\n    if bar == nil then return nil end\n    local tw = game.Tween(bar, { fillAmount = clamp01(targetRatio) }, duration)\n    tw:SetEase(Enum.EaseType.OutQuad)\n    tw:Play()\n    return tw\nend\n\nlocal hpBar = script.object:GetChild(\"血条/填充\")\ninitBar(hpBar, Enum.ImageFillType.Horizontal)\nsetProgress(hpBar, 0.5)\n-- tweenProgress(hpBar, 0.25, 0.3)",
+      "forbidden": [
+        "不要先 tween fillAmount 再设置 fillType（真机坑：进度不显示/方向错）",
+        "不要写 fillType = 字段再 fillAmount 的补间目标（fillType 非 Tweenable）",
+        "不要把 0-100 传给 fillAmount（官方语义 0-1）"
+      ],
+      "checks": [
+        "改 fillType 后进度归零重设",
+        "补间前 fillType 已确定"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mh2oih9jou22"
+      ],
+      "notes": [
+        "真实填充视觉以真机为准；素材九宫格/遮罩会叠加影响。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "tween-basic",
+      "title": "补间：位移/缩放/透明度",
+      "goal": "用 game.Tween(object, {tweenable字段=目标值}, 秒) 创建、SetEase 选缓动、Play 播放；返回 Tween 便于暂停/终止。",
+      "when": "面板入场/按钮反馈/淡入淡出",
+      "prerequisites": [
+        "目标字段在 client-api.json tween.tweenableProperties 中",
+        "目标是运行时控件实例"
+      ],
+      "code": "-- 位移：目标值是最终位置（默认绝对模式）\nlocal function slideTo(control, x, y, duration)\n    local tw = game.Tween(control, { anchoredPositionX = x, anchoredPositionY = y }, duration)\n    tw:SetEase(Enum.EaseType.OutCubic)\n    tw:SetRelative(false)   -- false=绝对值（默认）；true=相对当前值的增量\n    tw:Play()\n    return tw\nend\n\n-- 缩放：X/Y 同时补间\nlocal function pop(control, duration)\n    local tw = game.Tween(control, { localScaleX = 1.15, localScaleY = 1.15 }, duration)\n    tw:SetEase(Enum.EaseType.OutBack)\n    tw:Play()\n    return tw\nend\n\n-- 淡入：图片控件 imageColor 是 Tweenable（RGBA 0-255）\nlocal function fadeIn(image, duration)\n    image.imageColor = Color.FromRGBA(255, 255, 255, 0)\n    local tw = game.Tween(image, { imageColor = Color.FromRGBA(255, 255, 255, 255) }, duration)\n    tw:SetEase(Enum.EaseType.OutQuad)\n    tw:Play()\n    return tw\nend\n\nlocal panel = script.object:GetChild(\"提示面板\")\nlocal tw = slideTo(panel, 0, -120, 0.25)\nif tw ~= nil then tw:SetOnComplete(function() print(\"[ui] 面板到位\") end) end",
+      "forbidden": [
+        "不要写 anchorPositionX（官方字段是 anchoredPositionX）",
+        "不要写 game.tween.Tween / Tween.new（官方是 game.Tween 点号调用）",
+        "不要对 text/fillType/active/visible 建补间",
+        "回弹/弹性缓动可能越过目标值"
+      ],
+      "checks": [
+        "所有补间目标键都能在 tweenableProperties 找到",
+        "无限循环补间在 OnDisable/OnDestroy Kill"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mh2iyk9fa4gy"
+      ],
+      "notes": [
+        "31 种缓动见 client-api.json enums[EaseType]。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "tween-sequence",
+      "title": "补间序列编排（依次/并行/回调）",
+      "goal": "game.TweenSequence() 编排多段动画：Append 顺序、Join 并行、Insert 定时插入、AppendInterval 等待、SetOnComplete 收尾。",
+      "when": "入场组合动画/结算演出/多步骤界面过渡",
+      "prerequisites": [
+        "已能创建 Tween",
+        "注意序列对象的生命周期"
+      ],
+      "code": "local function playIntro(panel, title)\n    local seq = game.TweenSequence()\n\n    -- 1) 面板滑入（顺序步骤）\n    seq:Append(game.Tween(panel, { anchoredPositionX = 0, anchoredPositionY = 0 }, 0.25)\n        :SetEase(Enum.EaseType.OutCubic))\n\n    -- 2) 标题与面板同时缩放（Join 与队尾同时播放，以最晚结束者为准）\n    seq:Join(game.Tween(title, { localScaleX = 1.0, localScaleY = 1.0 }, 0.2)\n        :SetEase(Enum.EaseType.OutBack))\n\n    -- 3) 等待 0.1 秒\n    seq:AppendInterval(0.1)\n\n    -- 4) 回调：显示后续内容（序列步骤，不要在这里做耗时逻辑）\n    seq:AppendCallback(function()\n        if panel ~= nil and panel.alive == true then\n            panel:SetVisible(true)\n        end\n    end)\n\n    -- 5) 指定时间点插入并行补间 / 回调\n    seq:Insert(0.15, game.Tween(title, { localRotationZ = 0 }, 0.1):SetEase(Enum.EaseType.Linear))\n    seq:InsertCallback(0.3, function() print(\"[ui] 入场完成\") end)\n\n    seq:SetOnComplete(function() print(\"[ui] 序列结束\") end)\n    seq:Play()\n    return seq\nend\n\nlocal seq = playIntro(script.object:GetChild(\"结算面板\"), script.object:GetChild(\"标题\"))\n-- 提前结束：seq:Kill(false) 保持当前状态；seq:Kill(true) 先完成\n-- 循环：seq:SetLoops(-1)（负数=无限），销毁前必须 Kill",
+      "forbidden": [
+        "不要写 TweenSequence.new()（官方是 game.TweenSequence()）",
+        "不要写 seq:onComplete（官方是 SetOnComplete）",
+        "不要对同一步骤重复 Append 同一个 Tween 实例",
+        "无限循环序列必须在 OnDisable/OnDestroy Kill"
+      ],
+      "checks": [
+        "序列播完触发 SetOnComplete",
+        "销毁路径 Kill 了未结束序列"
+      ],
+      "sources": [
+        "mhtakr07vej4"
+      ],
+      "notes": [
+        "Append/Join/Insert 都返回 TweenSequence，可链式；Play 也返回自身。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "cursor-drag",
+      "title": "光标拖拽与多点触控",
+      "goal": "光标检测区域监听 BeginDrag/Drag/EndDrag，用 GetUIPosDelta 增量位移搬运控件；touchId 区分多指。",
+      "when": "拖拽卡牌/拼图/摇杆/画布",
+      "prerequisites": [
+        "所在容器节点 showCursor=true",
+        "拖拽区域控件 raycastTarget=true",
+        "控件真实可交互（interactable=true 若有）"
+      ],
+      "code": "-- 拖拽状态按触摸点区分（多点触控）\nlocal dragState = {}\n\nlocal function onBeginDrag(data)\n    -- CursorEventData: dragging / touchId / GetUIPos / GetPressUIPos / GetUIPosDelta\n    dragState[data.touchId] = { active = true }\n    print(\"[drag] begin touchId=\" .. tostring(data.touchId))\nend\n\nlocal function onDrag(data)\n    local state = dragState[data.touchId]\n    if state == nil or state.active ~= true then return end\n\n    -- 用增量位移，避免 UI 坐标与父级相对坐标换算问题\n    local dx, dy = data:GetUIPosDelta()\n    local cx, cy = data.control:GetAnchoredPosition()\n    data.control:SetAnchoredPosition(cx + dx, cy + dy)\nend\n\nlocal function onEndDrag(data)\n    dragState[data.touchId] = nil\n    print(\"[drag] end touchId=\" .. tostring(data.touchId))\nend\n\n-- 注意：回调里不自动带控件引用；用闭包把被拖控件传进去\nlocal function bindDrag(area, control)\n    if area == nil or control == nil then return end\n    area.raycastTarget = true\n\n    local function begin(data)\n        dragState[data.touchId] = true\n    end\n    local function move(data)\n        if dragState[data.touchId] ~= true then return end\n        local dx, dy = data:GetUIPosDelta()\n        local cx, cy = control:GetAnchoredPosition()\n        control:SetAnchoredPosition(cx + dx, cy + dy)\n    end\n    local function finish(data)\n        dragState[data.touchId] = nil\n    end\n\n    area:AddCursorEventListener(Enum.CursorEventType.CursorBeginDrag, begin)\n    area:AddCursorEventListener(Enum.CursorEventType.CursorDrag, move)\n    area:AddCursorEventListener(Enum.CursorEventType.CursorEndDrag, finish)\nend\n\nlocal area = script.object:GetChild(\"卡牌拖拽区\")\nlocal card = script.object:GetChild(\"卡牌\")\nbindDrag(area, card)\n\n-- 点击用 CursorClick；进入/离开用 CursorEnter/CursorExit；按下/抬起用 CursorDown/CursorUp\n-- 程序化点击（如教程/测试）：area:SimulateCursorClick()",
+      "forbidden": [
+        "不要忘 showCursor=true（否则光标事件全部无效）",
+        "不要写 OnCursorEvent / GetPosition（官方是 AddCursorEventListener / GetUIPos）",
+        "不要在回调里直接删监听（先保存引用）",
+        "不要用绝对 GetUIPos 直接 SetAnchoredPosition（父层级坐标不一致）"
+      ],
+      "checks": [
+        "真机多指拖拽互不串扰",
+        "拖拽结束后 dragState 已清理"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mh47p30a87qo",
+        "mhd4fxr5v6la"
+      ],
+      "notes": [
+        "光标检测区域支持多点触控；touchId 是触点标识。",
+        "GetPressUIPos 是按下原点，可用于计算拖拽阈值。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "grid-list-refresh",
+      "title": "网格视窗列表刷新",
+      "goal": "RefreshItems(itemCount, callback) 驱动复用列表；回调内按索引重填列表项内容，支持跳转与滚动进度。",
+      "when": "背包/商品/收藏/任务列表",
+      "prerequisites": [
+        "网格视窗已配置列表项来源（引用控件模板）",
+        "列表项模板里子控件命名固定"
+      ],
+      "code": "local items = {}   -- 数据源：{ {name = \"...\", itemId = 123}, ... }\n\nlocal function refreshGrid(grid, dataList)\n    if grid == nil then return end\n    items = dataList or {}\n    grid:RefreshItems(#items, function(itemControl, index)\n        local data = items[index]\n        if data == nil or itemControl == nil then return end\n        -- 列表项是复用控件：每次刷新都按 index 重填，不能依赖上一次内容\n        local nameText = itemControl:GetChild(\"名称\")\n        if nameText ~= nil then nameText.text = data.name end\n        local icon = itemControl:GetChild(\"图标\")\n        if icon ~= nil then\n            icon:SetImage(Enum.ImageSource.Item, data.itemId)\n        end\n    end)\nend\n\nlocal function jumpTo(grid, index)\n    if grid == nil or index == nil then return end\n    -- 对齐方式：Top / Center / Bottom\n    grid:ScrollToItemAt(index, Enum.ScrollAlignType.Center)\nend\n\nlocal grid = script.object:GetChild(\"背包网格\")\nrefreshGrid(grid, {\n    { name = \"回复药\", itemId = 1001 },\n    { name = \"能量块\", itemId = 1002 },\n})\njumpTo(grid, 1)\n\n-- 列表项索引也可反查：local index = grid:GetItemIndex(itemControl)\n-- 尺寸/间距/内边距：grid:GetItemSize() / GetItemSpacing() / GetPadding()\n-- 内容长度：grid:GetContentLength()；滚动进度：grid.scrollProgress（Tweenable）",
+      "forbidden": [
+        "不要在刷新回调内再次调用 RefreshItems（递归/卡死）",
+        "不要写 SetItemCount / OnItemRender（官方是 RefreshItems）",
+        "不要缓存列表项控件对象（复用列表会重用控件）"
+      ],
+      "checks": [
+        "滚动后列表项内容随 index 正确",
+        "列表项来源是模板而非网格子节点"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mhfkrr0i7gds"
+      ],
+      "notes": [
+        "复用列表只加载可见范围内列表项，滚动触发刷新回调。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "template-instantiate",
+      "title": "控件模板实例化与销毁",
+      "goal": "game.InstantiateClientUIControl(模板索引, 父控件) 动态创建控件；game.DestroyClientUIControl 销毁。",
+      "when": "动态列表项/飘字/动态面板",
+      "prerequisites": [
+        "目标控件已存为客户端控件模板",
+        "父节点是“存为模板的客户端控件父节点”（主屏挂载控件与模板子节点不支持动态创建）"
+      ],
+      "code": "local spawned = {}\n\nlocal function spawnRow(parent, rowPrefabIndex)\n    if parent == nil or parent.alive ~= true then\n        printerr(\"[ui] 父控件不可用，无法实例化\")\n        return nil\n    end\n    local row = game.InstantiateClientUIControl(rowPrefabIndex, parent)\n    if row == nil then\n        printerr(\"[ui] 实例化失败，检查模板索引: \" .. tostring(rowPrefabIndex))\n        return nil\n    end\n    spawned[#spawned + 1] = row\n    return row\nend\n\nlocal function clearRows()\n    for i = #spawned, 1, -1 do\n        local row = spawned[i]\n        if row ~= nil and row.alive == true then\n            game.DestroyClientUIControl(row)\n        end\n        spawned[i] = nil\n    end\nend\n\nlocal listRoot = script.object:GetChild(\"动态列表根\")\nlocal row = spawnRow(listRoot, 10001)\nif row ~= nil then\n    local label = row:GetChild(\"文本\")\n    if label ~= nil then label.text = \"动态行\" end\nend\n-- 清理：clearRows()；销毁前判 alive",
+      "forbidden": [
+        "不要用服务器控件模板索引",
+        "不要对主屏控件或模板子节点调用实例化",
+        "不要销毁后继续持有引用（判 alive）"
+      ],
+      "checks": [
+        "实例化前父节点已判空/判存活",
+        "清理逻辑倒序遍历"
+      ],
+      "sources": [
+        "mhbgxf0nynww",
+        "mhtakr07vej4"
+      ],
+      "notes": [
+        "官方教程：仅存为模板的客户端控件的父节点，支持通过接口动态创建；挂载在主屏中的客户端控件与存为模板的客户端控件的子节点均不支持。"
+      ],
+      "doc": "mhbgxf0nynww"
+    },
+    {
+      "id": "key-hint",
+      "title": "按键提示与设备适配",
+      "goal": "按键提示控件分别设置 keyboardKeyCode/controllerKeyCode；用 game.GetDevice() 判断当前设备做提示切换。",
+      "when": "交互菜单/技能说明/操作引导",
+      "prerequisites": [
+        "按键提示控件已在客户端控件树中",
+        "键位映射与玩法一致"
+      ],
+      "code": "local function bindKeyHint(hint, keyboardKey, controllerKey)\n    if hint == nil then return end\n    -- 两个字段分别是键鼠/手柄枚举；提示外观由控件按设备自动显示\n    hint.keyboardKeyCode = keyboardKey\n    hint.controllerKeyCode = controllerKey\nend\n\nlocal function isController()\n    local device = game.GetDevice()\n    return device == Enum.Device.Controller or device == Enum.Device.MobileController\nend\n\nlocal hint = script.object:GetChild(\"交互按键提示\")\nbindKeyHint(hint, Enum.KeyboardKeyCode.InteractKey, Enum.ControllerKeyCode.InteractKey)\n\nif isController() then\n    print(\"[hint] 当前为手柄\")\nelse\n    print(\"[hint] 当前为键鼠/触屏\")\nend\n\n-- 按键本身监听（按钮控件/任一客户端控件都有）：\n-- local function onConfirm(eventType) return true end  -- 返回 true=已处理\n-- hint:AddKeyEventListener(Enum.KeyEventType.KeyboardInteractKeyDown, onConfirm)",
+      "forbidden": [
+        "不要写 keyboardKey（官方字段是 keyboardKeyCode）",
+        "不要自己画按键图标，用按键提示控件",
+        "不要用字符串「Interact」代替枚举成员"
+      ],
+      "checks": [
+        "键鼠与手柄两端显示正确",
+        "按键监听回调返回 boolean"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mh265urgupye",
+        "mhbgxf0nynww"
+      ],
+      "notes": [
+        "§26 列出全部 KeyboardKeyCode / ControllerKeyCode / KeyEventType 成员与默认物理键。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "text-window-log",
+      "title": "文本视窗日志/滚动文本",
+      "goal": "文本视窗滚动显示多行日志：维护行数组、限量拼接、自动/手动跳转。",
+      "when": "战斗日志/任务记录/对话历史",
+      "prerequisites": [
+        "文本视窗控件交互与滚动条按需配置",
+        "interactable 与 showScrollBar 至少一个为 true，手柄才能滚动"
+      ],
+      "code": "local lines = {}\nlocal MAX_LINES = 40\n\nlocal function appendLog(window, text)\n    lines[#lines + 1] = tostring(text)\n    while #lines > MAX_LINES do\n        table.remove(lines, 1)\n    end\n    if window == nil or window.alive ~= true then return end\n    window.text = table.concat(lines, \"\n\")\n    -- 滚到底部由文本视窗自身滚动行为决定；手柄滚动需要 interactable 或 showScrollBar\nend\n\nlocal function clearLog(window)\n    lines = {}\n    if window ~= nil then window.text = \"\" end\nend\n\nlocal logWindow = script.object:GetChild(\"日志视窗\")\nappendLog(logWindow, \"进入关卡\")\nappendLog(logWindow, \"获得道具 x1\")\n\n-- 逐字显示（打字机）：用 OnUpdate 累积 dt，按字符数截断\nlocal shown, fullText, speed = 0, \"任务目标：收集 3 个晶核\", 24\nfunction OnUpdate(dt)\n    if logWindow == nil or shown >= #fullText then return end\n    shown = math.min(#fullText, shown + speed * dt)\n    logWindow.text = string.sub(fullText, 1, math.floor(shown))\nend",
+      "forbidden": [
+        "不要每帧重设完整 text 导致滚动位置复位",
+        "不要用 ShowScrollBar（官方字段是 showScrollBar）",
+        "不要超过控件字符负载（长文本分页或缩短）"
+      ],
+      "checks": [
+        "日志上限生效不增长",
+        "打字机在文本结束后停止"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mhv38jig94kk"
+      ],
+      "notes": [
+        "interactable 与 showScrollBar 同时为 false 时，手柄无法滚动文本视窗。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "signal-bridge",
+      "title": "客户端↔服务器信号桥",
+      "goal": "客户端用 ServerSignal 发信号（无参可直接 SendSignal，有参先 Add* 再 SendSignal）；服务器用【发送客户端脚本信号】触发客户端 RegisterServerSignalHandler。",
+      "when": "结算/存档/关卡流程/服务器驱动 UI",
+      "prerequisites": [
+        "服务器节点图已配置同名信号监听",
+        "信号名与服务器约定一致",
+        "服务器→客户端节点已配置信号名"
+      ],
+      "code": "-- ① 客户端 -> 服务器\nlocal function sendScore(score, combo)\n    local sig = game.ServerSignal(\"score_report\")\n    -- Add* 均返回 nil：不能链式调用\n    sig:AddInt(score)\n    sig:AddInt(combo)\n    sig:SendSignal()\nend\n\nlocal function sendChoice(itemId)\n    local sig = game.ServerSignal(\"choose_item\")\n    sig:AddParam(Enum.ParamType.Int, itemId)   -- 或 sig:AddInt(itemId)\n    sig:SendSignal()\nend\n\n-- 无参数信号可以直接链式（ServerSignal 返回实例，SendSignal 返回 nil）\n-- game.ServerSignal(\"start_game\"):SendSignal()\n\n-- ② 服务器 -> 客户端：服务器节点图节点【发送客户端脚本信号】\nlocal function onServerSignal(signalName, signalParams)\n    if signalName == \"round_start\" then\n        local round = signalParams[1]\n        print(\"[net] round_start round=\" .. tostring(round))\n    elseif signalName == \"round_end\" then\n        -- 客户端只做表现；结算/存档仍由服务器完成\n        print(\"[net] round_end\")\n    end\nend\n\nscript:RegisterServerSignalHandler(\"round_start\", onServerSignal)\nscript:RegisterServerSignalHandler(\"round_end\", onServerSignal)\n\nfunction OnDestroy()\n    script:UnregisterServerSignalHandler(\"round_start\")\n    script:UnregisterServerSignalHandler(\"round_end\")\nend\n\n-- ③ 全局自定义变量监听\nlocal function onCoinsChanged(entityType, variableName)\n    local value = game.GetGlobalCustomVariableValue(entityType, variableName)\n    local text = script.object and script.object:GetChild(\"金币文本\")\n    if text ~= nil then text.text = tostring(value) end\nend\n-- script:RegisterCustomVariableChangedHandler(Enum.CustomVariableEntityType.PlayerSelf, \"coins\", onCoinsChanged)",
+      "forbidden": [
+        "不要在客户端做存档/结算（客户端无此能力）",
+        "不要写“发送脚本信号”当服务器→客户端节点名（官方为【发送客户端脚本信号】）",
+        "不要给 Add* 链式调用（返回 nil）",
+        "不要漏 Unregister（OnDestroy 清理）"
+      ],
+      "checks": [
+        "服务器侧能看到信号并触发结算",
+        "联机延迟按 ≥100ms 预估，不假设同步立即生效"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mhbgxf0nynww",
+        "知识提炼.md"
+      ],
+      "notes": [
+        "联机时服务器发信号延迟最低约 100ms。",
+        "“发送脚本信号”是社区视频叫法，与官方教程命名差异已登记在 xgenshin-ts 能力缺口.md。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "i18n",
+      "title": "多语言文本与语言判断",
+      "goal": "用 game.GetText(textMapId) 取多语言文本、game.GetLanguageType() 判断语言；key 来自多语言文本管理-脚本文本变量。",
+      "when": "所有面向玩家的文案",
+      "prerequisites": [
+        "多语言文本管理里已配置脚本文本变量/TextmapID",
+        "适配蓝图提供 textmapId 映射"
+      ],
+      "code": "local function tr(textMapId, fallback)\n    local text = game.GetText(textMapId)\n    if text == nil or text == \"\" then\n        printerr(\"[i18n] 缺少文本: \" .. textMapId)\n        return fallback or textMapId\n    end\n    return text\nend\n\nlocal function needsCjkFont()\n    local lang = game.GetLanguageType()\n    return lang == Enum.LanguageType.LanguageChs\n        or lang == Enum.LanguageType.LanguageCht\n        or lang == Enum.LanguageType.LanguageJpn\nend\n\nlocal title = script.object:GetChild(\"标题\")\nif title ~= nil then\n    title.text = tr(\"hud_title\", \"标题\")\nend\n\nif needsCjkFont() then\n    -- 字体资源由控件配置/素材决定；这里只做分支，不动态换字体\n    print(\"[i18n] CJK locale\")\nend",
+      "forbidden": [
+        "不要内联中文/英文字符串常量作为玩家文案",
+        "不要写 game.localization.GetText（官方是 game.GetText）",
+        "不要臆造语言枚举成员"
+      ],
+      "checks": [
+        "所有玩家可见文本都有 textmapId",
+        "缺 key 时有 fallback 与错误日志"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mhbgxf0nynww"
+      ],
+      "notes": [
+        "语言枚举 16 项见 enums[LanguageType]。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "custom-variable-sync",
+      "title": "全局自定义变量同步到 UI",
+      "goal": "用 RegisterCustomVariableChangedHandler 监听变化，再用 GetGlobalCustomVariableValue 读最新值刷新 UI。",
+      "when": "金币/积分/阶段/队伍数据等服务器权威数据展示",
+      "prerequisites": [
+        "服务器节点图/自定义变量里已建同名全局自定义变量",
+        "变量实体类型正确（关卡/玩家自身/角色自身）"
+      ],
+      "code": "local watched = {\n    { entityType = Enum.CustomVariableEntityType.PlayerSelf, name = \"coins\", textControl = \"金币文本\" },\n    { entityType = Enum.CustomVariableEntityType.Level, name = \"phase\", textControl = \"阶段文本\" },\n}\n\nlocal function refreshVariable(item)\n    local value = game.GetGlobalCustomVariableValue(item.entityType, item.name)\n    local root = script.object\n    if root == nil then return end\n    local textControl = root:GetChild(item.textControl)\n    if textControl ~= nil then\n        textControl.text = tostring(value)\n    end\nend\n\nlocal function makeHandler(item)\n    return function(entityType, variableName)\n        -- 回调只给类型与名称，值必须重新读\n        if variableName == item.name then\n            refreshVariable(item)\n        end\n    end\nend\n\nfunction OnStart()\n    for i = 1, #watched do\n        local item = watched[i]\n        item.handler = makeHandler(item)\n        script:RegisterCustomVariableChangedHandler(item.entityType, item.name, item.handler)\n        refreshVariable(item)\n    end\nend\n\nfunction OnDestroy()\n    for i = 1, #watched do\n        local item = watched[i]\n        script:UnregisterCustomVariableChangedHandler(item.entityType, item.name)\n    end\nend",
+      "forbidden": [
+        "不要在回调里假设拿到了新值（回调无值参数）",
+        "不要漏注销监听",
+        "不要把服务器变量当客户端本地状态修改"
+      ],
+      "checks": [
+        "变量变化后 UI 刷新",
+        "销毁时注销全部监听"
+      ],
+      "sources": [
+        "mhtakr07vej4"
+      ],
+      "notes": [
+        "支持列表/字典/结构体等复杂变量结构，读回后按需 tostring/索引。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "controller-focus-nav",
+      "title": "手柄聚焦与四向导航",
+      "goal": "脚本显式设置默认聚焦（SetControllerFocus），控件 canControllerFocus=true，SetControllerNavigation 配置四向，AddNavigationEventListener 收确认/取消。",
+      "when": "手柄/主机端可玩的菜单与列表",
+      "prerequisites": [
+        "界面中存在可聚焦控件",
+        "需要适配手柄设备"
+      ],
+      "code": "local focusables = {}\n\nlocal function collectFocusables()\n    local root = script.object\n    if root == nil then return end\n    local names = { \"开始按钮\", \"设置按钮\", \"退出按钮\" }\n    for i = 1, #names do\n        local control = root:GetChild(names[i])\n        if control ~= nil then\n            control.canControllerFocus = true\n            focusables[#focusables + 1] = control\n        end\n    end\nend\n\nlocal function setupDirections()\n    -- 纵向列表：上/下导航到最近控件\n    for i = 1, #focusables do\n        focusables[i]:SetControllerNavigation(Enum.ControllerNavigationDir.Up, Enum.ControllerNavigationMode.NearestControl, nil)\n        focusables[i]:SetControllerNavigation(Enum.ControllerNavigationDir.Down, Enum.ControllerNavigationMode.NearestControl, nil)\n    end\nend\n\nfunction OnStart()\n    collectFocusables()\n    setupDirections()\n    -- 必须显式设置默认聚焦：无聚焦控件时手柄导航事件不触发\n    if focusables[1] ~= nil then\n        game.SetControllerFocus(focusables[1])\n    end\nend\n\nlocal function onConfirm(eventType)\n    local focused = game.GetControllerFocus()\n    if focused == nil then return false end\n    print(\"[nav] confirm on \" .. tostring(focused.name))\n    return true   -- 返回 true 表示已处理\nend\n\nfor i = 1, #focusables do\n    focusables[i]:AddNavigationEventListener(Enum.ControllerNavigationEventType.Confirm, onConfirm)\n    focusables[i]:AddNavigationEventListener(Enum.ControllerNavigationEventType.Cancel, function() return false end)\nend\n\n-- 隔离内外导航：容器节点 isolateNavigation = true\n-- 摇杆轴：game.GetControllerLeftStickAxis() -> horizontal, vertical（做死区/钳制）",
+      "forbidden": [
+        "不要假设手柄一定有焦点（必须 SetControllerFocus）",
+        "不要忘 canControllerFocus=true",
+        "摇杆轴数据要做有限数/死区处理"
+      ],
+      "checks": [
+        "手柄可循环选中按钮",
+        "确认/取消事件被正确消费"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mhbgxf0nynww"
+      ],
+      "notes": [
+        "手柄导航事件仅在存在已聚焦控件时触发；容器 isolateNavigation 可隔离内外穿透。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "error-log",
+      "title": "错误日志与控件树排障",
+      "goal": "printerr 写错误日志、debug.traceback 生成调用栈、game.PrintClientUITree 打印控件树；配合日志面板与 ErrorLog.txt。",
+      "when": "生成脚本的兜底错误处理与真机排障",
+      "prerequisites": [
+        "已在日志面板勾选客户端脚本并开启“试玩时清除其他日志”"
+      ],
+      "code": "local function logError(tag, err)\n    printerr(\"[\" .. tag .. \"] \" .. tostring(err))\n    printerr(debug.traceback(\"trace\", 2))   -- 仅 debug.traceback 可用\nend\n\nlocal function safeCall(tag, fn)\n    local ok, err = pcall(fn)\n    if not ok then\n        logError(tag, err)\n        return false\n    end\n    return true\nend\n\nfunction OnStart()\n    safeCall(\"bootstrap\", function()\n        local root = script.object\n        if root == nil then error(\"script.object 为空\") end\n        -- 控件树打印：排障时确认名称/层级\n        game.PrintClientUITree()\n    end)\nend\n\n-- 只在状态变化时打印，避免每帧刷屏\nlocal lastState = nil\nfunction OnUpdate(dt)\n    local state = \"ready\"\n    if state ~= lastState then\n        lastState = state\n        print(\"[hud] state=\" .. state)\n    end\nend\n\n-- 本地日志：循环调用等正常日志无法报告的问题会写 ErrorLog.txt（与脚本同目录，仅异常时生成）",
+      "forbidden": [
+        "不要每帧 print/printerr",
+        "不要用 io.open 写日志（io 不可用）",
+        "不要吞掉 pcall 的错误不打印"
+      ],
+      "checks": [
+        "异常路径有错误日志与调用栈",
+        "OnUpdate 无每帧打印"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mhbgxf0nynww"
+      ],
+      "notes": [
+        "日志面板：运行中报错双击条目看详情；循环调用可能导致进关卡变慢/卡死，用 ErrorLog.txt 查。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "animation-audio",
+      "title": "界面动效与 2D 音效",
+      "goal": "界面动效控件 PlayAnimation/StopAnimation + animationId/layer/playSoundEffect；音效用 PlayAudio2D/StopAudio/IsAudioAlive。",
+      "when": "奖励提示/任务完成反馈/BGM/点击音",
+      "prerequisites": [
+        "动效资源已在编辑器配置并记录 animationId",
+        "音效 ID 已在音频配置中"
+      ],
+      "code": "local function playFeedback(anim, useTopLayer)\n    if anim == nil or anim.alive ~= true then return end\n    anim.animationId = 1001   -- 编辑器里配置的动效 ID\n    anim.playSoundEffect = true\n    if useTopLayer then\n        anim.layer = Enum.UIAnimationLayer.AboveAllControls\n    end\n    anim:PlayAnimation()\nend\n\nlocal function stopFeedback(anim)\n    if anim ~= nil and anim.alive == true then\n        anim:StopAnimation()\n    end\nend\n\nlocal function playSfx(audioId)\n    local instanceId = game.PlayAudio2D(audioId)\n    if instanceId == nil then\n        printerr(\"[audio] 播放失败: \" .. tostring(audioId))\n    end\n    return instanceId\nend\n\nlocal function stopSfx(instanceId)\n    if instanceId == nil then return end\n    if game.IsAudioAlive(instanceId) then\n        game.StopAudio(instanceId)\n    end\nend\n\nlocal rewardAnim = script.object:GetChild(\"奖励动效\")\nplayFeedback(rewardAnim, true)\n-- local sfx = playSfx(2001)",
+      "forbidden": [
+        "不要臆造全屏动效的播放方法（API 文档未给出，勿猜）",
+        "不要在每帧重复 PlayAnimation",
+        "不要用 io 读音频文件"
+      ],
+      "checks": [
+        "动效 ID 来自编辑器配置",
+        "释放音效实例时先 IsAudioAlive"
+      ],
+      "sources": [
+        "mhtakr07vej4",
+        "mh2iyk9fa4gy",
+        "mhbn4i09l5ns"
+      ],
+      "notes": [
+        "全屏动效控件 API 只给 animationId/playSoundEffect 字段，无播放方法，播放由编辑器配置/界面动效驱动。"
+      ],
+      "doc": "mhtakr07vej4"
+    },
+    {
+      "id": "level-time",
+      "title": "关卡时停与逐帧分流",
+      "goal": "game.PauseLevelTime/IsLevelTimePaused 控制关卡时停；UI 动画用 OnUpdate（不受时停），关卡逻辑用 OnLevelUpdate（受时停）。",
+      "when": "过场/暂停界面/结算时冻结关卡",
+      "prerequisites": [
+        "注意 OnUpdate/OnLevelUpdate 差异"
+      ],
+      "code": "local pausedByUi = false\n\nlocal function setPaused(pause)\n    pausedByUi = pause == true\n    game.PauseLevelTime(pausedByUi)   -- 单人模式；不暂停脚本自身\nend\n\nfunction OnStart()\n    print(\"[level] timePaused=\" .. tostring(game.IsLevelTimePaused()))\nend\n\n-- 受关卡时停影响：关卡逻辑/关卡帧计时放这里\nfunction OnLevelUpdate(dt)\n    -- 暂停时该函数不推进\nend\n\n-- 不受关卡时停影响：UI 动画与纯界面计时放这里\nfunction OnUpdate(dt)\n    -- 过场/暂停面板的动画继续\nend\n\nfunction OnDestroy()\n    if pausedByUi then game.PauseLevelTime(false) end\nend",
+      "forbidden": [
+        "不要用 OnUpdate 做需要被时停冻结的关卡逻辑",
+        "不要忘销毁时恢复时停",
+        "不要在多人模式依赖关卡时停"
+      ],
+      "checks": [
+        "暂停期间 OnLevelUpdate 不推进、OnUpdate 继续",
+        "销毁后时停状态复位"
+      ],
+      "sources": [
+        "mhtakr07vej4"
+      ],
+      "notes": [
+        "PauseLevelTime 只承认单人模式语义。"
+      ],
+      "doc": "mhtakr07vej4"
+    }
+  ]
+}

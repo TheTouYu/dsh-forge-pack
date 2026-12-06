@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-04T17:38:00+08:00",
+  "note": "M4.5 前提能力台账：case 的 pre 只引用这里的 id；缺失能力先进报告缺口，不许冒充 PASS。",
+  "capabilities": [
+    {
+      "id": "C-CONTROL-CREATE",
+      "title": "11 类客户端控件实例（含容器节点）",
+      "status": "supported",
+      "neededBy": [
+        "inherit.*",
+        "ClientUI*.field.*",
+        "ClientUI*.method.*",
+        "pitfall.container-active-visible"
+      ],
+      "evidence": [
+        "ui/src/client-kinds.ts 类型码 84/85/89/91/92/93/94/95/96/98/99",
+        "ui/src/create-donors-client-controls.ts 10 类 donor（hl-v1-empty-container.gil）",
+        "本地 dry-run：create --type client-<kind> --on container:1073742503 全部产 candidateSha256；editorOrGameValidation=not-performed",
+        "真机 2026-12-04_17-24-24_3611（sha 06f51a84…）：11 控件 GetChild/类型/字段/方法全过",
+        "真机 3613 2026-12-04_17-35-02_3613（sha256 c59940dd…）：989 / pass=958 / fail=0 / skip=31 / gaps=0"
+      ],
+      "precondition": "测试床地图有容器节点；10 类控件各一个（t_*）",
+      "plan": "api-testbed.mjs 建图；真机断言 GetChild(name) 返回类型正确",
+      "owner": "Lead/队友 D"
+    },
+    {
+      "id": "C-TEMPLATE",
+      "title": "客户端控件模板（InstantiateClientUIControl 的模板索引）",
+      "status": "supported",
+      "neededBy": [
+        "game.method.InstantiateClientUIControl",
+        "game.method.DestroyClientUIControl",
+        "ClientUIGridScrollerControl.method.RefreshItems",
+        "ClientUIGridScrollerControl.field.itemPrefabIndex",
+        "ClientUIReferenceControl.field.referencedPrefabIndex",
+        "pitfall.dynamic-create-limit"
+      ],
+      "evidence": [
+        "evidence/2026-10-16-clientui-templates/raw/import-probe-bundle-v4.gil 模板 1073741869/1871/1872/1873（fam 5/6/4，f502{12{seq}} + f502{14{}}，无 f504）",
+        "evidence/2026-10-16-clientui-templates/raw/template-to-layout-v5.gil 实例 1073741874/1876（fam 5/6/3，f504=布局，f502{f13{f501=模板}}）",
+        "当前 GF验收01 文本框实例 1073742504：fam 5，f504=1073742503，无 12/14 槽",
+        "真机 3611：game.method.InstantiateClientUIControl/DestroyClientUIControl、Grid itemPrefabIndex/RefreshItems 全过；FD-0002 记录非模板父节点也被接受",
+        "真机 3613 2026-12-04_17-35-02_3613（sha256 c59940dd…）：989 / pass=958 / fail=0 / skip=31 / gaps=0"
+      ],
+      "precondition": "图内至少一个 client 控件模板；seq = max+1；模板 GUID 即模板索引",
+      "plan": "runtime verified（3611：Instantiate/Destroy/Grid itemPrefabIndex 全过）；编辑器保存后模板记录是否重排仍待一次 roundtrip。",
+      "owner": "队友 C"
+    },
+    {
+      "id": "C-TEXTMAP",
+      "title": "多语言文本表（game.GetText 的 textMapId）",
+      "status": "supported",
+      "neededBy": [
+        "game.method.GetText",
+        "pitfall.*（本地化相关）"
+      ],
+      "evidence": [
+        "client-api.json §6: GetText(textMapId) 按多语言文本映射 ID 取文本",
+        "宿主 CLI 无文本表写入面；tetris 未用 GetText",
+        "D2 差分 2026-12-04（before d2c59126 445133B → after ba4d3c19 445174B，Δ+41B；仅 root21 计数器 + root35 变化，root9/root50 未变）：root35 = 多语言文本管理记录；f1=编辑器内提取文本（8 条，f501=来源码），f2=脚本文本变量={ f1={ f1=str 变量名, f2=varint 1, f3={ f1=varint 2（语言号）, f2=str 值 } }, f2=2 }。textMapId=字符串 'qax_text_hello'，值 'QAX本地化OK'。证据 evidence/2026-12-04-qax-api-testbed/raw/{after-d2-ba4d3c19.gil,d2-diff-root35.txt}",
+        "行为用例：game.GetText('qax_text_hello')；模拟器原样返回 id（已知差异），用例兼容 id 回退",
+        "真机 3616 2026-12-04_19-10-58_3616（sha256 fefa77dc…）：989 / pass=967 / fail=0 / skip=22 / gaps=0；game.method.GetText pass=1 actual=value=QAX本地化OK"
+      ],
+      "precondition": "测试床地图 root35.f2 已含脚本文本变量 qax_text_hello=QAX本地化OK（用户 D2 保存，2026-12-04 18:52）",
+      "plan": "真机 verified（3616：GetText('qax_text_hello')='QAX本地化OK'）；宿主 CLI 写文本表仍缺——当前测试床靠编辑器 D2 保存，生成器侧后续补 manifest 记录/手工步骤。",
+      "owner": "Lead"
+    },
+    {
+      "id": "C-ANIMATION",
+      "title": "界面动效/全屏界面动效资源（animationId）",
+      "status": "supported",
+      "neededBy": [
+        "ClientUIAnimationControl.method.PlayAnimation",
+        "ClientUIAnimationControl.method.StopAnimation",
+        "ClientUIAnimationControl.field.animationId",
+        "ClientUIFullscreenAnimationControl.field.animationId",
+        "ClientUIFullscreenAnimationControl.field.playSoundEffect"
+      ],
+      "evidence": [
+        "client-api.json 13.(9)/13.(10) 字段 animationId；宿主无动效创建命令",
+        "tetris 未用界面动效",
+        "存量样本 2026-12-04（地图 1073741846 中国象棋，记录 1073742513/1073742514）：已选资源组件 43B，wire=记录.f505[type=98].f503.f86.f501=int；真实 animationId=10001001（「雷能量满值1」，resources/ui_semantic_names.json tables.uiEffects）；未选资源=37B 空 message",
+        "全屏 99 资源槽 f503.f87 为对称推断（无已选资源样本）；创建 donors 只写 37B 空槽（ui/src/create-donors-client-controls.ts）",
+        "注入工具+候选（wire-scout task-4）：tools/qax-anim-set.mjs 把 t_animation/t_fsanim 写成 43B 组件、animationId=10001001；候选基于 d2c59126，需在 D2 后的新图上重跑",
+        "真机 3616 2026-12-04_19-10-58_3616（sha256 fefa77dc…）：989 / pass=967 / fail=0 / skip=22；两控件 animationId pass=1 actual=integer=10001001（全屏 f87 推断正确）、playSoundEffect 读/写 pass、PlayAnimation/StopAnimation pass=1 played/stopped_id=10001001"
+      ],
+      "precondition": "测试床控件 t_animation(1073742512)/t_fsanim(1073742513) 组件资源槽写入 10001001（98=f86，99=f87 推断）；真机读 animationId=10001001 + PlayAnimation/StopAnimation 不崩",
+      "plan": "真机 verified（3616）：98/99 animationId=10001001 读、write 往返、playSoundEffect 读写、Play/Stop 全过；全屏 f87 对称推断正确。playSoundEffect/layer 的编辑器 wire 仍未闭合（运行时读写已证足够）。",
+      "owner": "Lead"
+    },
+    {
+      "id": "C-AUDIO",
+      "title": "真实音频 id（PlayAudio2D/StopAudio/IsAudioAlive）",
+      "status": "supported",
+      "neededBy": [
+        "game.method.PlayAudio2D",
+        "game.method.StopAudio",
+        "game.method.IsAudioAlive"
+      ],
+      "evidence": [
+        "workspace/tetris/lua/tetris/audio.lua：50884/50883/50872/50929/40001 等官方 id；真机试玩用过",
+        "mhtakr07vej4 §6 PlayAudio2D(audioId) -> instance",
+        "真机 3611：PlayAudio2D/StopAudio/IsAudioAlive 全过（50884）",
+        "真机 3613 2026-12-04_17-35-02_3613（sha256 c59940dd…）：989 / pass=958 / fail=0 / skip=31 / gaps=0"
+      ],
+      "precondition": "测试床 manifest audio 列表；按 id 播放",
+      "plan": "真机断言 PlayAudio2D>0、IsAudioAlive(instance)=true、StopAudio 后 alive=false（或按实际行为记 FD）",
+      "owner": "Lead"
+    },
+    {
+      "id": "C-SERVER-SIGNAL",
+      "title": "服务端节点图→客户端脚本信号（RegisterServerSignalHandler 闭环）",
+      "status": "supported",
+      "neededBy": [
+        "game.method.ServerSignal",
+        "Script.method.RegisterServerSignalHandler",
+        "Script.method.UnregisterServerSignalHandler",
+        "ServerSignal.method.SendSignal"
+      ],
+      "evidence": [
+        "src/injector/signal_nodes.ts / runtime 的 sendSignalToClientScript（tests/client_script_signal/README.md，wire 已验证）",
+        "src/cli/assets_signals.ts register 会写四套内置复合（含 发送客户端脚本信号）",
+        "真机 3611：game.ServerSignal/ServerSignal.Add*/SendSignal、script.Register/UnregisterServerSignalHandler 全过；服务端→客户端投递仍无图",
+        "真机 3613 2026-12-04_17-35-02_3613（sha256 c59940dd…）：989 / pass=958 / fail=0 / skip=31 / gaps=0",
+        "离线 2026-12-04：fixture tests/qax_server_signal 编译 11 节点（图 id=1073741825=nextGraphId，挂关卡实体 1094713345）；qax_ping/qax_pong 注册表 version=3（qax_ping monitor=1610612742 / qax_pong clientScript=1610612738）；两条通路 whenEntityIsCreated→pong(1111) 与 onSignal(qax_ping)→pong(value+1)；候选 GIL=446915B（sha 链 d2c59126→52c519b4→ecbe9e98→f8e81ff6，基于旧图，需在新图重跑）；runbook=evidence/2026-12-04-qax-server-signal/RESULT.md",
+        "真机 3616 2026-12-04_19-10-58_3616（sha256 fefa77dc…）：989 / pass=967 / fail=0 / skip=22；RegisterServerSignalHandler pass=1 actual=hits=21_saw42=true；f22 服务端日志 qax-server-signal-armed×1 + qax-server-signal-pong×21（服务端图真实执行并回环）"
+      ],
+      "precondition": "信号注册（已：qax_ping/qax_pong v3）+ 最小服务端图（图 1073741825 挂关卡实体 1094713345）+ 客户端注册 qax_pong 监听并发 qax_ping(41) 期待 pong(42)",
+      "plan": "真机 verified（3616）：服务端图 armed×1、pong×21、客户端 saw42=true；fixture tests/qax_server_signal 成为可复用回归样例（断言语义已改为窗口内 saw42）。",
+      "owner": "Lead"
+    },
+    {
+      "id": "C-GLOBAL-VAR",
+      "title": "全局自定义变量（Level/PlayerSelf/AvatarSelf）",
+      "status": "supported",
+      "neededBy": [
+        "game.method.GetGlobalCustomVariableValue",
+        "Script.method.RegisterCustomVariableChangedHandler",
+        "Script.method.UnregisterCustomVariableChangedHandler"
+      ],
+      "evidence": [
+        "src/cli/assets_level_variables.ts：关卡实体 root5 变量（可能对应 Level scope）",
+        "src/cli/gil_custom_variables.ts：player/character 初始变量声明函数存在，但 CLI 面未确认",
+        "官方 mhtakr07vej4 §6 GetGlobalCustomVariableValue(entityType, name)",
+        "真机 3611：game.method.GetGlobalCustomVariableValue pass=1（Level 42）",
+        "离线 2026-12-04：玩家模板 prefabId=1086324737（base 1000000）/ 角色模板 prefabId=1090519041（base 1000001）；候选 GIL 445637B（+504B，sha 1ae77607…）回读 4.1.8.11 定义 + 5.1.7.11 全部 9+1 实例同名同值（qax_player_var=7 / qax_avatar_var=9）；runbook=evidence/2026-12-04-qax-global-vars/RUNBOOK.md",
+        "真机 3616 2026-12-04_19-10-58_3616（sha256 fefa77dc…）：989 / pass=967 / fail=0 / skip=22；GetGlobalCustomVariableValue pass=1 actual=level=42_player=7_avatar=9",
+        "真机 3613 2026-12-04_17-35-02_3613（sha256 c59940dd…）：989 / pass=958 / fail=0 / skip=31 / gaps=0"
+      ],
+      "precondition": "Level scope：关卡变量 qax_level_var=42；Player/Avatar 需模板声明",
+      "plan": "真机 verified（3616）：Level=42 / PlayerSelf=7 / AvatarSelf=9 三作用域全过；宿主 assets:custom-variables player/character target 修复待单独提交。",
+      "owner": "Lead"
+    },
+    {
+      "id": "C-SCRIPT-VAR-MULTI",
+      "title": "多脚本变量（客户端控件ID）f7/f8 排列",
+      "status": "missing",
+      "neededBy": [],
+      "evidence": [
+        "单变量 44B 与编辑器逐字节一致（D11/D6）；多变量无样本"
+      ],
+      "precondition": "编辑器给同一脚本加两个客户端控件ID变量并存盘",
+      "plan": "本轮套件只用单变量 probe_text；多变脚本变量排列（f7/f8 顺序）作为 M4.5 后续差分，不阻塞任何 case。",
+      "owner": "Lead"
+    },
+    {
+      "id": "C-CURSOR",
+      "title": "光标事件门（容器 showCursor + raycastTarget）",
+      "status": "supported",
+      "neededBy": [
+        "ClientUICursorEventAreaControl.event.cursor",
+        "ClientUIPresetButtonControl.event.cursor",
+        "ClientUICursorEventAreaControl.method.SimulateCursorClick",
+        "ClientUIPresetButtonControl.method.SimulateCursorClick"
+      ],
+      "evidence": [
+        "mhtakr07vej4 + mh47p30a87qo：showCursor=true 且 raycastTarget=true 才触发",
+        "容器字段 showCursor(rw)、CursorEventArea raycastTarget(rw) 可 Lua 写",
+        "真机 3611：CursorEventArea/按钮的 cursor 事件监听+SimulateCursorClick 全过（真实鼠标未单列）",
+        "真机 3613 2026-12-04_17-35-02_3613（sha256 c59940dd…）：989 / pass=958 / fail=0 / skip=31 / gaps=0"
+      ],
+      "precondition": "测试床容器 showCursor=true；光标区 raycastTarget=true；真机鼠标点击或 SimulateCursorClick",
+      "plan": "suite 在 OnStart 写 showCursor/raycastTarget 并注册 8 类监听",
+      "owner": "队友 B"
+    },
+    {
+      "id": "C-CONTROLLER",
+      "title": "手柄导航事件/摇杆",
+      "status": "missing",
+      "neededBy": [
+        "ClientUIBaseControl.event.navigation"
+      ],
+      "evidence": [
+        "无手柄设备；官方 mhbgxf0nynww 需先 SetControllerFocus"
+      ],
+      "precondition": "手柄 + 游戏内聚焦（导航事件派发）；Set/GetControllerFocus 与摇杆读取可脚本调用，不需要设备",
+      "plan": "D 档：SetControllerFocus/GetControllerFocus 可脚本测；导航回调与摇杆 skip reason=device",
+      "owner": "Lead"
+    }
+  ]
+}

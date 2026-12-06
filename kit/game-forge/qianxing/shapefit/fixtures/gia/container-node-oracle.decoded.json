@@ -1,0 +1,1199 @@
+{
+  "graph": [
+    {
+      "relatedIds": [
+        {
+          "class": 1,
+          "type": 8,
+          "id": 1073741903
+        },
+        {
+          "class": 1,
+          "type": 8,
+          "id": 1073741902
+        },
+        {
+          "class": 1,
+          "type": 8,
+          "id": 1073741901
+        }
+      ],
+      "id": {
+        "class": 1,
+        "type": 8,
+        "id": 1073741900
+      },
+      "name": "shapefit-test",
+      "which": 70,
+      "ui": {
+        "content": {
+          "info": [
+            {
+              "guid": {
+                "value": 1073741900
+              },
+              "field501": 1,
+              "field502": 5
+            },
+            {
+              "index": {
+                "value": 2
+              },
+              "field501": 2,
+              "field502": 6
+            },
+            {
+              "related": {
+                "value": []
+              },
+              "field501": 4,
+              "field502": 4
+            }
+          ],
+          "children": [
+            1073741903,
+            1073741902,
+            1073741901
+          ],
+          "data": [
+            {
+              "name": {
+                "value": "shapefit-test"
+              },
+              "field501": 2,
+              "field502": 15
+            },
+            {
+              "field14": {
+                "field17": {},
+                "field501": 7
+              },
+              "field501": 4,
+              "field502": 86,
+              "details": {
+                "field14": {
+                  "field17": {},
+                  "field501": 7
+                },
+                "field501": 5,
+                "field502": 86,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741900
+                }
+              }
+            },
+            {
+              "transform": {
+                "multiPlatform": {
+                  "platforms": []
+                },
+                "type": 2
+              },
+              "field501": 1,
+              "field502": 12,
+              "details": {
+                "transform": {
+                  "multiPlatform": {
+                    "platforms": [
+                      {
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {},
+                          "size": {
+                            "x": 800,
+                            "y": 600
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {}
+                        }
+                      },
+                      {
+                        "platformType": 1,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {},
+                          "size": {
+                            "x": 800,
+                            "y": 600
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {}
+                        }
+                      },
+                      {
+                        "platformType": 2,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {},
+                          "size": {
+                            "x": 800,
+                            "y": 600
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {}
+                        }
+                      },
+                      {
+                        "platformType": 3,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {},
+                          "size": {
+                            "x": 800,
+                            "y": 600
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {}
+                        }
+                      }
+                    ],
+                    "field502": 25,
+                    "field504": 1
+                  },
+                  "type": 2
+                },
+                "field501": 4,
+                "field502": 12,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741900
+                }
+              }
+            },
+            {
+              "empty73": "",
+              "field501": 63,
+              "field502": 83,
+              "details": {
+                "genericSlot": {
+                  "field502": []
+                },
+                "field501": 65,
+                "field502": 83,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741900
+                }
+              }
+            },
+            {
+              "empty78": "",
+              "field501": 68,
+              "field502": 91,
+              "details": {
+                "containerNodeSlot": {
+                  "showCursor": true
+                },
+                "field501": 70,
+                "field502": 91,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741900
+                }
+              }
+            },
+            {
+              "empty77": "",
+              "field501": 67,
+              "field502": 90,
+              "details": {
+                "footerSlot": {},
+                "field501": 69,
+                "field502": 90,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741900
+                }
+              }
+            }
+          ],
+          "guid": 1073741900
+        }
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "relatedIds": [],
+      "id": {
+        "class": 1,
+        "type": 8,
+        "id": 1073741903
+      },
+      "name": "3",
+      "which": 15,
+      "ui": {
+        "content": {
+          "info": [
+            {
+              "guid": {
+                "value": 1073741903
+              },
+              "field501": 1,
+              "field502": 5
+            },
+            {
+              "index": {
+                "value": 5
+              },
+              "field501": 2,
+              "field502": 6
+            }
+          ],
+          "children": [],
+          "data": [
+            {
+              "name": {
+                "value": "3"
+              },
+              "field501": 2,
+              "field502": 15
+            },
+            {
+              "field14": {
+                "field17": {},
+                "field501": 7
+              },
+              "field501": 4,
+              "field502": 86,
+              "details": {
+                "field14": {
+                  "field17": {},
+                  "field501": 7
+                },
+                "field501": 5,
+                "field502": 86,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741903
+                }
+              }
+            },
+            {
+              "transform": {
+                "multiPlatform": {
+                  "platforms": []
+                },
+                "type": 2
+              },
+              "field501": 1,
+              "field502": 12,
+              "details": {
+                "transform": {
+                  "multiPlatform": {
+                    "platforms": [
+                      {
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {
+                            "x": 150,
+                            "y": -40
+                          },
+                          "size": {
+                            "x": 90,
+                            "y": 60
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": 45
+                          }
+                        }
+                      },
+                      {
+                        "platformType": 1,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {
+                            "x": 150,
+                            "y": -40
+                          },
+                          "size": {
+                            "x": 90,
+                            "y": 60
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": 45
+                          }
+                        }
+                      },
+                      {
+                        "platformType": 2,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {
+                            "x": 150,
+                            "y": -40
+                          },
+                          "size": {
+                            "x": 90,
+                            "y": 60
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": 45
+                          }
+                        }
+                      },
+                      {
+                        "platformType": 3,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {
+                            "x": 150,
+                            "y": -40
+                          },
+                          "size": {
+                            "x": 90,
+                            "y": 60
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": 45
+                          }
+                        }
+                      }
+                    ],
+                    "field502": 23,
+                    "field504": 1
+                  },
+                  "type": 2
+                },
+                "field501": 4,
+                "field502": 12,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741903
+                }
+              }
+            },
+            {
+              "empty73": "",
+              "field501": 63,
+              "field502": 83,
+              "details": {
+                "genericSlot": {
+                  "field502": []
+                },
+                "field501": 65,
+                "field502": 83,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741903
+                }
+              }
+            },
+            {
+              "empty83": "",
+              "field501": 73,
+              "field502": 96,
+              "details": {
+                "imageSlot": {
+                  "field502": 4294967295,
+                  "assetId": 100003,
+                  "imageType": 1
+                },
+                "field501": 75,
+                "field502": 96,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741903
+                }
+              }
+            },
+            {
+              "empty84": "",
+              "field501": 74,
+              "field502": 97,
+              "details": {
+                "image": {
+                  "field502": 1,
+                  "field504": 1,
+                  "field505": 1,
+                  "field507": 2,
+                  "field508": 100,
+                  "border": {
+                    "field501": 8,
+                    "field502": 8
+                  },
+                  "field512": 85,
+                  "field513": 85,
+                  "fillType": 1
+                },
+                "field501": 76,
+                "field502": 97,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741903
+                }
+              }
+            },
+            {
+              "empty77": "",
+              "field501": 67,
+              "field502": 90,
+              "details": {
+                "footerSlot": {},
+                "field501": 69,
+                "field502": 90,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741903
+                }
+              }
+            }
+          ],
+          "guid": 1073741903,
+          "parent": 1073741900
+        }
+      }
+    },
+    {
+      "relatedIds": [],
+      "id": {
+        "class": 1,
+        "type": 8,
+        "id": 1073741902
+      },
+      "name": "2",
+      "which": 15,
+      "ui": {
+        "content": {
+          "info": [
+            {
+              "guid": {
+                "value": 1073741902
+              },
+              "field501": 1,
+              "field502": 5
+            },
+            {
+              "index": {
+                "value": 4
+              },
+              "field501": 2,
+              "field502": 6
+            }
+          ],
+          "children": [],
+          "data": [
+            {
+              "name": {
+                "value": "2"
+              },
+              "field501": 2,
+              "field502": 15
+            },
+            {
+              "field14": {
+                "field17": {},
+                "field501": 7
+              },
+              "field501": 4,
+              "field502": 86,
+              "details": {
+                "field14": {
+                  "field17": {},
+                  "field501": 7
+                },
+                "field501": 5,
+                "field502": 86,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741902
+                }
+              }
+            },
+            {
+              "transform": {
+                "multiPlatform": {
+                  "platforms": []
+                },
+                "type": 2
+              },
+              "field501": 1,
+              "field502": 12,
+              "details": {
+                "transform": {
+                  "multiPlatform": {
+                    "platforms": [
+                      {
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {},
+                          "size": {
+                            "x": 200,
+                            "y": 120
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": -15
+                          }
+                        }
+                      },
+                      {
+                        "platformType": 1,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {},
+                          "size": {
+                            "x": 200,
+                            "y": 120
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": -15
+                          }
+                        }
+                      },
+                      {
+                        "platformType": 2,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {},
+                          "size": {
+                            "x": 200,
+                            "y": 120
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": -15
+                          }
+                        }
+                      },
+                      {
+                        "platformType": 3,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {},
+                          "size": {
+                            "x": 200,
+                            "y": 120
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": -15
+                          }
+                        }
+                      }
+                    ],
+                    "field502": 23,
+                    "field504": 1
+                  },
+                  "type": 2
+                },
+                "field501": 4,
+                "field502": 12,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741902
+                }
+              }
+            },
+            {
+              "empty73": "",
+              "field501": 63,
+              "field502": 83,
+              "details": {
+                "genericSlot": {
+                  "field502": []
+                },
+                "field501": 65,
+                "field502": 83,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741902
+                }
+              }
+            },
+            {
+              "empty83": "",
+              "field501": 73,
+              "field502": 96,
+              "details": {
+                "imageSlot": {
+                  "field502": 4281558732,
+                  "assetId": 100002,
+                  "imageType": 1
+                },
+                "field501": 75,
+                "field502": 96,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741902
+                }
+              }
+            },
+            {
+              "empty84": "",
+              "field501": 74,
+              "field502": 97,
+              "details": {
+                "image": {
+                  "field502": 1,
+                  "field504": 1,
+                  "field505": 1,
+                  "field507": 2,
+                  "field508": 100,
+                  "border": {
+                    "field501": 8,
+                    "field502": 8
+                  },
+                  "field512": 85,
+                  "field513": 85,
+                  "fillType": 1
+                },
+                "field501": 76,
+                "field502": 97,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741902
+                }
+              }
+            },
+            {
+              "empty77": "",
+              "field501": 67,
+              "field502": 90,
+              "details": {
+                "footerSlot": {},
+                "field501": 69,
+                "field502": 90,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741902
+                }
+              }
+            }
+          ],
+          "guid": 1073741902,
+          "parent": 1073741900
+        }
+      }
+    },
+    {
+      "relatedIds": [],
+      "id": {
+        "class": 1,
+        "type": 8,
+        "id": 1073741901
+      },
+      "name": "1",
+      "which": 15,
+      "ui": {
+        "content": {
+          "info": [
+            {
+              "guid": {
+                "value": 1073741901
+              },
+              "field501": 1,
+              "field502": 5
+            },
+            {
+              "index": {
+                "value": 3
+              },
+              "field501": 2,
+              "field502": 6
+            }
+          ],
+          "children": [],
+          "data": [
+            {
+              "name": {
+                "value": "1"
+              },
+              "field501": 2,
+              "field502": 15
+            },
+            {
+              "field14": {
+                "field17": {},
+                "field501": 7
+              },
+              "field501": 4,
+              "field502": 86,
+              "details": {
+                "field14": {
+                  "field17": {},
+                  "field501": 7
+                },
+                "field501": 5,
+                "field502": 86,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741901
+                }
+              }
+            },
+            {
+              "transform": {
+                "multiPlatform": {
+                  "platforms": []
+                },
+                "type": 2
+              },
+              "field501": 1,
+              "field502": 12,
+              "details": {
+                "transform": {
+                  "multiPlatform": {
+                    "platforms": [
+                      {
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {
+                            "x": -100,
+                            "y": 50
+                          },
+                          "size": {
+                            "x": 120,
+                            "y": 80
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": 30
+                          }
+                        }
+                      },
+                      {
+                        "platformType": 1,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {
+                            "x": -100,
+                            "y": 50
+                          },
+                          "size": {
+                            "x": 120,
+                            "y": 80
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": 30
+                          }
+                        }
+                      },
+                      {
+                        "platformType": 2,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {
+                            "x": -100,
+                            "y": 50
+                          },
+                          "size": {
+                            "x": 120,
+                            "y": 80
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": 30
+                          }
+                        }
+                      },
+                      {
+                        "platformType": 3,
+                        "transform": {
+                          "scale": {
+                            "x": 1,
+                            "y": 1,
+                            "z": 1
+                          },
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "offset": {
+                            "x": -100,
+                            "y": 50
+                          },
+                          "size": {
+                            "x": 120,
+                            "y": 80
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "field508": {
+                            "z": 30
+                          }
+                        }
+                      }
+                    ],
+                    "field502": 23,
+                    "field504": 1
+                  },
+                  "type": 2
+                },
+                "field501": 4,
+                "field502": 12,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741901
+                }
+              }
+            },
+            {
+              "empty73": "",
+              "field501": 63,
+              "field502": 83,
+              "details": {
+                "genericSlot": {
+                  "field502": []
+                },
+                "field501": 65,
+                "field502": 83,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741901
+                }
+              }
+            },
+            {
+              "empty83": "",
+              "field501": 73,
+              "field502": 96,
+              "details": {
+                "imageSlot": {
+                  "field502": 2164195328,
+                  "assetId": 100001,
+                  "imageType": 1
+                },
+                "field501": 75,
+                "field502": 96,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741901
+                }
+              }
+            },
+            {
+              "empty84": "",
+              "field501": 74,
+              "field502": 97,
+              "details": {
+                "image": {
+                  "field502": 1,
+                  "field504": 1,
+                  "field505": 1,
+                  "field507": 2,
+                  "field508": 100,
+                  "border": {
+                    "field501": 8,
+                    "field502": 8
+                  },
+                  "field512": 85,
+                  "field513": 85,
+                  "fillType": 1
+                },
+                "field501": 76,
+                "field502": 97,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741901
+                }
+              }
+            },
+            {
+              "empty77": "",
+              "field501": 67,
+              "field502": 90,
+              "details": {
+                "footerSlot": {},
+                "field501": 69,
+                "field502": 90,
+                "field503": 1,
+                "nodeRef": {
+                  "class": 1,
+                  "type": 8,
+                  "id": 1073741901
+                }
+              }
+            }
+          ],
+          "guid": 1073741901,
+          "parent": 1073741900
+        }
+      }
+    }
+  ],
+  "filePath": "114514-1796385310-1073741829-\\shapefit-test.gia",
+  "gameVersion": "7.1.0"
+}

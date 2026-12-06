@@ -1,3 +1,0 @@
-id,name,kind,params,effectCount
-core-bolt,晶核弹,攻击,"{""damage"":12,""cooldown"":1.2,""range"":18}",1
-core-repair,晶核修复,治疗,"{""heal"":15,""cooldown"":5}",1

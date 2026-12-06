@@ -6,20 +6,22 @@
 //
 // 同步范围：
 //   kit/meta-forge  ← meta-forge 的 bin/lib/templates/spec/contracts/adapters/docs/scripts + README/VERSION/package.json
-//   kit/game-forge  ← game-forge 的 engine/assetkit/artkit/audiokit/assets/templates/docs/bin/lib/contracts/scripts/examples + README/package.json
+//   kit/game-forge  ← game-forge 的 engine/assetkit/artkit/audiokit/assets/templates/docs/bin/lib/contracts/scripts/examples
+//                       + qianxing 剖面（qianxing/ suite.json）+ README/package.json
 //   skills/meta-forge ← meta-forge/skill/meta-forge 的 SKILL.md + references
 //   skills/game-forge ← game-forge/skill/game-forge 的 SKILL.md + references
+//   skills/qianxing-forge ← game-forge/skill/qianxing-forge 的 SKILL.md + references
 //
 // 排除：test/ project/ experience/ metrics/ HANDOFF* .git node_modules 等开发数据。
 // 目标目录先清空再复制，避免旧文件残留；--dry-run 只打印计划。
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PACK_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
 const META_ITEMS = ['bin', 'lib', 'templates', 'spec', 'contracts', 'adapters', 'docs', 'scripts', 'README.md', 'VERSION', 'package.json'];
-const GAME_ITEMS = ['engine', 'assetkit', 'artkit', 'audiokit', 'assets', 'templates', 'docs', 'bin', 'lib', 'contracts', 'scripts', 'examples', 'README.md', 'package.json'];
+const GAME_ITEMS = ['engine', 'assetkit', 'artkit', 'audiokit', 'assets', 'templates', 'docs', 'bin', 'lib', 'contracts', 'scripts', 'examples', 'qianxing', 'suite.json', 'README.md', 'package.json'];
 const SKILL_ITEMS = ['SKILL.md', 'references'];
 
 function parseArgs(argv) {
@@ -65,12 +67,33 @@ function mirrorDir(srcRoot, dstRoot, items) {
   return plans;
 }
 
+// 插件包只收源码/文档/模板：跳过依赖、缓存、运行期产物与符号链接
+// （qianxing/out 里的 L1 证据有 node_modules 链接，跟上会复刻宿主仓库）。
+const SKIP_DIRS = new Set(['node_modules', '.git', '.scratch', '.work', '.qax', 'out']);
+
+function copyTree(src, dst) {
+  const stat = statSync(src);
+  if (stat.isSymbolicLink()) return 0;
+  if (stat.isDirectory()) {
+    mkdirSync(dst, { recursive: true });
+    let count = 0;
+    for (const entry of readdirSync(src, { withFileTypes: true })) {
+      if (SKIP_DIRS.has(entry.name) || entry.isSymbolicLink()) continue;
+      count += copyTree(join(src, entry.name), join(dst, entry.name));
+    }
+    return count;
+  }
+  mkdirSync(dirname(dst), { recursive: true });
+  copyFileSync(src, dst);
+  return 1;
+}
+
 function apply(plan, dryRun) {
   if (plan.missing) return;
   if (dryRun) return;
   rmSync(plan.dst, { recursive: true, force: true });
   mkdirSync(dirname(plan.dst), { recursive: true });
-  cpSync(plan.src, plan.dst, { recursive: true });
+  copyTree(plan.src, plan.dst);
 }
 
 function main() {
@@ -88,6 +111,7 @@ function main() {
     { label: 'kit/game-forge', src: gameRoot, dst: join(PACK_ROOT, 'kit/game-forge'), items: GAME_ITEMS },
     { label: 'skills/meta-forge', src: join(metaRoot, 'skill/meta-forge'), dst: join(PACK_ROOT, 'skills/meta-forge'), items: SKILL_ITEMS },
     { label: 'skills/game-forge', src: join(gameRoot, 'skill/game-forge'), dst: join(PACK_ROOT, 'skills/game-forge'), items: SKILL_ITEMS },
+    { label: 'skills/qianxing-forge', src: join(gameRoot, 'skill/qianxing-forge'), dst: join(PACK_ROOT, 'skills/qianxing-forge'), items: SKILL_ITEMS },
   ];
   let total = 0;
   for (const group of groups) {

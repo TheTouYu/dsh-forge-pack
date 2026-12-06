@@ -1,6 +1,6 @@
 {
   "name": "game-forge",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "GameForge: zero-dependency HTML5 canvas game engine + pixel asset kit + Experience Lab OS (feedback/telemetry/difficulty/deploy) + DSH skill for fast WYSIWYG game iteration on mobile.",
   "type": "module",
   "bin": {
@@ -30,6 +30,11 @@
     "serve": "node scripts/serve.mjs",
     "studio": "node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "verify:stage-a": "node scripts/stage-a-gates.mjs",
+    "audit": "node scripts/audit-project.mjs",
+    "qianxing:notes": "node scripts/qianxing-field-notes.mjs",
+    "qianxing:checklist": "node scripts/qianxing-playtest-checklist.mjs",
     "snapshot:mini": "node examples/mini/snapshot.mjs",
     "skill:install": "bash scripts/install-skill.sh",
     "skill:link": "bash scripts/install-skill.sh --link --force",

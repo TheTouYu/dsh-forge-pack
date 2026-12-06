@@ -1,3 +1,0 @@
-id,name,relations
-player,玩家方,"[{""target"":""enemy"",""relation"":""敌对""}]"
-enemy,敌方,"[{""target"":""player"",""relation"":""敌对""}]"

@@ -1,0 +1,27 @@
+{
+  "id": "FD-0001",
+  "api": "Script:GetParam / game.GetClientUIControl / ClientUIBaseControl.id",
+  "docId": [
+    "mhbgxf0nynww",
+    "mhtakr07vej4"
+  ],
+  "current": "生成器/运行时假设 script:GetParam 返回运行时 ID，直接 game.GetClientUIControl(v) 取控件",
+  "expected": "真机：GetParam 返回控件 prefabIndex（编辑器索引）；运行时 ID 是小写 control.id；GetClientUIControl 只接受 control.id。静态控件应走 script.object:GetChild/FindChild；index 路径需遍历树按 prefabIndex 匹配",
+  "evidence": [
+    "真机 GF验收01 2026-12-04 14:44 日志 2026-12-04_14-44-00_3602_110170759.gia（sha dee7dc84…）rec22/28/29",
+    "GetParam(\"probe_text\") = 1073742504（number，等于 child.prefabIndex）；GetClientUIControl(1073742504) = nil",
+    "GetClientUIControl(2) = ClientUITextBoxControl:2；GetClientUIControl(1) = ClientUIContainerControl:1；control.id 小写可读，Id/controlId/ControlId 均 nil",
+    "f50 变量 wire：f7/f8 各 44B，f3=3，f4.f102.f1=1073742504（编辑器写两份相同字段）",
+    "2026-12-04 16:03 GF验收01 smoke 日志 2026-12-04_16-03-08_3607_110170759.gia（sha256 4564375d…）：bind.child/find/param/by_prefab/runtime_id/by_id 全部 ok=1；GetParam=1073742504（宿主写入 f7/f8）被真机读到；GetClientUIControl(2) 返回同一控件"
+  ],
+  "affected": [
+    "qianxing/lua/bind",
+    "qianxing/generate/lua.mjs",
+    "qianxing/knowledge/client-api.json"
+  ],
+  "priority": "P0",
+  "status": "verified",
+  "resolution": "bind 定案：name/path → GetChild/FindChild；prefabIndex → 树遍历匹配；runtime id = control.id；GetParam 只当 prefabIndex（模板实例化用），不当运行时句柄。",
+  "createdAt": "2026-12-04T14:46:00+08:00",
+  "updatedAt": "2026-12-04T16:10:00+08:00"
+}

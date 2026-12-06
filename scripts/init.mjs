@@ -2,6 +2,7 @@
 // dsh-forge-pack · 新工程入口
 //
 //   node scripts/init.mjs --kind game --dir ../my-game     # 新游戏（Lab OS + forge-kit + 可玩示例）
+//   node scripts/init.mjs --kind qianxing --dir ../my-qx   # 千星奇域游戏（Lab OS + 套件 qianxing 剖面 + 宿主探测）
 //   node scripts/init.mjs --kind app --dir ../my-app       # 其他领域（metaf init，自动 vendored kit）
 //   node scripts/init.mjs --adopt ../existing-repo         # 给已有仓库补记忆层
 //
@@ -14,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 const PACK_ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const METAF = join(PACK_ROOT, 'kit', 'meta-forge', 'bin', 'metaf.mjs')
 const GAME_FORGE = join(PACK_ROOT, 'kit', 'game-forge')
-const KINDS = ['generic', 'game', 'app', 'lib', 'research', 'toolkit']
+const KINDS = ['generic', 'game', 'qianxing', 'app', 'lib', 'research', 'toolkit']
 
 const FORGE_SCRIPTS = {
   forge: 'node forge-kit/bin/forge.mjs',
@@ -46,10 +47,11 @@ function usage() {
     '',
     '用法：',
     '  node scripts/init.mjs --kind game --dir <目录> [--name <名称>] [--git-init] [--force]',
+    '  node scripts/init.mjs --kind qianxing --dir <目录> [--name <名称>] [--git-init] [--force]',
     '  node scripts/init.mjs --kind <generic|app|lib|research|toolkit> --dir <目录> [...]',
     '  node scripts/init.mjs --adopt <已有仓库>',
     '',
-    '  --kind <kind>   领域模板（默认 generic）；game 会额外铺好内置引擎套件 forge-kit/',
+    '  --kind <kind>   领域模板（默认 generic）；game / qianxing 会额外铺好内置套件 forge-kit/',
     '  --dir <目录>    新项目目录（必须在套件目录之外）',
     '  --name <名称>   项目名；缺省取目录名',
     '  --git-init      在目标目录 git init（不做提交）',
@@ -159,6 +161,26 @@ function wireGameForge(target) {
   return { kitDest, hasMini, templateFiles }
 }
 
+/** Lay out the bundled suite for a qianxing project (same kit, qianxing profile). */
+function wireQianxing(target) {
+  const kitDest = join(target, 'forge-kit')
+  rmSync(kitDest, { recursive: true, force: true })
+  cpSync(GAME_FORGE, kitDest, { recursive: true })
+  writeForgeScripts(target)
+  const pkgFile = join(target, 'package.json')
+  const pkg = JSON.parse(readFileSync(pkgFile, 'utf8'))
+  pkg.scripts = {
+    ...(pkg.scripts || {}),
+    'forge:qianxing': 'node forge-kit/bin/forge.mjs qianxing',
+    qianxing: 'node forge-kit/bin/forge.mjs qianxing',
+    'qianxing:host': 'node forge-kit/bin/forge.mjs qianxing host detect',
+    'qianxing:build': 'node forge-kit/bin/forge.mjs qianxing build .',
+    'qianxing:validate': 'node forge-kit/bin/forge.mjs qianxing validate . --gate',
+  }
+  writeFileSync(pkgFile, JSON.stringify(pkg, null, 2) + '\n')
+  return { kitDest }
+}
+
 function main() {
   const opts = parseArgs(process.argv.slice(2))
   if (opts.help) { console.log(usage()); return }
@@ -183,6 +205,20 @@ function main() {
   if (opts.force) metafArgs.push('--force')
   mkdirSync(dirname(target), { recursive: true })
   runMetaf(metafArgs, PACK_ROOT)
+
+  if (opts.kind === 'qianxing') {
+    const wired = wireQianxing(target)
+    console.log('\n✓ 千星奇域游戏项目已创建：' + target)
+    console.log('  · Lab OS 记忆层：project/ · metaf/（vendored）· 首张任务卡')
+    console.log('  · 套件（qianxing 剖面）：forge-kit/（forge qianxing / 知识库 / 客户端 Lua / 资源目录）')
+    console.log('  · 宿主配置：qianxing.config.json（hostRoot 为空时用 QIANXING_HOST_ROOT；缺宿主会明确报错）')
+    console.log('  · 脚本：npm run qianxing:host / qianxing:build / qianxing:validate / forge:status')
+    console.log('\n下一步：')
+    console.log('  1) 读 AGENTS.md / HANDOFF.md；按 docs/GAME-BRIEF.md 立项（先设计再写 Lua）')
+    console.log('  2) 配宿主：export QIANXING_HOST_ROOT=/path/to/genshin-ts 或编辑 qianxing.config.json')
+    console.log('  3) npm run qianxing:host && npm run qianxing:build')
+    return
+  }
 
   if (opts.kind !== 'game') {
     console.log('\n✓ 完成：' + target)
