@@ -6,9 +6,10 @@
 //   node tools/build.mjs [--config tools/deploy.config.json] [--out <目录>] [--dry-run] [--json] [--help]
 //
 // 退出码: 0 成功；1 配置/源文件/复制/校验失败（中文说明）。
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
+import { copyTree } from './lib/copy-tree.mjs';
 
 const HELP = [
   'build — 生产构建模板（零依赖、按清单复制、写 build.json）',
@@ -206,7 +207,7 @@ function build(options) {
       const source = resolve(root, entry);
       const target = join(out, entry);
       mkdirSync(dirname(target), { recursive: true });
-      cpSync(source, target, { recursive: true });
+      copyTree(source, target);
     }
   } catch (error) {
     fail('复制构建文件失败：' + ((error && error.message) || error) + '（输出：' + out + '）');
