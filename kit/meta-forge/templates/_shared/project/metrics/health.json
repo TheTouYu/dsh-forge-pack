@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedAt": "{{generatedAt}}",
-  "gitHead": null,
+  "gitHead": "",
   "ok": false,
   "checks": {}
 }

@@ -10,6 +10,7 @@ whenToUse: 任务涉及千星奇域（千星沙箱）游戏的设计、生成、
 > 可独立执行的参考；宿主仍然提供 .gia/.gil 编解码、编译器、注入与地图写回（ADR-0010 分工红线）。
 > 入口：`skill/qianxing-forge/`；配套文档：`docs/QIANXING.md`、`docs/QIANXING-SUITE.md`、`docs/QIANXING-HOST-KNOWLEDGE.md`。
 > **真实前史与 37 条事故**：[QIANXING-DEVELOPMENT-TIMELINE.md](../../docs/QIANXING-DEVELOPMENT-TIMELINE.md) · [QIANXING-FIELD-NOTES.md](../../docs/QIANXING-FIELD-NOTES.md)。遇到症状先查事故库再改代码。
+> **P0 合同/账本/质量/失败/能力**：[CAPABILITY-CONTRACT.md](../../docs/CAPABILITY-CONTRACT.md) · [经验账本](../../docs/QIANXING-EXPERIENCE-LEDGER.md) · [质量基准](../../docs/QUALITY-BAR.md) · [失败案例](../../docs/FAILURE-CASES.md) · [生产能力矩阵](../../docs/QIANXING-PRODUCTION-CAPABILITIES.md)。
 
 ## 0. 唯一入口与三条路径
 

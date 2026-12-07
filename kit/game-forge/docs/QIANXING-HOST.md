@@ -55,7 +55,7 @@ const host = await detectHost();               // 或 detectHost({ root: "/path/
     host-project/
       gsts.config.ts          # compileRoot/entries/outDir/inject{gameRegion,playerId,mapId,nodeGraphId}（注入用）
       gsts.compile.config.ts  # 无 inject 的编译专用配置（纯编译用；无游戏安装的 Linux/CI 也可编译）
-      qianxing-project.json   # 工程 manifest：inject/nodeGraphs/clientUi/lua/expectedArtifacts
+      qianxing-project.json   # 工程 manifest：inject/nodeGraphs/clientUi/lua/expectedArtifacts（默认 [] = 走 dist/**/*.gia 通配，不固化具体文件名）
       logic-plan.json         # 服务端节点图逻辑计划（generate/project.mjs 据此写 src/）
       resources.json          # 宿主消费资源清单：node-graph / lua-script / client-ui
       src/index.ts            # 入口占位（generate/project.mjs 替换）
@@ -72,13 +72,14 @@ const host = await detectHost();               // 或 detectHost({ root: "/path/
 import { compileProject, injectProject, validateArtifacts } from './qianxing/host/xgenshin.mjs';
 const compiled = compileProject(projectDir);        // { ok, skipped?, reason?, exitCode, artifacts, stdout, stderr?, warnings }
 const injected = injectProject(projectDir);         // 同构；config 无 inject 时 skipped(reason=inject-not-configured)
-const validated = validateArtifacts(projectDir);    // { ok, artifacts, missing, expected, warnings }
+const validated = validateArtifacts(projectDir);    // { ok, artifacts, missing, expected, gia, hasGia, warnings }
 ```
 
 - 编译配置分离：compileProject 优先用 gsts.compile.config.ts（无 inject）。原因=宿主批量模式即使 --noinject，只要 gsts.config.ts 带 inject 也会 resolveGilTarget 读信号注册表（src/cli/gsts.ts:614），无游戏安装的机器会直接失败；编译结果带 configUsed 便于排查。
 - 超时：compile 默认 120s、inject 默认 180s（options.timeoutMs 可调）；超时返回 reason=timeout。
 - 输出透传：stdout/stderr 截断到尾部 20KB，结构化返回；错误码来自子进程 exitCode。
-- validateArtifacts 按 manifest.expectedArtifacts（默认 dist/src/index.gia，支持 * 与 ** 通配）核对 dist 实际产物；缺产物给手工导入提示。
+- validateArtifacts 判定 = **manifest 显式 expectedArtifacts（若有）全部命中 且 dist 下至少 1 个 .gia**；默认期望是 `dist/**/*.gia`（宿主真实产物是 `dist/src/game.gia`，2026-12-07 P0 取证 667B + game.json 1193B；旧的 `dist/src/index.gia` 默认会把正确产物判红，已修为通配）。createProject 写 manifest 时 expectedArtifacts 默认 `[]`（空 = 不声明显式期望，走通配）；需要固定命名时人工/调用方填，支持 `*` 与 `**`。返回 `gia[]/hasGia` 便于门禁区分「有产物但显式期望缺失」与「0 产物」；0 个 .gia 时 warnings 明确「假绿判据：exit 0 不等于有产物」。
+- `forge qianxing build --compile` 退出码（2026-12-07 修假绿）：成功 0；宿主未找到/未构建/编译能力不可用 → 3；编译尝试后失败或 `dist` 下 0 个 .gia → 1（stderr 一行可执行原因）。未带 `--compile` 时恒 0。`--json` 的 report 带 `compile/compileRequested/exitCode`（`compileExitCode()` 纯函数 + `QIANXING_BUILD_EXIT_CODES`），门禁消费方用 `report.exitCode` 或 `compile.validated.gia===0` 判假绿。
 - stub 模式（QIANXING_HOST_STUB）下 compile/inject 会 spawn stub.mjs（假 CLI 子进程）写确定性假 .gia/日志；子进程失败自动回退进程内 stub。
 
 ## 6. env 变量

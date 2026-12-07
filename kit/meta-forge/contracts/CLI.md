@@ -38,7 +38,8 @@
 | feedback add/list/show/triage/close/link | 反馈一等公民 | lib/feedback/*.mjs（mf-loop） |
 | check [--update-api] [--update-budgets] | 契约/格式/交接/适配器检查 | lib/checks/run-checks.mjs（mf-core） |
 | lab sync/report | 跨项目经验聚合（retro/feedback/health → experience） | lib/lab/experience.mjs + report.mjs（mf-loop） |
-| metrics [--json] [--out <file>] [--no-history] [--readonly] | 元指标计算与快照（含趋势） | lib/metrics/method.mjs（mf-loop） |
+| metrics [--json] [--out <file>] [--no-history] [--readonly] | 元指标计算与快照（含趋势，9 个指标） | lib/metrics/method.mjs（mf-loop） |
+| eff ingest/report/top/plan/advise/bench/check | 工具调用效率：遥测采集/报告/修复计划/预检/基准/门禁（FORMATS §19） | lib/efficiency/*.mjs（mf-eff，v0.4） |
 | doctor [--json] | 接入健康诊断 | lib/scaffold/doctor.mjs（mf-scaffold） |
 | init | 新项目脚手架 + vendored kit | lib/scaffold/init.mjs（mf-scaffold） |
 | adopt | 已有项目补记忆层 + vendored kit | lib/scaffold/adopt.mjs（mf-scaffold） |
@@ -129,7 +130,7 @@
 
     metaf metrics [--json] [--out <file>] [--no-history] [--readonly]
 
-- 计算 ADR-0003 的 8 个元指标（见 FORMATS §16），输出 human 报告；--json 输出 {schemaVersion, generatedAt, project, metrics:{...}, actions:[]}（actions 固定 8 条，每指标一条可执行动作）；--out 默认 metrics/method.json（只重定向 JSON）；Markdown 报告始终写 metrics/METHOD-REPORT.md（v0.1 契约如此）。
+- 计算 ADR-0003 的元指标（v0.4 起 9 个，见 FORMATS §16），输出 human 报告；--json 输出 {schemaVersion, generatedAt, project, metrics:{...}, actions:[]}（actions 与指标数一致，每指标一条可执行动作）；--out 默认 metrics/method.json（只重定向 JSON）；Markdown 报告始终写 metrics/METHOD-REPORT.md（v0.1 契约如此）。
 - 趋势：默认把本次快照追加 metrics/history.jsonl（一行一个 JSON，保留最近 200 条）并在报告写「## 与上次对比」；--no-history 关闭历史读写（报告不做对比），用于只读验收/零写入场景（如 e2e 自举 --out /tmp）。
 - 只读项目；写 metrics/ 快照（默认 method.json + METHOD-REPORT.md + history.jsonl；--out 只改 JSON 路径）。
 - --readonly（v0.3）：零写入只读评估，不写 method.json / METHOD-REPORT.md / history.jsonl；--json 输出含 "readonly": true，human 报告照常打印。用于只读观察被接入项目（如 xiangqi/stardust 的 verifiedBy 回填），不修改目标仓库。
@@ -141,6 +142,31 @@
 - init：--kind <generic|game|app|lib|research> --name <name> --dir <dir> [--git-init] [--force] [--json]；复制 templates/<kind>/** 与公共骨架、vendor kit、写 project/config.json、生成 HANDOFF、打印下一步。v0.3 起同时写 .metaf/base/ 快照。
 - adopt：--dir <existing> [--kind] [--name] [--force] [--json]；只补缺失，不覆盖；AGENTS 追加约束块（已有标记块则跳过）；package.json 存在时补 metaf:* 脚本；vendor kit；打印变化清单。v0.3 起同时写 .metaf/base/ 快照（--force 以当前 kit 为基线重建）。
 - upgrade：见 ADR-0002；--check 只报告版本/漂移 exit 0（有漂移 warning）；--dry-run 列文件；--force 覆盖本地修改；升级后写 .metaf/manifest.json。v0.3 起对「本地修改 + 上游更新」做文本行级三方合并（base 来自 .metaf/base/）：非冲突自动合并（action=merge），冲突保留本地并把上游候选写到 .metaf/conflicts/<相对路径>（action=conflict）；无 base 的旧项目退回 v0.2 行为。--check/--dry-run 的 JSON 增加 merge/conflict 计数与明细。
+
+### 3.10 eff（工具调用效率，v0.4 opt-in）
+
+    metaf eff ingest [--source auto|dsh|jsonl] [--sessions <dir>] [--in <file>] [--all-projects] [--keep-days <n>] [--json]
+    metaf eff report [--window <days>] [--json] [--no-write] [--save-baseline]
+    metaf eff top [--n <count>] [--window <days>] [--json]
+    metaf eff plan [--json] [--promote] [--no-write]
+    metaf eff advise --cmd "<command>" [--json]
+    metaf eff bench [--runs <n>] [--warmup <n>] [--budget-ms <ms>] [--save] [--json] -- <command...>
+    metaf eff check [--json] [--strict]
+    metaf eff trend [--baseline <file>] [--window <days>] [--json]
+    metaf eff guide [--json]
+
+- 作用域：只读写本仓库 `project/efficiency/`；不联网，不修改其他项目。未配置 `config.efficiency` 也可用，命令默认 opt-in、不影响旧流程。
+- ingest：默认 `--source auto`（存在 `~/.dsh/sessions` 且 Node 内置 zstd 时用 DSH session 适配器，否则要求 `--source jsonl --in <file>`）；默认只收当前项目（`--all-projects` 放开）、默认保留 30 天（`--keep-days`）；按 session 文件 size/mtime 增量，按 session 替换记录；写入 calls.v1.jsonl + state.v1.json。
+- report：从 calls 计算 report.v1.json + REPORT.md（窗口默认 config.efficiency.windowDays，否则 7 天）；--no-write 只打印 human/JSON；--save-baseline 显式把本次报告复制为 `project/efficiency/baseline.v1.json`（供 trend 同口径复测；默认不写）。报告口径见 FORMATS §19.2：summary 全量透明，`basis` 为判定基数（shell − 例外 − 测量命令），测量命令单列 `measurement` 段且不计入 status/findings/repeats。
+- top：直接列出窗口内最慢的工具调用（不写文件，便于现场定位）。
+- trend：读当前 report.v1.json 与基线（默认 `project/efficiency/baseline.v1.json`，`--baseline` 可指任意 report 形状 JSON）做**同口径 raw 对比**并给 verdict。分类 delta 用 raw；`current.basis` 仅旁证，不得拿 basis 对旧基线 summary 判改进；verdict 的 slowRatio 用 basis 慢调用率与 `config.efficiency.slowRatioWarn`（8%，不硬编码），类判定只覆盖 baseline.findings 出现过的类并按 rules.mjs 的 targetReduction 判收敛。缺当前报告/基线 → exit 3 并给修复命令；`--window` 时从 calls 重算当前窗口（不写文件）；数据不足（判定基数 shellCalls < minCalls）时 `ok:false` + 说明，不猜。JSON 顶层含 `coverage`：`{mode: same-window|rolling|unknown, baselineSpanMs, currentSpanMs, overlapMs, overlapFraction, windowToDeltaMs, baselineShellCalls, currentShellCalls, shellCallsRatio, comparable, reasons}`。可比性为三态：任一侧缺 window.from/to → `unknown` + `comparable:null`（reason「窗口信息缺失，无法判断覆盖可比性」）；`overlapFraction = 重叠时长 / baselineSpanMs`，≥0.5 → `same-window`，否则 `rolling`；`|currentSpan − baselineSpan| ≤ 5% × baselineSpan` 才继续判（否则 `comparable:false`，reason「窗口跨度不同…先统一 --window」）；`same-window` 且 |shellCallsRatio| > 20% → `false`（同一时间窗重复报告、样本覆盖不同，delta 不可当行为变化）；`rolling` 且跨度一致 → `true`，且**不看 shellCallsRatio**（调用量变化属行为信号，不是覆盖问题）。`comparable:false` 时 `verdict.coverageNote` 说明原因、人类输出在「分类 delta」前加 ⚠ 行；`rolling` 可比时人类输出加信息行「覆盖：滚动复测（窗口不重叠/跨度一致 Xd）· shell N→M（ΔY%，属行为信号）」。只加说明，**不吞 failing、不改 ok 语义**。
+- guide：12 类会话卫生卡（高危类 file-dump/test-suite/wait-poll/network-fetch/powershell 在前）：每类给 structuralFix + 可复制 `template` + acceptance/ownerHint/targetReduction；人类输出 ≤50 行，`--json` 给 `{ok:true, items:[...]}`。
+- plan：把 report findings 收敛为结构动作（后台优先/范围收窄/证据复用/批处理/工具选择/默认命令预算/例外），写 plan.v1.json；--promote 自动把 open finding 落成 feedback（source=telemetry，按指纹去重）。
+- advise：单命令预检：返回分类、历史匹配分位、建议执行模式（foreground/background）、可选更快写法；只读，不执行命令。
+- bench：串行空闲跑命令（默认 runs 3 / warmup 1），输出 median/p95；--save 写 bench.v1.json 并对照 config.efficiency.budgets 标 ok；--budget-ms 临时预算。长任务类（test-suite/build-compile/network-fetch/server-foreground/python-script/long-node-script）未显式给 --runs/--warmup 时默认 runs=1/warmup=0，并提示后台执行（ops_bash run_in_background → job_output(wait:true)）与「测量命令不计入判定基数」；显式参数优先。
+- check：读取 report/plan/bench 与 config，输出 status 与 reasons；exit 1 当 status=bad（--strict 时 warn 也 1）；`metaf check` 的 tool-efficiency 检查复用同一逻辑（warning）。
+- 文件与格式：FORMATS §19；阈值/口径：spec/12-tool-efficiency.md、ADR-0010。trend/guide 只读报告与规则表，不写文件。
+- 退出码：0 成功/ok（含 trend 未达标 verdict；trend 是复测读数不是门禁）；1 门禁失败（eff check bad 或 --strict warn）；2 用法错误；3 运行时错误（IO、无可用数据源、trend 缺当前报告/基线）。
 
 ## 4. vendored kit 模式
 

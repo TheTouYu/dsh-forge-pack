@@ -365,7 +365,19 @@ export async function generateProject(blueprint, outDir, ctx, logicPlan) {
     if (host && typeof host.module.validateArtifacts === "function") {
       try {
         const validated = host.module.validateArtifacts(projectDir);
-        compile = { ...compile, validated: { ok: Boolean(validated && validated.ok), artifacts: ensureArray(validated && validated.artifacts).length } };
+        const validatedArtifacts = ensureArray(validated && validated.artifacts).map(String);
+        // gia 计数是「假绿」判据：编译 exit 0 但 0 个 .gia 时 compile.ok=true / validated.ok=false，
+        // CLI 据此给退出码 1 并输出可执行原因（产物契约 T-20261207-07）。
+        compile = {
+          ...compile,
+          validated: {
+            ok: Boolean(validated && validated.ok),
+            artifacts: validatedArtifacts.length,
+            gia: validatedArtifacts.filter((file) => file.endsWith(".gia")).length,
+            expected: ensureArray(validated && validated.expected).map(String),
+            missing: ensureArray(validated && validated.missing).map(String),
+          },
+        };
       } catch {
         // 产物校验失败不阻断生成
       }

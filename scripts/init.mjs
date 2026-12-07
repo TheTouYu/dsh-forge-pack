@@ -8,9 +8,10 @@
 //
 // 目标目录必须在套件目录之外。现有文件默认不覆盖，--force 才覆盖模板/kit 同名文件。
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { copyTree } from '../lib/copy-tree.mjs'
 
 const PACK_ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const METAF = join(PACK_ROOT, 'kit', 'meta-forge', 'bin', 'metaf.mjs')
@@ -102,7 +103,7 @@ function copyMiniExample(target) {
   if (!existsSync(src)) return false
   const dest = join(target, 'examples', 'mini')
   rmSync(dest, { recursive: true, force: true })
-  cpSync(src, dest, { recursive: true })
+  copyTree(src, dest)
   const retarget = [
     ['../../engine/', '../../forge-kit/engine/'],
     ['../../assets/', '../../forge-kit/assets/'],
@@ -154,7 +155,7 @@ function mergeGameTemplate(target) {
 function wireGameForge(target) {
   const kitDest = join(target, 'forge-kit')
   rmSync(kitDest, { recursive: true, force: true })
-  cpSync(GAME_FORGE, kitDest, { recursive: true })
+  copyTree(GAME_FORGE, kitDest)
   writeForgeScripts(target)
   const templateFiles = mergeGameTemplate(target)
   const hasMini = copyMiniExample(target)
@@ -165,7 +166,7 @@ function wireGameForge(target) {
 function wireQianxing(target) {
   const kitDest = join(target, 'forge-kit')
   rmSync(kitDest, { recursive: true, force: true })
-  cpSync(GAME_FORGE, kitDest, { recursive: true })
+  copyTree(GAME_FORGE, kitDest)
   writeForgeScripts(target)
   const pkgFile = join(target, 'package.json')
   const pkg = JSON.parse(readFileSync(pkgFile, 'utf8'))

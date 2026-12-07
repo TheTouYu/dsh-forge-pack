@@ -21,9 +21,10 @@ import {
   writeJson,
   writeText
 } from '../core/util.mjs';
+import { readPlan, readReportState } from '../efficiency/analyze.mjs';
 import { loadExperienceRecords } from '../lab/experience.mjs';
 
-export const help = `元指标计算与快照（8 个指标，格式见 contracts/FORMATS.md §16、ADR-0003）
+export const help = `元指标计算与快照（9 个指标，格式见 contracts/FORMATS.md §16、ADR-0003）
 
 用法：
   metaf metrics [--json] [--out <file>] [--no-history] [--readonly]
@@ -35,7 +36,8 @@ export const help = `元指标计算与快照（8 个指标，格式见 contract
                    --json 输出含 "readonly": true，human 报告照常打印（用于只读观察被接入项目）
 
 指标：iterationVelocity / reentryCost / feedbackClosure / frictionRecurrence /
-      acceptanceCoverage / methodDrift / teamThroughput / validationCoverage
+      acceptanceCoverage / methodDrift / teamThroughput / validationCoverage /
+      toolEfficiency（第 9 指标，v0.4 opt-in：读 project/efficiency/report.v1.json，未启用 = unknown + opt-in 动作）
 回接：reentryCost 统计 HANDOFF+AGENTS.md+project/state.json 全量 token（v0.3.1；旧字段保留）。
 规则：每个指标输出 value + status(ok|warn|bad|unknown) + 一句动作；数据不足 = unknown；
       只读项目与已接入项目，不写项目状态；每个指标必须映射一个可执行动作。
@@ -57,6 +59,9 @@ const VALIDATION_OK = 0.9;
 const VALIDATION_BAD = 0.6;
 const VALIDATION_HIGH_BAD = 2;
 const HISTORY_MAX_LINES = 200;
+const EFFICIENCY_DEFAULT_WINDOW_DAYS = 7;
+const EFFICIENCY_STALE_MIN_DAYS = 7;
+const EFFICIENCY_REPORT_STATUSES = ['ok', 'warn', 'bad', 'unknown'];
 
 const THRESHOLDS = {
   iterationVelocity: 'avgCommits ' + VELOCITY_AVG_MIN + '-' + VELOCITY_AVG_MAX + ' 且 daysSinceLastRetro ≤' + VELOCITY_DAYS_OK + ' → ok；<5 或 >25、>3 天 → warn（spec/08 §2；数据不足 = unknown）',
@@ -66,7 +71,8 @@ const THRESHOLDS = {
   acceptanceCoverage: 'acceptance ≥' + ACCEPTANCE_MIN + ' 条、health 通过率 ≥' + Math.round(PASS_RATIO_OK * 100) + '%、不 stale → ok；health.ok=false → bad；缺失/落后/覆盖不足 → warn；acceptance 与 health 都为空 → unknown',
   methodDrift: 'outdated=0 → ok；1-2 → warn；>2 → bad；无登记项目 → unknown',
   teamThroughput: 'unowned=0 且平均关闭 ≤24h → ok；unowned>0 或平均 >24h → warn；无任务卡 → unknown',
-  validationCoverage: 'coverage ≥' + Math.round(VALIDATION_OK * 100) + '% 且 highUnverified=0 → ok；coverage <' + Math.round(VALIDATION_OK * 100) + '% 或 highUnverified>0 → warn；coverage <' + Math.round(VALIDATION_BAD * 100) + '% 或 highUnverified ≥' + VALIDATION_HIGH_BAD + ' → bad；无 player/user 已关闭反馈 → unknown'
+  validationCoverage: 'coverage ≥' + Math.round(VALIDATION_OK * 100) + '% 且 highUnverified=0 → ok；coverage <' + Math.round(VALIDATION_OK * 100) + '% 或 highUnverified>0 → warn；coverage <' + Math.round(VALIDATION_BAD * 100) + '% 或 highUnverified ≥' + VALIDATION_HIGH_BAD + ' → bad；无 player/user 已关闭反馈 → unknown',
+  toolEfficiency: '未启用 config.efficiency.enabled（opt-in）→ unknown，不视为失败；已启用但 report.v1.json 缺失/不可解析 → unknown；report.generatedAt 超过 max(2×windowDays, 7) 天 → 至少 warn；否则继承 report.status（report 侧阈值：慢调用率 ok ≤8% / warn ≤15% / bad >15%，p95 ok ≤8s / warn ≤20s，shellCalls < minCalls → unknown；ADR-0010 本机标定）'
 };
 
 const STATUS_SYMBOL = { ok: '✓', warn: '⚠', bad: '✗', unknown: '?' };
@@ -132,6 +138,10 @@ function round1(value) {
 
 function round3(value) {
   return Math.round(value * 1000) / 1000;
+}
+
+function finiteNumberOrNull(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
 function daysBetween(fromIso, toIso) {
@@ -578,6 +588,104 @@ function metricTeamThroughput(ctx) {
   return { value, status: 'ok', action: '吞吐正常：保持任务卡小步、done 必带 result，claim 后 24h 内出首版。' };
 }
 
+// toolEfficiency（第 9 指标，v0.4 / ADR-0010 / FORMATS §16 §19）：数据源 project/efficiency/report.v1.json。
+// 指标侧只做「继承 report.status + 缺失/过期判定」，阈值判定归报告生成侧（metaf eff report / analyze.statusOf），
+// 不在这里重复实现第二套阈值，避免两处口径打架。未启用 = opt-in：unknown + opt-in 动作，不视为失败。
+function metricToolEfficiency(ctx, now) {
+  const config = isObject(ctx.config && ctx.config.efficiency) ? ctx.config.efficiency : null;
+  const windowDays = config && typeof config.windowDays === 'number' && Number.isFinite(config.windowDays) && config.windowDays > 0
+    ? config.windowDays
+    : EFFICIENCY_DEFAULT_WINDOW_DAYS;
+  const value = {
+    enabled: false,
+    calls: null,
+    shellCalls: null,
+    slowCalls: null,
+    slowRatio: null,
+    p50Ms: null,
+    p95Ms: null,
+    slowTimeShare: null,
+    foregroundLongCalls: null,
+    backgroundedLongCalls: null,
+    openFindings: null,
+    windowDays,
+    reportGeneratedAt: null
+  };
+  const ingest = 'metaf eff ingest && metaf eff report';
+  if (!config || config.enabled !== true) {
+    return {
+      value,
+      status: 'unknown',
+      action: '工具调用效率未启用（opt-in）：在 project/config.json 增加 "efficiency": {"enabled": true} 后运行 ' + ingest + '，第 9 指标才有数据（旧项目零影响，不视为失败）。'
+    };
+  }
+  value.enabled = true;
+  const state = readReportState(ctx);
+  const report = isObject(state && state.report) ? state.report : null;
+  if (!report) {
+    const why = state && state.error
+      ? '效率报告无法解析（' + state.error + '）'
+      : '尚未生成 project/efficiency/report.v1.json';
+    return {
+      value,
+      status: 'unknown',
+      action: '工具调用效率已启用但' + why + '：运行 ' + ingest + ' 生成报告（Node ≥24 才有 DSH zstd 适配器，否则 metaf eff ingest --source jsonl --in <file> 接入通用 JSONL）。'
+    };
+  }
+  const summary = isObject(report.summary) ? report.summary : {};
+  value.calls = finiteNumberOrNull(summary.calls);
+  value.shellCalls = finiteNumberOrNull(summary.shellCalls);
+  value.slowCalls = finiteNumberOrNull(summary.slowCalls);
+  value.slowRatio = finiteNumberOrNull(summary.slowRatio);
+  value.p50Ms = finiteNumberOrNull(summary.p50Ms);
+  value.p95Ms = finiteNumberOrNull(summary.p95Ms);
+  value.slowTimeShare = finiteNumberOrNull(summary.slowTimeShare);
+  value.foregroundLongCalls = finiteNumberOrNull(summary.foregroundLongCalls);
+  value.backgroundedLongCalls = finiteNumberOrNull(summary.backgroundedLongCalls);
+  value.reportGeneratedAt = typeof report.generatedAt === 'string' ? report.generatedAt : null;
+  const plan = readPlan(ctx);
+  const planItems = isObject(plan) && Array.isArray(plan.items) ? plan.items : [];
+  const openItems = planItems.filter((item) => isObject(item) && item.status === 'open');
+  value.openFindings = openItems.length;
+  const reportStatus = EFFICIENCY_REPORT_STATUSES.includes(report.status) ? report.status : 'unknown';
+  const ageDays = value.reportGeneratedAt ? daysBetween(value.reportGeneratedAt, now.toISOString()) : null;
+  const staleAfterDays = Math.max(2 * windowDays, EFFICIENCY_STALE_MIN_DAYS);
+  const stale = ageDays != null && ageDays > staleAfterDays;
+  // 过期 => 至少 warn（报告本身 bad 保持 bad）；其余继承 report.status（报告 unknown => unknown）。
+  const status = stale ? (reportStatus === 'bad' ? 'bad' : 'warn') : reportStatus;
+  const findings = Array.isArray(report.findings) ? report.findings.filter(isObject) : [];
+  const top = findings[0] || openItems[0] || null;
+  const topName = top ? truncate(String(top.title || top.code || 'top finding'), 60) : '';
+  const topEstimate = top && finiteNumberOrNull(top.estimateSavingsMs) != null
+    ? '（可回收 ' + Math.round(top.estimateSavingsMs / 1000) + 's，estimate 是方向性估算、不是实测承诺）'
+    : '';
+  const snapshotText = 'calls ' + fmt(value.calls) + ' · 慢调用率 ' + (value.slowRatio == null ? '—' : Math.round(value.slowRatio * 1000) / 10 + '%') + ' · p50 ' + fmt(value.p50Ms) + 'ms · p95 ' + fmt(value.p95Ms) + 'ms';
+  const staleText = stale
+    ? '报告已过期（' + round1(ageDays) + ' 天 > ' + staleAfterDays + ' 天）：先复跑 ' + ingest + '；'
+    : '';
+  const rerun = '复跑：' + ingest + '；把 finding 落成反馈与结构修复：metaf eff plan --promote。';
+  if (status === 'bad' || status === 'warn') {
+    const lead = status === 'bad' ? '工具调用效率超预算（bad）' : '工具调用效率需关注（warn）';
+    return {
+      value,
+      status,
+      action: lead + '：' + snapshotText + '。' + staleText + (top ? '优先修 top finding「' + topName + '」' + topEstimate + '，' : '') + '按结构动作修（后台优先/范围收窄/证据复用/批处理/默认命令预算/登记例外），' + rerun
+    };
+  }
+  if (status === 'ok') {
+    return {
+      value,
+      status,
+      action: '工具调用效率健康：' + snapshotText + '，保持 >5s 命令后台化与范围收窄；' + rerun
+    };
+  }
+  return {
+    value,
+    status: 'unknown',
+    action: '工具调用效率报告样本不足（unknown，shellCalls < minCalls 不猜）：' + snapshotText + '。继续采集后复跑 ' + ingest + '；结构问题用 metaf eff plan --promote 落成反馈。'
+  };
+}
+
 export function computeMetrics(ctx) {
   const now = new Date();
   const metrics = {
@@ -588,7 +696,8 @@ export function computeMetrics(ctx) {
     acceptanceCoverage: metricAcceptanceCoverage(ctx),
     methodDrift: metricMethodDrift(ctx),
     teamThroughput: metricTeamThroughput(ctx),
-    validationCoverage: metricValidationCoverage(ctx)
+    validationCoverage: metricValidationCoverage(ctx),
+    toolEfficiency: metricToolEfficiency(ctx, now)
   };
   const actions = Object.entries(metrics).map(([name, metric], index) => (index + 1) + '. ' + name + '：' + metric.action);
   return { schemaVersion: 1, generatedAt: localIso(now), project: (ctx.config && ctx.config.name) || '', metrics, actions };
@@ -614,6 +723,10 @@ function compactValue(name, value) {
     case 'methodDrift': return 'thisKit ' + fmt(value.thisKit) + ' · projects ' + (Array.isArray(value.projects) ? value.projects.length : 0) + ' · outdated ' + fmt(value.outdated);
     case 'teamThroughput': return 'done ' + fmt(value.done) + ' · open ' + fmt(value.open) + ' · claimed ' + fmt(value.claimed) + ' · unowned ' + fmt(value.unowned) + ' · avgClose ' + fmt(value.avgCloseHours) + 'h';
     case 'validationCoverage': return 'playerClosed ' + fmt(value.playerClosed) + ' · withEvidence ' + fmt(value.withEvidence) + ' · coverage ' + (value.coverage == null ? '—' : Math.round(value.coverage * 100) + '%') + ' · highUnverified ' + fmt(value.highUnverified) + ' · falseGreenRate ' + (value.falseGreenRate == null ? '—' : Math.round(value.falseGreenRate * 100) + '%');
+    case 'toolEfficiency': {
+      if (!value || value.enabled !== true) return '未启用（opt-in）';
+      return 'calls ' + fmt(value.calls) + ' · 慢调用率 ' + (value.slowRatio == null ? '—' : Math.round(value.slowRatio * 1000) / 10 + '%') + ' · p50 ' + fmt(value.p50Ms) + 'ms · p95 ' + fmt(value.p95Ms) + 'ms · 开放 finding ' + fmt(value.openFindings) + ' · 窗口 ' + fmt(value.windowDays) + ' 天';
+    }
     default: return JSON.stringify(value);
   }
 }

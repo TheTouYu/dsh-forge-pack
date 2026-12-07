@@ -2,14 +2,15 @@
 
 > **对游戏，它是元元优化；对任何构建，它是可安装的心法。**
 >
-> 状态：**v0.3.1 已交付（2026-12-05）** · 迭代环路效率专项：验收 profile/证据复用、reentryCost 2.0、测试卫生、L1 快照门禁增量缓存 · 全量测试与 metaf check 全绿 · 只读接入 game-forge / xiangqi-master / stardust-survivors · LAB_OS v1 兼容 0 error。
+> 状态：**v0.4.0 已交付（2026-12-07）** · 工具调用效率专项（TCE）：`metaf eff` 采集/诊断/结构修复计划/预检/bench + 第 9 指标 `toolEfficiency` + `tool-efficiency` 门禁（opt-in） · 前序 v0.3.1：迭代环路效率（验收证据复用/reentryCost 2.0/测试卫生/L1 快照缓存） · 全量测试 204 项 0 fail、metaf check 28 项 0 error · 只读接入 game-forge / xiangqi-master / stardust-survivors · LAB_OS v1 兼容 0 error。
 
 MetaForge 把 GameForge 两个真实游戏、多轮迭代中验证过的「心法」抽出来，做成**可以装进任何仓库**的零依赖工具链：
 
 - **仓库即记忆**：会话会失忆，仓库不会。`metaf status / handoff / retro / task / pack` 把上下文从聊天迁进仓库。
 - **反馈一等公民**：玩家/用户/测试的反馈结构化落盘，关联任务与复盘，闭环可追踪。
 - **契约先行 + 可执行门禁**：约束写进契约，再用 `metaf check` 变成可执行的红色。
-- **经验回流**：多个项目 retro → 聚合 → 方法升级；方法本身有**元指标**（迭代速度、回接成本、反馈闭环率、摩擦复现率），用来优化"优化过程"本身。
+- **工具调用效率（TCE）**：>5s 阻塞命令从「靠提醒」变成可测量、可门禁：`metaf eff` 采集/诊断/结构修复 + 第 9 指标 + `tool-efficiency` 检查（opt-in，旧项目零迁移）。
+- **经验回流**：多个项目 retro → 聚合 → 方法升级；方法本身有**元指标**（迭代速度、回接成本、反馈闭环率、摩擦复现率、工具调用效率），用来优化"优化过程"本身。
 - **适配器**：游戏、应用、库、研究……同一套心法，不同领域只换适配器与模板。
 - **可升级**：`metaf init / adopt / upgrade / doctor`，零运行时依赖，工具随项目走。
 
@@ -23,6 +24,21 @@ L2 的经验喂给 L1，L1 的元经验喂给 L0；L0 的升级又能反向加�
 
 **完整操作手册**（玩家反馈回来之后，三个仓库之间怎么流转、每步敲什么命令）：[docs/THREE-REPO-LOOP.md](docs/THREE-REPO-LOOP.md)；可执行演练：`bash scripts/demo-three-repo-loop.sh --keep`。
 判断归属：**换一个领域还成立吗？** 成立放 L0；只在某领域成立放 L1；只是该产品放 L2。
+
+## v0.4 能力增量（工具调用效率 TCE）
+
+> 触发：大模型执行工具调用经常跑 >5s 命令，靠人盯与提示词提醒无效。把「采集→诊断→结构修复→门禁」做成工程对象：本机 203 个 DSH 会话 / 25,358 次分派实测，8% 的慢调用吃掉 83% 的 shell 阻塞时间，86% 的长进程仍在前台等待。决策 [ADR-0010](project/decisions/ADR-0010-tool-call-efficiency.md)、心法 [spec/12](spec/12-tool-efficiency.md)、格式 [contracts/FORMATS.md §19](contracts/FORMATS.md)、命令 [contracts/CLI.md §3.10](contracts/CLI.md)。
+
+| 能力 | 内容 | 入口 |
+| --- | --- | --- |
+| 遥测采集 | DSH session（Node≥24 zstd）或通用 JSONL；`blockedMs`/`runtimeMs` 分离、前台/后台区分、按 session 增量 | `metaf eff ingest` |
+| 诊断报告 | 11 个具体类 + other 分类、慢调用 top、重复命令家族单列、方向性估算（显式标 estimate） | `metaf eff report` / `eff top` |
+| 单命令预检 | 按历史匹配给建议执行模式（前台/后台）与可选更快写法，不执行命令 | `metaf eff advise --cmd "<cmd>"` |
+| 结构修复 | finding → plan item（后台优先/范围收窄/证据复用/批处理/工具选择/预算/例外），`--promote` 落 feedback（source=telemetry） | `metaf eff plan [--promote]` |
+| 基准与预算 | 串行空闲 bench 实测 median/p95，对照 `config.efficiency.budgets` | `metaf eff bench -- <cmd>` |
+| 第 9 指标 | `toolEfficiency`：slowRatio/p95/slowTimeShare/前台长调用/未闭环 finding；数据不足 unknown | `metaf metrics` |
+| 门禁 | check 项 `tool-efficiency`：报告缺失/过期、超预算、10 天未闭环 finding、bench 回归；默认 warning，可升级 error | `metaf check` |
+| opt-in | `project/config.json` 的 `efficiency` 全字段可选；未启用项目零影响 | [spec/12 §7.2](spec/12-tool-efficiency.md) |
 
 ## v0.2 能力增量（经验覆盖与数据闭环）
 
@@ -77,8 +93,13 @@ L2 的经验喂给 L1，L1 的元经验喂给 L0；L0 的升级又能反向加�
     node bin/metaf.mjs task list       # 任务卡；task pack <id> 生成 ≤120 行上下文包
     node bin/metaf.mjs feedback add --summary "..." --source player --tag perception
     node bin/metaf.mjs check           # 契约/格式/交接/适配器检查
-    node bin/metaf.mjs metrics         # 元指标：迭代速度/回接成本/反馈闭环/摩擦复现（8 指标）
+    node bin/metaf.mjs metrics         # 元指标：迭代速度/回接成本/反馈闭环/摩擦复现/工具调用效率（9 指标）
     node bin/metaf.mjs metrics --readonly  # 零写入只读评估（观察接入项目用）
+    node bin/metaf.mjs eff ingest      # 工具调用遥测采集（默认 DSH session；JSONL 用 --source jsonl --in <file>）
+    node bin/metaf.mjs eff report      # 慢调用/重复命令诊断（分类、分位、方向性估算）
+    node bin/metaf.mjs eff advise --cmd "npm test"  # 单命令预检：建议前台/后台与更快写法
+    node bin/metaf.mjs eff plan --promote           # 结构修复计划 → feedback（source=telemetry）
+    node bin/metaf.mjs eff check       # 工具效率门禁（metaf check 的 tool-efficiency 同源）
     node bin/metaf.mjs lab sync        # 跨项目经验聚合 → experience/REPORT.md
 
 ## 装进一个新项目 / 接入已有项目
@@ -107,10 +128,11 @@ L2 的经验喂给 L1，L1 的元经验喂给 L0；L0 的升级又能反向加�
 | `docs/THREE-REPO-LOOP.md` | **三层仓库实操环路**：L2→L1→L0 的命令清单、升级/回滚、演练与当前状态 | 玩家反馈回来 / 跨仓升级时 |
 | `spec/06-team.md` | Lead/队友/写域/worktree/报告格式 | 团队并行前 |
 | `spec/07-acceptance.md` | WYSIWYG/截图/数据/难度校准/测试稳定性 | 验收前 |
-| `spec/08-metrics.md` | 八个元指标（含 validationCoverage）/阈值/动作/趋势/诚实性 | 收尾与复盘 |
+| `spec/08-metrics.md` | 九个元指标（含 validationCoverage/toolEfficiency）/阈值/动作/趋势/诚实性 | 收尾与复盘 |
 | `spec/09-experience-validation.md` | 双轨验收/体验契约/感知状态矩阵/假阳性 | 验收与发布前 |
 | `spec/10-material-representation.md` | 素材来源/表征保真/占位纪律 | 内容生产前 |
 | `spec/11-kickoff-production.md` | 立项 M0-M4/质量基准/范围与批次纪律 | 立项与阶段门禁 |
+| `spec/12-tool-efficiency.md` | 工具调用效率（TCE）：blockedMs 口径/11 个具体类 + other（repeat-family 单列）/修复配方/阈值标定/闭环/opt-in 采用 | 命令慢、效率专项、接 eff 门禁 |
 | `contracts/CLI.md` | 命令契约（实现按此） | 用/改 CLI |
 | `contracts/FORMATS.md` | 所有 JSON 格式契约（兼容 LAB_OS v1） | 写文件格式 |
 | `skill/meta-forge/SKILL.md` | 给 DSH Agent 的使用技能 + 5 篇 references | 让 Agent 接入/迭代 |

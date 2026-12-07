@@ -1,6 +1,6 @@
 ---
 name: meta-forge
-description: 元方法工具链 MetaForge（元锻造）：给任何项目接入 Lab OS（记忆/交接/反馈/经验回流/元指标），或把游戏等领域套件升级、bootstrap 新项目、adopt 已有仓库、生成 handoff 交接、聚合跨项目经验。用户说「元方法」「把 Lab OS 装进项目」「游戏套件升级」「基于最近反馈升级套件」「这轮升级先让元仓库看一下」「交接 handoff」「经验回流」「元指标」时使用。
+description: 元方法工具链 MetaForge（元锻造）：给任何项目接入 Lab OS（记忆/交接/反馈/经验回流/元指标），或把游戏等领域套件升级、bootstrap 新项目、adopt 已有仓库、生成 handoff 交接、聚合跨项目经验、优化工具调用效率/慢命令。用户说「元方法」「把 Lab OS 装进项目」「游戏套件升级」「基于最近反馈升级套件」「这轮升级先让元仓库看一下」「交接 handoff」「经验回流」「元指标」「工具调用效率」「慢命令」时使用。
 ---
 
 # MetaForge · 元锻造
@@ -36,6 +36,7 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
     node bin/metaf.mjs check [--strict]        # 契约/格式/交接/适配器检查（项目可配门禁）
     node bin/metaf.mjs lab sync|report         # 跨项目经验聚合
     node bin/metaf.mjs metrics [--json] [--out <file>] [--readonly]
+    node bin/metaf.mjs eff ingest|report|top|plan|advise|bench|check  # 工具调用效率：采集/诊断/计划/预检/基准/门禁（opt-in）
     node bin/metaf.mjs doctor [--json]         # 接入健康诊断（含 material/production hints）
     node bin/metaf.mjs init --kind <kind> --name <n> --dir <dir>
     node bin/metaf.mjs adopt --dir <existing>
@@ -83,6 +84,30 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 - **同一 suite 一轮只跑一次**：test JSON / snapshot meta+sha256 / bench JSON 一次产出，verify/发布只校验证据与哈希、不重跑（spec/07 §6.5）；计时类必须串行（象棋并发 aibench 9 局假红）；跳过项写「跳过什么/为什么/风险」进报告+retro。
 - 成本基线（2026-12-05 同会话串行实测）：全量 test ×3→×1 每轮省 meta 74.4s / game 71.4s / xiangqi 48.3s；verify 去重省 ≈76.6s/轮；L2 单轮验收 **464.9s→227.7s（-51%）**；无变更轮快照门禁 ≈0 渲染（L1 缓存）。
 
+## 工具调用效率（TCE，v0.4）
+
+- **触发**：用户问「效率/慢命令/工具调用优化」；或本轮出现 >5s 前台命令、同一命令重复 ≥3 次、轮询等待（sleep/连续查 job_output）、长进程没后台化。
+- **默认动作**（先做再答，别只提醒）：
+  1. 预计 >5s 的任务先 `run_in_background`，用 `job_output(wait:true)`（或 stop:false 的短暂轮询）收结果；禁止前台干等与 sleep 轮询，服务类用端口探测。
+  2. 现场先测：`node bin/metaf.mjs eff advise --cmd "<cmd>"` 得分类与建议执行模式；重复命令查 `eff report` 的 `repeats`/`topSlow`。
+  3. 启用项目固定链路：`eff ingest` → `eff report` → `eff plan`（`--promote` 落 feedback，source=telemetry）→ 做结构动作 → 7 天后复测趋势。
+  4. 合法长任务（发布门禁/真实构建/训练）登记 `project/efficiency/exceptions.json`（pattern/reason/owner/since），**不许改阈值变绿**。
+  5. 门禁与度量：`metaf check` 的 `tool-efficiency`；`metaf metrics --json` 第 9 指标 `toolEfficiency`（opt-in，未启用输出 unknown，不是失败）。
+- **禁止**：只提醒不测量；先跑全量再想；同一 suite 重复跑求稳；把 >5s 全当归错误（合法长任务后台化或登记例外）。
+- **命令清单**：`node bin/metaf.mjs eff ingest|report|top|plan [--promote]|advise --cmd "<cmd>"|bench -- <cmd>|check`；口径/分类/阈值见 [spec/12](../../spec/12-tool-efficiency.md)，格式见 [FORMATS §19](../../contracts/FORMATS.md)。
+
+### 工具调用卫生（TCE 红线，v0.4.1）
+
+会话开头先跑 `node bin/metaf.mjs eff guide`（12 类，human ≤50 行）；遇 >5s 命令按类查模板，不凭感觉：
+
+- **file-dump**：禁止 `cat` 整份大文件 → 先 `grep -n "关键字" <file> | head -20` 定位，再 `sed -n "A,Bp" <file>`（或 read offset/limit），单次输出 ≤200 行。
+- **test-suite**：定向子集 `node --test test/<受影响>.test.js`；全量一轮只跑一次且放后台（`run_in_background` → `job_output(wait:true)`），同一套件不重复跑求稳。
+- **wait-poll**：禁止 `sleep N` / `for i in 1 2 3; do … sleep` 轮询 → 长任务后台 + `job_output(wait:true)` 一次收口；确需轮询用短超时 + 退避。
+- **network-fetch**：远端结果落盘缓存（时间戳/ETag）供复用；大下载与跨仓 fetch 放后台，前台不干等。
+- **powershell**：默认 bash/Node 等价命令（`ls`/`rg`/Node 脚本）；确需 pwsh 加 `-NoProfile` 且只输出必要字段。
+- **其他红线**：构建/长 Node/Python 脚本一律后台；扫描限目录/glob/max-count；git 历史固定 `--oneline -n 20`；合法长任务登记 `project/efficiency/exceptions.json`（reason/owner/since），不许改阈值变绿。
+- **复测**：7 天后 `node bin/metaf.mjs eff ingest && node bin/metaf.mjs eff report` → `node bin/metaf.mjs eff trend`（raw 同口径；slowRatio ≤8% 且各类按 `targetReduction` 达标）。
+
 ## 团队协议（Lead / 队友）
 
 - Lead：架构/契约/拆分/集成/验收/沟通/关键决策；必须亲自跑最终验收。
@@ -103,6 +128,7 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 - [ ] 发布前独立审计：fresh-context verifier 只读 diff/证据，verdict pass / pass-with-risks；P0/P1 修复复验（spec/07 §3.6）。
 - [ ] AI/提示/教练类：耗时预算（≤3s）、loading/超时兜底、文案与阶段绑定、推演只读（spec/07 §3.7）。
 - [ ] 第 8 指标 validationCoverage / falseGreenRate 无 bad 且 highUnverified=0；fixed 玩家反馈有可读 verifiedBy（spec/08 §2）。
+- [ ] 第 9 指标 toolEfficiency 为 ok/已解释的 warning 或 opt-in unknown；>5s 前台长任务已后台化或登记 exceptions（spec/12）。
 - [ ] 数据/难度：口径、基线、样本量、结论齐全；不足写"方向参考"。
 - [ ] `metaf check` error=0；`metaf doctor` 无 error；项目硬门禁已按成熟度配置（`project/config.json` 的 `checks`，新 game 模板默认 feedback-evidence/validation-evidence=error）。
 - [ ] adapter-hints：adapter 必填验收 kind（game/app = validation+test）已覆盖；material/production 证据（ART-BIBLE/PROVENANCE/GAME-BRIEF/QUALITY-BAR）doctor 无未解释 warn。
@@ -112,7 +138,7 @@ description: 元方法工具链 MetaForge（元锻造）：给任何项目接入
 
 ## 目录约定
 
-- `spec/00..11` 心法本体（09 = 双轨验收/体验契约；10 = 材料与表征层/来源与保真；11 = 立项/制作阶段门禁与质量基准）；`contracts/` 冻结契约；`lib/`+`bin/` 实现（零依赖）。
+- `spec/00..12` 心法本体（09 = 双轨验收/体验契约；10 = 材料与表征层/来源与保真；11 = 立项/制作阶段门禁与质量基准；12 = 工具调用效率/阻塞口径与门禁）；`contracts/` 冻结契约；`lib/`+`bin/` 实现（零依赖）。
 - `project/` 本项目记忆；`experience/` 跨项目经验与案例；`metrics/` 元指标快照。
 - `adapters/<name>/ADAPTER.md` 领域适配；`skill/meta-forge/` 本技能。
 

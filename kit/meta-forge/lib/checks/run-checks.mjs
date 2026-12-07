@@ -3,7 +3,7 @@ import { dirname, join, relative } from 'node:path';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { parseArgs } from '../core/args.mjs';
 import { CliError } from '../core/errors.mjs';
-import { countLines, fingerprint, isNonEmptyString, isObject, listDirFiles, toPosix, truncate } from '../core/util.mjs';
+import { countLines, fingerprint, isNonEmptyString, isObject, listDirFiles, pathExists, toPosix, truncate } from '../core/util.mjs';
 import {
   ACCEPTANCE_KINDS,
   validateConfig, validateState, validateDebt, validateTask, validateRetro,
@@ -13,6 +13,8 @@ import {
   FEEDBACK_OPEN_STATUSES, isoNow, issue, loadFeedback, loadJsonDir, loadRetros, loadTasks,
   parseJsonFile, readHandoffJson, readHandoffMd, readHealth, readConstraints, shortStamp
 } from '../memory/data.mjs';
+import { readPlanState, readReportState } from '../efficiency/analyze.mjs';
+import { evaluateEfficiency } from '../efficiency/check.mjs';
 import { handoffMaxLines, validateHandoffText } from '../memory/handoff.mjs';
 import { checkKickoffEvidence } from './kickoff.mjs';
 import { materialStatus } from './material.mjs';
@@ -26,7 +28,11 @@ export const help = `metaf check · 契约/格式/交接/适配器检查
 检查 id（FORMATS §12）：schema-*、handoff-structure、handoff-freshness、keyfiles、
 agents-block、feedback-refs、feedback-evidence、health-drift、kit-drift、adapter-required、
 adapter-hints、acceptance-cmds、validation-evidence、kickoff-evidence、qianxing-host、qianxing-kit、
-qianxing-task、experience-records、api-snapshot、budgets。
+qianxing-task、experience-records、api-snapshot、budgets、tool-efficiency。
+
+tool-efficiency（v0.4 opt-in）：只在 project/config.json 的 efficiency.enabled=true 时出现，
+未启用项目不出现（零影响）。报告缺失/过期/超预算/未闭环 finding/bench 预算回归 → warning，
+项目可用 checks 的 tool-efficiency=error 升级为硬门禁（ADR-0010、CLI §3.10）。
 
 项目门禁：project/config.json 可选 checks {"<checkId>": "error" | "off"}——"error" 把该检查的
 warning 升为 error；"off" 跳过该检查（契约检查 schema-*/handoff-structure/keyfiles/agents-block/
@@ -523,6 +529,85 @@ function checkBudgets(ctx) {
   return finish(check, Object.keys(baselineFiles).length + ' 文件预算 · ' + currentTotal + ' 行');
 }
 
+// tool-efficiency（v0.4 / ADR-0010 / CLI §3.10）：复用 lib/efficiency/check.mjs 的 evaluateEfficiency 做判定，
+// 这里是「门禁胶水」：未启用（返回 null）不出现在 checks[]（opt-in，旧项目零影响）；评测给出的 warning 级
+// 消息交给 addWarning，项目 config.checks["tool-efficiency"]="error" 由 applyGateOverrides 统一升级（不在本函数里改门禁语义）。
+// detail 固定含 status / 报告时间 / 慢调用率 / 开放 finding 数（FORMATS §12 可读性要求）。
+const EFFICIENCY_SCOPE = 'project/efficiency';
+const EFFICIENCY_FIX = 'metaf eff ingest && metaf eff report；未闭环 finding 用 metaf eff plan --promote 落成 feedback 或登记 exceptions；复跑 metaf eff check';
+const UNCLOSED_FINDING_DAYS = 10;
+
+function efficiencyOpenFindings(plan) {
+  if (!plan || !Array.isArray(plan.items)) return null;
+  return plan.items.filter((item) => isObject(item) && item.status === 'open');
+}
+
+function staleOpenFindings(items, now) {
+  return items.filter((item) => {
+    if (item.feedbackId != null && String(item.feedbackId).trim() !== '') return false;
+    const at = item.createdAt ? Date.parse(item.createdAt) : NaN;
+    if (Number.isNaN(at)) return false;
+    return (now.getTime() - at) / 86400000 > UNCLOSED_FINDING_DAYS;
+  });
+}
+
+function checkToolEfficiency(ctx) {
+  const now = new Date();
+  const evaluation = evaluateEfficiency(ctx, { now });
+  // null = 未启用 efficiency（opt-in）：不进入 checks[]，旧项目零影响。
+  if (!evaluation || !isObject(evaluation)) return null;
+  const check = makeCheck('tool-efficiency', 'warning');
+  const reportState = readReportState(ctx);
+  const planState = readPlanState(ctx);
+  const report = reportState && isObject(reportState.report) ? reportState.report : null;
+  const plan = planState && isObject(planState.plan) ? planState.plan : null;
+  const summary = report && isObject(report.summary) ? report.summary : {};
+  const status = typeof evaluation.status === 'string' ? evaluation.status : 'unknown';
+  const openItems = efficiencyOpenFindings(plan);
+  const parts = ['status=' + status];
+  if (report && typeof report.generatedAt === 'string') parts.push('报告 ' + shortStamp(report.generatedAt));
+  else parts.push('报告 ' + (reportState && reportState.exists ? '不可解析' : '未生成'));
+  parts.push(typeof summary.slowRatio === 'number' ? '慢调用率 ' + Math.round(summary.slowRatio * 1000) / 10 + '%' : '慢调用率 —');
+  parts.push('开放 finding ' + (openItems == null ? '—' : openItems.length));
+  // Lead 规则：启用但 report 与 calls.v1.jsonl 都缺失（刚 opt-in / 只读副本）→ 降级 info，禁止误报 warning。
+  const hasData = Boolean(report) || pathExists(ctx.paths.efficiencyCallsFile);
+  const infos = [];
+  let warned = 0;
+  const messages = Array.isArray(evaluation.messages) ? evaluation.messages : [];
+  for (const raw of messages) {
+    const item = typeof raw === 'string' ? { severity: 'warning', message: raw } : raw;
+    if (!isObject(item)) continue;
+    const text = typeof item.message === 'string' ? item.message.trim() : '';
+    if (!text) continue;
+    const severity = typeof item.severity === 'string' ? item.severity.toLowerCase() : 'warning';
+    const path = typeof item.path === 'string' && item.path ? item.path : EFFICIENCY_SCOPE;
+    if (severity === 'info' || (!hasData && status === 'unknown')) {
+      infos.push(text);
+      continue;
+    }
+    addWarning(check, path, issue(text, EFFICIENCY_FIX));
+    warned += 1;
+  }
+  // 兜底 A：评测判 warn/bad 却没给 warning 消息时，门禁仍需可触发（checks=error 依赖 warning 存在）。
+  if (warned === 0 && hasData && (status === 'warn' || status === 'bad')) {
+    addWarning(check, EFFICIENCY_SCOPE, issue('工具调用效率报告 status=' + status + '（超预算/需关注）', EFFICIENCY_FIX));
+    warned += 1;
+  }
+  // 兜底 B：plan 中 open、超过 10 天、无 feedbackId 的 finding 必须有归属（ADR-0010 闭环要求）。
+  // evaluateEfficiency 已实现该规则（warning path 指向 plan.v1.json）时这里不重复告警，避免同一 finding 两条 warning。
+  const unclosed = staleOpenFindings(openItems || [], now);
+  const hasPlanWarning = check.warnings.some((item) => /plan\.v1\.json$/.test(String(item.path || '')));
+  if (unclosed.length > 0 && !hasPlanWarning) {
+    const ids = unclosed.map((item) => String(item.id || item.code || '?')).slice(0, 5);
+    addWarning(check, 'project/efficiency/plan.v1.json', issue(
+      'plan 中 ' + unclosed.length + ' 条 open finding 超过 ' + UNCLOSED_FINDING_DAYS + ' 天未闭环且无 feedbackId（' + ids.join('、') + (unclosed.length > ids.length ? ' 等' : '') + '）',
+      'metaf eff plan --promote 落成 feedback 拿到归属与关闭条件，或登记 project/efficiency/exceptions.json 说明合法长任务'
+    ));
+  }
+  finish(check, parts.join(' · ') + (infos.length ? ' · ' + infos.join('；') : ''));
+  return check;
+}
+
 const PLAYER_SOURCES = ['player', 'user'];
 const VALIDATION_ADAPTERS = ['game', 'app'];
 
@@ -673,6 +758,7 @@ const CHECKS = [
   ['experience-records', checkExperienceRecords],
   ['api-snapshot', checkApiSnapshot],
   ['budgets', checkBudgets],
+  ['tool-efficiency', checkToolEfficiency],
   ['validation-evidence', checkValidationEvidence],
   ['kickoff-evidence', checkKickoffEvidence],
   ['qianxing-host', checkQianxingHost],
@@ -725,6 +811,8 @@ export function runChecks(ctx) {
       addError(check, ctx.root, issue('检查自身异常：' + (err && err.message ? err.message : String(err)), '用 METAF_DEBUG=1 重跑查看堆栈，并反馈给 Lead'));
       check = finish(check, '异常');
     }
+    // opt-in 检查（tool-efficiency）未启用时返回 null：不进入 checks[]（FORMATS §12，旧项目零影响）。
+    if (!check) continue;
     checks.push({
       id: check.id,
       ok: check.ok,

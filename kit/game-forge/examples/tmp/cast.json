@@ -1,0 +1,5486 @@
+{
+  "accessories": [],
+  "graph": {
+    "relatedIds": [],
+    "id": {
+      "class": 5,
+      "type": 0,
+      "id": 1073741833
+    },
+    "name": "_GSTS_game",
+    "which": 9,
+    "graph": {
+      "inner": {
+        "graph": {
+          "nodes": [
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 2,
+                      "connect": {
+                        "kind": 1,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 1,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "value": null,
+                  "type": 0
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 1,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 1
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 2,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 2
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 1,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 71
+              },
+              "x": 1.0921151638031006,
+              "y": 5.776747226715088,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 71
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 5,
+                      "connect": {
+                        "kind": 1,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 1,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "value": null,
+                  "type": 0
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 5,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 6,
+                        "kind": 0
+                      }
+                    },
+                    "bString": {
+                      "val": "slice-cast-armed"
+                    }
+                  },
+                  "type": 6
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 2,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 1
+              },
+              "x": 804.2477416992188,
+              "y": 1.6510567665100098,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 1
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 3,
+                      "connect": {
+                        "kind": 4,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 1,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 1
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 5,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 6,
+                        "kind": 0
+                      }
+                    },
+                    "bString": {
+                      "val": "sliceCast"
+                    }
+                  },
+                  "type": 6
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 2
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 2
+                  },
+                  "value": {
+                    "class": 6,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 4,
+                        "kind": 0
+                      }
+                    },
+                    "bEnum": {
+                      "val": 1
+                    }
+                  },
+                  "type": 4
+                },
+                {
+                  "connects": [
+                    {
+                      "id": 4,
+                      "connect": {
+                        "kind": 4,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 3
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 3
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 0,
+                      "value": {
+                        "class": 10002,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 10,
+                            "kind": 0
+                          }
+                        },
+                        "bArray": {
+                          "entries": []
+                        }
+                      }
+                    }
+                  },
+                  "type": 10
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 5,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 79
+              },
+              "x": 1600.317138671875,
+              "y": 6.778132438659668,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 79
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 1,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 1
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 3,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 73
+              },
+              "x": 1304.5504150390625,
+              "y": 255.3343963623047,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 73
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 2,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 3,
+                        "kind": 0
+                      }
+                    },
+                    "bInt": {
+                      "val": 1
+                    }
+                  },
+                  "type": 3
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": true,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 5
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 2
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 2
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 3
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 3
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 4
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 4
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 5
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 5
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 6
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 6
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 7
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 7
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 8
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 8
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 9
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 9
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 10
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 10
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 11
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 11
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 12
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 12
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 13
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 13
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 14
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 14
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 15
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 15
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 16
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 16
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 17
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 17
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 18
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 18
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 19
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 19
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 20
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 20
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 21
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 21
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 22
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 22
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 23
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 23
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 24
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 24
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 25
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 25
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 26
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 26
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 27
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 27
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 28
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 28
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 29
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 29
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 30
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 30
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 31
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 31
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 32
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 32
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 33
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 33
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 34
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 34
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 35
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 35
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 36
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 36
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 37
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 37
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 38
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 38
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 39
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 39
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 40
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 40
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 41
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 41
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 42
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 42
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 43
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 43
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 44
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 44
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 45
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 45
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 46
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 46
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 47
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 47
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 48
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 48
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 49
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 49
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 50
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 50
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 51
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 51
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 52
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 52
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 53
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 53
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 54
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 54
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 55
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 55
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 56
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 56
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 57
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 57
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 58
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 58
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 59
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 59
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 60
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 60
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 61
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 61
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 62
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 62
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 63
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 63
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 64
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 64
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 65
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 65
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 66
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 66
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 67
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 67
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 68
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 68
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 69
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 69
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 70
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 70
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 71
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 71
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 72
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 72
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 73
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 73
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 74
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 74
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 75
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 75
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 76
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 76
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 77
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 77
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 78
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 78
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 79
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 79
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 80
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 80
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 81
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 81
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 82
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 82
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 83
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 83
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 84
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 84
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 85
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 85
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 86
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 86
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 87
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 87
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 88
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 88
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 89
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 89
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 90
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 90
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 91
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 91
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 92
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 92
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 93
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 93
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 94
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 94
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 95
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 95
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 96
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 96
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 97
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 97
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 98
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 98
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 99
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 99
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 100
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 100
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 4,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 5,
+                            "kind": 0
+                          }
+                        },
+                        "bFloat": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 5
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 4,
+                      "value": {
+                        "class": 10002,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 10,
+                            "kind": 0
+                          }
+                        },
+                        "bArray": {
+                          "entries": []
+                        }
+                      }
+                    }
+                  },
+                  "type": 10
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 4,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 169
+              },
+              "x": 1304.184814453125,
+              "y": 501.86822509765625,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 173
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 8,
+                      "connect": {
+                        "kind": 1,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 1,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "value": null,
+                  "type": 0
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 1,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 1
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 2,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 2
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 2
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 2
+                  },
+                  "value": {
+                    "class": 5,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 6,
+                        "kind": 0
+                      }
+                    },
+                    "bString": {
+                      "val": ""
+                    }
+                  },
+                  "type": 6
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 3
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 3
+                  },
+                  "value": {
+                    "class": 2,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 3,
+                        "kind": 0
+                      }
+                    },
+                    "bInt": {
+                      "val": 0
+                    }
+                  },
+                  "type": 3
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 4
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 4
+                  },
+                  "value": {
+                    "class": 2,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 3,
+                        "kind": 0
+                      }
+                    },
+                    "bInt": {
+                      "val": 0
+                    }
+                  },
+                  "type": 3
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 5
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 5
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 2,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 2
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 6,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 83
+              },
+              "x": 8.608373641967773,
+              "y": 1101.8389892578125,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 83
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 14,
+                      "connect": {
+                        "kind": 1,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 1,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "value": null,
+                  "type": 0
+                },
+                {
+                  "connects": [
+                    {
+                      "id": 7,
+                      "connect": {
+                        "kind": 4,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 6,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 4,
+                        "kind": 0
+                      }
+                    },
+                    "bEnum": {
+                      "val": 0
+                    }
+                  },
+                  "type": 4
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 8,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 2
+              },
+              "x": 807.6861572265625,
+              "y": 1109.9927978515625,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 2
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 15,
+                      "connect": {
+                        "kind": 1,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 1,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "value": null,
+                  "type": 0
+                },
+                {
+                  "connects": [
+                    {
+                      "id": 9,
+                      "connect": {
+                        "kind": 4,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": null,
+                  "type": 16
+                },
+                {
+                  "connects": [
+                    {
+                      "id": 13,
+                      "connect": {
+                        "kind": 4,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 3,
+                      "value": {
+                        "class": 0,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 1,
+                            "kind": 0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": 1
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 14,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 19
+              },
+              "x": 1608.7421875,
+              "y": 1101.9378662109375,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 2675
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 16,
+                      "connect": {
+                        "kind": 1,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 1,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "value": null,
+                  "type": 0
+                },
+                {
+                  "connects": [
+                    {
+                      "id": 9,
+                      "connect": {
+                        "kind": 4,
+                        "index": 1
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 1
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 1,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 1
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 20,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 1228931074
+                    }
+                  },
+                  "type": 20
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 2
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 2
+                  },
+                  "value": {
+                    "class": 6,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 14,
+                        "kind": 0
+                      }
+                    },
+                    "bEnum": {
+                      "val": 3121
+                    }
+                  },
+                  "type": 14
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 3
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 3
+                  },
+                  "value": {
+                    "class": 6,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 14,
+                        "kind": 0
+                      }
+                    },
+                    "bEnum": {
+                      "val": 2810
+                    }
+                  },
+                  "type": 14
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 2,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 3,
+                        "kind": 0
+                      }
+                    },
+                    "bInt": {
+                      "val": 0
+                    }
+                  },
+                  "type": 3
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 15,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 395
+              },
+              "x": 2409.812255859375,
+              "y": 1105.5830078125,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 395
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 17,
+                      "connect": {
+                        "kind": 1,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 1,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "value": null,
+                  "type": 0
+                },
+                {
+                  "connects": [
+                    {
+                      "id": 9,
+                      "connect": {
+                        "kind": 4,
+                        "index": 1
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 1
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 1,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 1
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 20,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 1228931074
+                    }
+                  },
+                  "type": 20
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 2,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 3,
+                        "kind": 0
+                      }
+                    },
+                    "bInt": {
+                      "val": 0
+                    }
+                  },
+                  "type": 3
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 16,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 809
+              },
+              "x": 3206.22119140625,
+              "y": 1108.97998046875,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 809
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 19,
+                      "connect": {
+                        "kind": 1,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 1,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "value": null,
+                  "type": 0
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 5,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 6,
+                        "kind": 0
+                      }
+                    },
+                    "bString": {
+                      "val": "sliceSkillId"
+                    }
+                  },
+                  "type": 6
+                },
+                {
+                  "connects": [
+                    {
+                      "id": 16,
+                      "connect": {
+                        "kind": 4,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 0,
+                      "value": {
+                        "class": 2,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 3,
+                            "kind": 0
+                          }
+                        },
+                        "bInt": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 3
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 2
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 2
+                  },
+                  "value": {
+                    "class": 6,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 4,
+                        "kind": 0
+                      }
+                    },
+                    "bEnum": {
+                      "val": 0
+                    }
+                  },
+                  "type": 4
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 17,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 323
+              },
+              "x": 4007.9814453125,
+              "y": 1103.502197265625,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 323
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 20,
+                      "connect": {
+                        "kind": 1,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 1,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 2,
+                    "index": 0
+                  },
+                  "value": null,
+                  "type": 0
+                },
+                {
+                  "connects": [
+                    {
+                      "id": 9,
+                      "connect": {
+                        "kind": 4,
+                        "index": 1
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 1
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 1,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 1
+                },
+                {
+                  "connects": [
+                    {
+                      "id": 18,
+                      "connect": {
+                        "kind": 4,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 2,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 3,
+                        "kind": 0
+                      }
+                    },
+                    "bInt": {
+                      "val": 0
+                    }
+                  },
+                  "type": 3
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 2
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 2
+                  },
+                  "value": {
+                    "class": 6,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 4,
+                        "kind": 0
+                      }
+                    },
+                    "bEnum": {
+                      "val": 0
+                    }
+                  },
+                  "type": 4
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 19,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 817
+              },
+              "x": 4802.81982421875,
+              "y": 1104.7294921875,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 817
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 5,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 6,
+                        "kind": 0
+                      }
+                    },
+                    "bString": {
+                      "val": "slice-cast-fired"
+                    }
+                  },
+                  "type": 6
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 20,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 1
+              },
+              "x": 5604.21826171875,
+              "y": 1103.4947509765625,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 1
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 6,
+                      "connect": {
+                        "kind": 4,
+                        "index": 2
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 2
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 0,
+                      "value": {
+                        "class": 5,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 6,
+                            "kind": 0
+                          }
+                        },
+                        "bString": {
+                          "val": ""
+                        }
+                      }
+                    }
+                  },
+                  "type": 6
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 0,
+                      "value": {
+                        "class": 5,
+                        "alreadySetVal": true,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 6,
+                            "kind": 0
+                          }
+                        },
+                        "bString": {
+                          "val": "sliceCast"
+                        }
+                      }
+                    }
+                  },
+                  "type": 6
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 6,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 4,
+                        "kind": 0
+                      }
+                    },
+                    "bEnum": {
+                      "val": 0
+                    }
+                  },
+                  "type": 4
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 7,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 14
+              },
+              "x": 505.82342529296875,
+              "y": 1354.436279296875,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 14
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 3,
+                      "value": {
+                        "class": 0,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 1,
+                            "kind": 0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": 1
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 3,
+                      "value": {
+                        "class": 0,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 1,
+                            "kind": 0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": 1
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 9,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 18
+              },
+              "x": 1305.43701171875,
+              "y": 1354.10107421875,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 2657
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 2,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 3,
+                        "kind": 0
+                      }
+                    },
+                    "bInt": {
+                      "val": 1
+                    }
+                  },
+                  "type": 3
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 2,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 2
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 10,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 750
+              },
+              "x": 405.12139892578125,
+              "y": 1609.3228759765625,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 750
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 10,
+                      "connect": {
+                        "kind": 4,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 2,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 2
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 1,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 1
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 11,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 75
+              },
+              "x": 700.6124267578125,
+              "y": 1608.467529296875,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 75
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 11,
+                      "connect": {
+                        "kind": 4,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 1,
+                    "alreadySetVal": false,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 1,
+                        "kind": 0
+                      }
+                    },
+                    "bId": {
+                      "val": 0
+                    }
+                  },
+                  "type": 1
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 0,
+                      "value": {
+                        "class": 10002,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 13,
+                            "kind": 0
+                          }
+                        },
+                        "bArray": {
+                          "entries": []
+                        }
+                      }
+                    }
+                  },
+                  "type": 13
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 12,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 258
+              },
+              "x": 1004.1184692382812,
+              "y": 1607.7186279296875,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 258
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [
+                    {
+                      "id": 12,
+                      "connect": {
+                        "kind": 4,
+                        "index": 0
+                      },
+                      "connect2": {
+                        "kind": 4,
+                        "index": 0
+                      }
+                    }
+                  ],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 2,
+                      "value": {
+                        "class": 10002,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 13,
+                            "kind": 0
+                          }
+                        },
+                        "bArray": {
+                          "entries": []
+                        }
+                      }
+                    }
+                  },
+                  "type": 13
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 1
+                  },
+                  "value": {
+                    "class": 2,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 3,
+                        "kind": 0
+                      }
+                    },
+                    "bInt": {
+                      "val": 0
+                    }
+                  },
+                  "type": 3
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 2,
+                      "value": {
+                        "class": 0,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 1,
+                            "kind": 0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": 1
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 13,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 128
+              },
+              "x": 1304.8294677734375,
+              "y": 1604.3575439453125,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 130
+              }
+            },
+            {
+              "pins": [
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 3,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 5,
+                    "alreadySetVal": true,
+                    "itemType": {
+                      "classBase": 1,
+                      "type_server": {
+                        "type": 6,
+                        "kind": 0
+                      }
+                    },
+                    "bString": {
+                      "val": "sliceSkillId"
+                    }
+                  },
+                  "type": 6
+                },
+                {
+                  "connects": [],
+                  "i1": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "i2": {
+                    "kind": 4,
+                    "index": 0
+                  },
+                  "value": {
+                    "class": 10000,
+                    "alreadySetVal": true,
+                    "bConcreteValue": {
+                      "indexOfConcrete": 2,
+                      "value": {
+                        "class": 2,
+                        "alreadySetVal": false,
+                        "itemType": {
+                          "classBase": 1,
+                          "type_server": {
+                            "type": 3,
+                            "kind": 0
+                          }
+                        },
+                        "bInt": {
+                          "val": 0
+                        }
+                      }
+                    }
+                  },
+                  "type": 3
+                }
+              ],
+              "usingStruct": [],
+              "nodeIndex": 18,
+              "genericId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 337
+              },
+              "x": 4500.73046875,
+              "y": 1359.78271484375,
+              "concreteId": {
+                "class": 10001,
+                "type": 20000,
+                "kind": 22000,
+                "nodeId": 339
+              }
+            }
+          ],
+          "compositePins": [],
+          "comments": [],
+          "graphValues": [],
+          "affiliations": [],
+          "id": {
+            "class": 10000,
+            "type": 20000,
+            "kind": 21001,
+            "id": 1073741833
+          },
+          "name": "_GSTS_game"
+        }
+      }
+    }
+  },
+  "filePath": "110170759-1796379462-1073741868-\\_gsts_game",
+  "gameVersion": "7.0.0"
+}

@@ -39,7 +39,7 @@ test('registers meta-forge, game-forge and qianxing-forge with the real pack pat
 })
 
 test('init --kind game creates a Lab OS game project with forge-kit and scripts', () => {
-  const base = mkdtempSync(join(tmpdir(), 'dsh-forge-pack-init-'))
+  const base = mkdtempSync(join(tmpdir(), 'dsh-forge-pack-init-游戏-'))
   const target = join(base, 'demo-game')
   try {
     const run = spawnSync(process.execPath, [join(PACK_ROOT, 'scripts', 'init.mjs'), '--kind', 'game', '--dir', target, '--name', 'demo-game'], {
@@ -51,6 +51,7 @@ test('init --kind game creates a Lab OS game project with forge-kit and scripts'
     assert.ok(existsSync(join(target, 'AGENTS.md')))
     assert.ok(existsSync(join(target, 'project', 'state.json')))
     assert.ok(existsSync(join(target, 'metaf', 'bin', 'metaf.mjs')), 'vendored metaf kit')
+    assert.ok(existsSync(join(target, 'metaf', 'lib', 'efficiency')), 'metaf kit 0.4.0 has efficiency')
     assert.ok(existsSync(join(target, 'forge-kit', 'engine', 'index.js')), 'bundled game engine')
     assert.ok(existsSync(join(target, 'examples', 'mini', 'index.html')), 'playable mini example')
     const miniHtml = readFileSync(join(target, 'examples', 'mini', 'index.html'), 'utf8')
@@ -73,7 +74,7 @@ test('init --kind game creates a Lab OS game project with forge-kit and scripts'
 })
 
 test('init --kind qianxing creates a Lab OS qianxing project with the suite kit + host config', () => {
-  const base = mkdtempSync(join(tmpdir(), 'dsh-forge-pack-qx-'))
+  const base = mkdtempSync(join(tmpdir(), 'dsh-forge-pack-qx-游戏-'))
   const target = join(base, 'demo-qx')
   try {
     const run = spawnSync(process.execPath, [join(PACK_ROOT, 'scripts', 'init.mjs'), '--kind', 'qianxing', '--dir', target, '--name', 'demo-qx'], {
@@ -115,3 +116,9 @@ test('init --kind qianxing creates a Lab OS qianxing project with the suite kit 
   }
 })
 
+test('pack kit is synced with MetaForge v0.4 (efficiency + spec/12)', () => {
+  assert.ok(existsSync(join(PACK_ROOT, 'kit', 'meta-forge', 'lib', 'efficiency')), 'kit/meta-forge has lib/efficiency')
+  assert.ok(existsSync(join(PACK_ROOT, 'kit', 'meta-forge', 'spec', '12-tool-efficiency.md')), 'kit/meta-forge has spec/12')
+  const metaPkg = JSON.parse(readFileSync(join(PACK_ROOT, 'kit', 'meta-forge', 'package.json'), 'utf8'))
+  assert.equal(metaPkg.version, '0.4.0', 'kit/meta-forge version')
+})

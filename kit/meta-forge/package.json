@@ -1,6 +1,6 @@
 {
   "name": "meta-forge",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "MetaForge · 元锻造：把验证过的构建心法（会话记忆/交接/反馈/经验回流/度量）做成可装进任何仓库的零依赖 Lab OS 与工具链。",

@@ -7,6 +7,7 @@ export const COMMANDS = {
   check: { summary: '契约/格式/交接/适配器检查', needsRepo: true, module: '../lib/checks/run-checks.mjs' },
   lab: { summary: '跨项目经验聚合：sync / report', needsRepo: true, module: '../lib/lab/experience.mjs' },
   metrics: { summary: '元指标计算与快照', needsRepo: true, module: '../lib/metrics/method.mjs' },
+  eff: { summary: '工具调用效率：遥测采集/报告/修复计划/预检/基准/门禁（v0.4）', needsRepo: true, module: '../lib/efficiency/index.mjs' },
   doctor: { summary: '接入健康诊断', needsRepo: true, module: '../lib/scaffold/doctor.mjs' },
   init: { summary: '新项目脚手架 + vendored kit', needsRepo: false, module: '../lib/scaffold/init.mjs' },
   adopt: { summary: '已有项目补记忆层 + vendored kit', needsRepo: false, module: '../lib/scaffold/adopt.mjs' },

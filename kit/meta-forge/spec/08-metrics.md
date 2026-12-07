@@ -10,7 +10,7 @@
 4. 诚实：样本量、偏差、unknown 都要显式写出。
 5. 阈值来自契约/ADR（本项目为 ADR-0003），不临时拍脑袋。
 
-## 2. 八个指标（定义 / 数据源 / 阈值 / 动作）
+## 2. 九个指标（定义 / 数据源 / 阈值 / 动作）
 
 | # | 指标 | 定义（数据源） | 建议阈值 | 映射动作 |
 | --- | --- | --- | --- | --- |
@@ -22,6 +22,7 @@
 | 6 | methodDrift | 本项目与已接入项目 kit/schema 版本分布（.metaf + experience） | outdated=0 → ok；1-2 → warn；>2 → bad | `upgrade`/迁移、更新接入项目 |
 | 7 | teamThroughput | done/open/claimed/unowned、平均关闭小时（tasks） | unowned=0 且 avg ≤24h → ok；unowned>0 → warn | 立即分配/关闭无主任务 |
 | 8 | validationCoverage / falseGreenRate | 只看 `source ∈ {player, user}` 且已关闭的反馈：`withEvidence` = `resolution.verifiedBy` 非空；`coverage = withEvidence / closed`；`falseGreenRate = 1 - coverage`；`highUnverified` = severity=high 且无证据的已关闭数（feedback，本仓库 + 已接入项目聚合） | coverage ≥0.9 且 highUnverified=0 → ok；<0.9 或 highUnverified>0 → warn；<0.6 或 highUnverified≥2 → bad；无玩家反馈 → unknown | 回填可读证据 / 重开反馈 / 通知项目补 verifiedBy |
+| 9 | toolEfficiency | 工具调用阻塞效率：`project/efficiency/report.v1.json` 的窗口统计（shellCalls/slowCalls/slowRatio/p95Ms/slowTimeShare/foregroundLongCalls/backgroundedLongCalls/openFindings）（DSH 会话遥测或通用 JSONL；FORMATS §19） | 未启用/无报告 → unknown（opt-in）；shellCalls < minCalls → unknown；slowRatio ≤8% 且 p95 ≤8s 且无前台 >60s → ok；slowRatio >8% 或 p95 >8s 或有前台 >60s → warn；slowRatio >15% 或 p95 >20s 或有前台 >120s → bad；报告过期（> max(2×windowDays,7d)）至少 warn | 运行 `metaf eff ingest && metaf eff report`；按 report 的 top finding 做结构修复（后台优先/范围收窄/证据复用/批处理），`metaf eff plan --promote` 落 feedback，`metaf check` 验证 trend；改完重跑 metrics 复验 |
 
 ### 2.1 reentryCost 2.0：全量回接成本（v0.3.1 / ADR-0009）
 
@@ -45,6 +46,15 @@
 - 动作必须可执行且指向最大分项：AGENTS 膨胀 → 把流程/历史细节迁到 `docs/`，AGENTS 只保留启动约束与导航；state 膨胀 → 把 `metrics`/历史明细迁到 `project/metrics/health.json` 与 `project/` 子文件，state 只留引用；HANDOFF 膨胀 → 重跑 `metaf handoff` 只留 L0；改完 `metaf metrics --readonly --json` 复验。
 - 兼容：新增字段为可选扩展（旧读取器忽略），`metrics/history.jsonl` 旧快照行可直接读（缺 `reentryTokens/breakdown` 时对比显示 `—`）；`--readonly` 仍零写入。阈值调整必须记 ADR/retro（本条即 ADR-0009）。
 
+### 2.2 toolEfficiency：工具调用阻塞效率（v0.4 / ADR-0010）
+
+- 背景：工具调用层的低效长期不可见。2026-12-07 本机 203 个 DSH 会话 / 25,358 次工具分派实测：17,127 次 shell 调用中 1,367 次阻塞 ≥5s（8.0%），却占 shell 阻塞时间 83%；长进程只有 14.4% 被正确后台化；重复命令家族 996 个占 29% 阻塞时间（证据见 [docs/TOOL-EFFICIENCY-BASELINE-2026-12-07.md](../docs/TOOL-EFFICIENCY-BASELINE-2026-12-07.md)、ADR-0010）。
+- 口径：`blockedMs`=分派开始到结果返回模型（模型被阻塞时间），不是进程运行时间；后台任务的 runtime 不计入慢调用；非 shell 等待（wait_agent/job_output）单列不计入 shell 慢调用率；窗口默认 7 天；数据不足（无报告、样本 < minCalls）→ unknown，不猜。
+- 阈值与理由：slowMs=5000 是用户可感知的阻塞阈值；slowRatio 8%/15% 依据本机项目分布（中位 8.8%、p75 14.7%）标定，8% 低于中位、15% 覆盖 p75；p95 8s/20s 对应「常见命令 p95 接近 5s、可接受上限 20s」；单次前台 60s warn / 120s error 级信号（真实长任务应后台化，而不是禁止）。阈值可由项目 `config.efficiency` 覆盖，但不得为变绿调高（ADR/retro 留痕）。
+- 数据源与产出：`metaf eff ingest`（DSH session 或 `--source jsonl`）→ `project/efficiency/calls.v1.jsonl`；`metaf eff report` → `report.v1.json` + `REPORT.md`；指标只读报告，不重算、不写项目状态（`metrics --readonly` 语义不变）。报告缺失/过期 → unknown 或 warn；未启用 efficiency 的项目 → unknown + opt-in 动作，不视为失败。
+- 动作必须可执行：指向报告 top finding 与复跑命令；warn/bad 必须进 nextActions、任务卡或 `metaf eff plan --promote` 生成的 feedback；只改阈值不改行为视为无效动作（spec/12 §5）。
+- 第 9 指标旧快照兼容：history.jsonl 旧行缺少 toolEfficiency 时对比显示 unknown，不阻塞旧读取器（FORMATS §16）。
+
 ## 3. 运行与快照
 
 - `metaf metrics` → human 报告；`--json` → `{schemaVersion, generatedAt, project, metrics{}, actions[]}`。
@@ -61,6 +71,7 @@
 - 不做选择性报告：ok 和 bad 一起报；失败/未做项不隐藏。
 - 指标永远绿 = 门禁失效：应检查指标本身是否可测量。
 - **第 8 指标尤其防自欺**：`verifiedBy` 必须指向可读证据（截图路径/复玩记录/数据/复跑命令）；不许用“已修复”占位，也不许为了让 coverage 变绿删反馈或改分母口径（口径见 [contracts/FORMATS.md §16](../contracts/FORMATS.md) 与 ADR-0007）。
+- **第 9 指标同样防自欺**：不许靠缩小窗口/清空 calls/调高阈值让 toolEfficiency 变绿；exceptions 必须写 reason/owner/since；只有真实修复（后台优先、范围收窄、证据复用）与趋势改善才算动作完成（spec/12 §5）。
 - 阈值调整必须记 ADR/retro 理由，不能为变绿而调。
 - 不把指标写进产品验收，不制造虚荣数字。
 
@@ -76,10 +87,13 @@
 | validationCoverage < 0.9 或 highUnverified>0 | 回填 verifiedBy / 重开反馈 / 通知项目 | `metaf feedback close --verified-by <路径或命令>`；`feedback-evidence` 检查定位 |
 | acceptanceCoverage stale | 重跑验收、更新 health | `npm test` + health 写入 |
 | methodDrift outdated | 升级 vendored kit | `metaf upgrade --check` |
+| toolEfficiency warn/bad | 跑 report/plan，按 finding 做结构修复并 promote | `metaf eff ingest && metaf eff report`；`metaf eff plan --promote`；`metaf check` |
+| toolEfficiency unknown（启用项目） | 先采集：检查 sessions/JSONL 源与 report 是否生成 | `metaf eff ingest`（DSH）或 `metaf eff ingest --source jsonl --in <file>` |
 
 ## 6. 检查清单
 
-- [ ] `metaf metrics --json` 可解析，8 个指标齐全（缺数据为 unknown）；第 8 指标口径见 [contracts/FORMATS.md §16](../contracts/FORMATS.md)。
+- [ ] `metaf metrics --json` 可解析，9 个指标齐全（缺数据为 unknown）；第 8/9 指标口径见 [contracts/FORMATS.md §16](../contracts/FORMATS.md)。
+- [ ] toolEfficiency：启用项目有 report 且 status 阈值与 `config.efficiency` 一致；未启用项目 output unknown + opt-in 动作（不误报失败）；报告过期会 warn；warn/bad 已进 nextActions 或 feedback（spec/12）。
 - [ ] reentryCost 含 `reentryTokens`=HANDOFF+AGENTS+state 与 `breakdown` 三分项；warn/bad 动作指向最大分项的迁移目标（口径见 FORMATS §16、ADR-0009）。
 - [ ] 每个 warn/bad 都有对应动作，已进 nextActions/任务卡。
 - [ ] 阈值与 ADR-0003/契约一致，没有临时口径。

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T01:16:53+08:00",
-  "kitVersion": "0.3.1",
+  "generatedAt": "2026-12-07T18:24:57+08:00",
+  "kitVersion": "0.4.0",
   "files": {
     "lib/checks/kickoff.mjs": [
       "KICKOFF_DOCS",
@@ -88,6 +88,9 @@
     "lib/core/schema.mjs": [
       "ACCEPTANCE_KINDS",
       "DEBT_SEVERITIES",
+      "EFFICIENCY_PLAN_KINDS",
+      "EFFICIENCY_PLAN_STATUSES",
+      "EFFICIENCY_STATUSES",
       "FEEDBACK_CHANNELS",
       "FEEDBACK_SOURCES",
       "FEEDBACK_STATUSES",
@@ -106,6 +109,8 @@
       "pushWarning",
       "validateConfig",
       "validateDebt",
+      "validateEfficiencyPlan",
+      "validateEfficiencyReport",
       "validateFeedback",
       "validateHealth",
       "validateMetafConfig",
@@ -146,6 +151,109 @@
       "truncate",
       "writeJson",
       "writeText"
+    ],
+    "lib/efficiency/advise.mjs": [
+      "DEFAULT_WINDOW_DAYS",
+      "HIGH_CONFIDENCE_CALLS",
+      "HISTORY_LIMIT",
+      "LONG_TASK_CLASSES",
+      "adviseCommand",
+      "findConfigBudget",
+      "matchHistory",
+      "suggestAlternative"
+    ],
+    "lib/efficiency/analyze.mjs": [
+      "DEFAULT_BUDGETS",
+      "DEFAULT_WINDOW_DAYS",
+      "analyzeWithContext",
+      "quantile",
+      "readPlan",
+      "readPlanState",
+      "readReport",
+      "readReportState",
+      "resolveBudgets",
+      "resolveWindowDays",
+      "statusOf",
+      "writeReport"
+    ],
+    "lib/efficiency/bench.mjs": [
+      "BENCH_SCHEMA_VERSION",
+      "DEFAULT_RUNS",
+      "DEFAULT_TIMEOUT_MS",
+      "DEFAULT_WARMUP",
+      "REDUCED_SAMPLING_CLASSES",
+      "benchCommand",
+      "loadBench",
+      "prefersReducedSampling",
+      "readBench",
+      "saveBench"
+    ],
+    "lib/efficiency/check.mjs": [
+      "BENCH_STALE_DAYS",
+      "DEFAULT_WINDOW_DAYS",
+      "FIX_INGEST",
+      "FIX_REPORT",
+      "PLAN_STALE_DAYS",
+      "evaluateEfficiency"
+    ],
+    "lib/efficiency/index.mjs": [
+      "evaluateEfficiency",
+      "help",
+      "run"
+    ],
+    "lib/efficiency/plan.mjs": [
+      "buildPlan",
+      "promoteFindings",
+      "writePlan"
+    ],
+    "lib/efficiency/rules.mjs": [
+      "CLASSES",
+      "CLASS_BY_CODE",
+      "CLASS_CODES",
+      "DEFAULT_SLOW_MS",
+      "MEASUREMENT_PATTERNS",
+      "REPEAT_FINDING_CODE",
+      "REPEAT_TARGET_REDUCTION",
+      "SHELL_TOOLS",
+      "classifyCommand",
+      "classifyRecord",
+      "detectRepeatFamilies",
+      "estimateSavingsMs",
+      "getClass",
+      "isMeasurementCommand",
+      "isShellRecord",
+      "isShellTool",
+      "normalizeCommand"
+    ],
+    "lib/efficiency/sources/dsh.mjs": [
+      "canonicalProjectPath",
+      "decodeZstdFrames",
+      "isAvailable",
+      "listSessions",
+      "normalizeProjectPath",
+      "normalizeSessionCalls",
+      "projectContains",
+      "readSession",
+      "readSessionHead",
+      "zstdAvailable"
+    ],
+    "lib/efficiency/sources/jsonl.mjs": [
+      "readRecords"
+    ],
+    "lib/efficiency/telemetry.mjs": [
+      "defaultSessionsDir",
+      "ingest",
+      "loadCalls",
+      "modeOfRecord",
+      "normalizeRecord",
+      "readIngestState"
+    ],
+    "lib/efficiency/trend.mjs": [
+      "BASELINE_RELATIVE",
+      "buildTrend",
+      "readBaselineState",
+      "renderTrendLines",
+      "saveBaseline"
     ],
     "lib/feedback/index.mjs": [
       "feedbackFileOf",
@@ -316,5 +424,5 @@
       "spawnPrompt"
     ]
   },
-  "totalExports": 256
+  "totalExports": 342
 }

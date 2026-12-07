@@ -19,6 +19,30 @@ function usageError(message, exitCode = 2) {
   return Object.assign(new Error(message), { exitCode });
 }
 
+/** 千星 build 退出码（QIANXING_USAGE 口径）：0 成功 / 1 校验失败 / 2 用法错误 / 3 模块缺失或宿主不可用。 */
+export const QIANXING_BUILD_EXIT_CODES = Object.freeze({ ok: 0, failed: 1, usage: 2, hostUnavailable: 3 });
+
+const HOST_UNAVAILABLE_COMPILE_REASONS = new Set(["host-not-found", "host-not-built", "host-compile-unavailable"]);
+
+/**
+ * build --compile 的退出码判定（纯函数，不读文件）：
+ * - 宿主未找到/未构建/编译模块缺失 => 3（宿主不可用）；
+ * - 编译尝试后失败、或宿主 exit 0 但产物校验红（0 个 .gia / 显式期望缺失 => 假绿）=> 1；
+ * - 编译成功且产物校验通过 => 0。
+ * 非 --compile 的调用不由本函数判定（CLI 恒 0）。
+ */
+export function compileExitCode(compile) {
+  if (!compile || typeof compile !== "object") return QIANXING_BUILD_EXIT_CODES.hostUnavailable;
+  if (compile.attempted === false) return QIANXING_BUILD_EXIT_CODES.hostUnavailable;
+  const reason = typeof compile.reason === "string" ? compile.reason : "";
+  if (HOST_UNAVAILABLE_COMPILE_REASONS.has(reason)) return QIANXING_BUILD_EXIT_CODES.hostUnavailable;
+  if (compile.skipped === true) return QIANXING_BUILD_EXIT_CODES.failed;
+  if (!compile.ok) return QIANXING_BUILD_EXIT_CODES.failed;
+  // 编译 exit 0 还不够：没有产物校验信号（validated 缺失）也不许判绿——防「exit 0 但 0 个 .gia」假绿。
+  if (!compile.validated || compile.validated.ok !== true) return QIANXING_BUILD_EXIT_CODES.failed;
+  return QIANXING_BUILD_EXIT_CODES.ok;
+}
+
 async function requireModule(spec, label) {
   try {
     return await import(spec);
@@ -107,12 +131,17 @@ export async function buildGame(gameDir, options = {}) {
 
   const { generatePackage } = await requireModule("./generate/index.mjs", "Q6 generate/index");
   mkdirSync(outDir, { recursive: true });
+  const compileRequested = Boolean(options.compile);
   const generated = await generatePackage(blueprint, outDir, {
     ...options,
     host,
-    compile: Boolean(options.compile),
+    compile: compileRequested,
   });
   warnings.push(...(generated.warnings ?? []));
+  // 编译信号（仅 --compile 时非 null）：attempted/ok/skipped/reason/artifacts/validated。
+  // 本函数只汇总不判定；退出码由 CLI 按 compileExitCode() 给出（假绿判据在下游）。
+  const compile = generated.report?.project?.compile ?? null;
+  const exitCode = compileRequested ? compileExitCode(compile) : QIANXING_BUILD_EXIT_CODES.ok;
 
   const files = ["blueprint.json", ...(generated.files ?? [])];
   writeFileSync(join(outDir, "blueprint.json"), JSON.stringify(blueprint, null, 2) + "\n");
@@ -131,13 +160,16 @@ export async function buildGame(gameDir, options = {}) {
       ? { found: true, root: host.root, commit: host.commit ?? null, built: Boolean(host.built) }
       : { found: false },
     coverage: blueprint.coverage ?? null,
+    compile,
+    compileRequested,
+    exitCode,
     warnings,
     files,
   };
   writeFileSync(join(outDir, "report.json"), JSON.stringify(report, null, 2) + "\n");
   files.push("report.json");
 
-  return { ok: true, outDir, blueprint, report, files, warnings, host };
+  return { ok: true, outDir, blueprint, report, files, warnings, host, compile, exitCode };
 }
 
 export async function validateGame(gameDir, options = {}) {

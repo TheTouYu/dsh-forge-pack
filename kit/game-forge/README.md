@@ -121,6 +121,8 @@ v0.8 把千星从「子模块」升级为正式 L1 套件：单仓三层双剖�
     node bin/forge.mjs qianxing host detect --json                          # 宿主可配置（QIANXING_HOST_ROOT）
 
 - 契约：[docs/QIANXING-SUITE.md](docs/QIANXING-SUITE.md) · 发展线：[docs/QIANXING-DEVELOPMENT-TIMELINE.md](docs/QIANXING-DEVELOPMENT-TIMELINE.md) · 真实事故库：[docs/QIANXING-FIELD-NOTES.md](docs/QIANXING-FIELD-NOTES.md)
+- P0 取证与定义：[能力合同](docs/CAPABILITY-CONTRACT.md) · [经验账本](docs/QIANXING-EXPERIENCE-LEDGER.md) · [质量基准](docs/QUALITY-BAR.md) · [失败案例](docs/FAILURE-CASES.md) · [生产能力矩阵](docs/QIANXING-PRODUCTION-CAPABILITIES.md) · [P0 证据包](experience/p0/README.md)
+- 基础建设全量计划：[FOUNDATION-COMPLETION-PLAN](docs/FOUNDATION-COMPLETION-PLAN.md) · 决策 [ADR-0014](project/decisions/ADR-0014-foundation-first.md)（基础建设未验收前不写游戏内容）
 - 吸收：[docs/QIANXING-ABSORB.md](docs/QIANXING-ABSORB.md)（执行记录）· 决策：ADR-0009/0010/0011/0012
 
 ## 三层协同（L2 游戏 → L1 套件 → L0 元方法）

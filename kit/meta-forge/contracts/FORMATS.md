@@ -53,13 +53,18 @@
       "health": { "test": "npm test", "verify": "npm run verify" },
       "lab": { "toolkitPath": "../game-forge", "experienceDir": "experience", "shareRetro": true },
       "acceptance": [{ "id": "snapshot", "cmd": "npm run snapshot", "kind": "screenshot", "artifact": "shots/contact.png" }],
-      "checks": { "feedback-evidence": "error", "adapter-hints": "error" }
+      "checks": { "feedback-evidence": "error", "adapter-hints": "error" },
+      "efficiency": { "enabled": true, "windowDays": 7, "slowMs": 5000, "slowRatioWarn": 0.08, "slowRatioError": 0.15,
+                      "p95WarnMs": 8000, "p95ErrorMs": 20000, "foregroundWarnMs": 60000, "foregroundErrorMs": 120000,
+                      "repeatMinCount": 3, "minCalls": 20,
+                      "budgets": [{ "cmd": "npm test", "budgetMs": 60000 }] }
     }
 
 - 必填：schemaVersion、name、kind、keyFiles[]（可为空数组）、handoff（缺省对象可空）、health（对象可空）。
 - adapter 未填时按 kind 推断；toolkit 可为 null。
 - acceptance.kind：test | verify | screenshot | data | perf | manual | validation（validation=玩家/用户体验验收，可选；旧项目无需迁移，见 §12 validation-evidence）。
 - 可选 checks：检查门禁覆盖 `{ "<checkId>": "error" | "off" }`（缺省空 = 保持检查默认 severity，旧项目无需迁移）。"error" 把该检查的 warning 升级为 error（项目自选硬门禁，如 feedback-evidence / adapter-hints / validation-evidence / kickoff-evidence）；"off" 跳过该检查（契约检查 schema-*、handoff-structure、keyfiles、agents-block、api-snapshot、budgets 不接受 off：配置被忽略并 warning，检查照常执行）。语义见 §12。
+- 可选 efficiency（v0.4，opt-in）：工具调用效率遥测、阈值与默认命令预算（格式见 §19.4）。缺省不存在 = 不采集、不门禁（旧项目零迁移）；enabled=false 与缺省同效。启用后 `metaf eff ingest/report/plan` 产出的文件进入 metrics 第 9 指标与 check 的 tool-efficiency。
 - 可选 assetProvenance：素材来源清单路径，缺省 project/assets/PROVENANCE.json；存在 assets/ / assetkit/ / artkit/ 玩家可见素材目录时 validation-evidence 要求登记。PROVENANCE.json 推荐字段：{ sourceType: original-work|ai-generated|commissioned|procedural-placeholder, license, model, prompt, delivered, updatedAt }。
 - 校验：name 非空；kind 合法；keyFiles 每项 path 非空且字符串；handoff.maxLines 数值 40-400；health 值为字符串。
 
@@ -184,7 +189,8 @@ debt：{schemaVersion, items:[{id:"D-001", title, severity:"P0|P1|P2|P3", area, 
       "warnings": [{ "path": "...", "message": "..." }],
       "checks":   [{ "id": "schema-state", "ok": true, "severity": "error|warning", "detail": "..." }] }
 
-- 检查 id 约定：schema-<file>、handoff-structure、handoff-freshness、keyfiles、agents-block、feedback-refs、feedback-evidence、health-drift、kit-drift、adapter-required、adapter-hints、acceptance-cmds、validation-evidence、kickoff-evidence、experience-records、api-snapshot、budgets。
+- 检查 id 约定：schema-<file>、handoff-structure、handoff-freshness、keyfiles、agents-block、feedback-refs、feedback-evidence、health-drift、kit-drift、adapter-required、adapter-hints、acceptance-cmds、validation-evidence、kickoff-evidence、experience-records、api-snapshot、budgets、tool-efficiency。
+- tool-efficiency（warning，v0.4，opt-in）：当 project/config.json 的 `efficiency.enabled=true` 时检查：① 报告 `project/efficiency/report.v1.json` 缺失/过期（超过 max(2×windowDays, 7 天)）→ warning，修复 `metaf eff ingest && metaf eff report`；② 报告 status=bad → warning（可被项目 checks 升级为 error）；③ plan 中 open finding 超过 10 天且无 feedbackId → warning，修复 `metaf eff plan --promote` 或登记 exceptions；④ config 声明 budgets 时 bench 缺失/过期/超预算 → warning。未启用时不出现在 checks[]（opt-in，零迁移）。
 - adapter-hints（warning，v0.3）：按 `ctx.adapter.acceptanceHints` 中属于 `acceptance.kind` 枚举（test|verify|screenshot|data|perf|manual|validation）的部分检查 `config.acceptance` 的 kind 覆盖；adapter 数据可声明最小必填子集 `acceptanceRequired`（缺省 ['test']，game/app 为 ['validation','test']），必填子集缺失 → warning + 可执行建议（增加 acceptance 条目，或该条目 `note` 注明不适用）；非必填 hints 缺失只记入 check.detail（info 展示，不产生 warning）。`material` 不是 acceptance.kind，保留为领域维度提示：材料证据由 validation-evidence 规则 C（玩家可见素材 → 需 project/assets/PROVENANCE.json）与 doctor 的 ART-BIBLE/PRODUCTION-PLAN/GAME-BRIEF/QUALITY-BAR 提示负责，避免重复告警。
 - 门禁覆盖（v0.3）：project/config.json 的 checks 映射在全部检查执行后生效——"error" 把该检查 warnings 升级为 errors（detail 保留、path 不改）；"off" 跳过该检查且不出现在 checks[]（契约检查除外，见 §4）。未配置时行为与 v0.2 完全一致；--strict 语义不变（仍有 warning 即 exit 1）。
 - validation-evidence（warning）：adapter/kind 为 game|app，或存在 source=player|user 反馈时 — 规则 A：acceptance 必须含 kind=validation；规则 B（honesty）：存在 source=player|user 且 severity=high 且 status=open|triaged|planned 的反馈、同时 health.ok=true（或 health 缺失且前序检查无 error）时告警「验收假阳性风险」，不得宣称 ok；规则 C：存在 assets/ / assetkit/ / artkit/ 但缺 PROVENANCE.json 时告警素材来源未登记。
@@ -228,11 +234,13 @@ debt：{schemaVersion, items:[{id:"D-001", title, severity:"P0|P1|P2|P3", area, 
         "acceptanceCoverage": { "value": {"acceptanceEntries": 4, "healthChecks": 6, "passing": 5, "stale": false}, "status": "ok", "action": "..." },
         "methodDrift": { "value": {"thisKit":"0.1.0","projects":[{"name":"xiangqi-master","toolkit":"game-forge 0.2.0"}], "outdated": 0}, "status": "ok", "action": "..." },
         "teamThroughput": { "value": {"done": 3, "open": 1, "claimed": 2, "unowned": 0, "avgCloseHours": 6}, "status": "ok", "action": "..." },
-        "validationCoverage": { "value": {"playerClosed": 10, "withEvidence": 8, "coverage": 0.8, "highUnverified": 1, "falseGreenRate": 0.2}, "status": "warn", "action": "..." }
+        "validationCoverage": { "value": {"playerClosed": 10, "withEvidence": 8, "coverage": 0.8, "highUnverified": 1, "falseGreenRate": 0.2}, "status": "warn", "action": "..." },
+        "toolEfficiency": { "value": {"enabled": true, "calls": 327, "shellCalls": 327, "slowCalls": 48, "slowRatio": 0.147, "p50Ms": 528, "p95Ms": 15709, "slowTimeShare": 0.83, "foregroundLongCalls": 48, "backgroundedLongCalls": 2, "openFindings": 3, "windowDays": 7, "reportGeneratedAt": "..."}, "status": "warn", "action": "..." }
       },
-      "actions": ["1. ...", "... 8 条（每指标一条）"] }
+      "actions": ["1. ...", "... 9 条（每指标一条；未启用 toolEfficiency 时为 9 条含 opt-in 动作）"] }
 
-- 每指标 status ∈ ok|warn|bad|unknown；value 必须可 JSON 序列化；action 一句话。schemaVersion 保持 1：第 8 指标、history.jsonl 与 reentryCost 2.0 新字段都是约定扩展，旧指标快照/旧读取器不受影响（缺 validationCoverage 按 unknown 处理；旧 reentryCost 读取器忽略 reentryTokens/breakdown）。**v0.3.1 语义迁移注记**：reentryCost 的 status 判定由「HANDOFF token + headDrift/ageHours」改为「全量 token + HANDOFF 行数」；`headDrift`/`ageHours` 仍输出值但不再驱动 status（漂移/新鲜度由 check 的 handoff-freshness 负责），旧阈值 2500/4000 已替换为 8000/14000。字段结构兼容（新增可选），读数者若依赖旧 status 触发条件需按 [spec/08 §2.1](../spec/08-metrics.md) 更新。
+- 每指标 status ∈ ok|warn|bad|unknown；value 必须可 JSON 序列化；action 一句话。
+- toolEfficiency（第 9 指标，v0.4，opt-in）：数据源 `project/efficiency/report.v1.json`；value 含 enabled/calls/shellCalls/slowCalls/slowRatio/p50Ms/p95Ms/slowTimeShare/foregroundLongCalls/backgroundedLongCalls/openFindings/windowDays/reportGeneratedAt；status 由报告 status 继承（报告缺失/过期/样本 < minCalls → unknown 或 warn，不猜）；action 指向 top finding 与复跑命令（`metaf eff ingest && metaf eff report`、`metaf eff plan --promote`）。未启用 efficiency 的项目输出 unknown + 「opt-in」动作，不视为失败。schemaVersion 保持 1：第 8 指标、history.jsonl 与 reentryCost 2.0 新字段都是约定扩展，旧指标快照/旧读取器不受影响（缺 validationCoverage 按 unknown 处理；旧 reentryCost 读取器忽略 reentryTokens/breakdown）。**v0.3.1 语义迁移注记**：reentryCost 的 status 判定由「HANDOFF token + headDrift/ageHours」改为「全量 token + HANDOFF 行数」；`headDrift`/`ageHours` 仍输出值但不再驱动 status（漂移/新鲜度由 check 的 handoff-freshness 负责），旧阈值 2500/4000 已替换为 8000/14000。字段结构兼容（新增可选），读数者若依赖旧 status 触发条件需按 [spec/08 §2.1](../spec/08-metrics.md) 更新。
 - validationCoverage（第 8 指标，falseGreen 侧，RFC-20261205-01 P5）：只统计 source ∈ {player,user} 且 status ∉ {open,triaged,planned}（已关闭）的反馈；withEvidence = resolution.verifiedBy 非空（evidence[] 只是问题证据，不计入）；coverage = withEvidence / playerClosed；highUnverified = severity=high 且无 verifiedBy 的已关闭数；falseGreenRate = 1 - coverage（保留 3 位）。status：playerClosed=0 → unknown；coverage ≥0.9 且 highUnverified=0 → ok；coverage <0.9 或 highUnverified>0 → warn；coverage <0.6 或 highUnverified ≥2 → bad。动作必须可执行（回填 verifiedBy/重开反馈/通知项目）。
 - reentryCost 2.0（v0.3.1 / ADR-0009，向后兼容扩展）：value 保留旧 4 字段 `handoffLines/tokenEstimate/headDrift/ageHours` 且语义不变；新增 `reentryTokens` = tokenEstimate(HANDOFF) + tokenEstimate(AGENTS.md) + tokenEstimate(project/state.json)，`breakdown` = `{handoff, agents, state}` 三分项（HANDOFF 分项取 HANDOFF.json.stats.tokenEstimate，与旧 tokenEstimate 同值；缺失/不可读文件对应分项为 `null`，按 unknown 处理，reentryTokens 只累加已知分项，status 至少 warn 并给补齐动作）。status：reentryTokens ≤8000 → ok；8000-14000 → warn；>14000 → bad；HANDOFF 行数超 config.handoff.maxLines → warn、超 1.2× → bad；无 HANDOFF → unknown。headDrift/ageHours 保留为值但不再驱动 status（漂移/新鲜度由 check 的 handoff-freshness 负责）。动作必须可执行并指向最大分项（AGENTS→docs/、state 大字段→project/metrics/health.json、重生成 HANDOFF），并给复验命令。阈值依据三项目实测见 [spec/08](../spec/08-metrics.md) §2.1。
 - 趋势存储（RFC P5 / ADR-0003 D-002）：metrics 默认把本次快照追加到 metrics/history.jsonl（一行一个 JSON，保留最近 200 条滚动）：
@@ -258,5 +266,116 @@ debt：{schemaVersion, items:[{id:"D-001", title, severity:"P0|P1|P2|P3", area, 
     export function validateFeedback(feedback) -> Result
     export function validateHealth(health) -> Result
     export function validateMetafConfig(cfg) -> Result
+    export function validateEfficiencyReport(report) -> Result   // v0.4，FORMATS §19.2
+    export function validateEfficiencyPlan(plan) -> Result       // v0.4，FORMATS §19.3
     // Result = { ok:boolean, errors:[{path,message}], warnings:[{path,message}] }
     export function assertValid(label, result)  // 有 error 时抛 CliError（最多列 8 条）
+
+## 19. 工具调用效率（TCE，v0.4，opt-in）
+
+> 实现：`lib/efficiency/`；命令契约：CLI §3.10；数据源与口径：spec/12-tool-efficiency.md、ADR-0010。所有文件只写 `project/efficiency/`；未启用 `config.efficiency` 的项目不产生这些文件。
+
+### 19.1 遥测记录 calls.v1.jsonl（JSONL，一行一条；缓存，gitignore）
+
+    {"schemaVersion":1,"id":"<sha1(sessionId:subCallId)>","source":"dsh-session|jsonl","session":"session-...",
+     "project":"C:/abs/path","agent":null,"tool":"ops_bash","command":"npm test",
+     "startedAt":1796300000000,"blockedMs":30000,"runtimeMs":30000,"mode":"foreground",
+     "exit":0,"error":false,"outputBytes":1234,"jobKind":"bash","recordedAt":"2026-12-07T10:00:00+08:00"}
+
+- `blockedMs`（必填，非负数字）：工具分派开始到结果返回模型的时间，即模型被阻塞的时间；`runtimeMs`（可选）：进程运行时长（shell job 才有）。
+- `mode`：foreground | background | unknown。判定：runtimeMs ≥ slowMs 且 blockedMs < 2000 → background；runtimeMs ≥ slowMs 且 blockedMs ≥ slowMs → foreground；其余 unknown。generic JSONL 可直接给 mode。
+- `startedAt`（必填，epoch ms）：窗口统计与排序依据。
+- `command`（可选，≤4000 字符）：shell 命令原文；分析规则只对 shell 记录（tool=ops_bash|bash|pwsh 或 jobKind 为 bash|pwsh）做命令分类。
+- `tool`（必填）：工具名；`id` 稳定标识，ingest 按 id 去重；`project` 为 session cwd 规范化绝对路径。
+- generic JSONL 输入（`--source jsonl`）接受本格式，或最小别名 `{tool, cmd, ts, durationMs, exit}`（cmd→command、ts→startedAt、durationMs→blockedMs）；缺 id 时按记录内容 sha1 生成。非法行 warning 跳过，不中断。
+- ingest 默认按 session 文件 size/mtime 增量并把该 session 旧记录整组替换；保留最近 `keepDays`（默认 30）天；写入顺序按 (startedAt,id) 排序，原子写（临时文件 + rename）。
+- 非 shell 等待类工具（wait_agent/job_output 等）保留在记录里用于总览，但不计入 shell 慢调用率/分类（避免把协作等待误判为命令低效）。
+
+### 19.2 报告 report.v1.json（聚合，可提交）
+
+    { "schemaVersion": 1, "generatedAt": "2026-12-07T10:00:00+08:00", "project": "meta-forge",
+      "source": "dsh-session", "window": { "days": 7, "from": 1796, "to": 1796, "sessions": 4, "calls": 327 },
+      "budgets": { "slowMs": 5000, "slowRatioWarn": 0.08, "slowRatioError": 0.15, "p95WarnMs": 8000,
+                   "p95ErrorMs": 20000, "foregroundWarnMs": 60000, "foregroundErrorMs": 120000,
+                   "repeatMinCount": 3, "minCalls": 20 },
+      "status": "ok|warn|bad|unknown",
+      "summary": { "calls": 327, "shellCalls": 327, "nonShellCalls": 0, "blockedMs": 1482000,
+                   "slowCalls": 48, "slowRatio": 0.147, "slowTimeShare": 0.83,
+                   "p50Ms": 528, "p90Ms": 6000, "p95Ms": 15709, "p99Ms": 30000, "maxMs": 120000,
+                   "foregroundLongCalls": 48, "backgroundedLongCalls": 2,
+                   "errorCalls": 1, "errorRatio": 0.003, "sessions": 4,
+                   "measurementCalls": 4, "measurementBlockedMs": 412000 },
+      "measurement": { "calls": 4, "blockedMs": 412000, "share": 0.28,
+                       "classes": [ { "code": "test-suite", "title": "完整测试/验收套件", "calls": 3, "blockedMs": 410000 } ] },
+      "classes": [ { "code": "test-suite", "title": "完整测试/验收套件", "calls": 12, "blockedMs": 780000,
+                     "workBlockedMs": 370000, "runtimeMs": 780000, "avgMs": 65000, "share": 0.53,
+                     "estimateSavingsMs": 185000, "recommendation": "..." } ],
+      "repeats": [ { "normalizedCommand": "npm test 2>&1 | tail -N", "sampleCommand": "npm test 2>&1 | tail -30",
+                     "count": 12, "blockedMs": 780000, "slowCount": 12, "hint": "..." } ],
+      "topSlow": [ { "id": "...", "at": "2026-12-07T09:00:00+08:00", "tool": "ops_bash", "mode": "foreground",
+                     "measurement": false, "blockedMs": 120000, "runtimeMs": 120000, "class": "test-suite",
+                     "command": "npm test", "session": "session-...", "project": "meta-forge" } ],
+      "byTool": [ { "tool": "ops_bash", "calls": 327, "blockedMs": 1482000, "slowCalls": 48, "p95Ms": 15709 } ],
+      "findings": [ { "code": "test-suite", "title": "...", "severity": "high|med|low", "calls": 12,
+                      "blockedMs": 780000, "estimateSavingsMs": 312000, "evidence": ["..."],
+                      "structuralFix": "...", "acceptance": "...", "ownerHint": "project|harness|agent" } ],
+      "exceptions": [ { "pattern": "npm run verify", "reason": "...", "matchedCalls": 2, "matchedMs": 60000 } ],
+      "basis": { "shellCalls": 320, "slowCalls": 48, "slowRatio": 0.15, "p95Ms": 15709,
+                 "foregroundMaxMs": 120000, "measurementCalls": 4, "excludedCalls": 3 },
+      "warnings": [] }
+
+- `status`：shellCalls < minCalls → unknown；shellCalls>0 且（slowRatio > slowRatioError 或 p95Ms > p95ErrorMs 或存在 blockedMs > foregroundErrorMs 的前台调用）→ bad；否则任一 warn 阈值（slowRatio > slowRatioWarn / p95Ms > p95WarnMs / 存在 blockedMs > foregroundWarnMs 的前台调用）→ warn；否则 ok。exceptions 命中的记录仍计入 summary（透明），但不进入 findings/status 预算；报告 exceptions 段列出匹配量。
+- `basis`（v0.4.1 additive，判定基数）：`{shellCalls, slowCalls, slowRatio, p95Ms, foregroundMaxMs, measurementCalls, excludedCalls}`，口径 = shell − exceptions − measurement；`statusOf` 与 `metaf check` 用 basis 判定，`summary` 保留全量透明。basis 缺失时回退 summary（旧报告向后兼容）。`excludedCalls` = 例外命中数，`measurementCalls` = 未被例外命中的测量命令数；三者满足 `basis.shellCalls = summary.shellCalls − excludedCalls − measurementCalls`。
+- `measurement`（v0.4.1 additive，测量命令排除）：本项目效率工具自身的调用（`metaf eff ...`；按 `;` `&&` `||` `|` 换行切段后任一段以本项目效率工具开头即算，含 `node <路径>/bin/metaf.mjs eff ...`、`npx metaf eff ...`、`cd X && ...` 前缀）。summary 仍透明计入（`summary.measurementCalls/measurementBlockedMs`），单列 measurement 段（`calls/blockedMs/share` + 按类 `classes[]`，share = blockedMs / summary.blockedMs）；`classes[].workBlockedMs = blockedMs − exemptBlockedMs − measurementBlockedMs`，`estimateSavingsMs` 基于 workBlockedMs；`topSlow[].measurement` 标记；findings/repeats 只在 work shell（非例外、非测量）上计算；measurement share > 0.5 时 warnings 提示。instrument 不得观测自己：`metaf eff bench` 等测量调用不参与 status/findings。
+- 复测（`metaf eff trend`）：分类 delta 必须用 raw（`current.classes[].blockedMs` vs `baseline.classes[].blockedMs`，baseline 旧口径无 measurement 排除）；`current.basis` 只作旁证，不得用 basis 对 baseline.summary 判改进；verdict 的 slowRatio 用 basis 慢调用率与 `config.efficiency.slowRatioWarn`（不硬编码），类判定只覆盖 baseline.findings 出现过的类。
+- `estimateSavingsMs` 为方向性估算（系数见 spec/12 §3；基于 `classes[].workBlockedMs`，即已剔除例外与测量命令），不是实测承诺；`classes[].share` = blockedMs / summary.blockedMs（shell 部分）。
+- `topSlow` ≤50 条；`repeats` 只收 count ≥ repeatMinCount 且 blockedMs ≥ slowMs 的家族，≤20 条；`findings` ≤20 条、按 estimateSavingsMs 降序；`warnings` 收集解析/样本问题。
+- 报告写 `project/efficiency/report.v1.json` + `project/efficiency/REPORT.md`（人读，<!-- 生成物 --> 标注）。
+
+### 19.3 修复计划 plan.v1.json（可提交）
+
+    { "schemaVersion": 1, "generatedAt": "...", "project": "meta-forge",
+      "items": [ { "id": "E-test-suite-1", "code": "test-suite", "severity": "high",
+                   "title": "完整测试套件重复前台执行 12 次（780s）", "evidence": ["npm test ..."],
+                   "structuralFix": "把该命令纳入 evidence 复用/定向选择；连续重复时改跑受影响子集", "acceptance": "7 天内该类阻塞时间下降 ≥50% 或登记例外",
+                   "estimateSavingsMs": 312000, "kind": "reuse", "status": "open",
+                   "feedbackId": null, "createdAt": "..." } ] }
+
+- `kind`：background | scope | reuse | batch | tool-choice | budget | exceptions | rfc（对应 spec/12 §3 的修复配方）。
+- `status`：open | linked（已关联 feedback/task）| closed。`--promote` 只为 open 且 severity ≥ med（或 --min-severity 指定）的项创建 feedback：summary=`工具效率: <title>`、source=telemetry、channel=session、tag=tooling、severity 映射（high→high 等），verbatim 含 top 证据与复跑命令；按 feedback fingerprint 去重；已有 feedback 的项写 feedbackId。
+- plan 重新生成时必须保留已 linked/closed 项的历史 feedbackId（按 item id 合并），不得把已关闭项重开。
+
+### 19.4 config.efficiency（project/config.json 可选字段）
+
+    "efficiency": { "enabled": true, "windowDays": 7, "minCalls": 20, "keepDays": 30,
+      "slowMs": 5000, "slowRatioWarn": 0.08, "slowRatioError": 0.15,
+      "p95WarnMs": 8000, "p95ErrorMs": 20000,
+      "foregroundWarnMs": 60000, "foregroundErrorMs": 120000, "repeatMinCount": 3,
+      "budgets": [{ "cmd": "npm test", "budgetMs": 60000 }],
+      "ignorePatterns": [] }
+
+- 全部字段可选；缺省值即本机标定值（spec/12 §4）。`enabled` 缺省 false（opt-in）。
+- `budgets`：默认/验收命令的耗时预算，bench.v1.json 对照并进入 check（缺失/过期/超预算 → warning）。
+- `ignorePatterns`：等价于 exceptions 的简写（字符串数组，按子串匹配 command）；完整登记用 exceptions.json。
+- 阈值只允许按项目实测调整并记 ADR/retro；禁止为变绿调高。
+
+### 19.5 bench.v1.json 与 exceptions.json
+
+    bench.v1.json: { "schemaVersion": 1, "generatedAt": "...", "gitHead": "...", "kitVersion": "0.4.0",
+      "items": [{ "command": "npm test", "runs": 3, "warmup": 1, "samplesMs": [55000, 56000, 54000],
+                  "medianMs": 55000, "p95Ms": 56000, "minMs": 54000, "maxMs": 56000,
+                  "budgetMs": 60000, "ok": true }] }
+
+    exceptions.json: { "schemaVersion": 1, "items": [
+      { "pattern": "npm run verify", "reason": "必须真实执行的发布门禁；已确认无法用证据替代", "owner": "lead", "since": "2026-12-07" } ] }
+
+- exceptions.pattern 支持子串或 `/regex/`；reason 必填（缺 reason 的条目在报告与 check 中 warning）；since 日期。
+- bench 必须串行、空闲执行并注明环境；`--save` 合并同 command 条目。
+
+### 19.6 state.v1.json（增量缓存，gitignore）
+
+    {"schemaVersion":1,"updatedAt":"...","source":"dsh-session","includeAllProjects":false,
+     "files":{"<projectKey>/<sessionDir>/session.v4.jsonl.zstd":{"size":163131,"mtimeMs":1796,"sessionId":"session-..."}},
+     "lastRun":{"sessionsScanned":203,"sessionsChanged":1,"recordsTotal":25358,"elapsedMs":11070}}
+
+- 生成物，不提交；损坏时自动重建（不阻塞命令）。

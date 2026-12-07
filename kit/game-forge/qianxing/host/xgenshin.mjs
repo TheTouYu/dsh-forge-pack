@@ -17,7 +17,9 @@ import { runStub, stubEnabled, stubRootDir } from './stub.mjs'
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url))
 const PROJECT_SUBDIR = 'host-project'
 const MANIFEST_FILE = 'qianxing-project.json'
-const DEFAULT_EXPECTED = ['dist/src/index.gia']
+// 默认期望产物：宿主真实产物是 dist/src/game.gia（2026-12-07 P0 取证 667B + game.json 1193B），
+// 不是旧的 dist/src/index.gia。用通配兜住单图 game.gia 与多图 game_<n>.gia。
+const DEFAULT_EXPECTED = ['dist/**/*.gia']
 const STDOUT_LIMIT = 20000
 
 const CLIENT_KIND_BY_CLASS = {
@@ -328,7 +330,10 @@ export function createProject(blueprint, outDir, options = {}) {
     files
   )
 
-  const expectedArtifacts = [...DEFAULT_EXPECTED]
+  // 不再把具体产物名固化进 manifest（旧默认 dist/src/index.gia 与宿主真实产物不符 => 假红）。
+  // 空列表 = 不声明显式期望，validateArtifacts 走默认 dist/**/*.gia 通配；
+  // 需要固定命名时由调用方/人工在 manifest 里填 expectedArtifacts（支持 * 与 **）。
+  const expectedArtifacts = []
   const manifest = {
     schemaVersion: 1,
     kind: 'qianxing-host-project',
@@ -540,26 +545,33 @@ export function injectProject(projectDir, options = {}) {
 }
 
 /**
- * 校验产物：按 manifest.expectedArtifacts（默认 dist 下所有 .gia）核对 dist 实际文件。
- * @returns {{ok:boolean, artifacts:string[], missing:string[], expected:string[], warnings:string[]}}
+ * 校验产物：dist 下至少有 1 个 .gia，且 manifest 显式 expectedArtifacts（若声明）全部命中。
+ * 默认期望 = dist/**\/*.gia：宿主真实产物是 dist/src/game.gia（2026-12-07 P0 取证：667B + game.json 1193B），
+ * 旧默认 dist/src/index.gia 会把正确产物判红（假红）。manifest 显式期望支持 * 与 ** 通配。
+ * @returns {{ok:boolean, artifacts:string[], missing:string[], expected:string[], gia:string[], hasGia:boolean, warnings:string[]}}
  */
 export function validateArtifacts(projectDir) {
   const dir = path.resolve(projectDir)
   const warnings = []
   const expected = expectedArtifactsOf(dir)
   const artifacts = listArtifacts(dir).map((abs) => relPosix(dir, abs))
+  const gia = artifacts.filter((rel) => rel.endsWith('.gia'))
+  const hasGia = gia.length > 0
   const missing = expected.filter((rel) => !artifacts.some((actual) => globMatch(rel, actual)))
-  const hasGia = artifacts.some((rel) => rel.endsWith('.gia'))
-  const ok = expected.length > 0 ? missing.length === 0 && hasGia : hasGia
+  const ok = missing.length === 0 && hasGia
   if (!existsSync(path.join(dir, MANIFEST_FILE))) {
     warnings.push('缺少 ' + MANIFEST_FILE + '：按默认 dist/**/*.gia 校验')
   }
-  if (!ok) {
-    warnings.push('产物缺失：先执行 generate + compile；宿主不可用时按 docs/QIANXING-HOST.md 手工导入步骤')
-  } else if (missing.length > 0) {
-    warnings.push('部分预期产物缺失：' + missing.join(', '))
+  if (!hasGia) {
+    warnings.push('dist 下 0 个 .gia 产物：编译未产生节点图、宿主 outDir 配置不符，或工程缺 node_modules/genshin-ts 链接（假绿判据：exit 0 不等于有产物）')
   }
-  return { ok, artifacts, missing, expected, warnings }
+  if (missing.length > 0) {
+    warnings.push('预期产物缺失：' + missing.join(', ') + (hasGia ? '（已有 .gia，但 manifest 显式期望未满足）' : ''))
+  }
+  if (!ok && !existsSync(path.join(dir, MANIFEST_FILE)) && !hasGia) {
+    warnings.push('先执行 generate + compile；宿主不可用时按 docs/QIANXING-HOST.md 手工导入步骤')
+  }
+  return { ok, artifacts, missing, expected, gia, hasGia, warnings }
 }
 
 /**

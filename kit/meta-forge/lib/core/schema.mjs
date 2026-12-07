@@ -13,6 +13,9 @@ export const FEEDBACK_CHANNELS = ['session', 'voice', 'chat', 'export', 'issue',
 export const FEEDBACK_TAGS = ['ux', 'perception', 'balance', 'data', 'liveops', 'perf', 'content', 'ai', 'team', 'tooling', 'docs', 'api', 'context', 'other'];
 export const FRICTION_TAGS = ['context', 'api', 'perf', 'docs', 'tooling', 'content', 'team', 'product', 'ux', 'balance', 'data', 'liveops', 'perception', 'growth'];
 export const ACCEPTANCE_KINDS = ['test', 'verify', 'screenshot', 'data', 'perf', 'manual', 'validation'];
+export const EFFICIENCY_STATUSES = ['ok', 'warn', 'bad', 'unknown'];
+export const EFFICIENCY_PLAN_KINDS = ['background', 'scope', 'reuse', 'batch', 'tool-choice', 'budget', 'exceptions', 'rfc'];
+export const EFFICIENCY_PLAN_STATUSES = ['open', 'linked', 'closed'];
 export const HANDOFF_SECTIONS = [
   '## 0. 新会话开场白',
   '## 1. 状态一句话',
@@ -129,6 +132,41 @@ export function validateConfig(config) {
       for (const [id, mode] of Object.entries(config.checks)) {
         if (!id) pushError(result, 'checks', 'checkId 必须是非空字符串');
         if (mode !== 'error' && mode !== 'off') pushError(result, 'checks.' + id, '必须为 error|off');
+      }
+    }
+  }
+  // v0.4 可选工具调用效率配置（FORMATS §19.4，opt-in）。
+  if (config.efficiency !== undefined) {
+    const eff = config.efficiency;
+    if (!isObject(eff)) {
+      pushError(result, 'efficiency', '必须是对象（格式见 FORMATS §19.4）');
+    } else {
+      if (eff.enabled !== undefined && typeof eff.enabled !== 'boolean') pushError(result, 'efficiency.enabled', '必须是 boolean');
+      const numeric = ['windowDays', 'minCalls', 'keepDays', 'slowMs', 'slowRatioWarn', 'slowRatioError', 'p95WarnMs', 'p95ErrorMs', 'foregroundWarnMs', 'foregroundErrorMs', 'repeatMinCount'];
+      for (const key of numeric) {
+        if (eff[key] === undefined) continue;
+        if (typeof eff[key] !== 'number' || !Number.isFinite(eff[key]) || eff[key] < 0) pushError(result, 'efficiency.' + key, '必须是非负数字');
+      }
+      for (const key of ['slowRatioWarn', 'slowRatioError']) {
+        if (typeof eff[key] === 'number' && (eff[key] < 0 || eff[key] > 1)) pushError(result, 'efficiency.' + key, '必须在 0-1 之间');
+      }
+      if (eff.budgets !== undefined) {
+        if (requireArray(result, eff.budgets, 'efficiency.budgets')) {
+          eff.budgets.forEach((item, index) => {
+            if (!isObject(item) || !isNonEmptyString(item.cmd)) {
+              pushError(result, 'efficiency.budgets[' + index + ']', '需要 cmd 非空字符串');
+              return;
+            }
+            if (typeof item.budgetMs !== 'number' || !Number.isFinite(item.budgetMs) || item.budgetMs <= 0) {
+              pushError(result, 'efficiency.budgets[' + index + '].budgetMs', '必须是正数（毫秒）');
+            }
+          });
+        }
+      }
+      if (eff.ignorePatterns !== undefined) {
+        if (requireArray(result, eff.ignorePatterns, 'efficiency.ignorePatterns')) {
+          eff.ignorePatterns.forEach((item, index) => requireString(result, item, 'efficiency.ignorePatterns[' + index + ']'));
+        }
       }
     }
   }
@@ -326,6 +364,96 @@ export function validateMetafConfig(config) {
     config.projects.forEach((project, index) => {
       if (!isObject(project) || !isNonEmptyString(project.name) || !isNonEmptyString(project.path)) {
         pushError(result, 'projects[' + index + ']', '需要 name 与 path');
+      }
+    });
+  }
+  return result;
+}
+
+function requireNumbers(result, object, path, keys) {
+  if (!isObject(object)) return;
+  for (const key of keys) {
+    if (object[key] === undefined) continue;
+    if (typeof object[key] !== 'number' || !Number.isFinite(object[key])) pushError(result, path + '.' + key, '必须是数字');
+  }
+}
+
+// 工具调用效率报告（FORMATS §19.2）：生成物，校验结构而非内容；未知字段保留。
+export function validateEfficiencyReport(report, filePath = 'project/efficiency/report.v1.json') {
+  const result = makeResult();
+  if (!requireObject(result, report, filePath)) return result;
+  requireSchemaVersion(result, report, filePath);
+  if (!isIsoDate(report.generatedAt)) pushError(result, 'generatedAt', '必须是 ISO 时间');
+  requireString(result, report.project, 'project');
+  requireEnum(result, report.status, 'status', EFFICIENCY_STATUSES);
+  if (!isObject(report.window)) pushError(result, 'window', '必须是对象');
+  else requireNumbers(result, report.window, 'window', ['days', 'from', 'to', 'sessions', 'calls']);
+  if (!isObject(report.summary)) pushError(result, 'summary', '必须是对象');
+  else requireNumbers(result, report.summary, 'summary', ['calls', 'shellCalls', 'nonShellCalls', 'blockedMs', 'slowCalls', 'slowRatio', 'slowTimeShare', 'p50Ms', 'p90Ms', 'p95Ms', 'p99Ms', 'maxMs', 'foregroundLongCalls', 'backgroundedLongCalls', 'errorCalls', 'errorRatio', 'sessions']);
+  if (!isObject(report.budgets)) pushError(result, 'budgets', '必须是对象');
+  else requireNumbers(result, report.budgets, 'budgets', ['slowMs', 'slowRatioWarn', 'slowRatioError', 'p95WarnMs', 'p95ErrorMs', 'foregroundWarnMs', 'foregroundErrorMs', 'repeatMinCount', 'minCalls']);
+  for (const key of ['classes', 'repeats', 'topSlow', 'byTool', 'findings', 'exceptions']) {
+    if (report[key] !== undefined) requireArray(result, report[key], key);
+  }
+  // additive（v0.4.1 measurement 排除）：新字段一律可选，旧报告仍合法。
+  if (isObject(report.summary)) {
+    requireNumbers(result, report.summary, 'summary', ['measurementCalls', 'measurementBlockedMs']);
+  }
+  if (report.measurement !== undefined) {
+    if (!isObject(report.measurement)) pushError(result, 'measurement', '必须是对象');
+    else {
+      requireNumbers(result, report.measurement, 'measurement', ['calls', 'blockedMs', 'share']);
+      if (report.measurement.classes !== undefined) requireArray(result, report.measurement.classes, 'measurement.classes');
+    }
+  }
+  if (report.basis !== undefined) {
+    if (!isObject(report.basis)) pushError(result, 'basis', '必须是对象（判定基数 = shell − exceptions − measurement）');
+    else requireNumbers(result, report.basis, 'basis', ['shellCalls', 'slowCalls', 'slowRatio', 'p95Ms', 'foregroundMaxMs', 'measurementCalls', 'excludedCalls']);
+  }
+  if (Array.isArray(report.classes)) {
+    report.classes.forEach((item, index) => {
+      if (!isObject(item)) return;
+      if (item.workBlockedMs !== undefined) requireNumbers(result, item, 'classes[' + index + ']', ['workBlockedMs']);
+    });
+  }
+  if (Array.isArray(report.topSlow)) {
+    report.topSlow.forEach((item, index) => {
+      if (!isObject(item)) return;
+      if (item.measurement !== undefined && typeof item.measurement !== 'boolean') {
+        pushError(result, 'topSlow[' + index + '].measurement', '必须是 boolean');
+      }
+    });
+  }
+  return result;
+}
+
+// 工具调用效率修复计划（FORMATS §19.3）：open|linked|closed 状态机。
+export function validateEfficiencyPlan(plan, filePath = 'project/efficiency/plan.v1.json') {
+  const result = makeResult();
+  if (!requireObject(result, plan, filePath)) return result;
+  requireSchemaVersion(result, plan, filePath);
+  if (!isIsoDate(plan.generatedAt)) pushError(result, 'generatedAt', '必须是 ISO 时间');
+  requireString(result, plan.project, 'project');
+  if (requireArray(result, plan.items, 'items')) {
+    plan.items.forEach((item, index) => {
+      const path = 'items[' + index + ']';
+      if (!isObject(item)) {
+        pushError(result, path, '必须是对象');
+        return;
+      }
+      requireString(result, item.id, path + '.id');
+      requireString(result, item.code, path + '.code');
+      requireEnum(result, item.severity, path + '.severity', SEVERITIES);
+      requireString(result, item.title, path + '.title');
+      requireString(result, item.structuralFix, path + '.structuralFix');
+      requireString(result, item.acceptance, path + '.acceptance');
+      if (typeof item.estimateSavingsMs !== 'number' || !Number.isFinite(item.estimateSavingsMs) || item.estimateSavingsMs < 0) {
+        pushError(result, path + '.estimateSavingsMs', '必须是非负数字');
+      }
+      requireEnum(result, item.kind, path + '.kind', EFFICIENCY_PLAN_KINDS);
+      requireEnum(result, item.status, path + '.status', EFFICIENCY_PLAN_STATUSES);
+      if (item.feedbackId !== undefined && item.feedbackId !== null && !isString(item.feedbackId)) {
+        pushError(result, path + '.feedbackId', '必须是字符串或 null');
       }
     });
   }

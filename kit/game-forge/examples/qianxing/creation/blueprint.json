@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "game": {
+    "id": "qianxing-creation",
+    "name": "千星造物技能链",
+    "description": "造物技能链可运行骨架：复杂造物 → 20007 决策图 → 20009 状态图 executeSkill → 模板 28 技能配置 → 20008 技能图 → 服务端 onSignal（f22）",
+    "source": {
+      "dir": "examples/qianxing/creation",
+      "kind": "demo",
+      "contentFiles": [
+        "examples/qianxing/creation/build-creation.mjs"
+      ],
+      "specFile": "examples/qianxing/creation/build-creation.mjs",
+      "analyzedAt": "2026-12-04"
+    }
+  },
+  "target": {
+    "platform": "qianxing",
+    "editorVersion": "7.2（2026-11-04 更新）",
+    "mode": "超限模式",
+    "players": 1
+  },
+  "scenes": [],
+  "templates": [],
+  "combat": {
+    "factions": [],
+    "abilities": [],
+    "unitStates": [],
+    "skills": []
+  },
+  "ui": [],
+  "content": {},
+  "assets": [],
+  "limits": {
+    "estimates": {
+      "nodeGraphCount": 4
+    },
+    "warnings": [],
+    "checkedRules": [
+      {
+        "code": "creation-chain-single-graph",
+        "pass": true,
+        "detail": "模板 28 只绑 1 张 20008 图"
+      }
+    ]
+  },
+  "coverage": {
+    "supported": [
+      "造物技能链（模板 28 + 20007/20009/20008）"
+    ],
+    "approximated": [],
+    "unsupported": [
+      {
+        "feature": "20007 → 复杂造物 特化配置绑定",
+        "reason": "编辑器独占（无 CLI 读写面）",
+        "mitigation": "build-manual.md phase 5 给出 4 项配置 + 关闭编辑器步骤"
+      }
+    ],
+    "score": 50
+  },
+  "buildSteps": [],
+  "nodeGraphs": [
+    {
+      "id": "creation-listen",
+      "name": "造物监听",
+      "kind": "实体节点图",
+      "side": "server",
+      "numericId": 1073741840,
+      "host": {
+        "kind": "entity",
+        "role": "level",
+        "mount": "关卡实体 1094713345"
+      },
+      "variables": [],
+      "nodes": [
+        {
+          "key": "on-created",
+          "identifier": "Trigger.Entity_Related.On_Created",
+          "pinValues": {}
+        },
+        {
+          "key": "log-armed",
+          "identifier": "Execution.Common_Node.Print",
+          "pinValues": {
+            "字符串": "creation-armed"
+          }
+        },
+        {
+          "key": "on-signal",
+          "identifier": "Trigger.Signal.On_Signal",
+          "pinValues": {
+            "信号名": "creation_probe"
+          }
+        },
+        {
+          "key": "log-tag",
+          "identifier": "Runtime.Signal.Print_Param",
+          "pinValues": {
+            "参数名": "tag",
+            "参数类型": "str"
+          }
+        },
+        {
+          "key": "log-val",
+          "identifier": "Runtime.Signal.Print_Param",
+          "pinValues": {
+            "参数名": "val",
+            "参数类型": "str"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "kind": "flow",
+          "from": {
+            "node": "on-created",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "log-armed",
+            "pin": "流程输入"
+          }
+        },
+        {
+          "kind": "flow",
+          "from": {
+            "node": "on-signal",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "log-tag",
+            "pin": "流程输入"
+          }
+        },
+        {
+          "kind": "flow",
+          "from": {
+            "node": "log-tag",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "log-val",
+            "pin": "流程输入"
+          }
+        }
+      ],
+      "comments": [
+        {
+          "text": "进图打 creation-armed；收到 creation_probe 打 tag/val（f22 参数行 = 服务端收到参数的证据）"
+        }
+      ],
+      "dsl": ""
+    },
+    {
+      "id": "creation-status",
+      "name": "造物状态",
+      "kind": "造物状态节点图",
+      "side": "client",
+      "numericId": 1082130441,
+      "host": {
+        "kind": "skill",
+        "mount": "20007 决策图 switchToSelfExecutionStatus 指向（不是技能配置绑定）"
+      },
+      "variables": [],
+      "nodes": [
+        {
+          "key": "status-start",
+          "identifier": "Others.Port_Client.Graph_Start",
+          "pinValues": {}
+        },
+        {
+          "key": "exec-skill",
+          "identifier": "Runtime.Creation.Execute_Skill",
+          "pinValues": {
+            "是否执行": true,
+            "技能序号": 1
+          }
+        }
+      ],
+      "connections": [
+        {
+          "kind": "flow",
+          "from": {
+            "node": "status-start",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "exec-skill",
+            "pin": "流程输入"
+          }
+        }
+      ],
+      "comments": [
+        {
+          "text": "start1 → executeSkill(true, 1n)；CD 中失败会走失败执行引脚（宿主语义），空转等下一帧"
+        }
+      ],
+      "dsl": ""
+    },
+    {
+      "id": "creation-decision",
+      "name": "造物状态决策",
+      "kind": "造物状态决策节点图",
+      "side": "client",
+      "numericId": 1082130442,
+      "host": {
+        "kind": "skill",
+        "mount": "编辑器「复杂造物 → 特化配置 → 造物状态决策节点图」选择（无 CLI 读写面）"
+      },
+      "variables": [],
+      "nodes": [
+        {
+          "key": "decision-start",
+          "identifier": "Others.Port_Client.Graph_Start",
+          "pinValues": {}
+        },
+        {
+          "key": "switch-status",
+          "identifier": "Runtime.Creation.Switch_To_Self_Execution_Status",
+          "pinValues": {
+            "是否执行": true,
+            "状态节点图配置ID": 1082130441,
+            "自主逻辑参数序号": 1
+          }
+        }
+      ],
+      "connections": [
+        {
+          "kind": "flow",
+          "from": {
+            "node": "decision-start",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "switch-status",
+            "pin": "流程输入"
+          }
+        }
+      ],
+      "comments": [
+        {
+          "text": "start1 → switchToSelfExecutionStatus(true, configId(20009), 1n)；第三参 = 编辑器自主逻辑参数 模板_1"
+        }
+      ],
+      "dsl": ""
+    },
+    {
+      "id": "creation-skill",
+      "name": "造物技能",
+      "kind": "技能节点图",
+      "clientType": "creation_skill",
+      "side": "client",
+      "numericId": 1082130440,
+      "host": {
+        "kind": "skill",
+        "mount": "技能配置 1191182340（模板 28，--graph-id 单图绑定）"
+      },
+      "variables": [],
+      "nodes": [
+        {
+          "key": "skill-start",
+          "identifier": "Others.Port_Client.Graph_Start",
+          "pinValues": {}
+        },
+        {
+          "key": "send-probe",
+          "identifier": "Execution.Signal_Client.Send_To_Server",
+          "pinValues": {
+            "信号名": "creation_probe",
+            "参数": [
+              "creation-skill-fired",
+              "v1"
+            ]
+          }
+        }
+      ],
+      "connections": [
+        {
+          "kind": "flow",
+          "from": {
+            "node": "skill-start",
+            "pin": "流程输出"
+          },
+          "to": {
+            "node": "send-probe",
+            "pin": "流程输入"
+          }
+        }
+      ],
+      "comments": [
+        {
+          "text": "造物技能「节点图开始」→ 发 creation_probe(tag,val)；客户端 f8=4194308 一族"
+        }
+      ],
+      "dsl": ""
+    }
+  ],
+  "world": {
+    "map": {
+      "mode": "reuse",
+      "mapId": 1073741870
+    }
+  },
+  "resources": {
+    "signals": [
+      {
+        "name": "creation_probe",
+        "params": [
+          {
+            "name": "tag",
+            "type": "str"
+          },
+          {
+            "name": "val",
+            "type": "str"
+          }
+        ]
+      }
+    ],
+    "levelVariables": []
+  },
+  "bindings": {
+    "skillConfigs": [
+      {
+        "id": 1191182340,
+        "name": "造物技能",
+        "template": "自定义造物",
+        "skillType": "瞬发",
+        "graphIds": [
+          1082130440
+        ]
+      }
+    ]
+  },
+  "wiring": {},
+  "scripts": {},
+  "host": {
+    "inject": {
+      "gameRegion": "China",
+      "playerId": 110170759,
+      "mapId": 1073741870,
+      "nodeGraphId": 0
+    }
+  }
+}

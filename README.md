@@ -125,7 +125,8 @@ npm run experience:check
 
 ## 上游与许可
 
-- 内置版本：MetaForge **0.3.1 + kind qianxing** · GameForge **0.8.0**（2026-12-07 同步；v0.7/v0.7.1 体验覆盖矩阵与 snapshot-check 构建指纹缓存已并入 v0.8 千星套件正式化；三套技能 meta-forge / game-forge / qianxing-forge）
+- 内置版本：MetaForge **0.4.0**（TCE 工具调用效率 / 第 9 指标 toolEfficiency / spec/12 / eff 命令面） · GameForge **0.8.0**（2026-12-07 同步；v0.7/v0.7.1 体验覆盖矩阵与 snapshot-check 构建指纹缓存已并入 v0.8 千星套件正式化；三套技能 meta-forge / game-forge / qianxing-forge）
+- 0.4.1（2026-12-07）：kit 重同步到 MetaForge 0.4.0；`scripts/init.mjs` 改用 copyTree（Windows + Node 24.9 的 `fs.cpSync(recursive)` 会以 0xC0000409 崩溃，含非 ASCII/大树场景）
 - 上游：[TheTouYu/meta-forge](https://github.com/TheTouYu/meta-forge) · [TheTouYu/game-forge](https://github.com/TheTouYu/game-forge)（均 MIT）
 - 本仓库 MIT，版权 2026 TheTouYu。
 - npm 发布时 `package.json` 的 `files` 会把 `kit/` 一起带上（约 3 MB），无需构建。

@@ -3,7 +3,7 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { buildGame, detectHost, outDirOf, scaffoldGame, specPathOf, validateGame } from "./pipeline.mjs";
+import { buildGame, compileExitCode, detectHost, outDirOf, scaffoldGame, specPathOf, validateGame } from "./pipeline.mjs";
 
 export const QIANXING_USAGE = `qianxing — 千星奇域特供适配（GameForge → 千星沙箱）
 
@@ -16,6 +16,7 @@ export const QIANXING_USAGE = `qianxing — 千星奇域特供适配（GameForge
   scaffold <game-dir> [--write]               生成适配 spec（qianxing/spec.json），--write 落盘
   build <game-dir> [--out <dir>] [--host <dir>] [--compile]
                                               编译千星工程包（blueprint/手册/客户端控件/Lua/xgenshin-ts 工程）
+                                              --compile 按编译产物给退出码：宿主不可用 3 / 编译失败或 0 个 .gia 1 / 成功 0
   validate <game-dir> [--blueprint <path>] [--out <dir>] [--gate]
                                               校验蓝图（结构/能力/限制/产物），--gate 失败退出码 1
   plan <game-dir> [--blueprint <path>] [--out <dir>] [--write]
@@ -80,6 +81,51 @@ function summarizeSpec(spec) {
   }
   const todos = Array.isArray(spec?.todos) ? spec.todos : [];
   return lines.concat(todos.length ? [`  TODO: ${todos.length} 条`] : []);
+}
+
+/** 编译结果的一行摘要（--compile 非 JSON 输出用；确定性，不含绝对路径）。 */
+function compileStatusLabel(compile) {
+  if (!compile) return "未尝试（无编译信号）";
+  if (compile.ok) {
+    const validated = compile.validated;
+    if (validated && typeof validated.gia === "number") {
+      return "成功（.gia " + validated.gia + " 个 / 产物 " + validated.artifacts + " 个）";
+    }
+    return "成功（未做产物校验）";
+  }
+  return "失败（reason=" + (compile.reason ?? compile.error ?? "unknown") + "）";
+}
+
+/** 编译失败的一行可执行原因（stderr；按 compile.reason/validated 给出下一步动作）。 */
+function compileFailureMessage(compile) {
+  const reason = compile && typeof compile === "object" ? String(compile.reason ?? "") : "";
+  if (!compile || reason === "host-compile-unavailable" || (compile && compile.attempted === false)) {
+    return "编译失败：编译模块不可用（qianxing/host 缺失或分支未合并），先确认分支并重试";
+  }
+  if (reason === "host-not-found") {
+    return "编译失败：未找到 xgenshin-ts 宿主，先设置 QIANXING_HOST 或 --host <宿主目录>";
+  }
+  if (reason === "host-not-built") {
+    return "编译失败：宿主未构建，先 cd <xgenshin-ts> && npm ci && npm run build";
+  }
+  if (reason === "config-missing") {
+    return "编译失败：host-project 缺少 gsts 配置，重新 forge qianxing build 生成工程";
+  }
+  if (reason === "timeout") {
+    return "编译失败：宿主编译超时，可在宿主目录用 gsts.compile.config.ts 手工复跑";
+  }
+  if (compile && compile.ok) {
+    const validated = compile.validated;
+    if (validated && validated.ok === false) {
+      if (Number(validated.gia) === 0) {
+        return "编译声称成功但 dist 下 0 个 .gia（假绿）：确认 src/ 入口产生节点图、宿主 outDir 配置，及工程内 node_modules/genshin-ts 链接";
+      }
+      const missing = Array.isArray(validated.missing) ? validated.missing : [];
+      return "编译声称成功但预期产物缺失（假绿）：" + (missing.length > 0 ? missing.join(", ") : "manifest 显式期望未满足");
+    }
+    return "编译失败：无产物校验信号，先确认 qianxing/host validateArtifacts 可用";
+  }
+  return "编译失败：宿主命令返回非零退出码，检查 src/ TS 源码与 gsts.compile.config.ts";
 }
 
 export async function main(argv, io = {}) {
@@ -272,7 +318,11 @@ export async function main(argv, io = {}) {
         compile: parsed.compile,
         assetSelection: parsed.assets,
       });
-      if (json) jsonOut(result.report);
+      const report = result.report ?? {};
+      // 只有显式 --compile 才按编译结果判定退出码；非 --compile 恒 0（不把没要求编译的调用变红）。
+      const exitCode = parsed.compile ? compileExitCode(report.compile) : 0;
+      report.exitCode = exitCode;
+      if (json) jsonOut(report);
       else {
         const lines = [
           `千星工程包已生成：${result.outDir}`,
@@ -280,11 +330,14 @@ export async function main(argv, io = {}) {
           `  宿主：${result.host?.found ? result.host.root + "（" + (result.host.built ? "已构建" : "未构建") + "）" : "未接入"}`,
           `  覆盖：${result.blueprint?.coverage?.score ?? "-"}`,
         ];
+        if (parsed.compile) lines.push(`  编译：${compileStatusLabel(report.compile)}`);
         for (const file of result.files) lines.push(`  - ${file}`);
         for (const warning of result.warnings ?? []) lines.push(`  ! ${warning}`);
+        if (exitCode !== 0) lines.push(`  退出码：${exitCode}（原因见 stderr）`);
         out(lines.join("\n"));
       }
-      return 0;
+      if (exitCode !== 0) writeErr(`forge qianxing build: ${compileFailureMessage(report.compile)}\n`);
+      return exitCode;
     }
 
     if (subcommand === "validate") {

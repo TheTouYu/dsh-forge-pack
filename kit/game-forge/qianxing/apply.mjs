@@ -144,7 +144,7 @@ function findArrayForKey(value, keys, depth = 0) {
   return null;
 }
 
-function parseMountSurvey(text) {
+export function parseMountSurvey(text) {
   const survey = { graphs: new Set(), entity: new Map(), def: new Map(), unmounted: new Set() };
   let section = null;
   for (const raw of String(text ?? "").split(/\r?\n/)) {
@@ -170,6 +170,39 @@ function parseMountSurvey(text) {
     else survey.def.set(Number(m[1]), ids);
   }
   return survey;
+}
+
+/**
+ * 挂载覆盖判定（纯函数，L2-F3 与 verify.mountCoverage 共用同一口径）。
+ * 口径来源：ADR-0005 / F-20261204-03 —— 执行层只有 kind=entity；
+ * def 层只写组件定义模板，场景不执行（只 def 命中必须判红，不能算通过）。
+ * @param {{mounts: Array<{graphRef:string, graphId:number, targetId:number, layer:string}>, survey: ReturnType<typeof parseMountSurvey>}} input
+ * @returns {{ok: boolean, okList: string[], problems: string[]}}
+ */
+export function mountCoverageOf({ mounts, survey }) {
+  const list = Array.isArray(mounts) ? mounts : [];
+  const entityGraphs = (id) => (survey && survey.entity ? survey.entity.get(Number(id)) : null) ?? [];
+  const defGraphs = (id) => (survey && survey.def ? survey.def.get(Number(id)) : null) ?? [];
+  const problems = [];
+  const ok = [];
+  for (const item of list) {
+    const gid = Number(item.graphId);
+    const tid = Number(item.targetId);
+    if (item.layer === "def") {
+      if (defGraphs(tid).includes(gid)) ok.push(item.graphRef + "@def:" + tid);
+      else if (survey && survey.unmounted && survey.unmounted.has(gid)) problems.push(item.graphRef + "@def:" + tid + "（图未挂载任何对象）");
+      else problems.push(item.graphRef + "@def:" + tid + "（def 行缺该图）");
+      continue;
+    }
+    if (entityGraphs(tid).includes(gid)) {
+      ok.push(item.graphRef + "@" + tid);
+      continue;
+    }
+    if (defGraphs(tid).includes(gid)) problems.push(item.graphRef + "@" + tid + "（仅 def 层，场景不执行）");
+    else if (survey && survey.unmounted && survey.unmounted.has(gid)) problems.push(item.graphRef + "@" + tid + "（图未挂载任何对象）");
+    else problems.push(item.graphRef + "@" + tid + "（entity 行缺该图）");
+  }
+  return { ok: problems.length === 0, okList: ok, problems };
 }
 
 function resolveStepBindings(step, ctx) {
@@ -242,6 +275,27 @@ function resolveApplyDir(outDir, ts) {
     .sort();
   if (names.length === 0) return null;
   return path.join(outDir, names[names.length - 1]);
+}
+
+/** gsts 全局 -c 必须在子命令之前；命令已带 -c/--config 时不重复注入。 */
+export function withGstsConfigArg(argv, configPath) {
+  const list = Array.isArray(argv) ? argv.map(String) : [];
+  if (list.length === 0 || list[0] !== "gsts") return list;
+  const hasConfig = list.some((arg) => arg === "-c" || arg === "--config" || String(arg).startsWith("--config="));
+  if (hasConfig) return list;
+  return ["gsts", "-c", String(configPath), ...list.slice(1)];
+}
+
+/**
+ * 信号注册（assets:signals register --write）会把信号源码抽取到 <configDir>/src/resources/signals.ts。
+ * 必须钉到产物工程自己的 gsts.config.ts：否则 toSpawn 会注入宿主根的 gsts.config.ts，
+ * 抽出物落到**宿主仓库 src/resources/signals.ts**（2026-12-07 实测，覆盖了宿主本地生成文件）。
+ */
+export function projectConfigForStep(step, ctx) {
+  if (!step || typeof step.id !== "string" || !step.id.startsWith("resources.signal.")) return null;
+  if (!ctx || !ctx.hostProject) return null;
+  const configPath = path.join(ctx.hostProject, "gsts.config.ts");
+  return isFile(configPath) ? configPath : null;
 }
 
 export function cwdFor(step, ctx) {
@@ -491,27 +545,9 @@ function evaluateReadback(command, item, run, step, ctx, preStepSha, bindings, p
     if (step.id === "verify.mountCoverage") {
       const list = Array.isArray(ctx.plan?.mounts) ? ctx.plan.mounts : [];
       if (list.length === 0) return fail("plan 没有 mounts 记录，无法断言挂载覆盖");
-      const problems = [];
-      const ok = [];
-      for (const item of list) {
-        const gid = Number(item.graphId);
-        const tid = Number(item.targetId);
-        if (item.layer === "def") {
-          if (defGraphs(tid).includes(gid)) ok.push(item.graphRef + "@def:" + tid);
-          else if (survey.unmounted.has(gid)) problems.push(item.graphRef + "@def:" + tid + "（图未挂载任何对象）");
-          else problems.push(item.graphRef + "@def:" + tid + "（def 行缺该图）");
-          continue;
-        }
-        if (entityGraphs(tid).includes(gid)) {
-          ok.push(item.graphRef + "@" + tid);
-          continue;
-        }
-        if (defGraphs(tid).includes(gid)) problems.push(item.graphRef + "@" + tid + "（仅 def 层，场景不执行）");
-        else if (survey.unmounted.has(gid)) problems.push(item.graphRef + "@" + tid + "（图未挂载任何对象）");
-        else problems.push(item.graphRef + "@" + tid + "（entity 行缺该图）");
-      }
-      if (problems.length > 0) return fail("挂载覆盖不足：" + problems.join("；"), ok);
-      return pass("全部 " + list.length + " 个挂载点命中（entity 层执行 / player 模板 def）", ok.map((item) => "命中 " + item));
+      const coverage = mountCoverageOf({ mounts: list, survey });
+      if (!coverage.ok) return fail("挂载覆盖不足：" + coverage.problems.join("；"), coverage.okList);
+      return pass("全部 " + list.length + " 个挂载点命中（entity 层执行 / player 模板 def）", coverage.okList.map((item) => "命中 " + item));
     }
     const mount = step.mount;
     if (!mount) return fail("步骤没有 mount 元数据（plan 版本过旧？）");
@@ -1083,7 +1119,9 @@ async function executeStep(step, ctx) {
   if (backup) record.backup = { path: backup.path, target: backup.target, sha256: backup.sha256, bytes: backup.bytes };
   const preStepSha = backup ? backup.sha256 : ctx.gil && isFile(ctx.gil) ? await sha256File(ctx.gil) : null;
 
-  const run = await runCommand(step.command, values, { cwd: cwdFor(step, ctx), timeoutMs: ctx.timeoutMs });
+  const stepConfig = projectConfigForStep(step, ctx);
+  const stepCommand = stepConfig ? withGstsConfigArg(step.command, stepConfig) : step.command;
+  const run = await runCommand(stepCommand, values, { cwd: cwdFor(step, ctx), timeoutMs: ctx.timeoutMs });
   record.argv = run.argv;
   record.exitCode = run.exitCode;
   record.signal = run.signal;
@@ -1275,7 +1313,9 @@ function resultOf(ctx, evidence, ok, status, reason) {
 
 function dryRunRows(ctx, steps) {
   return steps.map((step) => {
-    const resolution = step.command ? resolvePlaceholders(step.command, valuesOf(ctx)) : { argv: [], missing: [] };
+    const stepConfig = projectConfigForStep(step, ctx);
+    const command = step.command ? (stepConfig ? withGstsConfigArg(step.command, stepConfig) : step.command) : null;
+    const resolution = command ? resolvePlaceholders(command, valuesOf(ctx)) : { argv: [], missing: [] };
     return {
       id: step.id,
       stage: step.stage,

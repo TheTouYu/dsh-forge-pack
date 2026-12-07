@@ -18,6 +18,8 @@ import { posix, relative, resolve, sep } from "node:path";
 
 export const SUITE_FILE = "suite.json";
 const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", "coverage", "shots", ".scratch", ".gsts"]);
+// 仓库级 gitignored 运行期产物目录：里面是本地探针/复跑产物，不属于任何套件层，边界检查不应扫。
+const SKIP_PATHS = new Set(["qianxing/out", "examples/tmp", ".qax", ".work"]);
 const SOURCE_EXTENSIONS = [".js", ".mjs", ".cjs"];
 const BACKTICK = String.fromCharCode(96);
 
@@ -67,6 +69,7 @@ function walkSourceFiles(root) {
       const childRel = rel === "" ? entry.name : rel + "/" + entry.name;
       if (entry.isDirectory()) {
         if (SKIP_DIRS.has(entry.name)) continue;
+        if (SKIP_PATHS.has(childRel)) continue;
         walk(childRel);
       } else if (entry.isFile()) {
         for (const ext of SOURCE_EXTENSIONS) {
